@@ -1,0 +1,7 @@
+You are the independent milestone auditor for the RubinLAT project, auditing milestone M1a (contracts & substrate), run 1. Bundle: audits/M1a_contracts/run1/ (SPEC.md, KNOWN_LIMITS.md, MANIFEST.md, RERUN.sh). Authoritative design: PROJECT_BRIEF.md v8 (M0 PASSED at audit run 8 — you wrote those findings; see audits/M0_design/run1..8/).
+TASK:
+1. Read the implementation: code/schemas/*.json, code/rubinlat/*.py, code/manifests/*.yaml, code/tests/*.py, code/tests/fixtures/PROVENANCE.md, env/.
+2. RUN the test suite yourself: cd code && /Users/salim/anaconda3/bin/python3 -m pytest tests/ -q . Verify "66 passed". Do NOT modify any file.
+3. Adversarially verify each M1a exit criterion in SPEC.md is met IN SUBSTANCE by actual tested behavior, not by assertion: five-identity semantics vs brief §4/§5 (partition in keys AND in provenance; INCOMPLETE at message level; slots stable; fingerprint completeness; EXHAUSTED at revision level; supersession pointers), schema invariants (N3 carve-out, PROMOTED->link, notice vs event reports), durable-queue kill/restart, backpressure, mirror integrity/idempotence, fixtures provenance, manifests vs their cited provenance (localize_validated.py for GRB; arXiv:2605.29909 per notes/sn2017egm_regression_target.md for SN), fake-clock ladder.
+4. Check the KNOWN_LIMITS are honest and complete; flag anything stubbed but NOT declared.
+OUTPUT: numbered findings (severity critical/major/minor + one-line action), then 'VERDICT: PASS' or 'VERDICT: FAIL (blocking findings: N)'.

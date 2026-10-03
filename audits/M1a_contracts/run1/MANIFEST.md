@@ -1,0 +1,40 @@
+# M1a run-1 manifest (2026-07-18 12:47 CDT)
+
+Audited files (SHA256):
+804bebb96808da9f54c74cb38646856e350f12ea1680fdda0fa048753077ac62  PROJECT_BRIEF.md
+4c1e9988301e680d85e555c3a4da559f37f82820af09f7925bc2c8462bdd57a5  code/schemas/alertevent.schema.json
+0bc7fb4fa2ef89e33d48babd37d1e77034e6e57ed60a0bd2e98af1c51c20f352  code/schemas/common.defs.json
+76f1e8826a4af5f6f26e89669f987e2958906c6011df5af8f7382dab11c27435  code/schemas/latjob.schema.json
+84aea562bd1785eb5d73ca34a1bb587ee93327efc85604314ebbc7c0722b3b6b  code/schemas/rawmessage.schema.json
+8ef389cbf7ad2581dbc8a38adde3de6fea35fcdda81aad984c882a8e738d8da9  code/schemas/report.schema.json
+3c5a096d73ffe1168e78de2397e5ae3ddce33c5c4f90f5e3667f7ef6da0c68c6  code/schemas/result.schema.json
+cb557439aefd2856a209066d26273d9fdc38f09f98a264e228df6db17b84bb1e  code/manifests/PROFILE_GRB-r1.yaml
+37cdcb5ee7921663a278fff5624db5eccd4ddfdbdaa95a8fc53013217e01e090  code/manifests/PROFILE_SN-r1.yaml
+4370fbe70daccff6a49eabaa0ce3460c3522d37bb347531710c4473dc7b4bcf8  code/rubinlat/__init__.py
+6f25620818b5c5ea34d125fee13440cfa82b9795032e380e20f4c86101e960db  code/rubinlat/identity.py
+c2aace11fe1c2df579dee507803121cf35b46599dcc7408779dacc303f0f9144  code/rubinlat/ingest.py
+921db8cbffc024c9028188edfc766a0e3a9c96c718339e1c20238e42987ab5d6  code/rubinlat/mirror.py
+786f00a4b4eeafa9c5eb82a201f79bd71b375f622379586ba5f79ce440b47082  code/rubinlat/observability.py
+ee3be5578ad26849cb003448a88626d97ea5c5d7c3a5a3f59a5dffe756736ee1  code/rubinlat/scheduler.py
+b18e1da57cf20a09fc962c045e58edb17475471627494ff9987c4d61fd0fbb45  code/rubinlat/schemas.py
+527d7bd4dd95a1f15521eb6e3f2ed6ee33915222af08c58207f91998a7b4faf8  code/rubinlat/store.py
+f623f48f47e32ad66803f6767e8241a84df7fcc4aa40d221add6cb4910e52f5d  code/rubinlat/timescale.py
+def9a7b68d294fb10927d4c2c022638b95b4c555d7945ff0cdcbd81197ef978f  code/tests/test_identity.py
+1b2564c449f29cec06b4c2ba2f6ed8fd947e846b6d1d2e5018340b0ae9eaaa45  code/tests/test_mirror.py
+79f865270c441e29f7b38aaa2f4848fc5aa0a47396d8b1040e1d600139a470dc  code/tests/test_observability.py
+7b05cf1273aa6cfc84a6494177bf02ff3f498bdb9c43382b95b14f6fda743213  code/tests/test_schemas.py
+b5e050d7baa5710818231462e595d543dd4a84545b9767978277d0de3cfe6bf1  code/tests/test_store_scheduler.py
+7ed9a9f282f15a5ab94abf463ffdb897fead3cb6b29a01fcf1cc7a6100db84bb  code/tests/test_timescale.py
+f74fea3f5fee79602dcca14f48592b3b68df6fbb53c640bf38b6382d21285166  code/tests/test_vertical_slice.py
+8aa0d1fab1addd1acc1f521723dc0ec6d28704cbd8a24f9adb81f3018b40b6c5  code/tests/fixtures/PROVENANCE.md
+9b9227785ae1e06286c7411843b4ac96ef7101b617bbacd84cadfa17d8bce7db  code/tests/fixtures/rubin_alert_sample_v11_1.json
+8386d4c167f5b0fd426e82f1557579b686255f3ad05a8f75507a62dfd0c523c5  code/tests/fixtures/rubin_alert_sample_v11_1_nulled.json
+7683a9cb4709421bdefd475b1f9c94416758a282ff248e6cb912ee2dfc99c5bb  code/tests/fixtures/rubin_alert_sample_v7_4.json
+2a01c599defb841eb20cb23269462f5b707134406d48bd91a9343d8f3b1d003b  env/threeML.lock.yml
+4a3217fc42c59fd915be500b1e5547789efc781133e854a617c6cc67fbc6598d  env/Dockerfile
+
+Test command + result at bundle time:
+  cd code && /Users/salim/anaconda3/bin/python3 -m pytest tests/ -q  -> "66 passed"
+
+Rerun: execute audits/M1a_contracts/run1/RERUN.sh from the project root.
+Environment: tests via /Users/salim/anaconda3/bin/python3 (3.12); codex gpt-5.6-sol @ ultra

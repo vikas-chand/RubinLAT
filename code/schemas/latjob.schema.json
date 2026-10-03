@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/latjob.schema.json",
+  "title": "LATJob v1 - identity levels 2-4 (logical job / input revision / attempt)",
+  "description": "Logical job = (event, channel, profile release, window SLOT) - stable handle. Revisions fingerprint the canonical complete execution-input record (run 4/5: incl. seed RA/Dec and reference-epoch value). Attempts are UUIDs; retry exhaustion is revision-level EXHAUSTED, distinct from any attempt's FAILED outcome.",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1" },
+    "logical_id": {
+      "type": "object",
+      "properties": {
+        "event": { "$ref": "common.defs.json#/$defs/eventRef" },
+        "channel": { "$ref": "common.defs.json#/$defs/channel" },
+        "profile_release": { "$ref": "common.defs.json#/$defs/profileRelease" },
+        "window_slot": { "$ref": "common.defs.json#/$defs/windowSlot" }
+      },
+      "required": ["event", "channel", "profile_release", "window_slot"],
+      "additionalProperties": false
+    },
+    "revisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "fingerprint_sha256": {
+            "$ref": "common.defs.json#/$defs/sha256",
+            "description": "SHA256 of the canonical JSON serialization of execution_input (rubinlat.identity.revision_fingerprint)"
+          },
+          "execution_input": {
+            "description": "The canonical complete execution-input record. ANY change here => a new revision.",
+            "type": "object",
+            "properties": {
+              "seed_ra_deg": { "type": "number" },
+              "seed_dec_deg": { "type": "number" },
+              "t_ref_value_mjd_tai": { "type": "number" },
+              "t_ref_revision": { "type": "integer", "minimum": 0 },
+              "window_start_met": { "type": "number" },
+              "window_stop_met": { "type": "number" },
+              "data_snapshot_sha256": { "$ref": "common.defs.json#/$defs/sha256" },
+              "analysis_manifest_version": { "type": "string" },
+              "catalog_versions": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "e.g. {\"4fgl\": \"DR4\", \"gal_diffuse\": \"gll_iem_v07\", \"iso\": \"iso_P8R3_SOURCE_V3_v1\"}"
+              }
+            },
+            "required": ["seed_ra_deg", "seed_dec_deg", "t_ref_value_mjd_tai", "t_ref_revision",
+                         "window_start_met", "window_stop_met", "data_snapshot_sha256",
+                         "analysis_manifest_version", "catalog_versions"],
+            "additionalProperties": false
+          },
+          "status": { "$ref": "common.defs.json#/$defs/revisionStatus" },
+          "finality": { "$ref": "common.defs.json#/$defs/revisionFinality" },
+          "superseded_by": {
+            "description": "fingerprint of the superseding revision; present iff status == SUPERSEDED",
+            "oneOf": [ { "$ref": "common.defs.json#/$defs/sha256" }, { "type": "null" } ]
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "attempt_id": { "$ref": "common.defs.json#/$defs/uuid" },
+                "lifecycle": { "$ref": "common.defs.json#/$defs/attemptLifecycle" },
+                "outcome": {
+                  "description": "null until lifecycle == DONE",
+                  "oneOf": [ { "$ref": "common.defs.json#/$defs/attemptOutcome" }, { "type": "null" } ]
+                },
+                "started_utc": { "type": ["string", "null"], "format": "date-time" },
+                "ended_utc": { "type": ["string", "null"], "format": "date-time" },
+                "error": { "type": ["string", "null"] }
+              },
+              "required": ["attempt_id", "lifecycle", "outcome"],
+              "allOf": [
+                { "comment": "lifecycle/outcome coherence (run-2 #6): only DONE carries an outcome",
+                  "if": { "properties": { "lifecycle": { "enum": ["QUEUED", "RUNNING"] } } },
+                  "then": { "properties": { "outcome": { "type": "null" } } } },
+                { "if": { "properties": { "lifecycle": { "const": "DONE" } } },
+                  "then": { "properties": { "outcome": { "$ref": "common.defs.json#/$defs/attemptOutcome" } },
+                            "required": ["outcome"] } }
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["fingerprint_sha256", "execution_input", "status", "finality", "attempts"],
+        "allOf": [
+          {
+            "if": { "properties": { "status": { "const": "SUPERSEDED" } } },
+            "then": { "properties": { "superseded_by": { "$ref": "common.defs.json#/$defs/sha256" } }, "required": ["superseded_by"] }
+          },
+          {
+            "if": { "properties": { "status": { "enum": ["ACTIVE", "EXHAUSTED"] } } },
+            "then": { "properties": { "superseded_by": { "type": "null" } } }
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schema_version", "logical_id", "revisions"],
+  "additionalProperties": false
+}

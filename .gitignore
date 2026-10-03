@@ -1,0 +1,9 @@
+# Run products live outside version control (NITRATES-style code/data split).
+# Data root = $RUBINLAT_DATA, default ./RubinLAT_data (see engine/paths.py).
+/RubinLAT_data/
+/data
+*.fits
+*.fit
+__pycache__/
+*.pyc
+.DS_Store

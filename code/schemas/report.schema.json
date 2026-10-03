@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/report.schema.json",
+  "title": "Report v1 - machine-readable per-subject report",
+  "description": "Subject is either a promoted event (with job blocks) or a message-level ingest notice (INCOMPLETE/DEAD_LETTERED raw messages have no event identity - audit run 5/6). Every report is byte-identically regenerable from its manifest hashes.",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1" },
+    "report_id": { "$ref": "common.defs.json#/$defs/uuid" },
+    "generated_utc": { "type": "string", "format": "date-time" },
+    "subject": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "event" },
+            "event": { "$ref": "common.defs.json#/$defs/eventRef" },
+            "channel": { "$ref": "common.defs.json#/$defs/channel" }
+          },
+          "required": ["kind", "event", "channel"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": { "const": "message_notice" },
+            "raw_message_key": { "$ref": "common.defs.json#/$defs/rawMessageKey" },
+            "message_state": { "enum": ["INCOMPLETE", "DEAD_LETTERED"] },
+            "missing_fields": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["kind", "raw_message_key", "message_state"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "job_blocks": {
+      "description": "Required (may be empty) for event subjects; absent for message notices.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "logical_id": { "$ref": "latjob.schema.json#/properties/logical_id" },
+          "revision_fingerprint_sha256": { "$ref": "common.defs.json#/$defs/sha256" },
+          "finality": { "$ref": "common.defs.json#/$defs/revisionFinality" },
+          "latest_outcome": {
+            "oneOf": [ { "$ref": "common.defs.json#/$defs/attemptOutcome" }, { "type": "null" } ]
+          },
+          "revision_status": { "$ref": "common.defs.json#/$defs/revisionStatus" },
+          "superseded_by": {
+            "oneOf": [ { "$ref": "common.defs.json#/$defs/sha256" }, { "type": "null" } ]
+          },
+          "result_ref": { "type": ["string", "null"] },
+          "trials_context": {
+            "type": "object",
+            "properties": {
+              "windows_searched": { "type": "integer", "minimum": 1 },
+              "profiles_searched": { "type": "integer", "minimum": 1 },
+              "note": { "type": "string" }
+            },
+            "required": ["windows_searched", "profiles_searched"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["logical_id", "revision_fingerprint_sha256", "finality",
+                     "latest_outcome", "revision_status", "trials_context"],
+        "additionalProperties": false
+      }
+    },
+    "data_horizon_utc": { "type": ["string", "null"], "format": "date-time" },
+    "regeneration": {
+      "type": "object",
+      "properties": {
+        "input_sha256s": { "type": "array", "items": { "$ref": "common.defs.json#/$defs/sha256" } },
+        "pipeline_version": { "type": "string" },
+        "analysis_manifest_versions": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["input_sha256s", "pipeline_version"],
+      "additionalProperties": false
+    },
+    "render_refs": {
+      "type": ["object", "null"],
+      "properties": {
+        "html": { "type": ["string", "null"] },
+        "pdf": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema_version", "report_id", "generated_utc", "subject", "regeneration"],
+  "allOf": [
+    {
+      "if": { "properties": { "subject": { "properties": { "kind": { "const": "event" } } } } },
+      "then": {
+        "properties": {
+          "job_blocks": { "type": "array" },
+          "data_horizon_utc": { "type": "string" }
+        },
+        "required": ["job_blocks", "data_horizon_utc"]
+      }
+    },
+    {
+      "if": { "properties": { "subject": { "properties": { "kind": { "const": "event" } } } } },
+      "then": {
+        "properties": {
+          "regeneration": {
+            "required": ["input_sha256s", "pipeline_version", "analysis_manifest_versions"],
+            "properties": {
+              "input_sha256s": { "minItems": 1 },
+              "analysis_manifest_versions": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "comment": "SUPERSEDED job blocks must name their successor (M1a audit finding 5).",
+      "if": {
+        "properties": {
+          "job_blocks": {
+            "type": "array",
+            "contains": { "properties": { "revision_status": { "const": "SUPERSEDED" },
+                                          "superseded_by": { "type": "null" } },
+                          "required": ["revision_status"] }
+          }
+        },
+        "required": ["job_blocks"]
+      },
+      "then": false
+    },
+    {
+      "if": { "properties": { "subject": { "properties": { "kind": { "const": "message_notice" } } } } },
+      "then": { "properties": { "job_blocks": { "type": "null" } } }
+    }
+  ],
+  "additionalProperties": false
+}

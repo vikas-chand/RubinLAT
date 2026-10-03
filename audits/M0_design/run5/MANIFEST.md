@@ -1,0 +1,16 @@
+# M0 run-5 manifest (2026-07-17 12:14 CDT)
+
+Audited files (SHA256):
+a551a4cad1ce5926421a039766a5fdefe8ebea953898c17e034cb567fdb331f5  PROJECT_BRIEF.md
+85c4adc33e2cafa86e800606b356d92e43fc1cbfa3be5a48061d307b3850379d  AUDIT_PROTOCOL.md
+decc7c135dc58a3dfa041436f1b9e509173d73fe9381656bbb96b32d28788f35  audits/M0_design/run5/SPEC.md
+ba9560f143309a9687d6295099cf74209d414f7edd77225aa7de5b8b4d1a2f06  audits/M0_design/run5/KNOWN_LIMITS.md
+8aecc73d7c72edc0ed17167d88b7a3e405377996e53bf64b4b43721c2e92a2be  audits/M0_design/run5/audit_prompt.txt
+aad30acd31b4948ef51a5e5acca76003adec18a05640affcfff475306add45d4  audits/M0_design/run5/RERUN.sh
+cbbe4eda116ce84d7c4739e1e23f1e8958dc271a1e3ef759184448a763efd1d3  audits/M0_design/run1/codex_findings.md
+7cea9435df42e98a269f753a60df91bcc15f93bfee1c0f641f07bb9240ccfdef  audits/M0_design/run2/codex_findings.md
+3fba28c703310369a6c30fd8782d54135c82f20def65b6e70850f5f2f5fcbf36  audits/M0_design/run3/codex_findings.md
+db4c3938cc42ed87caeb4c83453b2af2d1999abd80675ddc25553af4c470af49  audits/M0_design/run4/codex_findings.md
+
+Rerun: execute audits/M0_design/run5/RERUN.sh from the project root (hashed above).
+Environment: doc-only audit; codex gpt-5.6-sol @ ultra (per run headers)

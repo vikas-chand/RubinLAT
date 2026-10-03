@@ -1,0 +1,56 @@
+{
+  "question": "Does FSSC apply_edisp=false on the isotropic template change the SN fit?",
+  "environment": "fermitools 2.2.0 py39h5f0296b_0 (paper software-of-record: 2.4.0)",
+  "tests": [
+    {
+      "primitive": "fit-time A/B/C on identical srcmaps",
+      "attribute_false": {
+        "ts": 28.8752,
+        "gamma": 2.4907
+      },
+      "attribute_absent": {
+        "ts": 28.8752,
+        "gamma": 2.4907
+      },
+      "attribute_true": {
+        "ts": 28.8752,
+        "gamma": 2.4907
+      },
+      "conclusion": "no effect at fit time"
+    },
+    {
+      "primitive": "srcmaps array comparison r4 (no attr) vs r5 (attr=false)",
+      "GalDiffuse_identical": true,
+      "IsoDiffuse_identical": true,
+      "SN2017egm_identical": true,
+      "conclusion": "gtsrcmaps produced bit-identical maps; attribute not acted on"
+    },
+    {
+      "primitive": "library string scan",
+      "libLikelihood_dylib_apply_edisp_hits": 2,
+      "conclusion": "symbol present, so not a missing feature; simply not effective for this component/version"
+    }
+  ],
+  "edisp_bins_sensitivity_same_products": {
+    "-2": {
+      "ts": 28.8752,
+      "gamma": 2.4907
+    },
+    "-1": {
+      "ts": 28.8554,
+      "gamma": 2.5156
+    },
+    "0": {
+      "ts": 29.7372,
+      "gamma": 2.7514
+    }
+  },
+  "codex_r4_claim": {
+    "ts": 32.1916,
+    "gamma": 2.9888,
+    "reproducible_by_attribute_toggle": false,
+    "reproducible_by_global_edisp_off": false,
+    "note": "global edisp off gives gamma 2.7514 / TS 29.7372, same direction, different magnitude"
+  },
+  "verdict": "SN gate stands: TS 28.9, Gamma 2.49, PASS. The FSSC physics point is valid but NOT actionable in fermitools 2.2.0; per-source edisp control appears to require 2.4.0."
+}

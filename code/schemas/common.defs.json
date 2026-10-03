@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/common.defs.json",
+  "title": "RubinLAT common definitions v1 (PROJECT_BRIEF v8 §4/§5)",
+  "$defs": {
+    "rawMessageKey": {
+      "description": "Identity level 0 - tagged by transport. Kafka offsets are unique only within a partition, so partition is REQUIRED (audit run 6).",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "transport": { "const": "kafka" },
+            "source": { "type": "string", "description": "broker registration name, e.g. lasair-lsst" },
+            "topic": { "type": "string" },
+            "partition": { "type": "integer", "minimum": 0 },
+            "offset": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["transport", "source", "topic", "partition", "offset"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "transport": { "const": "rest" },
+            "source": { "type": "string" },
+            "provider_message_id": { "type": "string", "minLength": 1 }
+          },
+          "required": ["transport", "source", "provider_message_id"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "transport": { "const": "other" },
+            "source": { "type": "string" },
+            "content_sha256": { "$ref": "#/$defs/sha256" }
+          },
+          "required": ["transport", "source", "content_sha256"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "eventRef": {
+      "description": "Identity level 1. Exists only by promotion of an eligible RawMessage.",
+      "type": "object",
+      "properties": {
+        "diaObjectId": { "type": "string", "minLength": 1 },
+        "episodeId": { "type": "integer", "minimum": 0 }
+      },
+      "required": ["diaObjectId", "episodeId"],
+      "additionalProperties": false
+    },
+    "timeTriple": {
+      "description": "Every derived time names its scale; conversions via rubinlat.timescale only.",
+      "type": "object",
+      "properties": {
+        "mjd_tai": { "type": "number" },
+        "utc_iso": { "type": "string", "format": "date-time" },
+        "met_s": { "type": "number", "description": "Fermi Mission Elapsed Time (s, TT-based)" }
+      },
+      "required": ["mjd_tai", "utc_iso", "met_s"],
+      "additionalProperties": false
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "uuid": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+    "channel": { "enum": ["SN", "GRB_LIKE"] },
+    "profileRelease": { "enum": ["PROFILE_GRB-r1", "PROFILE_SN-r1"] },
+    "windowSlot": {
+      "description": "Stable across T_exp revisions (audit run 4): re-estimated epochs change a slot's resolved boundaries, never spawn a new job.",
+      "enum": ["GRB_W1", "GRB_W2", "GRB_W3", "GRB_W4",
+               "SN_W1", "SN_W2", "SN_W3", "SN_W4", "SN_FULL"]
+    },
+    "messageState": { "enum": ["RECEIVED", "PROMOTED", "INCOMPLETE", "DEAD_LETTERED"] },
+    "attemptLifecycle": { "enum": ["QUEUED", "RUNNING", "DONE"] },
+    "attemptOutcome": { "enum": ["SUCCESS", "NO_EXPOSURE", "FAILED"] },
+    "revisionStatus": { "enum": ["ACTIVE", "EXHAUSTED", "SUPERSEDED"] },
+    "revisionFinality": { "enum": ["PROVISIONAL", "FINAL"] },
+    "tRef": {
+      "description": "Channel reference epoch: T_ALERT (GRB-like) or revisable T_EXP (SN).",
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["T_ALERT", "T_EXP"] },
+        "value_mjd_tai": { "type": "number" },
+        "revision": { "type": "integer", "minimum": 0 },
+        "estimator_version": { "type": "string" }
+      },
+      "required": ["kind", "value_mjd_tai", "revision"],
+      "additionalProperties": false
+    }
+  }
+}

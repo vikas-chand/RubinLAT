@@ -1,0 +1,49 @@
+# Analysis manifest PROFILE_GRB-r1, version 1  (PROJECT_BRIEF v8 §4)
+# Provenance: the validated GRB hybrid localizer,
+# LAT_Localization_Systematics/code/localize_validated.py (M0 of that project:
+# reproduces GCN 43850 to 26 arcsec; validated on the 66-burst run).
+# Any change to this file => new manifest_version => new revision fingerprints.
+manifest_version: "PROFILE_GRB-r1/1"
+channel: GRB_LIKE
+method: unbinned
+
+event_selection:
+  evclass: 128            # SOURCE
+  evtype: 3
+  emin_mev: 100.0
+  emax_mev: 100000.0
+  zmax_deg: 105.0
+  roi_deg: 12.0
+gtmktime:
+  filter: "DATA_QUAL>0 && LAT_CONFIG==1"
+  roicut: true
+irfs: P8R3_SOURCE_V3
+
+model:
+  target: {spectrum: PowerLaw, free: [Prefactor, Index]}
+  diffuse:
+    galactic: {template: gll_iem_v07, norm_free: true,
+               norm_prior: {type: gaussian, mu: 1.0, sigma: 0.15}}   # gtburst prescription
+    isotropic: {template: iso_P8R3_SOURCE_V3_v1, norm_free: true}
+  catalog: {name: 4FGL, release: DR4, field_radius_deg: 18.0, frozen: true}
+
+localization:
+  finding_map: {half_size_deg: 0.5, pix_deg: 0.1, model: no-target}
+  stability_gate_ts: 25.0        # internal gate (NOT a discovery threshold, §6)
+  refine: {tool: gtfindsrc, optimizer: MINUIT, ftol: 1.0e-10, reopt: true}
+  runaway_guard: {max_err90_deg: 1.0, max_shift_deg: 2.0,
+                  fallback: bounded_findmap_argmax_plus_flag}
+
+statistics:
+  optimizer: NewMinuit
+  upper_limit: {cl: 0.95, method: profile}
+  fail_closed:
+    require_converged: true
+    nuisance_at_bound: FAILED
+    bad_residuals: FAILED         # audit finding 11: explicit bad-residual rule
+    max_abs_residual_sigma: 5.0
+    target_norm_at_lower_bound: UL_PATH    # audit N3 carve-out
+  competing_source_test: {enabled: true, free_within_deg: 1.0}
+
+diagnostics:
+  sun_moon: {mode: report_only}   # r1 records separations; no cut (no calibrated threshold yet)

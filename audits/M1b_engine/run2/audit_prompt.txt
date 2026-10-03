@@ -1,0 +1,49 @@
+READ-ONLY AUDIT of milestone M1b (archival engine) for the RubinLAT project.
+Work from the repository root. Do NOT modify any files.
+
+Read, in this order:
+  1. audits/M1b_engine/run2/SPEC.md          (milestone definition + audit question)
+  2. audits/M1b_engine/run2/KNOWN_LIMITS.md  (documented deviations — judge them)
+  3. audits/M1b_engine/run2/MANIFEST.md      (hashes, rerun commands, artifact paths)
+  4. The engine sources: engine/fetch.py, engine/prep.py, engine/rubinlat_search.py,
+     engine/connector.py, engine/rubinlat_run.py, engine/regress_*.py
+  5. The gate artifacts listed in MANIFEST.md (gate.json files, reports, logs)
+
+Answer the SPEC's audit question. Specifically verify:
+  (1) each gate.json is the genuine product of its stated rerun command on the
+      pinned inputs (spot-check hashes from MANIFEST.md);
+  (2) the gate implementations enforce the §9 criteria faithfully — no
+      threshold softening beyond what KNOWN_LIMITS discloses; scrutinize
+      KNOWN_LIMITS #2 (TS convention + configuration iteration) especially:
+      is the 2-dof TS convention and the paper-recipe rebuild scientifically
+      legitimate, or does it constitute gate-shopping?
+  (3) the physics of each chain (GRB unbinned: gtselect/gtmktime/ltcube/
+      diffrsp/expmap consistency, zmax vs roicut logic, IRF match; SN binned:
+      ccube/bexpmap geometry, edisp consistency across expcube2/srcmaps/
+      BinnedConfig, diffuse handling, frozen-Gal justification; TS-map
+      refinement: null-model convention, Delta-TS radii; injection: gtobssim
+      flux units m^-2 vs cm^-2, event superposition validity, seed handling);
+  (4) the connector's tolerant schema parsing and the latency-floor logic in
+      rubinlat_run.py.
+
+Output format (markdown):
+  ## VERDICT: PASS | FAIL
+  ## Findings
+  For each finding: [severity: critical/major/minor] [file:line] problem,
+  evidence, and the minimal fix. A finding backed by a misreading of the code
+  is worse than no finding — verify line numbers and quoted code before
+  reporting. If a criterion is met, say so explicitly with the artifact that
+  proves it.
+  ## Criterion-by-criterion table
+  §9 criterion | met? | evidence artifact
+
+RUN-2 ADDENDUM: this is the re-gate after your run-1 FAIL
+(audits/M1b_engine/run1/codex_findings.md — read it). SPEC.md maps each run-1
+finding to its fix. For each of the 13 run-1 findings, verify the fix is real
+and complete (not cosmetic), then judge the new gate results. Also audit the
+NEW code paths introduced by the fixes: profiles.py (single config source),
+fgl_xml.py (native DR4 shapes — check parameter/scale conventions for
+LogParabola and PLSuperExpCutoff4 against the fermitools XML spec),
+_fit_with_status, srcprob_covariates, _pick_finite, the astropy time-scale
+conversion (anchor: 090902B trigger 2009-09-02T11:05:08.31 UTC = MET
+273582310.31), and the filtered injection merge.

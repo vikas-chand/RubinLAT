@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/result.schema.json",
+  "title": "Result v1 - per-attempt analysis product",
+  "description": "Fail-closed with the N3 refinement: target normalization at its non-negative lower bound is the EXPECTED null (-> UL path, target_norm_at_lower_bound=true); nuisance/diffuse at bounds or non-convergence -> the attempt outcome is FAILED and no Result claiming SUCCESS may carry them.",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1" },
+    "attempt_id": { "$ref": "common.defs.json#/$defs/uuid" },
+    "logical_id": { "$ref": "latjob.schema.json#/properties/logical_id" },
+    "revision_fingerprint_sha256": { "$ref": "common.defs.json#/$defs/sha256" },
+    "outcome": { "$ref": "common.defs.json#/$defs/attemptOutcome" },
+    "data_horizon": {
+      "type": "object",
+      "properties": {
+        "ft1_last_event_met": { "type": "number" },
+        "ft2_last_met": { "type": "number" },
+        "snapshot_utc": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ft1_last_event_met", "ft2_last_met", "snapshot_utc"],
+      "additionalProperties": false
+    },
+    "exposure_s": { "type": ["number", "null"], "minimum": 0 },
+    "likelihood": {
+      "type": ["object", "null"],
+      "properties": {
+        "ts": { "type": "number" },
+        "index": { "type": ["number", "null"] },
+        "index_err": { "type": ["number", "null"] },
+        "flux": {
+          "type": ["object", "null"],
+          "properties": {
+            "value": { "type": "number" },
+            "err_lo": { "type": ["number", "null"] },
+            "err_hi": { "type": ["number", "null"] },
+            "units": { "type": "string" }
+          },
+          "required": ["value", "units"],
+          "additionalProperties": false
+        },
+        "upper_limit": {
+          "type": ["object", "null"],
+          "properties": {
+            "value": { "type": "number" },
+            "cl": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+            "method": { "type": "string" },
+            "units": { "type": "string" }
+          },
+          "required": ["value", "cl", "method", "units"],
+          "additionalProperties": false
+        },
+        "npred": { "type": ["number", "null"] },
+        "convergence": {
+          "type": "object",
+          "properties": {
+            "converged": { "type": "boolean" },
+            "target_norm_at_lower_bound": {
+              "type": "boolean",
+              "description": "true = expected null boundary (UL path), NOT a failure (N3)"
+            },
+            "nuisance_params_at_bound": { "type": "array", "items": { "type": "string" } },
+            "residuals_ok": { "type": "boolean" }
+          },
+          "required": ["converged", "target_norm_at_lower_bound", "nuisance_params_at_bound", "residuals_ok"],
+          "additionalProperties": false
+        },
+        "competing_source_test": {
+          "type": ["object", "null"],
+          "properties": {
+            "ran": { "type": "boolean" },
+            "freed_sources": { "type": "array", "items": { "type": "string" } },
+            "seed_beats_known": { "type": ["boolean", "null"] },
+            "delta_ts_vs_known": { "type": ["number", "null"] }
+          },
+          "required": ["ran"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["ts", "convergence"],
+      "additionalProperties": false
+    },
+    "tsmap_ref": { "type": ["string", "null"] },
+    "photons": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "met_s": { "type": "number" },
+          "energy_mev": { "type": "number" },
+          "ra_deg": { "type": "number" },
+          "dec_deg": { "type": "number" },
+          "sep_deg": { "type": "number" },
+          "src_prob": { "type": ["number", "null"] }
+        },
+        "required": ["met_s", "energy_mev", "ra_deg", "dec_deg", "sep_deg"],
+        "additionalProperties": false
+      }
+    },
+    "multiplet": {
+      "type": ["object", "null"],
+      "description": "Reserved for M2b; contract frozen by the M2a pre-registration doc."
+    },
+    "sun_moon_check": {
+      "type": ["object", "null"],
+      "properties": {
+        "sun_sep_deg_min": { "type": "number" },
+        "moon_sep_deg_min": { "type": "number" },
+        "contaminated": { "type": "boolean" }
+      },
+      "required": ["contaminated"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema_version", "attempt_id", "logical_id", "revision_fingerprint_sha256",
+               "outcome", "data_horizon"],
+  "allOf": [
+    {
+      "if": { "properties": { "outcome": { "const": "SUCCESS" } } },
+      "then": {
+        "required": ["likelihood", "exposure_s"],
+        "properties": {
+          "exposure_s": { "type": "number", "exclusiveMinimum": 0 },
+          "likelihood": {
+            "type": "object",
+            "properties": {
+              "convergence": {
+                "properties": {
+                  "converged": { "const": true },
+                  "nuisance_params_at_bound": { "maxItems": 0 },
+                  "residuals_ok": { "const": true }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": { "const": "SUCCESS" },
+          "likelihood": {
+            "type": "object",
+            "properties": {
+              "convergence": {
+                "properties": { "target_norm_at_lower_bound": { "const": true } },
+                "required": ["target_norm_at_lower_bound"]
+              }
+            },
+            "required": ["convergence"]
+          }
+        },
+        "required": ["likelihood"]
+      },
+      "then": {
+        "properties": {
+          "likelihood": {
+            "properties": { "upper_limit": { "type": "object" } },
+            "required": ["upper_limit"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "outcome": { "const": "NO_EXPOSURE" } } },
+      "then": { "properties": { "likelihood": { "type": "null" }, "exposure_s": { "const": 0 } } }
+    }
+  ],
+  "additionalProperties": false
+}

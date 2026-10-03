@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/alertevent.schema.json",
+  "title": "AlertEvent v1 - identity level 1",
+  "description": "Created only by promotion of a RawMessage carrying all eligibility fields (object id, ra/dec, epoch). All NON-eligibility packet fields are optional (audit F7: Rubin packets are partially populated by design). Provenance carries the FULL tagged RawMessage key incl. Kafka partition (run 7).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1" },
+    "identity": { "$ref": "common.defs.json#/$defs/eventRef" },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "raw_message_key": { "$ref": "common.defs.json#/$defs/rawMessageKey" },
+        "received_utc": { "type": "string", "format": "date-time" },
+        "admitting_policy_version": { "type": "string" }
+      },
+      "required": ["raw_message_key", "received_utc", "admitting_policy_version"],
+      "additionalProperties": false
+    },
+    "eligibility": {
+      "description": "The three fields whose presence permitted promotion.",
+      "type": "object",
+      "properties": {
+        "ra_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "dec_deg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "epoch": { "$ref": "common.defs.json#/$defs/timeTriple" }
+      },
+      "required": ["ra_deg", "dec_deg", "epoch"],
+      "additionalProperties": false
+    },
+    "position_err_arcsec": { "type": ["number", "null"], "minimum": 0 },
+    "channel": { "$ref": "common.defs.json#/$defs/channel" },
+    "t_ref": { "$ref": "common.defs.json#/$defs/tRef" },
+    "classification": {
+      "type": ["object", "null"],
+      "properties": {
+        "source": { "type": "string", "description": "e.g. alerce_stamp, sherlock, ashley_manual" },
+        "category": {
+          "description": "frozen taxonomy (run-2 #4): arbitrary strings like BANANA are rejected",
+          "enum": ["SN", "SLSN", "TDE", "AGN", "CV", "VARSTAR", "ORPHAN",
+                   "FAST_TRANSIENT", "KNOWN_GRB", "UNKNOWN"]
+        },
+        "taxonomy_version": { "type": "string" },
+        "scores": { "type": "object", "additionalProperties": { "type": "number" } }
+      },
+      "required": ["source", "category"],
+      "additionalProperties": false
+    },
+    "photometry_history": {
+      "description": "Nullable per F7 - histories are optional and coverage-qualified.",
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "properties": {
+          "mjd_tai": { "type": "number" },
+          "band": { "type": "string" },
+          "psf_flux": { "type": ["number", "null"] },
+          "psf_flux_err": { "type": ["number", "null"] },
+          "forced": { "type": "boolean" }
+        },
+        "required": ["mjd_tai", "band"],
+        "additionalProperties": false
+      }
+    },
+    "cutout_refs": { "type": ["object", "null"], "additionalProperties": { "type": "string" } }
+  },
+  "required": ["schema_version", "identity", "provenance", "eligibility", "channel", "t_ref"],
+  "additionalProperties": false
+}

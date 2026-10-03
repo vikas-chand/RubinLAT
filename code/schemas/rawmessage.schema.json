@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/rawmessage.schema.json",
+  "title": "RawMessage v1 - identity level 0 (ingest unit)",
+  "description": "Always identifiable even when the payload is deficient. INCOMPLETE lives HERE: a message missing eligibility fields has no event identity to carry a state (audit run 5). Promotion is an explicit RawMessage->Event link (run 6).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1" },
+    "key": { "$ref": "common.defs.json#/$defs/rawMessageKey" },
+    "received_utc": { "type": "string", "format": "date-time" },
+    "payload_ref": { "type": "string", "description": "path/blob id of the persisted raw payload" },
+    "payload_sha256": { "$ref": "common.defs.json#/$defs/sha256" },
+    "admitting_filter": {
+      "type": "object",
+      "properties": {
+        "filter_name": { "type": "string" },
+        "policy_version": { "type": "string" }
+      },
+      "required": ["filter_name", "policy_version"],
+      "additionalProperties": false
+    },
+    "state": { "$ref": "common.defs.json#/$defs/messageState" },
+    "state_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state": { "$ref": "common.defs.json#/$defs/messageState" },
+          "at_utc": { "type": "string", "format": "date-time" },
+          "reason": { "type": "string" }
+        },
+        "required": ["state", "at_utc"],
+        "additionalProperties": false
+      }
+    },
+    "enrichment": {
+      "description": "INCOMPLETE quarantine bookkeeping: retried until deadline, then DEAD_LETTERED. Never silently dropped, never promoted, never scheduled.",
+      "type": "object",
+      "properties": {
+        "attempts": { "type": "integer", "minimum": 0 },
+        "next_retry_utc": { "type": ["string", "null"], "format": "date-time" },
+        "deadline_utc": { "type": "string", "format": "date-time", "description": "received_utc + T_enrich (default 24 h)" },
+        "missing_fields": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["attempts", "deadline_utc"],
+      "additionalProperties": false
+    },
+    "promotion": {
+      "description": "Present iff state == PROMOTED. The explicit RawMessage->Event link.",
+      "type": ["object", "null"],
+      "properties": {
+        "event": { "$ref": "common.defs.json#/$defs/eventRef" },
+        "promoted_utc": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "promoted_utc"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema_version", "key", "received_utc", "payload_sha256", "admitting_filter", "state"],
+  "allOf": [
+    {
+      "if": { "properties": { "state": { "const": "RECEIVED" } } },
+      "then": { "properties": { "promotion": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "PROMOTED" } } },
+      "then": { "properties": { "promotion": { "type": "object" } }, "required": ["promotion"] }
+    },
+    {
+      "if": { "properties": { "state": { "const": "INCOMPLETE" } } },
+      "then": { "required": ["enrichment"], "properties": { "promotion": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "state": { "const": "DEAD_LETTERED" } } },
+      "then": { "properties": { "promotion": { "type": "null" } } }
+    }
+  ],
+  "additionalProperties": false
+}

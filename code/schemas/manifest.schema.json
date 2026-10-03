@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rubinlat.local/schemas/v1/manifest.schema.json",
+  "title": "Analysis manifest v1 (PROFILE_*-rN)",
+  "description": "Versioned, content-bound analysis configuration (M1a audit finding 11). manifest_version must match the loader's content-derived binding.",
+  "type": "object",
+  "properties": {
+    "manifest_version": { "type": "string", "pattern": "^PROFILE_(GRB|SN)-r[0-9]+/[0-9]+$" },
+    "channel": { "enum": ["SN", "GRB_LIKE"] },
+    "method": { "enum": ["binned", "unbinned"] },
+    "event_selection": {
+      "type": "object",
+      "properties": {
+        "evclass": { "type": "integer" }, "evtype": { "type": "integer" },
+        "emin_mev": { "type": "number" }, "emax_mev": { "type": "number" },
+        "zmax_deg": { "type": "number" }, "roi_deg": { "type": "number" }
+      },
+      "required": ["evclass", "evtype", "emin_mev", "emax_mev", "zmax_deg", "roi_deg"]
+    },
+    "irfs": { "type": "string", "pattern": "^P8R3_" },
+    "model": {
+      "type": "object",
+      "properties": {
+        "target": { "type": "object", "required": ["spectrum", "free"] },
+        "diffuse": {
+          "type": "object",
+          "properties": {
+            "galactic": { "type": "object", "required": ["template", "norm_free"] },
+            "isotropic": { "type": "object", "required": ["template", "norm_free"] }
+          },
+          "required": ["galactic", "isotropic"]
+        },
+        "catalog": {
+          "type": "object",
+          "properties": { "name": { "type": "string" }, "release": { "type": "string" },
+                          "field_radius_deg": { "type": "number", "exclusiveMinimum": 0 },
+                          "frozen": { "type": "boolean" } },
+          "required": ["name", "release", "field_radius_deg", "frozen"]
+        }
+      },
+      "required": ["target", "diffuse", "catalog"]
+    },
+    "statistics": {
+      "type": "object",
+      "properties": {
+        "upper_limit": { "type": "object", "required": ["cl", "method"] },
+        "fail_closed": {
+          "type": "object",
+          "properties": {
+            "require_converged": { "const": true },
+            "nuisance_at_bound": { "const": "FAILED" },
+            "bad_residuals": { "const": "FAILED" },
+            "max_abs_residual_sigma": { "type": "number", "exclusiveMinimum": 0 },
+            "target_norm_at_lower_bound": { "const": "UL_PATH" }
+          },
+          "required": ["require_converged", "nuisance_at_bound", "bad_residuals",
+                       "max_abs_residual_sigma", "target_norm_at_lower_bound"]
+        }
+      },
+      "required": ["upper_limit", "fail_closed"]
+    }
+  },
+  "required": ["manifest_version", "channel", "method", "event_selection", "irfs",
+               "model", "statistics"]
+}

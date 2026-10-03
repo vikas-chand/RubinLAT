@@ -1,0 +1,70 @@
+# Analysis manifest PROFILE_SN-r1, version 1  (PROJECT_BRIEF v8 §3/§4)
+# Provenance: the SN 2017egm Fermi-LAT analysis (Fermi-LAT Collab., A&A 709,
+# A229, 2026; arXiv:2605.29909), simplified for r1 — see notes/
+# sn2017egm_regression_target.md. r1 deliberately OMITS PSF-type summed
+# likelihood partitioning (their 0.1-1 GeV PSF1-3 / >1 GeV all-types split);
+# this is why the M1b TS regression gate is widened to [20,40] vs their 26-33.
+# PROFILE_SN-r2 (tracked) adds the partitioning.
+manifest_version: "PROFILE_SN-r1/1"
+channel: SN
+method: binned
+
+event_selection:
+  evclass: 128            # SOURCE
+  evtype: 3               # r1: single selection, no PSF partitioning
+  emin_mev: 100.0
+  emax_mev: 100000.0
+  zmax_deg: 90.0          # conservative single value (paper: 90 below 1 GeV, 105 above)
+  roi_deg: 15.0
+binning:
+  npix_deg: 10.0          # 10x10 deg ROI map
+  pix_deg: 0.05
+  ebins_per_decade: 8
+  edisp_bins: -2
+gtmktime:
+  filter: "DATA_QUAL>0 && LAT_CONFIG==1"
+  roicut: false
+irfs: P8R3_SOURCE_V3
+
+model:
+  target: {spectrum: PowerLaw, free: [Prefactor, Index], pivot_mev: 1000.0}
+  diffuse:
+    galactic: {template: gll_iem_v07, norm_free: true}
+    isotropic: {template: iso_P8R3_SOURCE_V3_v1, norm_free: true}
+  catalog: {name: 4FGL, release: DR4, field_radius_deg: 20.0,
+            frozen: true, free_norm_within_deg: 3.0}
+
+statistics:
+  optimizer: NewMinuit
+  upper_limit: {cl: 0.95, method: profile}
+  fail_closed:
+    require_converged: true
+    nuisance_at_bound: FAILED
+    bad_residuals: FAILED         # audit finding 11: explicit bad-residual rule
+    max_abs_residual_sigma: 5.0
+    target_norm_at_lower_bound: UL_PATH
+  competing_source_test: {enabled: true, free_within_deg: 1.0}
+
+diagnostics:
+  sun_moon: {mode: report_only}
+
+# Explicit, intentional deviations of r1 from the cited source (audit finding 11).
+# r1 is a deliberately simplified profile (see header); each deviation is a
+# tracked r2 candidate, NOT an oversight.
+deviations_from_source:
+  source: "Fermi-LAT Collab., A&A 709, A229 (2026), arXiv:2605.29909"
+  items:
+    - {field: catalog.field_radius_deg, r1: 20.0, source: 15.0,
+       reason: "wider frozen field is conservative for r1; narrow to 15 in r2"}
+    - {field: model.target.free, r1: "[Prefactor, Index] always",
+       source: "slot-dependent: index fixed at 2.0 in some windows, free in others",
+       reason: "r1 uses a single always-free setup; slot-dependent index is r2"}
+    - {field: upper_limit.method, r1: profile, source: bayesian,
+       reason: "profile UL in r1; Bayesian UL cross-check deferred to r2"}
+    - {field: psf_partitioning, r1: none, source: "PSF1-3 (0.1-1 GeV) + all-types (>1 GeV)",
+       reason: "the headline r1 simplification; drives the widened M1b TS gate [20,40]"}
+    - {field: event_selection.zmax_deg, r1: 90.0,
+       source: "90 below 1 GeV, 105 above (zenith cut tied to the PSF split)",
+       reason: "r1 uses a single conservative zmax=90; the split zmax is bound to r2 PSF partitioning"}
+    - {field: fermitools_version, r1: "2.2.0 (dev env)", source: "2.4.0 (+ fermipy 1.4)",
+       reason: "version drift to reconcile at M1b before quoting a TS number"}
