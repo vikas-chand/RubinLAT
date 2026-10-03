@@ -11,9 +11,10 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ENGINE))
+from paths import RUNS
 from rubinlat_search import fermi_env, _fit_with_status   # noqa: E402
 
-WD = ENGINE.parent / "data" / "runs" / "GRB090902B_r3"
+WD = RUNS / "GRB090902B_r3"
 NAME = "GRB090902B"
 
 

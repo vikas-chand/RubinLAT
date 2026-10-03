@@ -21,6 +21,7 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ENGINE))
+from paths import FETCH, RUNS
 
 from fetch import mjd_to_met
 from prep import prep_sn
@@ -30,9 +31,9 @@ from rubinlat_search import fermi_env, run_search, write_report
 RA, DEC = 154.773, 46.453          # SN optical position (Table 1); MJDs are UTC
 MET1, MET2 = mjd_to_met(57939.0), mjd_to_met(58051.0)
 T0_MET = mjd_to_met(57896.0)
-FETCH = ENGINE.parent / "data" / "fetch" / "SN2017egm_W2_v2"  # 5-s-complete refetch
-WD = ENGINE.parent / "data" / "runs" / "SN2017egm_W2_r5"          # gated: CLI profile
-WD_PAPER = ENGINE.parent / "data" / "runs" / "SN2017egm_W2_r5_paper"  # informational
+FETCH = FETCH / "SN2017egm_W2_v2"  # 5-s-complete refetch
+WD = RUNS / "SN2017egm_W2_r5"          # gated: CLI profile
+WD_PAPER = RUNS / "SN2017egm_W2_r5_paper"  # informational
 
 
 def one_run(wd, overrides, label):

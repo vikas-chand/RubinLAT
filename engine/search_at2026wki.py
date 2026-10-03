@@ -20,6 +20,7 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ENGINE))
+from paths import FETCH, RUNS
 
 from fetch import fetch, met_now, mjd_to_met, met_to_mjd
 from prep import prep_sn
@@ -31,8 +32,8 @@ RA, DEC = 295.28407, 60.82161          # 19:41:08.176 +60:49:17.78
 T0_DISC_MJD = 61250.242
 MET1 = mjd_to_met(T0_DISC_MJD - 2.0)   # 2 d pre-discovery: plausible burst epochs
 MET2 = met_now() - 12 * 3600.0         # public-data latency floor (leap-second-correct)
-FETCH = ENGINE.parent / "data" / "fetch" / NAME
-WD = ENGINE.parent / "data" / "runs" / NAME
+FETCH = FETCH / NAME
+WD = RUNS / NAME
 
 
 def main():

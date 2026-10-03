@@ -15,6 +15,7 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ENGINE))
+from paths import FETCH, RUNS
 
 from astropy.time import Time
 from fetch import mjd_to_met
@@ -24,8 +25,8 @@ from rubinlat_search import fermi_env, run_search, write_report
 RA, DEC = 264.95, 27.33
 T0_MET = mjd_to_met(Time("2009-09-02T11:05:08.31", scale="utc").mjd)
 XRT_RA, XRT_DEC = 264.93904, 27.32397    # Swift-XRT Enhanced (2" error)
-FETCH = ENGINE.parent / "data" / "fetch" / "GRB090902B_fresh"
-WD = ENGINE.parent / "data" / "runs" / "GRB090902B_r5"   # clean rerun dir (audit run 3)
+FETCH = FETCH / "GRB090902B_fresh"
+WD = RUNS / "GRB090902B_r5"   # clean rerun dir (audit run 3)
 
 
 def main():

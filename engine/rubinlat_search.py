@@ -31,14 +31,16 @@ import astropy.units as u
 
 # --- environment -------------------------------------------------------------
 
-def fermi_env(conda_prefix: str = "/Users/salim/anaconda3/envs/threeML",
+def fermi_env(conda_prefix: str | Path | None = None,
               pfiles_dir: str | Path | None = None) -> dict:
     """Set the fermitools env vars in-process (the activate script mis-set
     FERMI_DIR to base anaconda; we point everything at the threeML env).
     pfiles_dir: per-run PFILES directory for reproducibility — the shared
     /tmp default carries mutable state between runs (codex M1b run-2);
     gated regressions pass their run dir."""
-    fd = Path(conda_prefix) / "share" / "fermitools"
+    from paths import CONDA_PREFIX
+    conda_prefix = Path(conda_prefix) if conda_prefix else CONDA_PREFIX
+    fd = conda_prefix / "share" / "fermitools"
     caldb = fd / "data" / "caldb"
     pfiles = Path(pfiles_dir) if pfiles_dir else \
         Path(tempfile.gettempdir()) / "rl_pfiles"
@@ -531,7 +533,8 @@ def sigma_sys_region(theta_off: float, n_phot: float, emax_gev: float,
                      gamma: float, r90_stat: float | None):
     """Corrected region via the validated calibration (GRB-domain only)."""
     import sys
-    sys.path.insert(0, "/Users/salim/Desktop/Projects/LAT_Localization_Systematics")
+    from paths import VENDOR
+    sys.path.insert(0, str(VENDOR))
     import lat_sigma_sys as L
     ss = L.sigma_sys(theta_off, n_phot, emax_gev, gamma)  # (median, p16, p84)
     r90t = None

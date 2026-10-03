@@ -25,10 +25,9 @@ import json
 import shutil
 from pathlib import Path
 
-FERMI = Path("/Users/salim/anaconda3/envs/threeML/share/fermitools")
+from paths import FERMI_DIR as FERMI, FGL_CATALOG
 GAL_TEMPLATE = FERMI / "refdata/fermi/galdiffuse/gll_iem_v07.fits"
 ISO_SOURCE = FERMI / "refdata/fermi/galdiffuse/iso_P8R3_SOURCE_V3_v1.txt"
-FGL_CATALOG = Path("/Users/salim/Desktop/Projects/LAT_Localization_Systematics/data/gll_psc_v35.fit")
 IRF = "P8R3_SOURCE_V3"   # SSC delivers SOURCE class; matching IRF
 
 

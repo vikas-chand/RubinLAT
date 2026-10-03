@@ -156,7 +156,8 @@ if __name__ == "__main__":
     ap.add_argument("--dest", default=None)
     ap.add_argument("--url", default=None, help="poll an already-submitted query URL")
     a = ap.parse_args()
-    dest = Path(a.dest or f"/Users/salim/Desktop/Projects/RubinLAT/data/fetch/{a.name}")
+    from paths import FETCH
+    dest = Path(a.dest) if a.dest else FETCH / a.name
     if a.url:
         r = poll_download(a.name, a.url, dest)
     else:

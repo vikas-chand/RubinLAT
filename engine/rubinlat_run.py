@@ -33,7 +33,7 @@ from prep import prep_grb, prep_sn
 from profiles import PROFILE_GRB_R3, PROFILE_SN_R3
 from rubinlat_search import fermi_env, run_search, write_report
 
-DATA = ENGINE.parent / "data"
+from paths import DATA
 LATENCY_S = 12 * 3600.0
 
 

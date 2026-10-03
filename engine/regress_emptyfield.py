@@ -26,6 +26,7 @@ from astropy.io import fits
 
 ENGINE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ENGINE))
+from paths import FETCH, RUNS
 
 from fetch import fetch
 from prep import prep_grb, run_gt, GAL_TEMPLATE, ISO_SOURCE  # noqa: F401
@@ -35,9 +36,9 @@ from rubinlat_search import (fermi_env, find_observable_t0, run_search,
 NAME = "EMPTYFIELD2"
 RA, DEC = 354.0, -11.75
 DAY_MET = 454809600.0           # 2015-06-01 00:00:00 UTC (quiet survey epoch)
-FETCH = ENGINE.parent / "data" / "fetch" / (NAME + "_day")
-WD = ENGINE.parent / "data" / "runs" / (NAME + "_r5")
-WD_INJ = ENGINE.parent / "data" / "runs" / (NAME + "_r5_inj")
+FETCH = FETCH / (NAME + "_day")
+WD = RUNS / (NAME + "_r5")
+WD_INJ = RUNS / (NAME + "_r5_inj")
 
 SIM_XML = """<source_library title="injection">
   <source name="INJECTED" flux="{flux_m2}">
