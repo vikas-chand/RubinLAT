@@ -1,0 +1,55 @@
+{
+ "round": 5,
+ "verified_at": "2026-10-26T10:40Z",
+ "snapshot": {
+  "file": "phase3_round5_worktree.tar.gz",
+  "sha256_prefix": "5f082bf3caddd99e",
+  "bytes": 11071567
+ },
+ "confirmed": [
+  "tests: 567 passed / 0 failed (engine/tests + code/tests, scratch RUBINLAT_DATA); live ledger sha 4dc64a0c\u2026 unchanged before and after",
+  "code scope r4->r5: 12 engine modules (orcus, r5_autofix, r5_daemon, r5_data, r5_identity, r5_policy, r5_products, r5_recipes, r5_render, r5_runner, r5_safety, r5_state) + tests; no protected science file changed",
+  "dispositions: 38 rows, all fixed; the 35 review ids are all present, plus C3-correction-inert, R4-1, R4-2",
+  "negative controls: the 9 major-fix tests (14 cases incl. parameters) fail on BOTH round-3 and round-4 snapshots with assertion errors (no import errors) and pass on round 5",
+  "C5: independent NumPy recount of n_events and in-view livetime matches all 35 GRB fits (|dlive| < 1e-3 s); corrected FT2 differs from the native archive in exactly one row (MET 813357279.6, DATA_QUAL 1->0); planted row theta 58.7998 deg, ROI zenith 47.1704 deg, LIVETIME 26.663770929 s, GTI overlap 30 s; all 12 refits lose exactly that livetime",
+  "R4-2 Sun: 29 current records re-derived with astropy get_sun body-first in the GCRS frame (different primitive from FT2 RA_SUN/DEC_SUN): max |diff| 0.0041 deg (min) / 0.0051 deg (mean); own FT2 evaluation agrees to 1.6e-5 deg; warning present iff min < sun_flag_deg",
+  "R4-1: independent pyLikelihood refit of run 116 from retained srcmaps: TS_g2 568.9618 (identical), TS_free 615.6259 (identical), Gamma 2.4413 +- 0.0682 vs recorded 2.4416 +- 0.0681; 4FGL PL_Index 2.372 +- 0.013; model_g2.xml sha a48f9271\u2026 equals the recorded before/after hashes; ROI-outside-archive fractions 3.06/11.57/20.58 % (MC) vs 3.05/11.55/20.60 %",
+  "provenance: dep_set_sha recomputed from the current worktree in the threeML env = 91d20a87\u2026 = the value on every reported measurement; identity computation 1.3 s",
+  "live root untouched during round 5 (no file newer than the round-5 start outside test_tmp*)"
+ ],
+ "findings": [
+  {
+   "id": "R5-1",
+   "severity": "must fix before live (configuration, pre-existing)",
+   "summary": "Live data root has no catalogs/ directory and the documented live commands and plist do not set RUBINLAT_FGL. With them, the 4FGL catalog resolves to RubinLAT_data/catalogs/gll_psc_v35.fit = unavailable: dep_set_sha becomes dc2ad7c8\u2026 and SN-channel MEDIUM/LONG preparation (build_blocks) would fail. GRB SHORT fits do not use the catalog.",
+   "fix": "export RUBINLAT_FGL=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit (sha e3b3ea27\u2026, identical to the replay copy; dep_set_sha then equals 91d20a87\u2026) in the live commands and in ops/org.rubinlat.daemon.plist",
+   "where": "engine/r5_identity.py:32, engine/paths.py:29"
+  },
+  {
+   "id": "R5-2",
+   "severity": "minor",
+   "summary": "reconcile persists the code defaults (including sun_flag_deg 25 and the three hold policies) into state/r5_policies.json, so a later change of a default in code is shadowed by the saved file.",
+   "where": "engine/r5_daemon.py:131, :240-241"
+  },
+  {
+   "id": "R5-3",
+   "severity": "minor",
+   "summary": "The runner takes sun_flag_deg from the saved/environment layers only, not from CLI-explicit policies.",
+   "where": "engine/r5_runner.py:215"
+  },
+  {
+   "id": "R5-4",
+   "severity": "note",
+   "summary": "The R4-1 demonstrator target (4FGL J1239.5+0443) is 4.90 deg from the archive centre with 20.6 % of its ROI outside the archive, and its window was data-selected; it is an adapter check only, labelled as such; numbers reproduced."
+  },
+  {
+   "id": "R5-5",
+   "severity": "note",
+   "summary": "No replay window had the Sun within 25 deg (minimum 30.9 deg), so the page warning is exercised only by the unit tests and the native-epoch check."
+  }
+ ],
+ "open_pi": [
+  "Sun handling (time cut vs solar template vs flag only)",
+  "MEDIUM refits the index at TS>=10, LONG does not"
+ ]
+}

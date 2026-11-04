@@ -26,7 +26,7 @@ RA, DEC = 264.95, 27.33
 T0_MET = mjd_to_met(Time("2009-09-02T11:05:08.31", scale="utc").mjd)
 XRT_RA, XRT_DEC = 264.93904, 27.32397    # Swift-XRT Enhanced (2" error)
 FETCH = FETCH / "GRB090902B_fresh"
-WD = RUNS / "GRB090902B_r5"   # clean rerun dir (audit run 3)
+WD = RUNS / "GRB090902B_r6_isoedisp"   # clean rerun dir (isotropic edisp fix)
 
 
 def main():

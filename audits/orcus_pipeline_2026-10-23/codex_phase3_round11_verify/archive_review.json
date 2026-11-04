@@ -1,0 +1,11 @@
+{
+  "ordinary_archive_files": 489,
+  "changed_files": [
+    "engine/r5_moon.py",
+    "engine/r5_neighbours.py",
+    "engine/r5_data.py",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md"
+  ],
+  "prior_report_exact": true,
+  "note": "AppleDouble metadata sidecars excluded from ordinary-file comparison; all originals also recorded in all_archive_files.json."
+}

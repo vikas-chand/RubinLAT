@@ -1,0 +1,14 @@
+{
+  "dominguez": {
+    "max_abs_tau": 0.013730399596027176,
+    "max_abs_transmission": 0.005588555950313268,
+    "max_rel_tau_above_001": 0.051209815890576056,
+    "median_rel_tau_above_001": 0.002805609165500494
+  },
+  "gilmore": {
+    "max_abs_tau": 0.013750963335232846,
+    "max_abs_transmission": 0.0033279525607397,
+    "max_rel_tau_above_001": 0.037325610857782895,
+    "median_rel_tau_above_001": 0.0048397609555728156
+  }
+}

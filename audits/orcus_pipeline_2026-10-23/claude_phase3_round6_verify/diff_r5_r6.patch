@@ -1,0 +1,752 @@
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_daemon.py r6snap/engine/r5_daemon.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_daemon.py	2026-10-26 03:34:13
++++ r6snap/engine/r5_daemon.py	2026-10-26 13:08:44
+@@ -121,7 +121,9 @@
+         explicit=validate(policies) if policies is not None else {}
+     except (ValueError,TypeError,OSError) as exc: raise ConfigError('Invalid or unreadable R5 policy JSON') from exc
+     values={**POLICIES,**saved,**env,**explicit}
+-    persisted={**POLICIES,**saved,**explicit}
++    # Old flat files have no provenance: every saved key remains explicit,
++    # including values equal to round-5 defaults. Environment stays cycle-local.
++    persisted={**saved,**explicit}
+     if persist and (not path.exists() or saved!=persisted): write_json(path,persisted)
+     return values
+ 
+@@ -130,7 +132,7 @@
+     with file_lock(state.data/'state/supervisor.lock'):
+         policies=policy_config(state.data,policies)
+         for snapshot in state.snapshots(): state.reconcile(snapshot,policies,now)
+-        refresh_code(state,now,stamp=stamp)
++        refresh_code(state,now,stamp=stamp,policies=policies)
+     return status(state.data)
+ 
+ 
+@@ -222,6 +224,11 @@
+ def schedule(data,*,dry_run=False,live=False,client=None,policies=None):
+     guard(data,live)
+     if dry_run: return preview(data,policies)
++    if live:
++        try: validate_catalog()
++        except ConfigError as exc:
++            write_json(Path(data)/'state/daemon_heartbeat.json',dict(utc=utcnow(),last_error=str(exc),configuration_error=True))
++            raise
+     policy_config(data,policies,persist=False)
+     client=client or OrcusClient(data=data,cache_ttl=0)  # credentials before any DDL
+     state = initialize(data)
+@@ -229,6 +236,22 @@
+     return dict(poll=poll,schedule=reconcile(state,policies))
+ 
+ 
++def validate_catalog():
++    """Fail before polling or schema changes if the resolved catalog is unreadable."""
++    from astropy.io import fits
++    from engine.r5_identity import catalog_path
++    path=catalog_path()
++    try:
++        with fits.open(path,memmap=False) as hdus:
++            hdus.verify('exception')
++            for hdu in hdus:
++                data=hdu.data
++                if data is not None and getattr(data,'names',None):
++                    for name in data.names: data.field(name).copy()
++    except Exception as exc:
++        raise ConfigError(f'Unreadable FITS catalog: {path} ({type(exc).__name__})') from exc
++
++
+ class StopFlag:
+     def __init__(self): self.requested = False
+     def __call__(self): return self.requested
+@@ -241,6 +264,7 @@
+     guard(data,live)
+     from engine.r5_safety import disk_status,validate_areas,cleanup_sweep,log
+     try:
++        if live: validate_catalog()
+         if not os.environ.get('RUBINLAT_AUTOFIX_COMMAND'): raise ConfigError('daemon requires RUBINLAT_AUTOFIX_COMMAND JSON argv')
+         argv=json.loads(os.environ['RUBINLAT_AUTOFIX_COMMAND'])
+         if not isinstance(argv,list) or not argv or not all(isinstance(v,str) and v for v in argv): raise ConfigError('Invalid autofix JSON argv')
+@@ -276,6 +300,7 @@
+                 try:
+                     effective=policy_config(data,policies,persist=False)
+                     reconcile(state,policies,clock(),stamp=startup)
++                    runner.effective_policies=dict(effective)
+                 except ConfigError as exc:
+                     write_json(Path(data)/'state/daemon_heartbeat.json',dict(utc=utcnow(),last_error=str(exc),configuration_error=True))
+                     return CONFIG_EXIT
+@@ -358,20 +383,24 @@
+     return len(targets)
+ 
+ 
+-def refresh_code(state,now=None,*,stamp=None,limit=8):
++def refresh_code(state,now=None,*,stamp=None,limit=8,policies=None):
+     """Queue a bounded batch of affected P3 reruns without resetting finality."""
+     from engine.r5_identity import code_stamp
+     from engine.r5_products import current
+     stamp=stamp or code_stamp(config.REPO);now=time.time() if now is None else now
++    policies=policy_config(state.data,policies,persist=False)
+     scheduled=0
+     for item in state.items():
+         if scheduled>=limit: break
+         if item['state'] in ('running','held_config') or item.get('rerun_pending') or item['outcome'] in ('merged','not_applicable'):continue
+         record=current(state.data,item['orcus_id'],item['t_k'],'bin')
+-        if record and record['code'].get('dep_set_sha')!=stamp['dep_set_sha']:
++        old=item['plan'];anchor=state.anchor(item['orcus_id'],old['anchor_revision'])
++        previous=int(round(old['windows']['bin']['met_start']-old['t0_met']))
++        plan=checkpoint_plan(anchor,item['t_k'],previous,old['anchor_revision'],policies)
++        if record and (record['code'].get('dep_set_sha')!=stamp['dep_set_sha'] or record['plan']['fingerprint']!=plan['fingerprint']):
+             from engine.rubinlat_run import LATENCY_S
+             from engine.r5_policy import wall_from_met
+-            state.replan(item)
++            state.replan(item,policies=policies)
+             due=now
+             if item['phase']=='FINAL' and item['finality']!='FINAL':
+                 due=max(now,item.get('retry_at') or 0,wall_from_met(item['plan']['windows']['cum']['met_stop']+72*3600+LATENCY_S))
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_data.py r6snap/engine/r5_data.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_data.py	2026-10-26 03:22:04
++++ r6snap/engine/r5_data.py	2026-10-26 13:20:16
+@@ -304,7 +304,8 @@
+ 
+ def window_digest(bundle, window, anchor, dep_set_sha):
+     parts = window_inputs(bundle,window)
+-    parts.update(anchor={k:anchor[k] for k in ('t0_met','ra','dec','delta_s')},dep_set_sha=dep_set_sha)
++    parts.update(anchor={k:anchor[k] for k in ('t0_met','ra','dec','delta_s')},dep_set_sha=dep_set_sha,
++                 recipe=window['recipe'])
+     return digest(parts)
+ 
+ 
+@@ -325,6 +326,7 @@
+                 covered = sum(max(0,min(right,v)-max(left,u)) for u,v in coverage)
+                 if covered < right-left-1e-5: return dict(status='ft2_gap',livetime=None)
+     def angle(r,d):
++        r,d=np.asarray(r,dtype=float),np.asarray(d,dtype=float)
+         return np.degrees(np.arccos(np.clip(np.sin(np.radians(dec))*np.sin(np.radians(d))+
+                    np.cos(np.radians(dec))*np.cos(np.radians(d))*np.cos(np.radians(r-ra)),-1,1)))
+     good = (rows['DATA_QUAL']>0)&(rows['LAT_CONFIG']==1)&(angle(rows['RA_SCZ'],rows['DEC_SCZ'])<65)
+@@ -335,8 +337,21 @@
+     length = np.zeros(len(rows))
+     for left,right in intervals:
+         length += np.maximum(0,np.minimum(right,rows['STOP'])-np.maximum(left,rows['START']))
+-    live = float(np.sum(rows['LIVETIME']*length/(rows['STOP']-rows['START'])*good))
+-    return dict(status='ok' if live>0 else 'no_exposure',livetime=live,
++    weight=rows['LIVETIME']*length/(rows['STOP']-rows['START'])*good
++    before=float(np.sum(weight));removed=0.;live=before
++    cut=settings.get('sun_cut_deg',25.) if window['recipe']['name']=='MEDIUM' else None
++    if cut is not None:
++        from engine.pipeline_common import ConfigError
++        if not {'RA_SUN','DEC_SUN'}.issubset(rows.names): raise ConfigError('Sun cut requires FT2 RA_SUN/DEC_SUN')
++        angles=angle(rows['RA_SUN'],rows['DEC_SUN'])
++        if np.any((weight>0)&~np.isfinite(angles)): raise ConfigError('Nonfinite FT2 Sun coordinates')
++        removed=float(np.sum(np.where(angles<=cut,weight,0.)))
++        # Sum surviving rows directly: subtracting large sums can leave a tiny
++        # positive residual even when every in-view row was removed.
++        live=float(np.sum(np.where(angles>cut,weight,0.)))
++    return dict(status='ok' if live>0 else 'excluded_sun' if before>0 else 'no_exposure',livetime=live,
++                pre_sun_livetime_s=before,sun_cut_deg=cut,sun_cut_livetime_s=removed,
++                sun_cut_fraction=removed/before if before>0 else 0.,
+                 data_qual_2_fraction=float(np.sum(length*(rows['DATA_QUAL']==2))/max(b-a,1e-30)))
+ 
+ 
+@@ -344,7 +359,7 @@
+     """FT2 Sun positions over photon GTIs, quality/config and the recipe ROI cut.
+ 
+     Weight each good FT2 row by its LIVETIME prorated to the GTI overlap.
+-    No ephemeris/frame transformation or extra selection cut is introduced.
++    Diagnostics deliberately use good time before the MEDIUM Sun cut.
+     """
+     a,b=window['met_start'],window['met_stop']
+     with fits.open(ft2,memmap=False) as h: rows=h['SC_DATA'].data.copy()
+@@ -358,6 +373,7 @@
+     length=np.zeros(len(rows))
+     for left,right in intervals: length+=np.maximum(0,np.minimum(right,rows['STOP'])-np.maximum(left,rows['START']))
+     def angle(r,d):
++        r,d=np.asarray(r,dtype=float),np.asarray(d,dtype=float)
+         return np.degrees(np.arccos(np.clip(np.sin(np.radians(dec))*np.sin(np.radians(d))+
+             np.cos(np.radians(dec))*np.cos(np.radians(d))*np.cos(np.radians(r-ra)),-1,1)))
+     good=(rows['DATA_QUAL']>0)&(rows['LAT_CONFIG']==1)
+@@ -473,7 +489,7 @@
+     p=Path(bundle['acquisition']);p=p if p.is_absolute() else Path(data)/p
+     cache=p.parent/'window_digests.json'
+     values=json.loads(cache.read_text()) if cache.exists() else {}
+-    key=digest([window['met_start'],window['met_stop'],{k:anchor[k] for k in ('t0_met','ra','dec','delta_s')},dep_set_sha])
++    key=digest([window['met_start'],window['met_stop'],window['recipe'],{k:anchor[k] for k in ('t0_met','ra','dec','delta_s')},dep_set_sha])
+     if key not in values:
+         try: values[key]=window_digest(bundle,window,anchor,dep_set_sha)
+         except DataConflict:
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_policy.py r6snap/engine/r5_policy.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_policy.py	2026-10-26 03:10:15
++++ r6snap/engine/r5_policy.py	2026-10-26 13:12:54
+@@ -11,7 +11,8 @@
+ 
+ DAY = 86400
+ DECADE_MARKS = (10000, 100000, 864000, 10000000, 100000000)  # DESIGN, B3
+-POLICIES = {'unmapped stream': 'hold', 'unmapped class': 'hold', 'no_bracket': 'hold','sun_flag_deg':25.}
++POLICIES = {'unmapped stream': 'hold', 'unmapped class': 'hold', 'no_bracket': 'hold',
++            'sun_flag_deg':25., 'sun_cut_deg':25.}
+ POLICY_OPTIONS = ('hold', '10 d floor', '365 d generic ladder')
+ CLASS_TABLE = {
+     'F1': dict(label='GRB', t_stop_s=864000, spec_line=229),
+@@ -97,10 +98,14 @@
+     return dict(family=key, **CLASS_TABLE[key])
+ 
+ 
+-def recipe(duration):
++def recipe(duration, policies=None):
+     short = duration <= 100000
+     medium = 100000 < duration <= 2592000
+     p = json.loads(json.dumps(PROFILE_GRB_R3 if short else PROFILE_SN_R3))
++    effective = {**POLICIES, **(policies or {})}
++    if not valid_policies(effective): raise ValueError('Unknown R5 policy')
++    p.update(sun_flag_deg=effective['sun_flag_deg'],
++             sun_cut_deg=effective['sun_cut_deg'] if medium else None)
+     if medium:
+         p.update(release='SN-r3-frozen', gal_norm=1.0, iso_norm=1.0,
+                  free_radius_deg=0.0, free_sources=[])
+@@ -115,7 +120,7 @@
+ def valid_policies(values):
+     return isinstance(values,dict) and not set(values)-set(POLICIES) and all(
+         (isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and 0<=v<=180)
+-        if k=='sun_flag_deg' else v in POLICY_OPTIONS for k,v in values.items())
++        if k in ('sun_flag_deg','sun_cut_deg') else v in POLICY_OPTIONS for k,v in values.items())
+ 
+ 
+ def anchor_for(target, snapshot_sha, policies=None):
+@@ -150,10 +155,15 @@
+                 kind=meta.get('kind', 'source'), policy={h:policies[h] for h in holds if h in policies}, hold_reasons=holds)
+ 
+ 
+-def checkpoint_plan(anchor, tk, previous, revision):
++def checkpoint_plan(anchor, tk, previous, revision, policies=None):
+     plans = {}
+     for role, left in (('cum', 0), ('bin', previous)):
+         r = recipe(tk-left)
++        if policies is not None:
++            effective={**POLICIES,**policies}
++            if not valid_policies(effective): raise ValueError('Unknown R5 policy')
++            r['settings'].update(sun_flag_deg=effective['sun_flag_deg'],
++                                 sun_cut_deg=effective['sun_cut_deg'] if r['name']=='MEDIUM' else None)
+         plans[role] = dict(met_start=anchor['t0_met']+left, met_stop=anchor['t0_met']+tk,
+                            duration_s=tk-left, recipe=r, radius_deg=r['settings']['select_radius_deg'])
+     plan = dict(anchor_revision=revision, t_k=tk, t0_met=anchor['t0_met'], ra=anchor['ra'], dec=anchor['dec'],
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_products.py r6snap/engine/r5_products.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_products.py	2026-10-26 03:21:49
++++ r6snap/engine/r5_products.py	2026-10-26 13:08:44
+@@ -66,7 +66,8 @@
+                        science_digest=science_digest,code=stamp,finality=finality,
+                        outcome=numbers.get('outcome','ok'),coverage_status=numbers.get('coverage_status','ok'),
+                        qc=numbers.get('fit_qc',{}),numbers=numbers,files=linked,fingerprint=fp,
+-                       fit_reference=fit_reference,run_dir=str(run_dir) if run_dir else (prior or {}).get('run_dir'),
++                       fit_reference=fit_reference,run_dir=(None if numbers.get('outcome') in ('no_exposure','excluded_sun') else
++                           str(run_dir) if run_dir else (prior or {}).get('run_dir')),
+                        supersedes=(prior or {}).get('record_path'),record_path=str(dest/'record.json')))
+         save(data,dest/'record.json',r); save(data,base/'current.json',r)
+         if role=='cum':
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_recipes.py r6snap/engine/r5_recipes.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_recipes.py	2026-10-26 03:14:18
++++ r6snap/engine/r5_recipes.py	2026-10-26 13:08:44
+@@ -36,14 +36,24 @@
+     run = execute or prep.run_gt
+     wd = Path(wd); wd.mkdir(parents=True,exist_ok=False)
+     p = window['recipe']['settings']; short = window['recipe']['name']=='SHORT'
++    from engine.r5_data import visibility
++    live=visibility(bundle['ft2'],window,plan['ra'],plan['dec'],bundle.get('ph_files',()))
+     shutil.copyfile(bundle['ft2'],wd/'ft2.fits')
+     def tool(name, **params): return run(name,**{k:str(v) if isinstance(v,Path) else v for k,v in params.items()})
+     tool('gtselect',infile='@'+bundle['ph_list'],outfile=wd/'selected.fits',ra=plan['ra'],dec=plan['dec'],
+          rad=p['select_radius_deg'],tmin=window['met_start'],tmax=window['met_stop'],emin=p['emin_mev'],emax=p['emax_mev'],
+          zmax=p['zmax_deg'],evclass=p['evclass'],evtype=p['evtype'])
++    time_filter=p['mktime_filter']
++    if window['recipe']['name']=='MEDIUM':
++        cut=p.get('sun_cut_deg',25.)
++        time_filter+=f" && ANGSEP(RA_SUN,DEC_SUN,{plan['ra']:.15g},{plan['dec']:.15g})>{cut:.15g}"
+     tool('gtmktime',scfile=wd/'ft2.fits',evfile=wd/'selected.fits',outfile=wd/'gtmktime.fits',
+-         filter=p['mktime_filter'],roicut=p['roicut'])
++         filter=time_filter,roicut=p['roicut'])
+     n = prep.n_events(wd/'gtmktime.fits')
++    if live['status']=='excluded_sun':
++        meta=dict(n_events=n,recipe=window['recipe'],mktime_filter=time_filter,**live)
++        write_json(wd/'prep_meta.json',meta)
++        return meta
+     tool('gtltcube',evfile=wd/'gtmktime.fits',scfile=wd/'ft2.fits',outfile=wd/'ltcube.fits',
+          dcostheta=.025,binsz=1.,zmax=p['zmax_deg'])
+     blocks = [prep._target_block(name,plan['ra'],plan['dec'],free_index=p.get('target_index_free',False)),
+@@ -72,7 +82,7 @@
+              bexpmap=wd/'bexpmap.fits',outfile=wd/'srcmaps.fits',irfs=p['irf'],edisp_bins=p['edisp_bins'],ptsrc='yes')
+     meta = dict(status='ok',n_events=n,channel='grb' if short else 'sn',recipe=window['recipe'],
+                 met_start=window['met_start'],met_stop=window['met_stop'],edisp_bins=p.get('edisp_bins',0),
+-                event_floor=None,plan_fingerprint=plan['fingerprint'])
++                event_floor=None,plan_fingerprint=plan['fingerprint'],mktime_filter=time_filter)
+     write_json(wd/'prep_meta.json',meta)
+     return meta
+ 
+@@ -104,6 +114,10 @@
+ 
+ def measurement(wd,event,window,live,*,fit=None,exposure=None):
+     from engine.prep import n_events
++    meta=Path(wd)/'prep_meta.json'
++    if meta.exists() and json.loads(meta.read_text()).get('status')=='excluded_sun':
++        return dict(outcome='excluded_sun',livetime=0.,TS_g2=None,TS_free=None,
++                    photon_flux=None,ul95_profile=None,coverage_status='excluded_sun')
+     n = n_events(Path(wd)/'gtmktime.fits')
+     eint = exposure if exposure is not None else exposure_at(wd,event['ra'],event['dec'])
+     if eint<=0: raise ConfigError('Positive in-view livetime but nonpositive integrated exposure')
+@@ -116,7 +130,7 @@
+             fit = product_likelihood_g2
+         try:
+             r = fit(wd,event['source_name'],out=wd,free_index=False)
+-            if window['recipe']['name']=='MEDIUM':
++            if window['recipe']['name'] in ('MEDIUM','LONG'):
+                 threshold=window['recipe']['settings']['free_index_refit_ts']
+                 r['free_index_refit_ts']=threshold
+                 r['free_index_refit_requested']=(r.get('TS_g2') or 0)>=threshold
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_render.py r6snap/engine/r5_render.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_render.py	2026-10-26 03:07:00
++++ r6snap/engine/r5_render.py	2026-10-26 13:08:44
+@@ -46,7 +46,11 @@
+                     generated_utc=own['generated_utc'] if active and own else None,record_path=r['record_path'] if active else None,
+                     carried_revision=r['revision'] if carried else None,carried_record=r['record_path'] if carried else None,
+                     TS_free=numbers.get('TS_free'),gamma=numbers.get('gamma'),gamma_err=numbers.get('gamma_err'),
+-                    sun_min_deg=numbers.get('sun_min_deg'),sun_mean_deg=numbers.get('sun_mean_deg'),sun_warning=numbers.get('sun_warning')))
++                    sun_min_deg=numbers.get('sun_min_deg'),sun_mean_deg=numbers.get('sun_mean_deg'),sun_warning=numbers.get('sun_warning'),
++                    sun_cut_deg=numbers.get('sun_cut_deg'),sun_cut_livetime_s=numbers.get('sun_cut_livetime_s'),
++                    sun_cut_fraction=numbers.get('sun_cut_fraction'),sun_cut_note=(
++                        f"Times with the Sun within {numbers['sun_cut_deg']:g}° of the target were removed ({100*numbers['sun_cut_fraction']:.2f}% of the window's good time)."
++                        if numbers.get('sun_cut_livetime_s',0)>0 else None)))
+     current_rows=list(rows)
+     for row in current_rows:
+         base=event_root(data,oid)/f'{row["t_k"]}_{row["role"]}'/'SUMMARY'
+@@ -88,7 +92,7 @@
+         for ext in ('png','pdf'): fig.savefig(base/('lightcurve.'+ext),bbox_inches='tight',dpi=300)
+         plt.close(fig)
+     def cell(value): return escape('—' if value is None else str(value))
+-    headers = ('t_k','role','finality','outcome','qc','qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','recipe','validation','revision','generated_utc')
++    headers = ('t_k','role','finality','outcome','qc','qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','recipe','validation','revision','generated_utc')
+     lines = ['<!doctype html><meta charset="utf-8"><title>R5 '+escape(oid)+'</title>',
+              '<style>body{font:16px serif;margin:2em}table{border-collapse:collapse}td,th{padding:.4em;border:1px solid #aaa}img{max-width:800px}</style>',
+              '<h1>R5 '+escape(oid)+'</h1>',f'<p>not trial-calibrated; K = {k}</p>',
+@@ -104,6 +108,7 @@
+     lines.append('<table><tr>'+''.join('<th>'+h+'</th>' for h in headers)+'</tr>')
+     for r in rows:
+         shown = {**r,'outcome':'not in LAT view' if r['outcome']=='no_exposure' else (f"carried from {r['carried_from']} s" if r['outcome']=='carried' else r['outcome'])}
++        if r['outcome']=='excluded_sun': shown['outcome']='excluded: Sun'
+         if r.get('qc')=='FAIL':
+             for key in ('TS_g2','flux','UL95'): shown[key]='QC_FAIL (diagnostic)'
+         elif r.get('display')=='UL above grid': shown['UL95']='UL above grid'
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_runner.py r6snap/engine/r5_runner.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_runner.py	2026-10-26 03:34:13
++++ r6snap/engine/r5_runner.py	2026-10-26 13:15:14
+@@ -53,7 +53,7 @@
+ 
+ 
+ class R5Runner(Supervisor):
+-    def __init__(self,repo,state,*,stages=None,autofix=None,stop=None,clock=time.time,lock_path=None,lock_held=False):
++    def __init__(self,repo,state,*,stages=None,autofix=None,stop=None,clock=time.time,lock_path=None,lock_held=False,policies=None):
+         super().__init__(repo,state,stages=stages or FollowupStages(state.data,repo=repo),
+                          autofix=autofix or R5AutoFix(repo,state))
+         self.stop = stop or (lambda:False); self.clock = clock
+@@ -62,6 +62,8 @@
+         self.last_error = None
+         self.startup_stamp = load_execution(self.repo)
+         self.heartbeat = lambda: None
++        self.policy_overrides=policies
++        self.effective_policies=None
+ 
+     def failure(self,item,stage,exc,paths=()):
+         # Claiming before coverage does not count; a genuine failed acquisition does.
+@@ -107,7 +109,9 @@
+ 
+     def _one(self,item):
+         from engine.rubinlat_run import LATENCY_S
+-        item=self.ledger.replan(item)
++        from engine.r5_daemon import policy_config
++        effective=self.effective_policies if self.effective_policies is not None else policy_config(self.data,self.policy_overrides,persist=False)
++        item=self.ledger.replan(item,policies=effective)
+         anchor = self.ledger.anchor(item['orcus_id'],item['plan']['anchor_revision'])
+         snapshot = next(s for s in self.ledger.snapshots() if s['orcus_id']==item['orcus_id'])
+         now = self.clock(); now_met = met_from_wall(now)
+@@ -210,17 +214,18 @@
+             key = ctx['science_digests'][role]
+             prior = products.current(self.data,item['orcus_id'],item['t_k'],role)
+             from engine.r5_data import sun_separation
+-            from engine.r5_daemon import policy_config
+             sun=sun_separation(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],
+-                               ctx['bundle'].get('ph_files',()),policy_config(self.data,persist=False)['sun_flag_deg'])
++                               ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('sun_flag_deg',25.))
++            live = visibility(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],ctx['bundle'].get('ph_files',()))
++            sun.update({k:v for k,v in live.items() if k.startswith('sun_cut_') or k=='pre_sun_livetime_s'})
+             if prior and prior['science_digest']==key and prior['plan']['fingerprint']==item['plan']['fingerprint']:
+                 records[role] = products.promote(self.data,prior,ctx['evidence'],ctx['stamp'],numbers=dict(prior['numbers'],**sun)) if ctx['finality']=='FINAL' else prior
+                 changed[role] = False
+                 continue
+             run = ctx['runroot']/role
+-            live = visibility(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],ctx['bundle'].get('ph_files',()))
+-            if live['status']=='no_exposure':
+-                numbers=dict(outcome='no_exposure',livetime=0.,TS_g2=None,ul95_profile=None,coverage_status='no_exposure')
++            if live['status'] in ('no_exposure','excluded_sun'):
++                numbers=dict(outcome=live['status'],livetime=0.,TS_g2=None,TS_free=None,
++                             photon_flux=None,ul95_profile=None,coverage_status=live['status'])
+                 run=None
+             elif live['status']=='ok':
+                 numbers = self.stages.measure(ctx['event'],item['plan'],role,ctx['bundle'],live['livetime'],run,lock_held=True)
+@@ -256,7 +261,10 @@
+                 if any(p in result.get('required_products',[]) for p in ('POSITION','SPECTRUM')):
+                     result['required_products']=[p for p in result['required_products'] if p not in ('POSITION','SPECTRUM')]
+                     self.ledger.update(old['id'],result=result)
+-        requested=['IMAGE'] if records.get('cum') and records['cum'].get('run_dir') and records['cum']['outcome']!='no_exposure' else []
++        requested=['IMAGE'] if records.get('cum') and records['cum'].get('run_dir') and records['cum']['outcome'] not in ('no_exposure','excluded_sun') else []
++        if records.get('cum') and records['cum']['outcome']=='excluded_sun':
++            for product in ('IMAGE','POSITION','SPECTRUM'):
++                products.retire(self.data,item['orcus_id'],item['t_k'],product)
+         if requested and deep_due(item['t_k'],stop,item['t_k']==first,first): requested += ['POSITION','SPECTRUM']
+         ctx['required_products']=requested
+         product_run=None
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_state.py r6snap/engine/r5_state.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/r5_state.py	2026-10-26 03:27:35
++++ r6snap/engine/r5_state.py	2026-10-26 13:07:17
+@@ -143,11 +143,13 @@
+                 (SELECT max(id) FROM r5_snapshots WHERE orcus_id=?) AND sha256 NOT IN
+                 (SELECT json_extract(anchor,'$.input_snapshot_sha256') FROM r5_anchors WHERE orcus_id=?)""",(oid,oid,oid))
+ 
+-    def replan(self,item,reason='settings_changed'):
++    def replan(self,item,reason='settings_changed',policies=None):
+         """Append a plan revision using today's recipes; preserve every prior plan."""
+         old=item['plan'];anchor=self.anchor(item['orcus_id'],old['anchor_revision'])
+         previous=int(round(old['windows']['bin']['met_start']-old['t0_met']))
+-        new=checkpoint_plan(anchor,item['t_k'],previous,old['anchor_revision'])
++        from engine.r5_daemon import policy_config
++        new=checkpoint_plan(anchor,item['t_k'],previous,old['anchor_revision'],
++                            policy_config(self.data,policies,persist=False))
+         if new==old: return item
+         with self.connect() as db:
+             for plan,why in ((old,'previous'),(new,reason)):
+@@ -208,7 +210,7 @@
+             existing = {r['t_k']: dict(r) for r in db.execute('SELECT * FROM r5_items WHERE orcus_id=?', (oid,))}
+             previous = 0
+             for tk in new['ladder']:
+-                plan = checkpoint_plan(new, tk, previous, rev)
++                plan = checkpoint_plan(new, tk, previous, rev, policies)
+                 outcome = 'merged' if str(tk) in new['merge_map'] else None
+                 if not outcome: previous = tk
+                 prior = existing.get(tk)
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/rubinlat_orcus.py r6snap/engine/rubinlat_orcus.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/rubinlat_orcus.py	2026-10-25 22:00:42
++++ r6snap/engine/rubinlat_orcus.py	2026-10-26 13:08:44
+@@ -35,6 +35,9 @@
+     daemon_parser.add_argument('--max-per-cycle',type=int)
+     daemon_parser.add_argument('--max-cycle-seconds',type=float,default=1800)
+     daemon_parser.add_argument('--live',action='store_true')
++    for p in (schedule_parser,daemon_parser):
++        p.add_argument('--sun-flag-deg',type=float)
++        p.add_argument('--sun-cut-deg',type=float)
+     sub.add_parser('incidents')
+     for name in ('approve', 'reject'):
+         sub.add_parser(name).add_argument('id')
+@@ -77,10 +80,11 @@
+         return 0
+     if args.command in ('schedule','daemon','status'):
+         from engine import r5_daemon
++        policies={key:getattr(args,key) for key in ('sun_flag_deg','sun_cut_deg') if getattr(args,key,None) is not None}
+         if args.command=='daemon':
+             return r5_daemon.daemon(config.data_root(),interval=args.interval,once=args.once,
+-                                    max_per_cycle=args.max_per_cycle,live=args.live,max_cycle_seconds=args.max_cycle_seconds)
+-        output=(r5_daemon.schedule(config.data_root(),dry_run=args.dry_run,live=args.live)
++                                    max_per_cycle=args.max_per_cycle,live=args.live,max_cycle_seconds=args.max_cycle_seconds,policies=policies)
++        output=(r5_daemon.schedule(config.data_root(),dry_run=args.dry_run,live=args.live,policies=policies)
+                 if args.command=='schedule' else r5_daemon.status(config.data_root()))
+         if args.command=='status' and not output.get('r5') and not output.get('events'):
+             output=output.get('legacy',{})  # retain the legacy-only status output contract
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round3.py r6snap/engine/tests/test_r5_round3.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round3.py	2026-10-26 00:35:09
++++ r6snap/engine/tests/test_r5_round3.py	2026-10-26 13:12:54
+@@ -235,7 +235,8 @@
+     monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"no_bracket":"10 d floor"}')
+     out=policy_config(tmp_path,{'no_bracket':'365 d generic ladder'})
+     assert out['unmapped stream']=='10 d floor' and out['no_bracket']=='365 d generic ladder'
+-    assert json.loads((tmp_path/'state/r5_policies.json').read_text())==out
++    assert json.loads((tmp_path/'state/r5_policies.json').read_text())=={
++        'unmapped stream':'10 d floor','no_bracket':'365 d generic ladder'}
+ 
+ 
+ def test_W_daemon_8_preview_merges_env_without_write(tmp_path,monkeypatch):
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round4.py r6snap/engine/tests/test_r5_round4.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round4.py	2026-10-26 03:22:04
++++ r6snap/engine/tests/test_r5_round4.py	2026-10-26 13:12:54
+@@ -32,11 +32,11 @@
+     before=copy.deepcopy(PROFILE_SN_R3)
+     r=r5_policy.recipe(200000)
+     expected=json.loads(json.dumps(PROFILE_SN_R3))
+-    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[])
++    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[],sun_cut_deg=25.,sun_flag_deg=25.)
+     assert r['settings']==expected and r['release']=='SN-r3-frozen'
+     assert r['validation']=='NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction'
+-    assert r5_policy.recipe(2592001)['settings']==json.loads(json.dumps(PROFILE_SN_R3))
+-    assert r5_policy.recipe(100000)['settings']==json.loads(json.dumps(PROFILE_GRB_R3))
++    assert r5_policy.recipe(2592001)['settings']==dict(json.loads(json.dumps(PROFILE_SN_R3)),sun_cut_deg=None,sun_flag_deg=25.)
++    assert r5_policy.recipe(100000)['settings']==dict(json.loads(json.dumps(PROFILE_GRB_R3)),sun_cut_deg=None,sun_flag_deg=25.)
+     r['settings']['gal_norm']=7
+     assert PROFILE_SN_R3==before and r5_policy.recipe(200000)['settings']['gal_norm']==1.
+ 
+@@ -52,6 +52,8 @@
+     table.meta['EXTNAME']='LAT_Point_Source_Catalog';table.write(catalog)
+     monkeypatch.setenv('RUBINLAT_FGL',str(catalog))
+     b=prepared(tmp_path/'inputs',bundle(tmp_path/'raw',count=1))
++    from engine.tests.test_r5_round6 import with_sun
++    with_sun(b['ft2'],180.)
+     plan=r5_policy.checkpoint_plan(r5_policy.anchor_for(target(),'s'),200000,100000,1)
+     calls=[]
+     def execute(tool,**params):
+@@ -107,7 +109,7 @@
+ 
+ 
+ @pytest.mark.parametrize('duration,ts,refine',[(200000,9.999,False),(200000,10.,True),
+-    (200000,25.,True),(100000,25.,False),(2592001,25.,False)])
++    (200000,25.,True),(100000,25.,False),(2592001,25.,True)])
+ def test_C4_MEDIUM_index_refit_uses_SN_threshold(tmp_path,duration,ts,refine):
+     b=bundle(tmp_path/'run',count=1);wd=tmp_path/'run'
+     shutil.copyfile(b['ph_files'][0],wd/'gtmktime.fits')
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round5_daemon.py r6snap/engine/tests/test_r5_round5_daemon.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round5_daemon.py	2026-10-26 03:19:59
++++ r6snap/engine/tests/test_r5_round5_daemon.py	2026-10-26 13:12:54
+@@ -33,7 +33,7 @@
+     assert [v['no_bracket'] for v in cycles]==['hold','10 d floor','hold']
+     assert all(v['unmapped class']=='365 d generic ladder' for v in cycles)
+     saved=json.loads((state.data/'state/r5_policies.json').read_text())
+-    assert saved['no_bracket']=='hold' and saved['unmapped stream']=='10 d floor'
++    assert 'no_bracket' not in saved and saved['unmapped stream']=='10 d floor'
+     assert json.loads((state.data/'state/daemon_heartbeat.json').read_text())['policies']==cycles[-1]
+ 
+ 
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round6.py r6snap/engine/tests/test_r5_round6.py
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/engine/tests/test_r5_round6.py	1969-12-31 18:00:00
++++ r6snap/engine/tests/test_r5_round6.py	2026-10-26 13:20:16
+@@ -0,0 +1,220 @@
++"""Round-6 review/PI regressions; adapter tests never import a Fermitools kernel."""
++import copy
++import json
++import plistlib
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++from astropy.io import fits
++from engine import r5_daemon as d, r5_products as products
++from engine.pipeline_common import write_json
++from engine.r5_policy import POLICIES,recipe,checkpoint_plan,anchor_for,wall_from_met,valid_policies
++from engine.r5_data import visibility,sun_separation
++from engine.r5_runner import R5Runner
++from engine.r5_recipes import measurement,prepare
++from engine.tests.test_r5 import T0,target,state_target,prepared,bundle,MockStages,MockOrcus,NoAgent
++
++ROOT=Path(__file__).resolve().parents[2]
++
++
++def with_sun(path,ras,decs=None):
++    with fits.open(path,mode='update') as h:
++        rows=h['SC_DATA'].data;n=len(rows)
++        cols=h['SC_DATA'].columns+fits.ColDefs([
++            fits.Column(name='RA_SUN',format='D',array=np.broadcast_to(ras,n)),
++            fits.Column(name='DEC_SUN',format='D',array=np.broadcast_to(0. if decs is None else decs,n))])
++        h['SC_DATA']=fits.BinTableHDU.from_columns(cols,name='SC_DATA')
++
++
++@pytest.mark.parametrize('command',['schedule','daemon'])
++@pytest.mark.parametrize('catalog',['missing','invalid'])
++def test_R5_1_live_catalog_error_exit_and_heartbeat(tmp_path,monkeypatch,command,catalog):
++    root=tmp_path/'data';cat=tmp_path/'catalog.fits'
++    if catalog=='invalid':cat.write_text('not FITS')
++    monkeypatch.setenv('RUBINLAT_FGL',str(cat));monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
++    monkeypatch.setenv('RUBINLAT_ENV_FILE',str(tmp_path/'absent.env'))
++    out=subprocess.run([sys.executable,'-m','engine.rubinlat_orcus',command,'--live']+
++                       (['--once'] if command=='daemon' else []),cwd=ROOT,capture_output=True,text=True)
++    assert out.returncode==78,(out.stdout,out.stderr)
++    heartbeat=root/'state/daemon_heartbeat.json'
++    assert heartbeat.exists(),'missing configuration_error heartbeat'
++    assert json.loads(heartbeat.read_text())['configuration_error']
++    assert 'catalog' in json.loads(heartbeat.read_text())['last_error'].lower()
++    assert not (root/'state/ledger.sqlite3').exists()
++
++
++def test_R5_1_plist_catalog_explicit():
++    env=plistlib.loads((ROOT/'ops/org.rubinlat.daemon.plist').read_bytes())['EnvironmentVariables']
++    assert env.get('RUBINLAT_FGL')=='/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit'
++
++
++def test_R5_2_only_explicit_saved_default_evolves_and_legacy_is_explicit(tmp_path,monkeypatch):
++    path=tmp_path/'state/r5_policies.json'
++    assert d.policy_config(tmp_path)['sun_flag_deg']==25
++    assert json.loads(path.read_text())=={}
++    monkeypatch.setitem(d.POLICIES,'sun_flag_deg',30.)
++    assert d.policy_config(tmp_path)['sun_flag_deg']==30
++    monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_flag_deg":40}')
++    assert d.policy_config(tmp_path,{'sun_flag_deg':50})['sun_flag_deg']==50
++    assert json.loads(path.read_text())=={'sun_flag_deg':50}
++    monkeypatch.delenv('RUBINLAT_R5_POLICIES')
++    write_json(path,{'sun_flag_deg':25.,'no_bracket':'hold'})
++    assert d.policy_config(tmp_path)['sun_flag_deg']==25
++    assert json.loads(path.read_text())=={'sun_flag_deg':25.,'no_bracket':'hold'}
++
++
++def test_R5_3_cli_policy_reaches_runner_record(tmp_path,monkeypatch,toy_repo):
++    from engine.rubinlat_orcus import main
++    state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
++    with_sun(b['ft2'],30.,20.)
++    write_json(state.data/'state/r5_policies.json',{'sun_flag_deg':5.})
++    monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_flag_deg":10}')
++    monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
++    runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
++                    clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
++    original=d.daemon
++    def daemon(data,**kw):
++        return original(data,**kw,client=MockOrcus(),runner_factory=lambda *a:runner,clock=runner.clock)
++    monkeypatch.setattr(d,'daemon',daemon)
++    # Test the actual daemon API as well as CLI forwarding; the former exposes
++    # the round-5 runner's environment-over-CLI precedence defect.
++    assert original(state.data,once=True,max_per_cycle=1,client=MockOrcus(),
++        runner_factory=lambda *a:runner,clock=runner.clock,policies={'sun_flag_deg':40.})==0
++    record=products.current(state.data,'gcn:test',1000,'bin')
++    assert record and record['numbers']['sun_flag_deg']==40
++    assert record['numbers']['sun_warning']
++    assert record['interval']['recipe']['settings']['sun_flag_deg']==40
++    assert main(['daemon','--once','--max-per-cycle','0','--sun-flag-deg','40','--sun-cut-deg','35'])==0
++    assert runner.effective_policies['sun_cut_deg']==35
++    item=next(i for i in state.items() if i['t_k']==200000)
++    plan=state.replan(item,policies=runner.effective_policies)['plan']
++    assert plan['windows']['cum']['recipe']['settings']['sun_cut_deg']==35
++
++
++@pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
++def test_P1_sun_policy_validation(value):
++    assert 'sun_cut_deg' in POLICIES
++    assert not valid_policies({'sun_cut_deg':value})
++
++
++def test_P1_medium_cut_weights_and_short_long_uncut(tmp_path):
++    b=bundle(tmp_path/'raw',stop=T0+3000)
++    with_sun(b['sc_files'][0],[10,90,180])
++    # Source at (0,0); SCZ within 65 degrees throughout. A partial first GTI.
++    with fits.open(b['ph_files'][0],mode='update') as h:h['GTI'].data['START'][0]=T0+500
++    w=dict(met_start=T0,met_stop=T0+3000,recipe=recipe(200000))
++    r=visibility(b['sc_files'][0],w,0,0,b['ph_files'])
++    assert r['livetime']==pytest.approx(2000)
++    assert r['sun_cut_livetime_s']==pytest.approx(500)
++    assert r['sun_cut_fraction']==pytest.approx(.2)
++    sun=sun_separation(b['sc_files'][0],w,0,0,b['ph_files'])
++    assert sun['sun_min_deg']==pytest.approx(10)
++    assert sun['sun_mean_deg']==pytest.approx((10*500+90*1000+180*1000)/2500)
++    for duration in (1000,3000000):
++        w['recipe']=recipe(duration);r=visibility(b['sc_files'][0],w,0,0,b['ph_files'])
++        assert r['livetime']==2500 and r['sun_cut_livetime_s']==0 and r['sun_cut_deg'] is None
++
++
++def test_P1_real_adapter_filter_and_excluded_short_circuit(tmp_path,monkeypatch):
++    b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
++    with_sun(b['ft2'],10.,20.)
++    plan=checkpoint_plan(anchor_for(target(),'s'),200000,0,1)
++    calls=[]
++    def execute(name,**kw):
++        calls.append((name,kw))
++        assert name in ('gtselect','gtmktime'),'excluded Sun must stop before exposure/fit'
++        shutil.copyfile(b['ph_files'][0],kw['outfile'])
++    run=tmp_path/'run'
++    meta=prepare(run,'target',plan,plan['windows']['cum'],b,lock_held=True,execute=execute)
++    assert meta['status']=='excluded_sun'
++    assert 'ANGSEP(RA_SUN,DEC_SUN,10,20)>25' in calls[1][1]['filter']
++    r=measurement(run,{},plan['windows']['cum'],0,fit=lambda *a,**k:pytest.fail('fit after exclusion'))
++    assert r['outcome']=='excluded_sun' and all(r[k] is None for k in ('TS_g2','photon_flux','ul95_profile'))
++
++
++def test_P1_runner_final_recomputes_exclusion_and_page(tmp_path,toy_repo):
++    state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+600000))
++    with_sun(b['ft2'],100.,20.)
++    stages=MockStages(b);runner=R5Runner(toy_repo,state,stages=stages,autofix=NoAgent(),
++        clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
++    item=next(i for i in state.items() if i['t_k']==200000)
++    runner.one(item)
++    prior=products.current(state.data,item['orcus_id'],200000,'cum');assert prior['outcome']=='ok'
++    with fits.open(b['ft2'],mode='update') as h:h['SC_DATA'].data['RA_SUN']=10
++    b['evidence'].update(ft2_refetched_met=T0+600000,full_window_refetch=True,provisional_query_url='old')
++    runner.one(state.get(item['id']))
++    r=products.current(state.data,item['orcus_id'],200000,'cum')
++    assert r['finality']=='FINAL' and r['outcome']=='excluded_sun'
++    assert r['numbers']['sun_cut_fraction']==1 and r['numbers']['sun_min_deg']==pytest.approx(0)
++    assert r['run_dir'] is None and r['numbers']['ul95_profile'] is None
++    assert products.current(state.data,item['orcus_id'],200000,'cum','IMAGE') is None
++    page=Path(products.render(state.data,state,item['orcus_id'],plot=False)).read_text()
++    assert 'excluded: Sun' in page and 'within 25°' in page and '100.00%' in page
++    assert json.loads(Path(prior['record_path']).read_text())['outcome']=='ok'
++
++
++def test_P1_recipe_change_bounded_P3_preserves_FINAL(tmp_path):
++    state=state_target(tmp_path)
++    for item in state.items():
++        products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
++            evidence={},inputs=[],science_digest='s',stamp={'dep_set_sha':'same'},finality='FINAL')
++        state.update(item['id'],'done',finality='FINAL',phase='FINAL')
++    assert d.refresh_code(state,now=0,stamp={'dep_set_sha':'same'},policies={'sun_cut_deg':30,'sun_flag_deg':30})==8
++    assert sum(i['rerun_pending'] for i in state.items())==8
++    assert all(i['finality']=='FINAL' for i in state.items())
++
++
++@pytest.mark.parametrize('ts',[9.999,10.,15.])
++def test_P2_LONG_real_adapter_threshold_and_isolated_XML(tmp_path,ts):
++    b=bundle(tmp_path/'run',count=1);run=tmp_path/'run';shutil.copyfile(b['ph_files'][0],run/'gtmktime.fits')
++    calls=[]
++    def fit(wd,name,*,out,free_index,**kw):
++        calls.append((Path(out),free_index));(Path(out)/'model_g2.xml').write_text('refit' if free_index else 'original')
++        if free_index:(Path(out)/'model_free.xml').write_text('free')
++        return dict(TS_g2=ts,TS_free=20. if free_index else None,gamma=2.3 if free_index else 2.,
++                    gamma_err=.2 if free_index else None,gamma_fixed=not free_index,fit_qc={'status':'PASS'})
++    r=measurement(run,{'source_name':'target'},{'recipe':recipe(3000000)},100,fit=fit,exposure=200)
++    assert r.get('free_index_refit_requested')==(ts>=10)
++    assert len(calls)==1+int(ts>=10)
++    assert (run/'model_g2.xml').read_text()=='original'
++    if ts>=10:
++        assert calls[-1]==(run/'index_refit',True) and (run/'model_free.xml').read_text()=='free'
++        assert r['TS_free']==20 and r['gamma']==2.3 and r['gamma_err']==.2
++        assert r['model_g2_sha256_before_refit']==r['model_g2_sha256_after_refit']
++
++
++def test_R5_3_medium_CLI_cut_reaches_record(tmp_path,monkeypatch,toy_repo):
++    from engine.rubinlat_orcus import main
++    state=state_target(tmp_path)
++    for i in state.items():
++        if i['t_k']!=200000:state.update(i['id'],'done',finality='FINAL')
++    b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+600000))
++    with_sun(b['ft2'],30.,20.)  # 18.78 deg from target: cut at 25, kept at 15.
++    write_json(state.data/'state/r5_policies.json',{'sun_cut_deg':30.})
++    monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_cut_deg":25}')
++    monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
++    runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
++        clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
++    original=d.daemon
++    monkeypatch.setattr(d,'daemon',lambda data,**kw:original(data,**kw,client=MockOrcus(),
++        runner_factory=lambda *a:runner,clock=runner.clock))
++    assert main(['daemon','--once','--max-per-cycle','1','--sun-cut-deg','15','--sun-flag-deg','40'])==0
++    record=products.current(state.data,'gcn:test',200000,'cum')
++    assert record and record['outcome']=='ok'
++    assert record['numbers']['sun_cut_deg']==15 and record['numbers']['sun_cut_livetime_s']==0
++    assert record['numbers']['sun_flag_deg']==40 and record['numbers']['sun_warning']
++    assert record['interval']['recipe']['settings']['sun_cut_deg']==15
++
++
++def test_P1_all_cut_fractional_livetime_is_exactly_zero(tmp_path):
++    b=bundle(tmp_path/'raw',zero=slice(None,None,3));with_sun(b['sc_files'][0],10.,20.)
++    with fits.open(b['sc_files'][0],mode='update') as h:
++        h['SC_DATA'].data['LIVETIME']=np.random.default_rng(42).uniform(0,1000,len(h['SC_DATA'].data))
++    w=dict(met_start=T0,met_stop=T0+400000,recipe=recipe(400000))
++    r=visibility(b['sc_files'][0],w,10,20,b['ph_files'])
++    assert r['status']=='excluded_sun' and r['livetime']==0 and r['sun_cut_fraction']==1
+diff -ruN -x __pycache__ /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/ops/org.rubinlat.daemon.plist r6snap/ops/org.rubinlat.daemon.plist
+--- /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/r5snap/ops/org.rubinlat.daemon.plist	2026-10-25 22:00:42
++++ r6snap/ops/org.rubinlat.daemon.plist	2026-10-26 13:07:17
+@@ -8,6 +8,8 @@
+ 		<string>["/usr/bin/true"]</string>
+ 		<key>RUBINLAT_DATA</key>
+ 		<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data</string>
++		<key>RUBINLAT_FGL</key>
++		<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit</string>
+ 	</dict>
+ 	<key>ExitTimeOut</key>
+ 	<integer>1800</integer>

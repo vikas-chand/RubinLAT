@@ -1,0 +1,1858 @@
+[
+ {
+  "id": "p-stamp",
+  "section": "Title page",
+  "sentence": "Independent check. Numbers checked: every number in this report was independently re-derived from the pipeline's own records by a separate checking agent on 2026-10-27 (224 of 225 claims confirmed; corrections applied; 1 claim, the number of Orcus broker streams, could not be confirmed and is now given as a partial list).",
+  "value": "independent number check 2026-10-27: 225 claims, 215 PASS, 9 FAIL, 1 UNVERIFIABLE; the 9 FAIL sentences now carry the checker's re-derived values (each confirmed by the finalizer in the cited source) and the unverifiable broker count is replaced by a partial list -> 224 of 225 confirmed, 1 qualified",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/stamp/stamp.json keys n_claims, n_pass, n_fail, n_unverifiable, claims[].verdict ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/stamp/STAMP.md",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "t-works-read",
+  "section": "Title page",
+  "sentence": "The pipeline reads GCN events and optical sources from Orcus without write access, assigns each event a class and a reference time T_0, and schedules checkpoints in the style of Swift-XRT follow-up.",
+  "value": "GET-only Orcus client with read-only token; class and T0 assigned; XRT-style checkpoint ladder",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase1.md:43-52 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/orcus-skyportal.md:25 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:30-38,71-98,128-157 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:932-953",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-works-fit",
+  "section": "Title page",
+  "sentence": "At each checkpoint it fits the LAT data, applies quality checks and writes a new revision of the event products.",
+  "value": "each checkpoint: likelihood fit, QC, new revision rN",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:115-167 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:955-962",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-tests",
+  "section": "Title page",
+  "sentence": "The code passes 752 automated tests with no failures.",
+  "value": "752 passed / 0 failed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1788",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-grb-regress",
+  "section": "Title page",
+  "sentence": "On archived data it reproduces the published GRB 090902B detection (test statistic 3279.79).",
+  "value": "TS 3279.78528 (printed 3279.79), gate PASS",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:154-155,207-208",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-sn-regress",
+  "section": "Title page",
+  "sentence": "It does not reproduce the published photon index of SN 2017egm (we find Γ=2.99±0.39; the paper gives 2.17±0.23).",
+  "value": "Gamma 2.98879868 +/- 0.385647377 vs paper 2.17 +/- 0.23",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:116-118 ; /Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:111,121,125",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-live-date",
+  "section": "Title page",
+  "sentence": "The scheduler first ran on live Orcus data on 2026-10-26.",
+  "value": "schedule --live 2026-10-26T22:47:13Z, exit 0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json keys started, exit",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-live-counts",
+  "section": "Title page",
+  "sentence": "It follows 48 events (28 fast X-ray transients, 19 gamma-ray bursts and one superluminous supernova), and 1292 checkpoints are waiting for data.",
+  "value": "48 active (F2 FXT 28, F1 GRB 19, F4 SLSN 1); 1292 waiting_data",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json keys ledger.events_active, ledger.active_by_class, ledger.r5_items.waiting_data",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-live-nofit",
+  "section": "Title page",
+  "sentence": "No follow-up checkpoint has yet been fitted on live data; an earlier single-window version of the pipeline fitted 11 Orcus sources on 2026-10-23 and 24.",
+  "value": "R5 follow-up: 0 of 1309 r5_items have attempts>0; legacy single-window table items: 11 rows with attempts>0, state done, 11 distinct live Orcus sources, created 2026-10-23T21:54Z, completed 2026-10-24T00:04Z to 17:08Z; none detected (max TS 9.747)",
+  "source": "/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/ledger_copy.sqlite3 tables r5_items (attempts), items (attempts, state, created_at, updated_at, result.likelihood) ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat_project.md:44-46 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/schedule_stdout.txt:12-15 (legacy done 11)",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "t-fssc-cause",
+  "section": "Title page",
+  "sentence": "The Fermi Science Support Center (FSSC) data server has failed the TLS handshake since about 2026-10-24, with a certificate that does not match its host name.",
+  "value": "since about 2026-10-24, TLS hostname mismatch",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_followup.md:64-65 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round12.md:17-18",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-fssc-watch",
+  "section": "Title page",
+  "sentence": "All 13 reachability checks between 15:57 and 21:58 UTC on 2026-10-27 failed in the same way.",
+  "value": "13/13 probes on 2026-10-27, 15:57:20Z to 21:58:57Z, outcome tls_error rc=10",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/fssc_watch.log:1-13",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "t-validated",
+  "section": "Title page",
+  "sentence": "Only windows up to 1300 s are validated.",
+  "value": "SHORT validated only up to 1300 s (GRB-r3 reference duration domain)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:116-119",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "t-notvalidated",
+  "section": "Title page",
+  "sentence": "Windows from 1300 s to 10^5 s, and the recipes for windows longer than 10^5 s, are not yet validated.",
+  "value": "SHORT > 1300 s NOT_VALIDATED (GRB-r3 has no 4FGL field sources); MEDIUM and LONG NOT_VALIDATED",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:111-119",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "t-orcus-write",
+  "section": "Title page",
+  "sentence": "Posting results to Orcus needs a token with write rights and a service registration by the Orcus administrators.",
+  "value": "annotation/comment need write-ACL token; service needs admin registration",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:925-927",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-goal",
+  "section": "What we are trying to do / Goal",
+  "sentence": "We are building an automatic search for gamma-ray emission from transients that reach Orcus.",
+  "value": "automatic LAT search for every alert reaching Orcus",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:3-7",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-orcus",
+  "section": "What we are trying to do / Goal",
+  "sentence": "Orcus is the collaboration platform that Eric Burns runs for Rubin-era transient and gamma-ray burst (GRB) science; it is a SkyPortal (v1.4.0) deployment at https://orcusgate.org.",
+  "value": "Eric Burns's Rubin GRB/transient platform; SkyPortal v1.4.0; orcusgate.org",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/orcus-skyportal.md:3,11",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-timescales",
+  "section": "What we are trying to do / Goal",
+  "sentence": "For every alert that reaches Orcus, the pipeline searches the data of the Fermi Large Area Telescope (LAT) on several timescales.",
+  "value": "LAT search on several timescales for every Orcus alert",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:4-7",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-triplet",
+  "section": "What we are trying to do / Goal",
+  "sentence": "A photon-cluster (``triplet'') search runs on top of the likelihood analysis, for flashes as short as GRB prompt emission.",
+  "value": "triplets only for GRB prompt-scale flashes",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:868-874",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-products-goal",
+  "section": "What we are trying to do / Goal",
+  "sentence": "Each event gets products modelled on the Swift-XRT products, and all results go into one table.",
+  "value": "Swift-XRT-style products; results in one table",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:895-898 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:4-5",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-orcus-trigger",
+  "section": "What we are trying to do / Goal",
+  "sentence": "Since 2026-10-23 the triggers come from Orcus rather than straight from the alert brokers. The broker side only passes alerts on; the LAT analysis is the goal.",
+  "value": "triggers from Orcus since 2026-10-23; broker side a thin connector",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat_project.md:13-18,112",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-niche",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "We found no published pipeline that seeds LAT searches automatically from optical survey alerts.",
+  "value": "no published automated optical-survey to LAT seeded pipeline found",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/PROJECT_BRIEF.md:54",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-eric",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "Eric Burns noted in June 2026 that the trials penalty of untargeted searches is very large, which makes targeted searches attractive (private communication).",
+  "value": "Eric Burns 2026-06-29: 'penalty trials are enormous, so targeted searches may be interesting' (paraphrased in the report and marked private communication; his consent to be quoted is not on file)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:31-32",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "a-seeded",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "A seeded search fixes the position and the time windows before anyone looks at the data, and it counts every window as a trial.",
+  "value": "windows fixed before data are looked at; every window is a trial",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:24,31",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-reach",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "A flux of 10^-8 ph cm^-2 s^-1 (0.1--100 GeV, Γ=2) corresponds to a luminosity of 6.5×10^40 erg s^-1 at 7 Mpc, 2.4×10^43 erg s^-1 at 135 Mpc and 1.3×10^45 erg s^-1 at 1 Gpc.",
+  "value": "6.5e40 erg/s at 7 Mpc; 2.4e43 at 135 Mpc; 1.3e45 at 1 Gpc (F=1e-8, Gamma=2, 0.1-100 GeV)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:64-68",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "a-cheap",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "Every alert gets a cheap package of products, which takes about 2 min.",
+  "value": "cheap package ~2 min (measured)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1007-1009",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-admission",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "A class gets the full likelihood treatment only when a published model or detection puts GeV emission inside the window and the LAT can reach the class at its typical distance.",
+  "value": "full tier only if published GeV model/detection in window and LAT reach",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:56-60",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-census",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "Classes with no GeV prior form a census and a null sample.",
+  "value": "classes with no GeV prior are a census/null sample",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:56-60",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-novae",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "Galactic novae are the only class that the LAT detects routinely.",
+  "value": "Galactic novae only class with routine LAT detections",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:359",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-slsn",
+  "section": "What we are trying to do / Why follow up at survey scale",
+  "sentence": "For superluminous supernovae (SLSNe) our benchmark is SN 2017egm, whose LAT signal appeared 50 to 160 days after the estimated explosion time; monitoring of such events therefore runs for at least a year.",
+  "value": "SN 2017egm signal at +50-160 d relative to T_exp; monitoring >= 1 yr",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/PROJECT_BRIEF.md:52,62",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-inputs",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Two Orcus inputs feed the pipeline.",
+  "value": "two inputs: Superphot ZTF group and GCN events <= 1 deg",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:16-19",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-superphot",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "The first is the Superphot ZTF group, Ashley Villar's Superphot+ stream, which held 152 sources on 2026-10-23.",
+  "value": "Superphot ZTF group = Ashley Villar's Superphot+ stream, 152 sources on 2026-10-23",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:16-17",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-gcn",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "The second is the set of General Coordinates Network (GCN) events from Fermi-GBM, Swift, SVOM and the Einstein Probe (EP) whose reported localization radius is 1° or less. The cut uses the reported radius only, so 3 of the 19 followed GRBs are Fermi-GBM-only events, although our plan had excluded GBM-only localizations; this cut needs review.",
+  "value": "cut tests the reported error radius <= 1 deg only; trigger_streams GBM/Swift/SVOM -> F1 GRB, WXT -> F2 FXT; 19 active F1 events, of which 3 carry only trigger_streams ['GBM'] / streams ['Fermi'] (gcn:183 1.0 deg, gcn:233 0.05 deg, gcn:293 1.0 deg); the plan put GBM-only localizations out of scope",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:71-79 ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/ledger_copy.sqlite3 tables r5_events (status ACTIVE), r5_items.payload.meta (streams, trigger_streams, error_radius_deg), r5_snapshots.raw localizations ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:18-19",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "a-orcus-content",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "On 2026-10-23 Orcus held about 22.8 thousand saved sources, alert streams from several brokers (among them ALeRCE, ANTARES, BOOM, Fink and Lasair) and 280 GCN events.",
+  "value": "~22.8k saved sources; broker streams listed: ALeRCE, ANTARES, BOOM, Fink, Fink LSST, Lasair LSST, Lasair ZTF (the source says '8 brokers' but lists 7 names, so the report gives no count); 280 GCN events (2026-10-23)",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/orcus-skyportal.md:15-18",
+  "check": "QUALIFIED: UNVERIFIABLE in the independent number check (source inconsistent); count removed, partial list given"
+ },
+ {
+  "id": "a-tab-held-count",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Table 1 lists the classes that the pipeline is built to follow; three of them are held for now.",
+  "value": "3 of the 9 Table 1 classes held: TDE (D50), LFBOT (missing peak/label clock), nova (missing t_peak)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:24-26,133-142",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "a-held",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "The pipeline holds CHIME fast radio bursts, unclassified Orcus sources, optical events without a qualifying last non-detection, and IceCube/AMON events; it schedules none of them. It also holds events whose reference time is missing or conflicting.",
+  "value": "held: CHIME FRBs, unclassified sources, NO_BRACKET optical, IceCube/AMON; also missing T0 and T0 conflict",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1018-1024 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:139-141 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json key ledger.held ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/ledger_copy.sqlite3 r5_events held_config 'unmapped stream' = CHIME 105 + AMON 5",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "a-tab-grb",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "GRB & GBM, Swift, SVOM notice & jet prompt emission; external-shock afterglow & 10 d & 27",
+  "value": "F1 GRB: jet prompt / external-shock afterglow; t_stop 864000 s = 10 d; 27 checkpoints",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:5 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:18,30-38 ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/aims/ladder_counts.py",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-tab-fxt",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Fast X-ray transient (FXT) & EP Wide-field X-ray Telescope (WXT) & heterogeneous engines; timescale unsourced & 10 d & 27",
+  "value": "F2 FXT: heterogeneous engines, GeV kinetics UNSOURCED; 864000 s; 27",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:6 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:19,77",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-tab-orphan",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Afterglow, orphan afterglow & Orcus label & external-shock afterglow; timescale unsourced & 11.6 d (10^6 s) & 28",
+  "value": "F3: external-shock afterglow, UNSOURCED; 1000000 s = 11.574 d (printed 11.6 d); 28",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:7 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:20",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "a-tab-slsn",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "SLSN & Orcus label & magnetar nebula; Bethe--Heitler opacity; timescale unsourced & 365 d & 40",
+  "value": "F4 SLSN: magnetar nebula / Bethe-Heitler opacity; GeV kinetics UNSOURCED (PARAMETRIC ONLY); 31536000 s = 365 d; 40",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:1,8,17,140 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:21",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "a-tab-iin",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "SN IIn & Orcus label & shock in circumstellar material & 365 d & 40",
+  "value": "F5 IIn: CSM shock; 31536000 s = 365 d; 40",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:9 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:22",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-tab-ccsn",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Core-collapse SN (CCSN) & Orcus label & shock in the progenitor wind & 31 d & 30",
+  "value": "F6 CCSN: wind shock; 2678400 s = 31 d; 30",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:10 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:23",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-tab-tde",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Tidal disruption event (TDE) & Orcus label & jet inverse Compton; hadronic outflow; timescale unsourced & 130 d^a & 38",
+  "value": "F7 TDE: jet IC / hadronic outflow; GeV kinetics UNSOURCED; 11232000 s = 130 d (held, pending D50); 38",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:11,17,152 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:24,134-142",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "a-tab-lfbot",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Luminous fast blue optical transient (LFBOT) & Orcus label & jet; magnetar nebula; inverse Compton; timescale unsourced & 808 d^a & 43",
+  "value": "F8 LFBOT: jet / magnetar nebula / IC; GeV kinetics UNSOURCED; 69811200 s = 808 d (held, missing clock); 43",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:12,17,156 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:25,134-142",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "a-tab-nova",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "Nova & Orcus label & internal or external shocks in the ejecta & 35 d^a & 31",
+  "value": "F9 nova: ejecta internal or external shocks; 3024000 s = 35 d (pending t_peak); 31",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:13 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:26",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-tab-pending",
+  "section": "What we are trying to do / Inputs and transient classes",
+  "sentence": "3pt ^aHeld: the scheduler does not schedule this class until its reference clock (block anchor or optical peak) is fixed; stop time and count are the planned values.",
+  "value": "CLASS_TABLE pending keys: TDE (D50), LFBOT (missing peak/label clock), nova (missing t_peak); anchor_for() adds the pending key to the holds and the default policy 'hold' makes it a hard hold, so these classes are not scheduled; stop times and counts are the planned values",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:14,24-26,133-142 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:41-45,52-56",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "a-xrt-model",
+  "section": "What we are trying to do / Products in the style of \\textit{Swift",
+  "sentence": "We model the products on the UK Swift Science Data Centre XRT products.",
+  "value": "products modelled on UKSSDC Swift-XRT products",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:895-898",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-eight-products",
+  "section": "What we are trying to do / Products in the style of \\textit{Swift",
+  "sentence": "Each Orcus event gets one row in a LAT index and eight products: Summary, Image (counts map), Position (test-statistic map), Light curve, Spectrum, Flash (photon triplets), Coincidences and Data.",
+  "value": "index row per event; SUMMARY, IMAGE, POSITION, LIGHTCURVE, SPECTRUM, FLASH, COINCIDENCES, DATA",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:906-908 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/product_store.py:17",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-product-page",
+  "section": "What we are trying to do / Products in the style of \\textit{Swift",
+  "sentence": "Each product page carries a figure, a table and files to download (FITS, JSON, CSV). It also states the method and its provenance: Fermitools version, instrument response functions (IRFs), catalog and diffuse-model versions, code version, data hashes, PROVISIONAL or FINAL status, revision number and true update date.",
+  "value": "figure, table, FITS/JSON/CSV; Fermitools, IRF, 4FGL/diffuse versions, git sha, hashes, PROVISIONAL/FINAL, revision, date",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:909-911",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-coinc",
+  "section": "What we are trying to do / Products in the style of \\textit{Swift",
+  "sentence": "We compute coincidences ourselves from the Orcus GCN localizations instead of using a third-party service, so the pipeline owns its provenance and avoids outside rate limits.",
+  "value": "own system tied to Orcus, not COLIBRI; own provenance, no third-party rate limits",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:856-866 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:13-20",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-coinc-def",
+  "section": "What we are trying to do / Products in the style of \\textit{Swift",
+  "sentence": "A coincidence is a GCN event whose 90% region contains the source and whose time falls between the last optical non-detection and the first detection.",
+  "value": "GCN events whose 90% region holds the source and dateobs in [t_ln, t_fd]",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:863-864",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-home",
+  "section": "What we are trying to do / Final home: Orcus",
+  "sentence": "The products will live in Orcus once the pipeline runs smoothly.",
+  "value": "integrated to Orcus once working smoothly",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:916",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-routes",
+  "section": "What we are trying to do / Final home: Orcus",
+  "sentence": "Three routes exist: a fermilat annotation on each source (as superphot\\_plus, prost\\_cfa and iinuclear\\_cfa already post), a comment with the report attached, and later a LAT analysis service on the Orcus OSG plugin, where FLEET, Fiesta, NGSF and SNID already run.",
+  "value": "fermilat annotation (like superphot_plus, prost_cfa, iinuclear_cfa), comment, OSG analysis service (FLEET, Fiesta, NGSF, SNID)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:918-927",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-write",
+  "section": "What we are trying to do / Final home: Orcus",
+  "sentence": "The first two need a token with write rights, and the service needs registration by the Orcus administrators.",
+  "value": "write-ACL token; admin registration",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:926-927",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "a-readonly",
+  "section": "What we are trying to do / Final home: Orcus",
+  "sentence": "Our current token is read-only, so the products stay private and local until then; we build them ready for Orcus.",
+  "value": "token RubinLAT-read has no write permissions; products private and local, Orcus-ready",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:14-15 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:916-917",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-cycle",
+  "section": "How it works / System overview",
+  "sentence": "A background service runs one cycle every 600 s by default. Each cycle stops polling, and stops taking new fits, after the shorter of the cycle interval and an 1800 s cap, so after 600 s by default.",
+  "value": "--interval default 600 s; --max-cycle-seconds default 1800 s; poll and claim deadlines are min(interval, max_cycle_seconds), i.e. 600 s at defaults",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/rubinlat_orcus.py:35,38 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:295,308",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "w-poll",
+  "section": "How it works / System overview",
+  "sentence": "Each cycle polls Orcus for GCN events and optical sources, assigns each event a class, and fixes its reference time T_0.",
+  "value": "poll GCN list, trigger-clock details, optical sources; class_row; T0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:58-108 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:71-98,128-157",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-grb-t0",
+  "section": "How it works / System overview",
+  "sentence": "For a GRB, T_0 comes from the instrument trigger notice, not from the rounded time stored in Orcus.",
+  "value": "GRB T0 from instrument trigger notice, not rounded Orcus dateobs (approved)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1014-1016",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-opt-t0",
+  "section": "How it works / System overview",
+  "sentence": "For an optical transient, T_0 is the first detection, and the last qualifying non-detection in the same filter brackets the explosion time.",
+  "value": "optical T0 = first detection; bracket from last same-filter non-detection with limiting mag >= first mag",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:46-59 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:982-984",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-sup",
+  "section": "How it works / System overview",
+  "sentence": "A supervisor watches every stage.",
+  "value": "supervisor around every stage",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:9-11,39-63",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-sup-infra",
+  "section": "How it works / System overview",
+  "sentence": "It retries infrastructure failures with a growing delay.",
+  "value": "infrastructure failures retry with backoff",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:39-63 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/supervisor.py:24-25",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-sup-config",
+  "section": "How it works / System overview",
+  "sentence": "It holds configuration problems, such as a missing credential, for a person to fix.",
+  "value": "ENV/CONFIG failures (missing credential, ConfigError, missing file, permission, import error) -> held_config, not sent to the repair agent",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/supervisor.py:18-28,45-49",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "w-autofix",
+  "section": "How it works / System overview",
+  "sentence": "It sends code exceptions to an automatic repair agent, which works on an isolated copy of the code. The repair agent is limited to one instance, two attempts per error signature and ten launches per day.",
+  "value": "AUTO_APPROVE True; MAX_AGENTS 1; MAX_ATTEMPTS_PER_SIGNATURE 2; MAX_LAUNCHES_PER_DAY 10; own git worktree",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/pipeline_config.py:9-12 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:39-63",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-automerge",
+  "section": "How it works / System overview",
+  "sentence": "A patch from the agent is merged into the running code automatically, without human review, once it passes a new test that reproduces the error, the full unit-test suite and a check on cached data; the agent may change only a short list of support files and add tests, never the analysis code, and the service then restarts on the changed code.",
+  "value": "AUTO_APPROVE = True; merge only after the reproducer test fails on base and passes on the patch, the engine unit suite passes and the cached-data smoke hook passes; the agent may change only the required files, new tests and four allow-listed plumbing files (ledger.py, supervisor.py, rubinlat_orcus.py, product_render.py), with protected R5 edits refused; the patch is committed to the live repository and the service restarts when the executed code changes",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/pipeline_config.py:8-9 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/autofix.py:46,179,203-231,269-330 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:296",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "o-automerge",
+  "section": "How it works / System overview",
+  "sentence": "Automatic merging is the setting chosen for the start of operation; whether it stays on for live running is an open decision.",
+  "value": "pipeline_config.py comment 'PI 2026-10-23: I think at first auto approve'; no decision for live running on file",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/pipeline_config.py:8-9",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "w-science",
+  "section": "How it works / System overview",
+  "sentence": "Science outcomes, such as a fit that fails its quality checks, are recorded and never ``fixed''.",
+  "value": "science outcomes recorded, never fixed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:39-63",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-xrt-like",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "We follow each event the way Swift-XRT follows a burst.",
+  "value": "follow each event like Swift-XRT follows a burst",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:932-938",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ladder",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Checkpoints run every 10^3 s up to 10^4 s, every 10^4 s up to 10^5 s, and every 10^5 s up to 10 days, which gives 27 checkpoints.",
+  "value": "1e3-1e4 s step 1e3 (10); 2e4-1e5 step 1e4 (9); 2e5-8e5 step 1e5 then 8.64e5 (8); 27 to 10 d",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:944-951 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:30-38",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ladder-late",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "After 10 days the step grows to 10^6 s and then to 10^7 s, until the stop time of the class (Figure 2).",
+  "value": "beyond 10 d every 1e6 s up to 1e7 s, then every 1e7 s, until t_stop",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:951 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:36-38",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ended",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "At the stop time the event ends and receives final products.",
+  "value": "at t_stop final products, status ENDED",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:953",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-merge",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "For an optical transient, checkpoints shorter than the explosion-time bracket merge into the first checkpoint beyond it; steps of 10^3 s make sense only when T_0 is precise, as for GCN-triggered events.",
+  "value": "D55: checkpoints shorter than optical bracket merge into first beyond; 1e3 s steps only for precise T0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:982-984,1012 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:62-68",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-due",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "A checkpoint t_k becomes due 12 h after T_0+t_k.",
+  "value": "due = T0 + t_k + LATENCY_S; LATENCY_S = 12*3600 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_state.py:221 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/rubinlat_run.py:37",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-horizon",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "It runs only when the FT1 (photon) and FT2 (spacecraft) files delivered by the FSSC cover its window.",
+  "value": "waiting_data until delivered FT2 horizon reaches window end",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:337-341",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-latency",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "LAT data arrive with a latency of about 8--12 h, so the early checkpoints of an event run in one burst.",
+  "value": "latency about 8-12 h; early checkpoints run in one burst",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:979-980",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-two-windows",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Each checkpoint fits two windows: the cumulative window [T_0, T_0+t_k] and the new light-curve bin [t_k-1, t_k].",
+  "value": "cumulative [T0, T0+t_k] and bin [t_{k-1}, t_k], both kept (D53)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:955-962,1010 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:160-170",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-carry",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "The new bin is fitted first. If it has no in-view livetime, the cumulative window is not refitted and its last result is carried forward, except at 10^4, 10^5, 8.64×10^5, 10^7 and 10^8 s, at the stop time and at the checkpoint where a detection flag or a coincidence first appears.",
+  "value": "bin fitted first; if the bin outcome is no_exposure and force_cum is false, the cumulative result is carried from the last checkpoint with a measured cumulative result; force_cum at DECADE_MARKS (1e4, 1e5, 8.64e5, 1e7, 1e8 s), at t_stop, at first_trigger_tk or coincidence_trigger_tk, or on a new coincidence; rendered as 'carried from ... s'",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_runner.py:216-235 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:13 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:117",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "w-prov",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Each result is PROVISIONAL at first.",
+  "value": "PROVISIONAL first",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:980-981",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-final",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "It becomes FINAL after a fresh data query once the FSSC files cover the window end plus 72 h.",
+  "value": "FINAL needs FT1/FT2 horizons through window end + 72 h and a new query after that",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:435-458 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:980-981",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-noview",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "A window of 10^3 s has no in-view livetime in 62--72% of random start times, so many early bins are ``not in LAT view''.",
+  "value": "1e3 s windows: zero in-view livetime 62-72% (11 FT2 files, 4000 random T0)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:965-970",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-cost",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Up to 10 days a GRB or FXT needs at most 54 fits (46 SHORT and 8 MEDIUM; Table 2) and 27 counts maps. At the measured costs of Section 5 this is 2.25 h of Fermitools time; since the pipeline runs one Fermitools job at a time, it can follow about 10.7 new events per day.",
+  "value": "GRB/FXT ladder to 864000 s: 27 checkpoints; cumulative windows 19 SHORT + 8 MEDIUM, bins 27 SHORT -> 46 SHORT + 8 MEDIUM fits + 27 IMAGE; measured SHORT 117.997 s, MEDIUM 328.113 s, IMAGE 1.470 s -> 8092.48 s = 2.248 h; 86400/8092.48 = 10.68 events per day (Fermitools runs under one lock)",
+  "source": "/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/scripts/grb_cost_final.py (replicates /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:30-38,101-103,160-170,217-219) ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/schedule_stdout.txt:24-31 key cost_model ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/review/scripts/grb_cost.py (independent reviewer, same result)",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "w-recipe-intro",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "The window length selects the fitting recipe (Table 2).",
+  "value": "recipe chosen per window by duration",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:101-119",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-recipe-common",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "All recipes use SOURCE-class events, the P8R3\\_SOURCE\\_V3 IRFs and the 0.1--100 GeV band.",
+  "value": "evclass 128 (SOURCE), evtype 3, P8R3_SOURCE_V3, 0.1-100 GeV",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:25-26,55-56",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-short-why",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Short windows hold too few photons to constrain the background, so SHORT freezes the diffuse templates and omits field sources.",
+  "value": "~1300 s window has no leverage to fit diffuse norms; field sources negligible in 1300 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:28-37",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-medium-why",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "We introduced MEDIUM on 2026-10-26, after all 8 cumulative fits of 2 to 10 days in a supernova test field failed quality control with free nuisance parameters.",
+  "value": "PI 2026-10-26: all 8 SN-field cumulative fits >1e5 s (2-10 d) failed QC; MEDIUM freezes nuisances",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1026-1034",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-medium-detail",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Those fits freed seven nuisance parameters with only 91--335 counts in the binned cube; the faint catalog sources stuck at their lower bounds and the isotropic normalization hit its limit.",
+  "value": "7 nuisances freed with 91-335 binned counts; faint 4FGL at lower bound; isotropic at 0.01 bound",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1028-1031",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-length",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Window length & ≤10^5 s & 10^5 s to 30 d & >30 d",
+  "value": "SHORT <= 100000 s; MEDIUM 100000 < d <= 2592000 s; LONG > 2592000 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:101-103",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-likelihood",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Likelihood & unbinned & binned, 200×200 pixels of 0.05°, 24 energy bins & as MEDIUM",
+  "value": "SHORT unbinned; MEDIUM/LONG binned 200x200 px at 0.05 deg, 24 energy bins",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:61-82 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:58",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-roi",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "ROI radius, zenith cut & 12°, 105° & 15°, 100° & 15°, 100°",
+  "value": "SHORT 12 deg, zmax 105; SN-r3 15 deg, zmax 100",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:24-25,55",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-bkg",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Background model & Galactic and isotropic norms fixed at 1; no 4FGL field sources & 4FGL sources at catalog values; diffuse norms fixed at 1 & diffuse norms free; 4FGL norms within 3° free",
+  "value": "SHORT gal/iso norms 1.0, no field sources; MEDIUM 4FGL at catalog, norms 1, free_radius 0; LONG norms free, 4FGL within 3 deg free",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:36-37,62 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:111-113",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-target",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Target & power law, Γ=2 & Γ=2; free-index refit when TS_Γ=2≥10 & as MEDIUM",
+  "value": "decision fit Gamma=2; free-index refit at TS_g2 >= 10 for MEDIUM/LONG",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:132-137 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:65",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-sun",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Sun & flag at 25° & cut at 25° & cut at 25°",
+  "value": "sun_flag_deg 25 all; sun_cut_deg 25 MEDIUM/LONG only (gtmktime ANGSEP)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:14-15,107-108 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:47-49",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-neigh",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Neighbour-flare check & none & warning & warning",
+  "value": "neighbour_check None for SHORT; set for MEDIUM/LONG",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:109-110",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tab-status",
+  "section": "How it works / The follow-up timeline",
+  "sentence": "Status & validated up to 1300 s & not validated & not validated",
+  "value": "SHORT GRB-r3 domain <=1300 s; MEDIUM NOT_VALIDATED; LONG NOT_VALIDATED (reproduction failed)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:115-119",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tsg",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "The decision statistic is the test statistic TS_Γ=2 (TS) of a fit with the photon index fixed at Γ=2 and a non-negative normalization, which has one degree of freedom.",
+  "value": "TS_g2: Gamma = 2 fixed, normalization >= 0 free, 1 dof",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:129,133-137",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ul",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "The primary upper limit (UL) is the one-sided 95% profile-likelihood limit at Δln L = 1.355; a Bayesian limit is kept as a secondary value.",
+  "value": "UL one-sided 95% profile at Delta lnL = 1.355; Bayesian calc_int secondary",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:133-137",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-zero",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "A window with no photons gets the analytic limit 2.9957/E, where E is the integrated exposure.",
+  "value": "zero counts: UL95 = 2.9957/E_int",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:124-126",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-display",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "A light-curve bin shows a flux point when TS_Γ=2≥4 and a 95% UL otherwise; fits that fail quality control (QC) are kept as diagnostics and are not plotted.",
+  "value": "point if TS_g2 >= 4 else UL95; QC-failed fits omitted",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:92-96",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-deep",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Deep products (TS map and spectrum) start when a result reaches TS_Γ=2≥9 with a passing fit or when a coincidence appears; they then recur at 10^4, 10^5, 8.64×10^5, 10^7 and 10^8 s and at the stop time.",
+  "value": "deep trigger TS_g2 >= 9 with QC PASS or coincidence; DECADE_MARKS (1e4, 1e5, 864000, 1e7, 1e8) s and t_stop",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:13,179-185",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-tsmap-cost",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "We do not run a TS map at every checkpoint because one TS map of SN 2017egm took 5728.5 s.",
+  "value": "SN 2017egm TS map 5728.5 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:960-961",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-noclaim",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "The follow-up makes no detection claim.",
+  "value": "pages state not trial-calibrated; no calibrated detection claim",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:84,105 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:154-158",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-trials",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Each event page states that its results are not calibrated for trials and reports the number of results K.",
+  "value": "'not trial-calibrated; K = N' on each page",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:84,105",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ts25",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "For reference, TS_Γ=2=25 corresponds to 5.0σ for one degree of freedom before any trials correction.",
+  "value": "TS 25 gives 5.000 sigma at k = 1 (computed)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:131",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-atbound",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "A free parameter that lies within 1σ of a limit, or within 0.1% of it, counts as being at its limit and fails the quality check; a missing or non-finite error also fails.",
+  "value": "within 1 sigma or 0.1% relative of a limit fails QC; missing/nonfinite error fails closed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_qc.py:6-28 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:109",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-atbound-exempt",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "The target normalization at zero is exempt, because that outcome is an expected null and leads to an upper limit.",
+  "value": "target Prefactor at lower bound exempt (expected null, routed to UL)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_qc.py:6-28",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-moon",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "The Moon gets a flag within 15°, the ROI radius of the binned recipes, but no cut.",
+  "value": "Moon flag 15 deg (the ROI radius), no cut",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:113 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:15",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-neigh",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "For MEDIUM and LONG windows, the pipeline compares observed and predicted counts above 1 GeV in a 1° aperture around each bright or variable catalog source within 5°; a departure beyond 3σ raises a warning but changes no fit.",
+  "value": "MEDIUM/LONG: sources within 5 deg with Flux1000 > median or Variability_Index > VARMIN; 1 deg aperture >= 1 GeV; warn |z| > 3; no fit change",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:109-110 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_neighbours.py:20-52,112-145 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1476",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-ebl-label",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "We also decided to label every flux and upper limit ``observed, not EBL-corrected'' (EBL: extragalactic background light) and to add spectrum points in four bins per decade; neither change was in the pipeline code when we wrote this report.",
+  "value": "rulings 2026-10-27: label 'observed, not EBL-corrected'; fine bins 4/decade; not found in engine (products.py:24 reads 'Two bins per decade')",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:117-126 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/products.py:24",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-stages",
+  "section": "What is built",
+  "sentence": "The work came in four stages: an engine fix with regression tests, the Orcus connection with its supervisor, the event products, and the follow-up system.",
+  "value": "Phase 0 engine fix + regression; Phase 1 Orcus + supervisor; Phase 2 products; Phase 3 follow-up",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase1.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-client",
+  "section": "What is built",
+  "sentence": "Orcus client & Sends GET requests only, refuses redirects, can cache details for 900 s (off in the follow-up service) and uses at most four workers.",
+  "value": "GET-only, redirects disabled, 900 s detail cache (cache_ttl=0 in the R5 follow-up service), at most 4 detail workers",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase1.md:43-52 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/pipeline_config.py:15-16 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:233,275,283",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-poller",
+  "section": "What is built",
+  "sentence": "Poller & Reads the GCN list, then trigger details, then optical sources in a stored round-robin order.",
+  "value": "GCN list, trigger-clock detail calls, optical sources with persisted round-robin cursor",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:58-108",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-classifier",
+  "section": "What is built",
+  "sentence": "Classifier & Maps EP-WXT events to FXT, GBM/Swift/SVOM events to GRB, and optical labels to classes; holds conflicts.",
+  "value": "WXT -> F2; GBM/Swift/SVOM -> F1; labels -> F3-F9; conflicts held",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:71-98",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-scheduler",
+  "section": "What is built",
+  "sentence": "Scheduler & Builds the checkpoint schedule for each class and plans a cumulative and a new-bin window at each step.",
+  "value": "ladder per class; cum and bin windows per checkpoint",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:30-38,160-176",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-fssc",
+  "section": "What is built",
+  "sentence": "FSSC data layer & Accepts only HTTPS answers from the FSSC host with valid FITS files; spaces queries at least 30 s apart and at most 60 per hour across the machine; waits 900 s, doubling to 6 h, when data are missing.",
+  "value": "https on fermi.gsfc.nasa.gov, 2xx, valid FITS; >=30 s between submits, <=60 per 3600 s; backoff 900 s doubling to 21600 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:26-27,34-49,64-80 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/fssc_rate.py:12-26 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_runner.py:161",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-recipes",
+  "section": "What is built",
+  "sentence": "Likelihood recipes & Run Fermitools selection, time filtering, livetime and exposure, then an unbinned (SHORT) or binned (MEDIUM, LONG) fit.",
+  "value": "gtselect, gtmktime, gtltcube, then unbinned (gtdiffrsp/gtexpmap) or binned (gtbin/gtexpcube2/gtsrcmaps)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:30-87",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-qc",
+  "section": "What is built",
+  "sentence": "Quality checks & At-limit rule, Sun and Moon geometry from the spacecraft file, neighbour-flare warning.",
+  "value": "at-bound rule; Sun/Moon geometry from FT2; neighbour warning",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_qc.py:6-29 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:409-422 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_moon.py:63-104 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_neighbours.py:112-145",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-products",
+  "section": "What is built",
+  "sentence": "Products and pages & Eight products per event, a nine-page PDF report and a local website, each with revision numbers.",
+  "value": "8 products, 9-page REPORT PDF, local HTML site, revisions",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:18-53",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-state",
+  "section": "What is built",
+  "sentence": "State database & One record per event, channel and window; interrupted runs restart cleanly.",
+  "value": "SQLite ledger UNIQUE(orcus_id, channel, window_label); interrupted running rows requeued at startup",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase1.md:13-37 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_state.py:297-298",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-supervisor",
+  "section": "What is built",
+  "sentence": "Supervisor and repair agent & Classifies failures as infrastructure, configuration, code or science and routes them as in Figure 1; verified repair patches are merged automatically.",
+  "value": "failure_category: INFRA (retry), ENV/CONFIG (held_config, never sent to the agent), CODE (repair agent); science outcomes stored as results; verified patches merged automatically (AUTO_APPROVE True)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/supervisor.py:18-28,45-54 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/pipeline_config.py:9 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/autofix.py:179,314-330",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-daemon",
+  "section": "What is built",
+  "sentence": "Service safety & File locks around the database and around Fermitools; clean stop on interrupt signals; restart when the executed code changes.",
+  "value": "supervisor.lock, fermitools.lock; SIGINT/SIGTERM stop flag; exit 75 when executed code changes",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:22-23,132,255-263,287 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_runner.py:68,199",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-probe",
+  "section": "What is built",
+  "sentence": "FSSC reachability probe & Sends one GET with the service's own network settings; never submits a query or touches state.",
+  "value": "one GET with daemon session/TLS/CA/proxy; never submits, downloads or touches state",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/fssc_probe.py:18,53-91",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-tests",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Tests. The follow-up system was developed in 13 increments. Its test suite grew from 320 tests in the first increment to 752 in the thirteenth, and all 752 pass.",
+  "value": "320 (round 1) -> 752 (round 13); 752 passed / 0 failed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:12,260,505,706,814,995,1128,1170,1258,1445,1667,1743,1788 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-clone",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "A clean copy of the code as it is to be committed also passes 752 of 752.",
+  "value": "fresh clone of HEAD d13b1107 + 92 core paths: 752/0/0/0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1780-1782",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-verify",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Independent checks. Separate AI agent sessions, which did not write the code, checked increments 2 to 12 with their own scripts.",
+  "value": "rounds 2-8 verified by a Claude workflow, rounds 9-12 by separate codex verifier sessions (several sessions)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/claude_phase3_round2_verify.json ... claude_phase3_round8_verify.json ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/VERIFY_round9.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round10_verify/VERIFY_round10.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round11_verify/VERIFY_round11.md:1 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/VERIFY_round12.md:1",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-verify-methods",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "These checks recomputed key numbers with their own code: for example, independently computed Sun angles agree with the spacecraft file to 0.01°, and the checker recomputed the EBL biases with its own response folding.",
+  "value": "independent solar angles differ from FT2 by <= 0.01002 deg; own response folding and Poisson likelihood for EBL",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/VERIFY_round9.md:17 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/VERIFY_ebl.md:15",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-verify-fixed",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Problems that these checks marked as blocking were fixed in the following increment.",
+  "value": "blocking findings (so labelled in rounds 9-12) fixed in the next round; round-13 fixes self-reported, not separately checked",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1449,1644,1694,1760-1762 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1754",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-verify-13",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "The thirteenth increment, including its fixes, has no separate check on file yet.",
+  "value": "round 13 finished by a Claude agent after codex usage limit; no separate verifier output",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1754 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round14.md:7-8",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "b-audit-p2",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Product audit. The event products (Section 4.2) passed the build's own end-product audit with zero errors, and a separate live check reproduced the AT 2026nlu summary to every printed digit.",
+  "value": "verification_final.json errors = [] (0 errors); produced by verify_phase2.py, written by the Phase 2 builder (listed among its audit helpers) and importing engine.product_validate; a separate live check reproduced the AT 2026nlu summary (TS_g2 3.510598, UL95 profile 6.090312e-9) to every printed digit",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/verification_final.json key errors ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:35-41,202 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/verify_phase2.py:1,19 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/FINDINGS_phase2_live_2026-10-24.md:11-13",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "b-idem",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Idempotent state. A rerun with an unchanged data digest and plan reuses the stored record without a new fit, and code changes queue at most 8 reruns per cycle.",
+  "value": "unchanged digest + plan fingerprint promote prior record without refit; at most 8 P3 reruns per cycle",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_runner.py:246-252 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:386-418",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-locks",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Locks and rate limits. One lock guards the database and another guards Fermitools; FSSC queries share one machine-wide rate limit.",
+  "value": "supervisor.lock around schema/reconcile; fermitools.lock around measurement; host-wide FSSC limit",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_daemon.py:132,255-263 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/fssc_rate.py:12-26",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-readonly",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Read-only Orcus access. The pipeline holds a read-only Orcus token and posts nothing.",
+  "value": "token RubinLAT-read, no write permissions; payloads local, never posted",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:14-15 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:18-53",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "b-science",
+  "section": "What is built / How we enforce reliability",
+  "sentence": "Science outcomes stay outcomes. A failed fit, a missing exposure or a Sun exclusion is stored as a result, never repaired by the automatic agent.",
+  "value": "science outcomes recorded and never fixed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:39-63",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-edisp",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "Before these runs we found that Fermitools 2.2.0 ignores the energy-dispersion flag of the isotropic template when the flag sits on the source element; it honours the flag only on the spectrum element.",
+  "value": "isotropic apply_edisp honoured only on <spectrum>; ignored on <source> in Fermitools 2.2.0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:1,7,9,11",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-reg-pass",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "After the fix, GRB 090902B and an empty test field pass their acceptance criteria.",
+  "value": "gates GRB=PASS EMPTY=PASS",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:1",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-reg-fail",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "SN 2017egm reproduces the published TS but fails on the photon index.",
+  "value": "SN TS 32.19 in [20,40]; fails on Gamma only",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/regress_sn2017egm_r6_isoedisp.log:318",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-reg-cause",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "Our engine fits a single binned component, while the paper uses a summed likelihood over four components (the PSF1, PSF2 and PSF3 event types below 1 GeV and all event types above 1 GeV; the PSF types sort events by the quality of their direction); this difference is one candidate cause that we will test.",
+  "value": "engine: single binned component; paper: summed likelihood with 4 components = PSF1, PSF2, PSF3 at 0.1-1 GeV (zmax 90) plus one all-event-type component above 1 GeV (zmax 105); candidate cause to test",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:60-64,226 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/regress_sn2017egm_r6_isoedisp.log:156",
+  "check": "CORRECTED: was FAIL in the independent number check; sentence now carries the checker's re-derived value, confirmed by the finalizer in the cited source"
+ },
+ {
+  "id": "d-reg-grb",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "GRB 090902B & TS ≥1000 and position within 0.1° of Swift-XRT & TS 3279.79, Γ=1.899±0.046, 0.004° from XRT & pass",
+  "value": "TS 3279.78528; Gamma 1.89886926 +/- 0.0461401799; refined-XRT 0.00397911925 deg; gate TS>=1000 and <=0.1 deg",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:154-155,207-208 ; /Users/salim/Desktop/Projects/RubinLAT/PROJECT_BRIEF.md:222-223",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-reg-empty",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "Empty field (354.0°, -11.75°) & injected source at 3×UL recovered with TS ≥25 & UL95 9.06×10^-7 ph cm^-2 s^-1; injected TS 62.86 & pass",
+  "value": "(354.0, -11.75); UL95 9.059368740062083e-07; injection TS 62.86353236564844 (>=25); PASS",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/regress_emptyfield_r6_isoedisp.log:80 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r6_isoedisp/gate.json keys ul95, ts_injected",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-reg-sn",
+  "section": "Demonstrations on real data / Regression against published results",
+  "sentence": "SN 2017egm, MJD 57939--58051 & paper: TS 33, Γ=2.17±0.23; pass if Γ[1.7,2.6] & TS 32.19, Γ=2.99±0.39 & fail (Γ)",
+  "value": "paper TS 33, Gamma 2.17+/-0.23; gate [1.7,2.6]; r6 TS 32.1915763, Gamma 2.98879868 +/- 0.385647377",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:111,121,125 ; /Users/salim/Desktop/Projects/RubinLAT/PROJECT_BRIEF.md:219-221 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:116-118",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-prod-intro",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "We built the full product set for SN 2017egm and for the Orcus transient AT 2026nlu (Figure 4, Table 5).",
+  "value": "full product set for SN 2017egm and AT 2026nlu",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:18-53 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/verification_final.json keys events.*.products",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-prod-window",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "For SN 2017egm we reused the 112-day window that matches the Bayesian block of the published analysis.",
+  "value": "SN 2017egm cached span 112.0 d, matches paper Bayesian block MJD 57939-58051",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase2_costs.json key cached_windows ; /Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:3-5",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-prod-pos",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "The TS-map peak lies 0.141° from the optical position, one diagonal pixel of the 0.1° grid. The map and a direct fit at the seed disagree by ΔTS =-1.25, so the localization stays diagnostic.",
+  "value": "best position 0.1414 deg from optical (derived); seed delta -1.2548158608769882",
+  "source": "/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/phase12/sep.py ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/POSITION/POSITION.json keys best_ra, best_dec, seed_delta",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-prod-cost",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "The TS maps dominate the cost: 95.5 min for SN 2017egm and 130.0 min for AT 2026nlu.",
+  "value": "POSITION 5728.538 s (95.48 min) / 7802.584 s (130.04 min)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:166-176 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase2_costs.json key measurements",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-prod-policy",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "This cost is why the full package runs only for flagged events.",
+  "value": "D52: full package only when flagged",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1007-1009",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-window",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Window & 112.0 d (archived run) & 173.6 d from first detection",
+  "value": "SN 112.0 d; AT 173.61451360197944 d",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase2_costs.json key cached_windows",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-summary",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Summary & TS_Γ=2=25.89; free index Γ=3.00±0.38 (TS 32.19); flux (7.84±2.37)×10^-9 & TS_Γ=2=3.51; UL95 6.09×10^-9 (profile)",
+  "value": "SN TS_g2 25.8888327, TS_free 32.1932178, Gamma 2.9979+/-0.3808, flux 7.843e-9+/-2.370e-9; AT TS_g2 3.5105980, UL95 profile 6.09031e-9",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/SUMMARY/SUMMARY.json numbers.rows[0] ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/SUMMARY/SUMMARY.json numbers.rows[0]",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-tab-position",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Position & peak TS 31.19; seed check fails & no localization (peak TS 14.2)",
+  "value": "SN peak TS 31.19, seed MISMATCH; AT 'no localization', peak TS 14.2",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/POSITION/POSITION.json key numbers ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/POSITION/POSITION.json key numbers",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-lc",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Light curve & 3 bins, TS 4.50, 3.83, 18.19 & 3 bins, TS 0.195, 0.0, 12.28 (third bin fails QC)",
+  "value": "SN TS_g2 4.50, 3.83, 18.19; AT 0.195, 0.0, 12.28 (bin 3 fails nuisance-error gates)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/LIGHTCURVE/LIGHTCURVE.json numbers.rows ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/LIGHTCURVE/LIGHTCURVE.json numbers.rows ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:131-133",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-sed",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Spectrum & 6 bands, 3 fail QC & 6 bands, 5 fail QC",
+  "value": "SN 3 bands fail QC; AT 5 of 6 fail",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/SPECTRUM/SPECTRUM.json numbers.rows ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/SPECTRUM/SPECTRUM.json numbers.rows",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-image",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Image & 5238 counts & 8425 counts",
+  "value": "SN 5238 counts; AT 8425 counts",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/IMAGE/IMAGE.json key numbers.counts ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/IMAGE/IMAGE.json key numbers.counts",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-coinc",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Coincidences & no optical bracket & live query: 0 matches",
+  "value": "SN no_bracket; AT live: complete, 0 matches",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/FINDINGS_phase2_live_2026-10-24.md:4-10 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/COINCIDENCES/COINCIDENCES.json",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-tab-flash",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Flash & not applicable (GRB events only) & not applicable",
+  "value": "FLASH not_applicable for both events",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/FLASH/FLASH.json ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:114-116",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-grb-replay",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "We replayed the follow-up on archived LAT data of GRB 261010A, with the photons kept through 86400 s after T_0.",
+  "value": "native GRB photons and in-window GTIs/FT2 preserved through 86400 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:590",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-grb-17",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "The runner made real Fermitools fits and completed all 17 GRB checkpoints up to 8×10^4 s (Figure 5).",
+  "value": "64 real preparation/measurement calls; 17 GRB checkpoints verified",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:588,616 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/r5_products/1264a35087bd13034a97d393/lightcurve.csv",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-grb-1000",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "The first bin, ending at 1000 s, gave TS_Γ=2=5.66 and a flux of (7.5±7.2)×10^-7 ph cm^-2 s^-1.",
+  "value": "t_k 1000 bin: TS_g2 5.658351623002034, flux 7.482494012179292e-07, error 7.201500476031953e-07",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/r5_products/1264a35087bd13034a97d393/lightcurve.csv row t_k=1000 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/r5_products/1264a35087bd13034a97d393/1000_bin/SUMMARY/r2/record.json key numbers.photon_flux_err",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-grb-noview",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "Six bins, from 1000 to 4000 s and from 7000 to 10000 s, had no in-view livetime and were recorded as not in LAT view, with no upper limit.",
+  "value": "no_exposure at t_k 2000, 3000, 4000, 8000, 9000, 10000",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/r5_products/1264a35087bd13034a97d393/lightcurve.csv ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:599-607",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-grb-ul",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "The other ten bins gave 95% ULs from 1.55×10^-7 to 9.62×10^-6 ph cm^-2 s^-1.",
+  "value": "10 bins with TS<4: UL95 min 1.546203736742501e-07 (20000 s), max 9.621760593329805e-06 (7000 s)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/r5_products/1264a35087bd13034a97d393/lightcurve.csv column UL95",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-grb-final",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "The FINAL labels in this replay rely on spacecraft files copied from another archive beyond 1 d, so FINAL promotion on native data is still unverified.",
+  "value": "later GTIs/FT2 copied from SN archive to demonstrate FINAL; native FINAL coverage unverified",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:590 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:103-106",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-long-replay",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "In an earlier replay all 32 SHORT fits in the supernova test field passed quality control, while all 8 cumulative fits of 2 to 10 days, made with the free-nuisance settings that are now the LONG recipe, failed.",
+  "value": "round-2 replay: all 32 SHORT fits passed QC; all 8 SN-field cumulative fits of 2-10 d (>1e5 s) made with the free-nuisance SN-r3 recipe (now LONG) failed QC",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:108-113 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1026-1034",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-long-led",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "This failure led to the frozen MEDIUM recipe.",
+  "value": "MEDIUM frozen recipe ruled after the 8 failures",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1026-1034",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-qc-rescore",
+  "section": "Demonstrations on real data / Automatic follow-up on archived GRB data",
+  "sentence": "Under the at-limit rule, all 54 stored SHORT fits and all 35 stored MEDIUM fits on real data pass, while none of the 5 stored LONG fits does.",
+  "value": "SHORT 54/54 pass; MEDIUM 35/35; LONG 0/5 after the at-bound rule",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1465-1468",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-aim",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "We tried to measure where the Sun starts to bias the frozen background model.",
+  "value": "round-9 Sun-separation experiment to measure a Sun threshold",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1313-1315",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-setup",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "We compared 14 windows of 10 days at a blank test position near 3C 273 (RA 186.95°, Dec 8.5°), spread over one LAT archive from April to October 2026.",
+  "value": "14 windows of 864000 s at blank (186.95, 8.5); archive 201 daily bins from 2026-04-06",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1294-1309,1488 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/daily_lightcurve.csv ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/v2_lightcurve.json key days",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-first",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "In all 11 windows whose minimum Sun separation lay between 12.49° and 84.94°, the model under-predicted the counts relative to three reference windows at 120.15° to 154.88°.",
+  "value": "11/11 windows at min Sun 12.49-84.94 deg below far-Sun range of 3 references at 120.15-154.88 deg",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1315",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-confound",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "An independent check then showed that date and Sun separation move together in a single archive.",
+  "value": "date and Sun separation move together in one archive; confound verdict 'time'",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/MEMORY.md:21 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/VERIFY_round9.md:1-3",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-jump",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "The photon rate within 5° of the test position rose by 24.4±3.1% on 15 June 2026, when the Sun was 98.6° away (Figure 6, left).",
+  "value": "inner 5 deg rate ratio 1.2438 +/- 0.0310 (+24.4 +/- 3.1%) at 2026-06-15; Sun at break 98.6376 deg",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/v2_lightcurve.json keys inner.rate_ratio, inner.ratio_error, inner.date, inner.sun_at_break",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-sources",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "Above 1 GeV, 3C 273 brightened by a factor 2.34±0.42 and MG1 J123931+0443 by 3.94±1.20 across that date, while M 87 stayed steady (0.98±0.25).",
+  "value": "3C 273 2.338+/-0.421; MG1 J123931+0443 3.942+/-1.205; M 87 0.981+/-0.253 (>1 GeV, 1 deg)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/v2_lightcurve.json sources[5]['1000'], sources[9]['1000'], sources[6]['1000']",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-mask",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "Masking 3° around the two variable sources reduces the jump to 9.8±3.2%, so the flares do not explain every excess count.",
+  "value": "masked ratio 1.0976 +/- 0.0320",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/v2_lightcurve.json key inner_excluding_variable_source_3deg_circles",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-spatial",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "In the June window the excess opposite the Sun was 75.0 counts, against 8.4 counts on the Sun side, and the residual maps follow the variable sources (Figure 7).",
+  "value": "June inner excess 75.0 counts opposite the Sun vs 8.4 sunward; residuals follow fixed sources",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/VERIFY_round9.md:13",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-concl",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "We conclude that variable neighbours, not the Sun, drove most of the effect; a smaller solar part remains possible.",
+  "value": "time-dependent source variability supported; smaller solar component remains possible",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/VERIFY_round9.md:3,15",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-sun-keep",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "We keep the 25° Sun cut as a conservative value that was never measured, and we added the neighbour-flare warning.",
+  "value": "25 deg retained as conservative, not measured; neighbour warning only",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1449 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:110-115",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-nw-setup",
+  "section": "Demonstrations on real data / The neighbour-flare warning on real data",
+  "sentence": "We ran the warning on real 10-day windows around the target 4FGL J1239.5+0443 (MG1 J123931+0443).",
+  "value": "864000 s windows; target 4FGL J1239.5+0443 (189.885406494141, 4.72840023040771), ASSOC1 MG1 J123931+0443",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1176,1488 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit row 3348",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-nw-3c273",
+  "section": "Demonstrations on real data / The neighbour-flare warning on real data",
+  "sentence": "In the window that starts on 2026-06-25, 3C 273 lay 3.75° from the target. It gave 51 photons in its aperture against 7.33 predicted, a 10.46σ excess, and the page flagged it.",
+  "value": "target_june 2026-06-25; 3C 273 at 3.745 deg; 51 vs 7.3273; 10.4631 sigma",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1493,1517,1559-1565",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-nw-quiet",
+  "section": "Demonstrations on real data / The neighbour-flare warning on real data",
+  "sentence": "The April and August windows raised no warning.",
+  "value": "target_april, target_august: no warning",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1559-1565",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-nw-retro",
+  "section": "Demonstrations on real data / The neighbour-flare warning on real data",
+  "sentence": "Run over the 14 earlier test windows, the warning fired once, for MG1 J123931+0443 (15 photons against 5.89 predicted, 3.04σ).",
+  "value": "14 round-9 windows: one warning, MG1 15 vs 5.88574, 3.04474 sigma",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1567",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-suncut",
+  "section": "Demonstrations on real data / The neighbour-flare warning on real data",
+  "sentence": "On a real LONG control window of 3 000 000 s around the same target, the 25° cut removed 1322 photons and 12.24% of the in-view livetime, and the fixed-index TS fell from 442.33 to 352.73.",
+  "value": "3,000,000 s LONG control; photons 9920 -> 8598 (1,322 removed); removed in-view fraction 12.23845325%; TS fixed 442.3313114 -> 352.7251878",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1176,1180-1196",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-plain",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "The pipeline fits every target as a plain power law, without EBL absorption, so all fluxes and limits are observed values.",
+  "value": "plain PowerLaw, no absorption anywhere; fluxes observed, not EBL-corrected",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:1,5 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/VERIFY_ebl.md:9 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/outputs/flux_inventory.md:3,24",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-windows",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "We measured the bias that this choice introduces on two real windows: the 1300 s SHORT window of GRB 090902B and a 2×10^6 s MEDIUM window on MG1 J123931+0443.",
+  "value": "1300 s GRB 090902B SHORT; 2,000,000 s MEDIUM at MG1 J123931+0443",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:22",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-photon",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "Across five photon indices from 1.899 to 3.317 and redshifts up to z=4, the photon flux is underestimated by at most 1.50% (SHORT) and 3.82% (MEDIUM), and the upper limit by at most 1.51% and 3.69%.",
+  "value": "Gamma 1.899-3.317 (5 values), z<=4: SHORT 1.50%/1.51%; MEDIUM 3.82%/3.69%",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/headline_results.json [1],[3] all_indices_max_intrinsic_flux_bias, all_indices_max_intrinsic_UL_bias ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:29",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-stat",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "These biases stay below the statistical uncertainties of the same windows: 6.81% on the SHORT normalization and 7.21% on the MEDIUM photon flux.",
+  "value": "SHORT Prefactor (normalization) error 6.8136%; MEDIUM photon-flux error 7.2139%",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/METHODS.md:44 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:29",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-ebl-indep",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "An independent recomputation reproduces these maxima.",
+  "value": "independent maxima SHORT 1.509/1.514%; MEDIUM 3.832/3.695%",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/outputs/numerical_summary.json maxima.short/medium ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/VERIFY_ebl.md:15,17",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-energy",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "Energy flux behaves differently: for Γ=2 the EBL loss passes 5% at z=1.18 for the Domínguez et al.\\ (2011) model (z=1.17 with the Fermitools tables) and at z=0.84 for the Gilmore et al.\\ (2012) model.",
+  "value": "Gamma=2 energy 5% crossing: Dominguez 1.175944 (ebltable), 1.172209 (Fermitools); Gilmore 0.838120",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/physical_flux_thresholds.csv:11,35 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_verify/outputs/thresholds_independent.json:79,319",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-plan",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "For this reason we will add an EBL-corrected energy flux when an event with z≳0.8 appears.",
+  "value": "add EBL-corrected energy flux for z >~ 0.8 (Dominguez default, Gilmore cross-check)",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:117-124 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round14.md:40-44,88",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-live",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "Today only one of the 48 live events has a redshift, an SLSN at z=0.03.",
+  "value": "1 of 48 live events has redshift: SLSN ZTF26aaujcck z=0.03",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/live_redshifts.csv:2-49 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:37",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-ebl-bins",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "Spectra in four bins per decade (Figure 8) cannot distinguish the absorbed model from a plain power law: the summed 2Δln L in favour of absorption is at most 1.25.",
+  "value": "4/decade; summed 2 delta lnL SHORT 1.247, MEDIUM 0.025/0.096/0.264, 3C 273 0.0043",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/binned_model_comparison.json ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:35",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-run",
+  "section": "Live status",
+  "sentence": "We ran the scheduler on live Orcus data on 2026-10-26, from 22:47:13 to 22:50:51 UTC; it exited without error.",
+  "value": "2026-10-26T22:47:13Z to 22:50:51Z, exit 0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json keys started, finished, exit",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-poll",
+  "section": "Live status",
+  "sentence": "The poll found 160 eligible GCN events and 152 optical sources.",
+  "value": "gcn_eligible 160, sources 152",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/schedule_stdout.txt:2-10",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-events",
+  "section": "Live status",
+  "sentence": "The run created 48 active events and held 264 (Figure 9).",
+  "value": "ACTIVE 48 (F2 FXT 28, F1 GRB 19, F4 SLSN 1); held 264 (unmapped stream 110, unmapped class incl. no_bracket 150, t0_conflict 3, missing T0 1)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json keys ledger.events_active, ledger.active_by_class, ledger.events_held, ledger.held",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-checkpoints",
+  "section": "Live status",
+  "sentence": "It left 1292 checkpoints waiting for data, of which 1230 were already due.",
+  "value": "waiting_data 1292; due_now 1230",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json key ledger.r5_items",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-short",
+  "section": "Live status",
+  "sentence": "Most waiting windows are SHORT: 1279 of the 1292 new bins and 895 of the 1292 cumulative windows.",
+  "value": "bin SHORT 1279, MEDIUM 11, LONG 2; cumulative SHORT 895, MEDIUM 386, LONG 11",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/VERIFY_round12.md:17-21 ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/followup/ledger_counts.json key waiting_windows_by_role_recipe",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-backlog",
+  "section": "Live status",
+  "sentence": "With measured costs of 117.997 s per SHORT window, 328.113 s per MEDIUM window and 345.086 s per LONG window and 1.470 s per counts map, the initial backlog is 109.2 hours of Fermitools time, run one job at a time; this estimate excludes deep products, data transfers and future refits.",
+  "value": "SHORT 117.99746390791937 s, MEDIUM 328.1126448300769 s, LONG 345.08601156250006 s, IMAGE 1.4703597062105722 s per checkpoint; backlog 109.21473039558241 lane-hours (109.2); excludes optional deep products, transfers and future refits",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/schedule_stdout.txt:24-31 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/live_schedule_2026-10-26/summary.json key ledger.backlog_lane_hours ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:217-219",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-noattempt",
+  "section": "Live status",
+  "sentence": "The follow-up service has not yet run on live data, so no checkpoint has made an attempt; the earlier single-window version of the pipeline fitted 11 Orcus sources on 2026-10-23 and 24.",
+  "value": "R5: attempts>0 on 0 of 1309 r5_items; legacy single-window items: 11 done with attempts>0",
+  "source": "/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/ledger_copy.sqlite3 tables r5_items, items ; /private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/followup/ledger_counts.json key attempts_nonzero",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-block",
+  "section": "Live status",
+  "sentence": "The data server blocks the next step.",
+  "value": "FSSC outage blocks data acquisition",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round12.md:17-18",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-fssc",
+  "section": "Live status",
+  "sentence": "Since about 2026-10-24 the FSSC host names resolve to a NASA server whose certificate does not match fermi.gsfc.nasa.gov, so HTTPS requests fail.",
+  "value": "hostnames resolve to nasa.gov; certificate subject does not match fermi.gsfc.nasa.gov",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_followup.md:64-65 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round12.md:17-18",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "l-probe",
+  "section": "Live status",
+  "sentence": "A read-only probe tests reachability every 30 minutes with the service's own network settings; it sends one GET request and never submits a query.",
+  "value": "probe every ~30 min; one GET with daemon settings; never submits",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/fssc_watch.log:1-11 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/fssc_probe.py:18,53-91",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-probe-result",
+  "section": "Live status",
+  "sentence": "All 13 probes between 15:57 and 21:58 UTC on 2026-10-27 returned a TLS error.",
+  "value": "13/13 probes 15:57:20Z to 21:58:57Z tls_error",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/fssc_watch.log:1-13",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-rehearse",
+  "section": "Live status",
+  "sentence": "We rehearsed this failure: the service classes the TLS error as an infrastructure failure, waits and retries, and launches no repair agent.",
+  "value": "mocked daemon --once on hostname mismatch: failed_infra=1, InfraError SSLError, no incident or agent",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:172-179 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/supervisor.py:24-25",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "l-approval",
+  "section": "Live status",
+  "sentence": "A successful probe would show only that the host answers; the first live cycle starts only after the PI approves it.",
+  "value": "exit 0 shows reachability only; daemon --once --live needs explicit go-ahead",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1735 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/claude_phase3_round8_verify.json key next_step",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-fssc",
+  "section": "Open items and next steps",
+  "sentence": "Data access. Wait for the FSSC certificate to be fixed, then run the first live cycle once the PI approves it.",
+  "value": "daemon --once --live waits for FSSC and explicit approval",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round12.md:17-18 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1735",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-medium",
+  "section": "Open items and next steps",
+  "sentence": "Recipe validation. Rerun the supernova-field replay to confirm that MEDIUM fits pass quality control before live use.",
+  "value": "re-run SN-field replay to confirm QC before live use",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1037",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-long",
+  "section": "Open items and next steps",
+  "sentence": "Fix the LONG recipe, which fails the SN 2017egm photon index; with the same free-nuisance settings, all 8 fits of 2 to 10 days in the supernova test field failed quality control.",
+  "value": "LONG NOT_VALIDATED: SN 2017egm Gamma 2.99 vs criterion upper edge 2.6; all 8 SN-field 2-10 d cumulative fits with the free-nuisance settings failed QC",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:8 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:108-113 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1026-1034",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-short",
+  "section": "Open items and next steps",
+  "sentence": "Add frozen 4FGL field sources to SHORT, which is validated only up to 1300 s.",
+  "value": "SHORT >1300 s NOT_VALIDATED; spec asks for frozen 4FGL field sources in SHORT",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:116 ; /Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:155 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:59-62",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-gate",
+  "section": "Open items and next steps",
+  "sentence": "SN 2017egm criterion. Decide whether the accepted photon-index range is [1.7,2.6] or [1.7,2.7]; our value of 2.99 lies outside both.",
+  "value": "D30: gate [1.7,2.6] vs [1.7,2.7]; r6 Gamma 2.99 fails both",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:828",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-psf",
+  "section": "Open items and next steps",
+  "sentence": "Test the four-component summed likelihood of the paper as one candidate cause.",
+  "value": "the 4-component summed likelihood (PSF1-3 below 1 GeV, all types above) is one pre-registered candidate cause",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:829 ; /Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:62",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-loc",
+  "section": "Open items and next steps",
+  "sentence": "Localization. Build a validated binned localizer; the installed gtfindsrc has no binned interface, so the Position product gives contour extents only.",
+  "value": "installed gtfindsrc has no binned/edisp interface; contour extents only",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:148-152,250-251",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-triplet",
+  "section": "Open items and next steps",
+  "sentence": "Triplet search. Fix the cap on the triplet duration (100 s today).",
+  "value": "D42 open; engine cap 100 s",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:874 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/products.py:25 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/rubinlat_orcus.py:64",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-flash",
+  "section": "Open items and next steps",
+  "sentence": "Run the Flash product on a real GRB; so far it has run only on mock data.",
+  "value": "FLASH mock-tested only; not run on a real GRB",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:114-116",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-coinc",
+  "section": "Open items and next steps",
+  "sentence": "Exercise the coincidence step on a live match; no GCN time has yet fallen inside an optical bracket.",
+  "value": "no GCN dateobs fell in either optical bracket; membership step not exercised live",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/FINDINGS_phase2_live_2026-10-24.md:4-10",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-clocks",
+  "section": "Open items and next steps",
+  "sentence": "Class clocks and timescales. Fix the reference clocks for TDEs, SNe IIn, LFBOTs and novae.",
+  "value": "TDE D50; IIn peak-30 d vs t_fd; LFBOT and nova need t_peak",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:41-56 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_policy.py:22-26",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-r3",
+  "section": "Open items and next steps",
+  "sentence": "Five of the nine classes in Table 1 (FXT, afterglow, SLSN, TDE and LFBOT) still lack a published GeV time profile, so the class-specific windows wait for injection tests.",
+  "value": "R3 verdict 'UNSOURCED 5' of 11 rows = F2 FXT, F3 ORPH, F4 SLSN, F7 TDE, F8 LFBOT; the 11 rows are the 9 class families plus the generic designs C2 and C4",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_timescales_R3_2026-10-24.md:1-17",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-svom",
+  "section": "Open items and next steps",
+  "sentence": "Check the SVOM trigger times parsed from live notices (10 of the 19 followed GRBs) against the published values.",
+  "value": "10 of the 19 active F1 GRBs carry trigger_streams ['SVOM'] with T0 parsed from live notices; parsed T0 not yet compared with published values",
+  "source": "/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/report_r1/final/ledger_copy.sqlite3 r5_items.payload.meta (trigger_streams, t0_source) ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:58-64",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "o-ebl",
+  "section": "Open items and next steps",
+  "sentence": "EBL and spectra. Add the ``observed, not EBL-corrected'' label and the four-per-decade spectrum points to the code, then the corrected energy flux for z≳0.8.",
+  "value": "EBL label and 4/decade bins not found in engine; corrected energy flux deferred",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/products.py:24 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round14.md:40-44,88",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-sun",
+  "section": "Open items and next steps",
+  "sentence": "Sun and Moon. Measure the Sun cut with independent fields or seasons and add a solar template.",
+  "value": "25 deg cut never measured; needs independent fields or seasons; solar template deferred",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1099,1626,1631 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:100-111",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-moon",
+  "section": "Open items and next steps",
+  "sentence": "Revisit the Moon flag with a field near the ecliptic.",
+  "value": "Moon flag to be revisited with a field near the ecliptic",
+  "source": "/Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:113",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-final",
+  "section": "Open items and next steps",
+  "sentence": "FINAL coverage. Verify FINAL promotion on native data beyond 1 d.",
+  "value": "native FINAL coverage unverified (GRB archive ends at 1 d)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md:103-106",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-orcus",
+  "section": "Open items and next steps",
+  "sentence": "Orcus integration. Obtain a token with write rights and ask the Orcus administrators to register the LAT analysis service.",
+  "value": "write-ACL token and admin registration needed",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:925-927 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/orcus-skyportal.md:19-21",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-trials",
+  "section": "Open items and next steps",
+  "sentence": "Trials. Calibrate the trials factor before any detection claim.",
+  "value": "no trial-calibrated detection claim",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:154-158 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:84",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "o-commit",
+  "section": "Open items and next steps",
+  "sentence": "Code. Merge the follow-up code into the main repository after review; the thirteenth increment still awaits its separate check.",
+  "value": "rounds 6-13 uncommitted; commit plan awaits approval; no separate verifier output for round 13",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1754,1780-1782",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "p-fermitools",
+  "section": "Provenance",
+  "sentence": "Software. Fermitools 2.2.0 in the threeML conda environment (Python 3.9).",
+  "value": "Fermitools 2.2.0, conda build py39h5f0296b_0, Python 3.9, threeML env",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md:7",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-irf",
+  "section": "Provenance",
+  "sentence": "Likelihood fits use SOURCE-class events (event class 128, event type 3) and the P8R3\\_SOURCE\\_V3 IRFs.",
+  "value": "evclass 128, evtype 3, irf P8R3_SOURCE_V3",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/profiles.py:26,56",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-catalog",
+  "section": "Provenance",
+  "sentence": "The background model uses the 4FGL-DR4 catalog file gll\\_psc\\_v35 and the diffuse templates gll\\_iem\\_v07 and iso\\_P8R3\\_SOURCE\\_V3\\_v1.",
+  "value": "4FGL-DR4 gll_psc_v35; gll_iem_v07; iso_P8R3_SOURCE_V3_v1",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:139 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/paths.py:30 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/prep.py:29-30",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-ebl",
+  "section": "Provenance",
+  "sentence": "The EBL study used the Domínguez et al.\\ (2011) and Gilmore et al.\\ (2012) models as tabulated in Fermitools and in the ebltable Python package.",
+  "value": "Dominguez 2011 and Gilmore 2012 in Fermitools and ebltable",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:7",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-fssc",
+  "section": "Provenance",
+  "sentence": "Data. LAT photon and spacecraft files come from the FSSC data server only.",
+  "value": "FSSC only; local mirror and HEASARC AWS not chosen",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:1004-1006 ; /Users/salim/.claude/projects/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/memory/rubinlat-pi-rulings.md:81,104",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-orcus",
+  "section": "Provenance",
+  "sentence": "Event and source information comes from the Orcus API with a read-only token.",
+  "value": "Orcus API, read-only token",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_pipeline_plan_2026-10-23.md:14-15",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "p-figures",
+  "section": "Provenance",
+  "sentence": "Figures. Figures 2, 5, 6 and 9 were made for this report from stored pipeline outputs. Figures 4(a), 7 and 8 were redrawn for this report from the stored outputs of the pipeline and of the independent checks, with larger labels and without diagnostic text; no value changed. Figures 4(b)--(d) are pipeline products, reproduced unchanged.",
+  "value": "Figures 2, 5, 6, 9 generated by report scripts; Figures 4(a), 7, 8 redrawn by report scripts from stored outputs (no value changed); Figures 4(b)-(d) copied unchanged",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_followup_timeline.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_grb261010a_followup.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_background_jump.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_live_status.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_sn2017egm_position.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_spatial_residuals.py ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_ebl_spectra.py",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "p-status",
+  "section": "Provenance",
+  "sentence": "Status of results. All event products are PROVISIONAL and not validated, and no result in this report is calibrated for trials.",
+  "value": "all products PROVISIONAL and NOT_VALIDATED; no trial-calibrated claim",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:154-158",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "w-inview",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Is the in-view livetime >0? (target within 65° of the LAT axis, good data)",
+  "value": "in view = DATA_QUAL>0, LAT_CONFIG==1, target within 65 deg of LAT axis (RA_SCZ/DEC_SCZ)",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:357",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-noview-rule",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Not in LAT view. No fit and no upper limit. For a new bin, the cumulative result is carried forward (refit at decade marks, the stop time and a trigger).",
+  "value": "no in-view livetime: no fit, recorded 'not in LAT view', never an upper limit",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/notes/orcus_LAT_analysis_spec_r2_2026-10-23.md:977-978 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_render.py:117",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "w-sunexcl",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Excluded by the Sun. No upper limit.",
+  "value": "all in-view time removed by Sun cut: outcome excluded_sun, no UL",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:118-120 ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:377",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "w-refit-kept",
+  "section": "How it works / What happens at one checkpoint",
+  "sentence": "Free-index refit. The Γ=2 result is kept unchanged.",
+  "value": "refit isolated; Gamma=2 model hash checked unchanged",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_recipes.py:138-148",
+  "check": "PASS in the independent number check (2026-10-27)"
+ },
+ {
+  "id": "d-fig-sn",
+  "section": "Demonstrations on real data / Products for real events",
+  "sentence": "Automatic products for SN 2017egm over MJD 57939--58051. (a) Free-index TS map with 0.1° pixels, redrawn from the stored map; the white cross marks the optical position and the orange × the TS peak. The orange and white contours are the 68% and 90% ΔTS levels for two degrees of freedom, with extents R_68/R_90 of 0.141°/0.224° (not a gtfindsrc localization). Grid points where the free-index fit failed were refit from several starting values; the few isolated low-TS pixels that remain did not meet the failure test. (b) Counts map with 4FGL sources (circles) and the 68% PSF radius at 1 GeV (dashed). (c) Light curve in three equal bins at Γ=2, with time counted from the discovery of SN 2017egm, the reference time of the published analysis; the red arrow is a 95% UL. (d) Spectrum in six bands (two per decade) at Γ=2 per band; grey markers are bands whose fit failed quality control.",
+  "value": "panel (a) redrawn from POSITION r3 tsmap.fits (51x51, 0.1 deg) without the diagnostic note; contours at peak-2.30 (orange, 68%) and peak-4.61 (white, 90%), 2 dof; orange x = best_ra, best_dec; R68/R90 0.141421284438374/0.22360668422584534 deg, not gtfindsrc; dropout pixels refit with multistart (remaining_dropouts 0); the isolated low-TS pixels have dropout_mask = 0; LC reference t0_met 517190405 = MJD 57896.0 = discovery (the paper's T0); LC 3 bins Gamma=2; SED 6 bands 2/decade",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/POSITION/POSITION.json keys numbers.peak_TS, best_ra, best_dec, R68_contour_deg, R90_contour_deg, remaining_dropouts, files ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/POSITION/revisions/r3/dropout_mask.fits ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/product_render.py:46-77 ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_sn2017egm_position.py ; /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/LIGHTCURVE/LIGHTCURVE.json key event.t0_met ; /Users/salim/Desktop/Projects/RubinLAT/notes/sn2017egm_regression_target.md:38-40",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-fig-resid",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "Observed minus frozen-model counts around the blank test position (stereographic projection, ±15°, 1° pixels), redrawn from the stored maps of the independent check. Left: a reference window, 6--16 April 2026. Middle: a late window, 20--30 June 2026. Right: the stack of 11 overlapping late windows, which has no independent-trials significance. The black circle marks the inner 5°; in the left and middle panels the arrow gives the Sun direction at the window midpoint. ``MG1'' marks MG1 J123931+0443. The positive residual sits on 3C 273 and MG1 J123931+0443, not on the Sun side. The negative residual near +13° north lies at the position of 4C +21.35 (4FGL J1224.9+2122), where the frozen model, which holds every source at its catalog flux, predicts more counts than observed.",
+  "value": "redrawn from the independent check's stored maps; reference 6-16 Apr; late 20-30 Jun; stack of 11 late windows (sun_min_deg < 100), no independent-trials significance; 1 deg pixels (0.1 deg STG rebinned 10x10); Sun arrows only for the two single windows",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_spatial_residuals.py ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/spatial_maps.npz ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/source_geometry.json ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/scripts/spatial.py (plot block) ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/DETAILS.md:13",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ },
+ {
+  "id": "d-fig-resid-4c",
+  "section": "Demonstrations on real data / Background investigation: neighbour flares, not the Sun",
+  "sentence": "Observed minus frozen-model counts around the blank test position (stereographic projection, ±15°, 1° pixels), redrawn from the stored maps of the independent check. Left: a reference window, 6--16 April 2026. Middle: a late window, 20--30 June 2026. Right: the stack of 11 overlapping late windows, which has no independent-trials significance. The black circle marks the inner 5°; in the left and middle panels the arrow gives the Sun direction at the window midpoint. ``MG1'' marks MG1 J123931+0443. The positive residual sits on 3C 273 and MG1 J123931+0443, not on the Sun side. The negative residual near +13° north lies at the position of 4C +21.35 (4FGL J1224.9+2122), where the frozen model, which holds every source at its catalog flux, predicts more counts than observed.",
+  "value": "negative residual near +13 deg north: 4FGL J1224.9+2122 = 4C +21.35 (RA 186.2277, Dec 21.3814) projects to (east -0.68, north 12.94) deg; observed/model counts within 1 deg: reference 23/63.7, late 16/85.5, stack 164/616.0",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit row 3285 ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_spatial_residuals.py (printed output) ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/spatial_maps.npz ; /Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/review/REVIEW.md (M11, reviewer's identification)",
+  "check": "ADDED after the independent number check, from the independent review; verified by the finalizer against the cited source; not among the 225 stamped claims"
+ },
+ {
+  "id": "d-fig-ebl",
+  "section": "Demonstrations on real data / Extragalactic background light check",
+  "sentence": "Spectra in four bins per decade, merged until each bin predicts at least three source counts, with the background frozen and the index fixed at the broadband value. Solid lines are the broadband power laws; broken lines are refits with EBL absorption at the redshifts shown. Left: GRB 090902B, 1300 s. Middle: MG1 J123931+0443, 2×10^6 s, at assumed redshifts. Right: 3C 273 in the window of 25 June to 5 July 2026, at z=0.158 (adopted, not checked here). The arrow is a Bayesian 95% upper limit. In each panel Γ_ PL is the broadband photon index and N_>10 GeV the number of photons above 10 GeV within 1° of the target. Redrawn from the stored outputs of the independent check.",
+  "value": "redrawn from the study's stored outputs; merge to >= 3 predicted counts; background frozen; Gamma fixed; 3C 273 window 25 Jun - 5 Jul 2026; z=0.158 adopted from the study brief, not checked; Bayesian 95% UL; N = photons >= 10 GeV within 1 deg (high_energy_counts['10000.0']['within_1deg'])",
+  "source": "/Users/salim/Desktop/Projects/RubinLAT/reports/RubinLAT_OrcusLAT_pipeline_status_report_r1/scripts/fig_ebl_spectra.py ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/scripts/plot_results.py ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/scripts/likelihood_study.py:134 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/outputs/METHODS.md:7,54,60,68 ; /Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_ebl_study/EBL_STUDY.md:33",
+  "check": "PASS in the independent number check; wording revised after the independent review, value re-verified by the finalizer"
+ }
+]

@@ -1,0 +1,74 @@
+{
+  "runs": {
+    "likelihood_timing_refit_grid.json": {
+      "wall_seconds": 98.605688667,
+      "counts": {
+        "scalar_fits": 202,
+        "free_index_fits": 16,
+        "bin_fits": 0,
+        "ebl_real_fits": 176,
+        "response_projections": 0
+      },
+      "model_fit_cases": 186
+    },
+    "likelihood_timing_short_medium_catalog.json": {
+      "wall_seconds": 101.94887737500001,
+      "counts": {
+        "scalar_fits": 84,
+        "free_index_fits": 20,
+        "bin_fits": 26,
+        "ebl_real_fits": 33,
+        "response_projections": 0
+      },
+      "model_fit_cases": 64
+    },
+    "likelihood_timing_final_checks.json": {
+      "wall_seconds": 147.630936291,
+      "counts": {
+        "scalar_fits": 2,
+        "free_index_fits": 1,
+        "bin_fits": 0,
+        "ebl_real_fits": 1,
+        "response_projections": 0
+      },
+      "model_fit_cases": 1
+    },
+    "likelihood_timing_validation.json": {
+      "wall_seconds": 18.582945083000002,
+      "counts": {
+        "scalar_fits": 8,
+        "free_index_fits": 4,
+        "bin_fits": 0,
+        "ebl_real_fits": 0,
+        "response_projections": 0
+      },
+      "model_fit_cases": 4
+    },
+    "likelihood_timing_medium_catalog.json": {
+      "wall_seconds": 83.352664458,
+      "counts": {
+        "scalar_fits": 47,
+        "free_index_fits": 11,
+        "bin_fits": 16,
+        "ebl_real_fits": 17,
+        "response_projections": 80
+      },
+      "model_fit_cases": 36
+    },
+    "likelihood_timing_short.json": {
+      "wall_seconds": 111.55276441699999,
+      "counts": {
+        "scalar_fits": 37,
+        "free_index_fits": 9,
+        "bin_fits": 10,
+        "ebl_real_fits": 16,
+        "response_projections": 80
+      },
+      "model_fit_cases": 28
+    }
+  },
+  "total_fit_cases": 319,
+  "total_recorded_process_seconds": 561.673876291,
+  "retained_fit_cases": 251,
+  "note": "Includes repeats and validation; source-only response projections are not data fits. Some recorded process time includes lock waits. Add about 10 s for spectral-grid/probe evaluations. All below 90 min."
+}

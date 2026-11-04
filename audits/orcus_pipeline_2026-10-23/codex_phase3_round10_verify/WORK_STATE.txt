@@ -1,0 +1,12 @@
+COMPLETE — V1–V5 independent verification finished.
+2026-10-27T05:21:00.599662+00:00
+Verdict: CONFIRMED_WITH_FINDINGS; two findings, one blocking the R9V-3 completion claim.
+Outputs: VERIFY_round10.md, findings.json, scripts/, and linked numerical/test/state/preservation receipts.
+No questions or further computation pending.
+Constraints: outputs only in round10_verify; offline; no project commits; all nine protected science files/source/tests/report/prior evidence unchanged.
+Live ledger SHA256: d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8 (unchanged).
+Tests: 684/0 unset, 684/0 set; 40 new passes currently and 40 expected failures on round9 with no collection errors. Initial two runs had 18 verifier-guard failures each; dir_fd guard corrected, full clean suites rerun successfully.
+Numerical methods: spherical cosine; stereographic circle/pixel-area integration; gamma density quadrature and erfc root. No round10 replay/validation/rescore/interplay/footprint scripts imported or executed for computation. Production evaluator/runner used only as subjects of side-effect/behavior tests.
+Fermitools: six serial evaluation-only calls, 49.270163999 seconds, activated threeML, live flock opened rb, scratch copies; zero fits; lock released.
+V4: 1292 claims, zero reruns/attempts, 2584 revision rows, exact recipe counts and nonplan/table invariants.
+Findings: FT2 primary scalar masks extension split epochs (blocking R9V-3 completion); P7 wording overattributes a total-model aperture residual to source flux/variability (nonblocking). September exclusion accepted, not a finding.

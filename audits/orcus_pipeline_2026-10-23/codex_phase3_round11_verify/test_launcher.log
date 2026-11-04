@@ -1,0 +1,5 @@
+unset 1
+Traceback (most recent call last):
+  File "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/scripts/run_tests.py", line 32, in <module>
+    assert Path(fgl).is_file()
+AssertionError

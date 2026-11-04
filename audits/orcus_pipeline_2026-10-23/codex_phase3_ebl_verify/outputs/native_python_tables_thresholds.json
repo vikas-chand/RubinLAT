@@ -1,0 +1,14 @@
+[
+  {
+    "model": "dominguez",
+    "path": "/Users/salim/anaconda3/lib/python3.12/site-packages/ebltable/data/tau_dominguez11_cta.out",
+    "sha256": "16efa7b2910a9dbd28fb6da1508fed9707dfc009748b9a4d249a649881914c03",
+    "energy_5pct_z": 1.1759440658004434
+  },
+  {
+    "model": "gilmore",
+    "path": "/Users/salim/anaconda3/lib/python3.12/site-packages/ebltable/data/opdep_fiducial.dat",
+    "sha256": "6c33bf33c57fa6d4f9721871882edb7d98412bdb5ff12a02fd793c07522b3345",
+    "energy_5pct_z": 0.8381201159832626
+  }
+]

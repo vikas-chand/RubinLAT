@@ -1,0 +1,607 @@
+.............F.......................................................... [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 31%]
+........................................................................ [ 42%]
+...................................................F.FFF.F.............. [ 52%]
+..........................FFF..........................FF............... [ 63%]
+............................F....FFF..F.F............................... [ 73%]
+.....F.................................................................. [ 84%]
+........................................................................ [ 94%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+___________ test_acquisition_abandoned_pending_dirs_never_reclaimed ____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_acquisition_abandoned_pen0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_acquisition_abandoned_pen0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70296375f0>
+
+    def test_acquisition_abandoned_pending_dirs_never_reclaimed(tmp_path, toy_repo, monkeypatch):
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); A = isolate(state)
+        clk = Clock(wall_from_met(T0+400000)); deadline = clk.mono + 600
+        def pages(url):
+            if 'QueryResults' in url: return 200, 'wget %s\nwget %s' % (PH, SC), b''
+            if url == PH: clk.mono = deadline + 1; return 200, '', (REAL/'ph_0000.fits').read_bytes()   # budget runs out after PH
+            return 200, '', (REAL/'ft2.fits').read_bytes()
+        f, submits = fake_fssc(monkeypatch, clk, pages)
+        r1 = R5Runner(toy_repo, state, stages=Stages(Acquisitions(state.data, f)), autofix=NoAgent(),
+                      clock=clk.time, lock_path=tmp_path/'l')
+        r1.run(maximum=1, seen=set(), deadline=deadline, monotonic=clk.monotonic)
+        orphan = next(p.parent for p in (state.data/'r5_data').rglob('pending.json'))
+        print('1) pending saved:', bool(state.get(A)['result'].get('pending_query')), '| raw in pending dir:',
+              sorted(p.name for p in orphan.iterdir()))
+        # 2) Anchor T0 revision (same position) resets the checkpoint; its pending query is dropped.
+        t = target(); t.meta['t0_met'] = T0 + 50
+        state.reconcile(state.snapshot(t, asdict(t), T0+2000001)); A = isolate(state)
+        print('2) after T0 revision, pending in ledger:', bool((state.get(A)['result'] or {}).get('pending_query')))
+        # 3) The checkpoint completes PROVISIONAL then FINAL from two fresh deliveries.
+        r2 = R5Runner(toy_repo, state, stages=Stages(Acquisitions(state.data, Fetch())), autofix=NoAgent(),
+                      clock=clk.time, lock_path=tmp_path/'l')
+        r2.one(state.get(A)); r2.one(state.get(A))
+        row = state.get(A)
+        removed = retain_acquisitions(state.data, state); cleanup_runs(state.data, state)
+        left = sorted(p.relative_to(orphan.parent).as_posix() for p in orphan.rglob('*'))
+        import json
+        manifests = {m.parent.name[-8:]: json.loads(m.read_text())['status'] for m in (state.data/'r5_data').rglob('retention_manifest.json')}
+        acqs = {p.name[-8:]: ('receipt' if (p/'receipt.json').exists() else 'pending-only') for p in orphan.parent.glob('acq_*')}
+        print('3) checkpoint', row['state'], row['finality'], '| acquisitions', acqs, '| retention manifests (incl. those run inside R5Runner.one)', manifests)
+        print('   orphan pending dir still holds:', left, '| bytes', sum(p.stat().st_size for p in orphan.rglob('*')))
+>       assert not (orphan/'ph_0000.fits').exists(), 'abandoned raw FITS never reclaimed'
+E       AssertionError: abandoned raw FITS never reclaimed
+E       assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...verify/set_tmp/test_acquisition_abandoned_pen0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793077694949356000_2c454a84') / 'ph_0000.fits').exists
+
+engine/tests/round5_acquisition/test_repro_orphan_pending.py:57: AssertionError
+----------------------------- Captured stdout call -----------------------------
+1) pending saved: True | raw in pending dir: ['pending.json', 'ph_0000.fits']
+2) after T0 revision, pending in ledger: False
+3) checkpoint done FINAL | acquisitions {'44277b60': 'receipt', 'ca59536b': 'receipt', '2c454a84': 'pending-only'} | retention manifests (incl. those run inside R5Runner.one) {'ca59536b': 'pending', '2c454a84': 'pending'}
+   orphan pending dir still holds: ['acq_1793077694949356000_2c454a84/pending.json', 'acq_1793077694949356000_2c454a84/ph_0000.fits', 'acq_1793077694949356000_2c454a84/retention_manifest.json'] | bytes 90314
+__________ test_X9_manifest_restart_finishes_adapter_after_raw_unlink __________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_X9_manifest_restart_finis0')
+
+    def test_X9_manifest_restart_finishes_adapter_after_raw_unlink(tmp_path):
+        state,item,dest,refs=retention_case(tmp_path)
+        adapter=dest/'adapter';adapter.mkdir();extra=adapter/'joined_ft2.fits';extra.write_bytes(b'joined')
+        files=[dict(file_record(p),path=str(p.relative_to(state.data))) for p in (dest/'ph.fits',dest/'ft2.fits',extra)]
+        write_json(dest/'retention_manifest.json',dict(status='pending',files=files))
+        (dest/'ph.fits').unlink();(dest/'ft2.fits').unlink()
+>       assert len(retain_acquisitions(state.data,state))==1 and not extra.exists()
+E       AssertionError: assert (0 == 1)
+E        +  where 0 = len([])
+E        +    where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_X9_manifest_restart_finis0/data'), <engine.r5_state.R5State object at 0x7032232630>)
+E        +      where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_X9_manifest_restart_finis0/data') = <engine.r5_state.R5State object at 0x7032232630>.data
+
+engine/tests/test_r5_round3.py:85: AssertionError
+_____ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[None] ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a0')
+outcome = None
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a0/data'), <engine.r5_state.R5State object at 0x702f4561b0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a0/data') = <engine.r5_state.R5State object at 0x702f4561b0>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[not_applicable] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a1')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a1/data'), <engine.r5_state.R5State object at 0x702d6ec080>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a1/data') = <engine.r5_state.R5State object at 0x702d6ec080>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+__ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[no_exposure] __
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a2')
+outcome = 'no_exposure'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a2/data'), <engine.r5_state.R5State object at 0x702d5f3440>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_orphans_a2/data') = <engine.r5_state.R5State object at 0x702d5f3440>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_____ test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_4_run_clean0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702d5f19a0>
+
+    def test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest(tmp_path,monkeypatch):
+        state,item,_,_=retention_case(tmp_path)
+        run=state.data/'r5_runs'/str(item['id'])/'attempt'/'cum';run.mkdir(parents=True)
+        for name in ('srcmaps.fits','ft2.fits','gtmktime.fits','model.xml','prep_meta.json','figure.png','log.txt'): (run/name).write_bytes(name.encode())
+        before={p.name:file_record(p) for p in run.iterdir()}
+>       assert cleanup_runs(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = cleanup_runs(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_4_run_clean0/data'), <engine.r5_state.R5State object at 0x702d5f1fa0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_4_run_clean0/data') = <engine.r5_state.R5State object at 0x702d5f1fa0>.data
+
+engine/tests/test_r5_round3.py:120: AssertionError
+_________________________ test_W_state_8_orphans[None] _________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_None_0')
+outcome = None
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_None_0/data'), <engine.r5_state.R5State object at 0x7032432ba0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_None_0/data') = <engine.r5_state.R5State object at 0x7032432ba0>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+____________________ test_W_state_8_orphans[not_applicable] ____________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_not_app0')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_not_app0/data'), <engine.r5_state.R5State object at 0x7029651430>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_not_app0/data') = <engine.r5_state.R5State object at 0x7029651430>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_____________________ test_W_state_8_orphans[no_exposure] ______________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_no_expo0')
+outcome = 'no_exposure'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_no_expo0/data'), <engine.r5_state.R5State object at 0x702d26b560>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_state_8_orphans_no_expo0/data') = <engine.r5_state.R5State object at 0x702d26b560>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+____ test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[merged] ____
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re0')
+outcome = 'merged'
+
+    @pytest.mark.parametrize('outcome',['merged','not_applicable'])
+    def test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL(tmp_path,outcome):
+        from engine.r5_state import install
+        state,item,dest,refs=retention_case(tmp_path)
+        state.update(item['id'],outcome=outcome,finality='WAITING_DATA')
+        install(state)
+        assert state.get(item['id'])['finality']=='FINAL'
+>       assert retain_acquisitions(state.data,state) and not (dest/'ph.fits').exists()
+E       AssertionError: assert ([])
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re0/data'), <engine.r5_state.R5State object at 0x704bd86480>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re0/data') = <engine.r5_state.R5State object at 0x704bd86480>.data
+
+engine/tests/test_r5_round3.py:648: AssertionError
+_ test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[not_applicable] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re1')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',['merged','not_applicable'])
+    def test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL(tmp_path,outcome):
+        from engine.r5_state import install
+        state,item,dest,refs=retention_case(tmp_path)
+        state.update(item['id'],outcome=outcome,finality='WAITING_DATA')
+        install(state)
+        assert state.get(item['id'])['finality']=='FINAL'
+>       assert retain_acquisitions(state.data,state) and not (dest/'ph.fits').exists()
+E       AssertionError: assert ([])
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re1/data'), <engine.r5_state.R5State object at 0x704bc83e90>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_W_acquisition_7_legacy_re1/data') = <engine.r5_state.R5State object at 0x704bc83e90>.data
+
+engine/tests/test_r5_round3.py:648: AssertionError
+________________ test_deletion_1_cleanup_deletes_sentinel_first ________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_deletion_1_cleanup_delete0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702d6eec90>
+
+    def test_deletion_1_cleanup_deletes_sentinel_first(tmp_path,monkeypatch):
+        from engine.r5_safety import execute_manifest
+        run=tmp_path/'r5_runs/1/a/cum';run.mkdir(parents=True)
+        for name in ('ccube.fits','gtmktime.fits','ft2.fits'):(run/name).write_bytes(b'fits')
+        removed=[];original=os.unlink
+        def unlink(name,*a,**kw):removed.append(str(name));return original(name,*a,**kw)
+        monkeypatch.setattr(os,'unlink',unlink)
+>       execute_manifest(tmp_path,run,run/'run_manifest.json',sorted(run.glob('*.fits')),'r5_runs')
+
+engine/tests/test_r5_round5_deletion.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_safety.py:154: in execute_manifest
+    unlink_verified(data,p,f['sha256'])
+engine/r5_safety.py:179: in unlink_verified
+    os.unlink(parts[-1],dir_fd=fd)
+engine/tests/test_r5_round5_deletion.py:141: in unlink
+    def unlink(name,*a,**kw):removed.append(str(name));return original(name,*a,**kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'os.remove', args = ('gtmktime.fits', 15)
+
+            return True
+        path = os.fsdecode(path)
+        if not os.path.isabs(path) and isinstance(dir_fd,int) and dir_fd>=0:
+            # macOS F_GETPATH resolves the pinned directory used by secure unlink.
+            directory=fcntl.fcntl(dir_fd,50,bytes(1024)).split(b'\0',1)[0].decode()
+            path=os.path.join(directory,path)
+        p = os.path.realpath(path)
+        return p == '/dev/null' or p == ROOT or p.startswith(ROOT + os.sep)
+    
+    def audit(event, args):
+        if event in ('socket.connect', 'socket.getaddrinfo', 'socket.sendto'):
+            raise RuntimeError('Verifier: network prohibited')
+        paths = [];fds=[]
+        if event == 'open':
+            if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+                paths = [args[0]]
+        elif event in ('os.remove', 'os.rmdir', 'os.mkdir', 'os.chmod', 'os.utime'):
+>           paths = [args[0]]
+E           PermissionError: Verifier blocked write outside output: gtmktime.fits
+
+RubinLAT_data/test_tmp_phase3/round10_verify/guard/sitecustomize.py:30: PermissionError
+______ test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done] _______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702e57ef30>
+cause = 'hard_kill_after_done'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[hard_kill_after_done] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+__________ test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled] ___________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo1')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo1/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x704bdee570>
+cause = 'keep_toggled'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[keep_toggled] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+______ test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once] ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo2')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_cleanup_sweep_befo2/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702e604e30>
+cause = 'retention_raises_once'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+cleanup log: {"utc": "2026-10-27T05:10:03.437025+00:00", "action": "cleanup_failed", "operation": "boom", "error": "database is locked"}
+{"utc": "2026-10-27T05:10:04.305627+00:00", "action": "cleanup_failed", "ope
+
+[retention_raises_once] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+_____________ test_disk_6_cleanup_pfiles_and_published_duplicates ______________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_6_cleanup_pfiles_and0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_6_cleanup_pfiles_and0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70286b2de0>
+
+    def test_disk_6_cleanup_pfiles_and_published_duplicates(tmp_path, toy_repo, monkeypatch):
+        import shutil
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        attempts = {'n': 0}
+        class Stages(FollowupStages):
+            def fetch(self, *a): return b
+            def product(self, product, event, run, out, summary, *, lock_held):
+                out.mkdir(parents=True)
+                (out / 'counts.fits').write_bytes(b'c' * 325440); (out / 'image.png').write_bytes(b'p' * 157432)
+                return dict(counts=1), []
+        def prepare(run, name, plan, window, bundle, **kw):
+            run.mkdir(parents=True)
+            for n in HEAVY_NAMES: (run / n).write_bytes(b'x' * 1000)
+            if run.name == 'cum' and attempts['n'] < 3:
+                attempts['n'] += 1; raise OSError(errno.EIO, 'transient tool failure')   # CODE/INFRA retry fodder
+            (run/'model.xml').write_text('<source_library/>')
+            (run/'prep_meta.json').write_text(json.dumps({'recipe':window['recipe']}))
+            return {}
+        monkeypatch.setattr('engine.r5_recipes.prepare', prepare)
+        monkeypatch.setattr('engine.r5_recipes.measurement', lambda run, event, window, live: dict(
+            outcome='ok', TS_g2=1, photon_flux=1e-8, ul95_profile=3e-8, fit_qc={'status': 'PASS'}, livetime=live, exposure=200,
+            recipe=window['recipe']['name']))
+        class Agent(NoAgent):
+            def open(self, item, stage, exc, paths=()): state.update(item['id'], 'failed_infra', retry_at=0)
+        r = R5Runner(toy_repo, state, stages=Stages(state.data), autofix=Agent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        for _ in range(4):
+            state.update(item['id'], retry_at=0) if state.get(item['id'])['state'] != 'done' else None
+            state.ready(wall_from_met(T0 + 2e6)); c = state.claim(exclude=[i['id'] for i in state.items() if i['id'] != item['id']])
+            if c is None: break
+            r.one(c)
+        row = state.get(item['id'])
+        root = state.data / 'r5_runs' / str(item['id'])
+        def du(p): return sum(f.stat().st_size for f in p.rglob('*') if f.is_file())
+        print('\nITEM state=%s finality=%s' % (row['state'], row['finality']))
+        for rr in sorted(root.iterdir()):
+            print('  runroot %s: %s' % (rr.name[:8], {d.name: du(d) for d in sorted(rr.iterdir())}))
+        print('TOTAL retained in r5_runs/%s after cleanup: %d bytes; heavy .fits left: %d' % (item['id'], du(root), heavy_bytes(state.data)))
+>       assert du(root)<100000
+E       AssertionError: assert 553344 < 100000
+E        +  where 553344 = <function test_disk_6_cleanup_pfiles_and_published_duplicates.<locals>.du at 0x704c731da0>(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_6_cleanup_pfiles_and0/data/r5_runs/1'))
+
+engine/tests/test_r5_round5_disk.py:294: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+ITEM state=done finality=FINAL
+  runroot 007962d9: {'IMAGE': 483534, 'IMAGE_pfiles': 0, 'cum': 12022, 'cum_pfiles': 0, 'reprepare_cum': 12112}
+  runroot 22a7f5e1: {'bin': 12022, 'bin_pfiles': 0, 'cum': 11218, 'cum_pfiles': 0}
+  runroot 4a3c03a1: {'cum': 11218, 'cum_pfiles': 0}
+  runroot e2158774: {'cum': 11218, 'cum_pfiles': 0}
+TOTAL retained in r5_runs/1 after cleanup: 553344 bytes; heavy .fits left: 379440
+_______ test_disk_2_interrupted_running_prep_reclaimed_before_low_guard ________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_interrupted_runnin0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_interrupted_runnin0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103d5b470>
+
+    def test_disk_2_interrupted_running_prep_reclaimed_before_low_guard(tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);item=state.items()[0]
+        state.update(item['id'],'running')
+        run=state.data/'r5_runs'/str(item['id'])/'interrupted'/'cum';run.mkdir(parents=True)
+        (run/'srcmaps.fits').write_bytes(b'unpublished heavy data')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB','1e9')
+        r=R5Runner(toy_repo,state,stages=MockStages(None),autofix=NoAgent(),lock_path=tmp_path/'lock')
+        out=r.run(1)
+>       assert out['disk_low'] and out['claimed']==0 and not (run/'srcmaps.fits').exists()
+E       AssertionError: assert (True and 0 == 0 and not True)
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_disk_2_interrupted_runnin0/data/r5_runs/1/interrupted/cum') / 'srcmaps.fits').exists
+
+engine/tests/test_r5_round5_disk.py:339: AssertionError
+_________ test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs __________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_R6_1_excluded_sun_final_r0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set_tmp/test_R6_1_excluded_sun_final_r0/repo')
+
+    def test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs(tmp_path, toy_repo):
+        # skeptic_excl_sun_pv/e2e_real_acq.py: real acquisition management,
+        # fake delivery/measurement only; PROVISIONAL followed by FINAL refetch.
+        state = state_target(tmp_path)
+        clock = [wall_from_met(T0+200000+LATENCY_S+7000)]
+        class Fetch:
+            count = 0
+            def acquire(self, query, dest):
+                self.count += 1
+                value = bundle(dest, start=query['met_start'], stop=query['met_stop'])
+                with_sun(dest/'sc.fits', 10., 30.)
+                return dict(value, query=query, submit_met=query['met_stop'],
+                            query_url=f'https://fermi.gsfc.nasa.gov/q/{self.count}')
+        class Stages(MockStages):
+            def __init__(self):
+                super().__init__(None)
+                self.acquisitions = Acquisitions(state.data, Fetch())
+            def fetch(self, item, anchor, snapshot_met, now_met):
+                return self.acquisitions.obtain(item, anchor, snapshot_met, now_met)
+            def measure(self, event, plan, role, b, live, run, *, lock_held):
+                numbers = super().measure(event, plan, role, b, live, run, lock_held=lock_held)
+                for name in ('srcmaps.fits', 'ltcube.fits', 'gtmktime.fits'):
+                    (run/name).write_bytes(b'heavy intermediate')
+                return numbers
+        runner = R5Runner(toy_repo, state, stages=Stages(), autofix=NoAgent(),
+                          clock=lambda: clock[0], lock_path=tmp_path/'fermi.lock')
+        item = next(i for i in state.items() if i['t_k']==200000)
+        runner.one(item)
+        assert state.get(item['id'])['finality']=='PROVISIONAL'
+        clock[0] = wall_from_met(T0+200000+72*3600+LATENCY_S+5000)
+        runner.one(state.get(item['id']))
+        item = state.get(item['id'])
+        assert (item['state'], item['finality'], item['rerun_pending'])==('done', 'FINAL', 0)
+        assert products.current(state.data, item['orcus_id'], item['t_k'], 'cum')['outcome']=='excluded_sun'
+        refs = item['result']['acquisitions']
+        assert len(refs)==2
+        first, latest = [state.data/ref for ref in refs]
+>       assert not (first.parent/'ph.fits').exists(), 'closed excluded_sun acquisition leaked'
+E       AssertionError: closed excluded_sun acquisition leaked
+E       assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...verify/set_tmp/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793077833440946000_bf551dba') / 'ph.fits').exists
+E        +      where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...verify/set_tmp/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793077833440946000_bf551dba') = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...p/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793077833440946000_bf551dba/receipt.json').parent
+
+engine/tests/test_r5_round7.py:74: AssertionError
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/set.xml -
+=========================== short test summary info ============================
+FAILED engine/tests/round5_acquisition/test_repro_orphan_pending.py::test_acquisition_abandoned_pending_dirs_never_reclaimed
+FAILED engine/tests/test_r5_round3.py::test_X9_manifest_restart_finishes_adapter_after_raw_unlink
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[None]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[not_applicable]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[no_exposure]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[None] - Asserti...
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[not_applicable]
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[no_exposure] - ...
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[merged]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[not_applicable]
+FAILED engine/tests/test_r5_round5_deletion.py::test_deletion_1_cleanup_deletes_sentinel_first
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_6_cleanup_pfiles_and_published_duplicates
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_interrupted_running_prep_reclaimed_before_low_guard
+FAILED engine/tests/test_r5_round7.py::test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs
+18 failed, 666 passed, 2 warnings in 264.73s (0:04:24)

@@ -84,8 +84,8 @@ def _iso_block(norm: float | None = None):
     no leverage to fit, and a free iso norm bound-sticks — codex run-2)."""
     free = "1" if norm is None else "0"
     val = 1.0 if norm is None else norm
-    return f"""  <source name="IsoDiffuse" type="DiffuseSource" apply_edisp="false">
-    <spectrum file="{ISO_SOURCE}" type="FileFunction">
+    return f"""  <source name="IsoDiffuse" type="DiffuseSource">
+    <spectrum file="{ISO_SOURCE}" type="FileFunction" apply_edisp="false">
       <parameter free="{free}" max="100" min="0.01" name="Normalization" scale="1.0" value="{val}"/>
     </spectrum>
     <spatialModel type="ConstantValue">

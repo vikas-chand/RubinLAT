@@ -1,0 +1,10 @@
+{
+  "edisp_val": -2,
+  "edisp_bins": 0,
+  "edisp_offset": -2,
+  "drm_bins": 2,
+  "drm_shape": [
+    28,
+    24
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "workflow_run": "wf_d5a308d7-89f",
+ "agents": 12,
+ "files": {
+  "reader_engine.md": "a38ebe0c8514bd0651643b38a17080a6f90e374380d0dfc42dee0a4e3dea264a",
+  "reader_harness.md": "182ff8a736ff0c854a8e67d6d1607b0a5daea9fb62106c4ef25339ddc34e63e3",
+  "reader_inhouse.md": "3b16f4e74e711dc1e1089117d3d874060eebb4199f9fc069a28e271cb76919fc",
+  "reader_literature.md": "c1fbc01df311b427f8309f6638133eb40273dae9e8c90cee4ca5755f0e9fb12d",
+  "reader_provenance.md": "0e4e6fb2ab1c089f0e00e5a3115ceef1b768c73c6b4b508032d479990826c5b3",
+  "spec_draft_merged.md": "1076e622a15ffc72e69ccb2be5631679462e707dad7d65e5c1586739dca5c207",
+  "verify_claims_check.md": "4af8bb34690a42d5742581b1eb0e8140e5e0eddade6be9b8ffb2481f34e4e825",
+  "verify_completeness_critic.md": "29aebcef94f46d6f23bd5439fb0a5d1f57fc0bf524aa0dbc05600034e332fd67",
+  "workflow_script.js": "da038dc5948e20c012d6219e16843cc30faec9c86d9ed49621a25ce65240332c",
+  "orcus_LAT_analysis_spec_r2_2026-10-23.md": "a43422bf6e431ae5e54968e17c4c47daf0d79253f4dfac9cb89cab8bb3a27851"
+ }
+}

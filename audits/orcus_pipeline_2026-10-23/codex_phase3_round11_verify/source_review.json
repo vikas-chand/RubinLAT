@@ -1,0 +1,90 @@
+{
+  "changed": [
+    "engine/r5_moon.py",
+    "engine/r5_neighbours.py",
+    "engine/r5_data.py"
+  ],
+  "added": [
+    "engine/tests/test_r5_round11.py"
+  ],
+  "snapshot_original_changes": [],
+  "protected": {
+    "engine/pipeline_stages.py": {
+      "round10_sha256": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+      "current_sha256": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+      "baseline_sha256": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+      "unchanged": true
+    },
+    "engine/product_likelihood.py": {
+      "round10_sha256": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "current_sha256": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "baseline_sha256": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "unchanged": true
+    },
+    "engine/regress_emptyfield.py": {
+      "round10_sha256": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+      "current_sha256": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+      "baseline_sha256": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+      "unchanged": true
+    },
+    "engine/regress_grb090902b.py": {
+      "round10_sha256": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+      "current_sha256": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+      "baseline_sha256": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+      "unchanged": true
+    },
+    "engine/product_science.py": {
+      "round10_sha256": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "current_sha256": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "baseline_sha256": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "unchanged": true
+    },
+    "engine/prep.py": {
+      "round10_sha256": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "current_sha256": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "baseline_sha256": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "unchanged": true
+    },
+    "engine/rubinlat_search.py": {
+      "round10_sha256": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "current_sha256": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "baseline_sha256": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "unchanged": true
+    },
+    "engine/regress_sn2017egm.py": {
+      "round10_sha256": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281",
+      "current_sha256": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281",
+      "baseline_sha256": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281",
+      "unchanged": true
+    },
+    "engine/profiles.py": {
+      "round10_sha256": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "current_sha256": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "baseline_sha256": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "unchanged": true
+    }
+  },
+  "recorded_diff_exact": true,
+  "neighbour_functions_ast_equal": {
+    "separation": true,
+    "candidates": true,
+    "poisson_sigma": true,
+    "aperture": true,
+    "evaluate": false,
+    "diagnose": true,
+    "recompute": true
+  },
+  "unchanged_warning_settings_source": true,
+  "column_review": "Both ColDefs.__repr__ and ColDefs.info enumerate Astropy KEYWORD_ATTRIBUTES. Only SC_POSITION unit is deliberately replaced with resolved metadata. Independent cases cover 11 other schema differences.",
+  "locations": {
+    "resolver": "engine/r5_moon.py:9",
+    "effective_resolution": "engine/r5_moon.py:44",
+    "join": "engine/r5_data.py:222",
+    "digest": "engine/r5_data.py:304",
+    "moon": "engine/r5_moon.py:92",
+    "warning": "engine/r5_neighbours.py:100",
+    "final": "engine/r5_runner.py:248",
+    "record_fingerprint": "engine/r5_products.py:53",
+    "history": "engine/r5_render.py:50"
+  }
+}

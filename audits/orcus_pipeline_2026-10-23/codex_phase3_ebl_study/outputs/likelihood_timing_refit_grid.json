@@ -1,0 +1,10 @@
+{
+  "wall_seconds": 98.605688667,
+  "counts": {
+    "scalar_fits": 202,
+    "free_index_fits": 16,
+    "bin_fits": 0,
+    "ebl_real_fits": 176,
+    "response_projections": 0
+  }
+}

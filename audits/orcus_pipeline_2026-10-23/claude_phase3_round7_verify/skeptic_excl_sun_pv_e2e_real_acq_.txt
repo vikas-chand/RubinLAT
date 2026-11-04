@@ -1,0 +1,16 @@
+--- control_sun_90deg: after pass 1 state=waiting_data phase=FINAL finality=PROVISIONAL
+  state=done finality=FINAL rerun_pending=0 bin=ok/SHORT/FINAL cum=ok/MEDIUM/FINAL IMAGE=True
+  required_products ['IMAGE']  acquisitions ['r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793043081016633000_aa44414e/receipt.json', 'r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793043081718205000_78aa9b78/receipt.json']
+  closed -> True  products_verified -> True
+   receipt acq_1793043081016633000_aa44414e manifest ph.fits GONE
+   receipt acq_1793043081718205000_78aa9b78 no-manifest ph.fits exists
+  srcmaps.fits surviving under item runs: []
+  active bin run_dir: r5_runs/20/29db054e75cf41cdaa1e85fae4c1712b/bin
+--- sun_10deg: after pass 1 state=waiting_data phase=FINAL finality=PROVISIONAL
+  state=done finality=FINAL rerun_pending=0 bin=ok/SHORT/FINAL cum=excluded_sun/MEDIUM/FINAL IMAGE=False
+  required_products []  acquisitions ['r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793043082289526000_e51a30e5/receipt.json', 'r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793043082712810000_419c3c58/receipt.json']
+  closed -> True  products_verified -> True
+   receipt acq_1793043082289526000_e51a30e5 manifest ph.fits GONE
+   receipt acq_1793043082712810000_419c3c58 no-manifest ph.fits exists
+  srcmaps.fits surviving under item runs: []
+  active bin run_dir: r5_runs/20/766b96382934496c9319ca42b0c1d9e4/bin

@@ -1,0 +1,128 @@
+[
+  {
+    "gamma": 1.8988692643,
+    "model": "dominguez",
+    "z": 1,
+    "counts_loss_raw_expmap": 0.0012610765596200446,
+    "counts_loss_cached_exposure": 0.0012539665512109055
+  },
+  {
+    "gamma": 1.8988692643,
+    "model": "dominguez",
+    "z": 2,
+    "counts_loss_raw_expmap": 0.003205016005575545,
+    "counts_loss_cached_exposure": 0.0031872652078857033
+  },
+  {
+    "gamma": 1.8988692643,
+    "model": "dominguez",
+    "z": 4,
+    "counts_loss_raw_expmap": 0.004644458792770534,
+    "counts_loss_cached_exposure": 0.004619234970904218
+  },
+  {
+    "gamma": 1.8988692643,
+    "model": "gilmore",
+    "z": 1,
+    "counts_loss_raw_expmap": 0.002311767662968034,
+    "counts_loss_cached_exposure": 0.002299236360176482
+  },
+  {
+    "gamma": 1.8988692643,
+    "model": "gilmore",
+    "z": 2,
+    "counts_loss_raw_expmap": 0.007406866950001367,
+    "counts_loss_cached_exposure": 0.007368137604985003
+  },
+  {
+    "gamma": 1.8988692643,
+    "model": "gilmore",
+    "z": 4,
+    "counts_loss_raw_expmap": 0.015745545255357762,
+    "counts_loss_cached_exposure": 0.015662826429320265
+  },
+  {
+    "gamma": 2.0,
+    "model": "dominguez",
+    "z": 1,
+    "counts_loss_raw_expmap": 0.0007612900011564339,
+    "counts_loss_cached_exposure": 0.0007567561785606358
+  },
+  {
+    "gamma": 2.0,
+    "model": "dominguez",
+    "z": 2,
+    "counts_loss_raw_expmap": 0.0019654284847652193,
+    "counts_loss_cached_exposure": 0.0019539860241988283
+  },
+  {
+    "gamma": 2.0,
+    "model": "dominguez",
+    "z": 4,
+    "counts_loss_raw_expmap": 0.002880932676692538,
+    "counts_loss_cached_exposure": 0.002864482104207755
+  },
+  {
+    "gamma": 2.0,
+    "model": "gilmore",
+    "z": 1,
+    "counts_loss_raw_expmap": 0.0014093876212113443,
+    "counts_loss_cached_exposure": 0.0014013364906567682
+  },
+  {
+    "gamma": 2.0,
+    "model": "gilmore",
+    "z": 2,
+    "counts_loss_raw_expmap": 0.004668719727894954,
+    "counts_loss_cached_exposure": 0.004642978335809733
+  },
+  {
+    "gamma": 2.0,
+    "model": "gilmore",
+    "z": 4,
+    "counts_loss_raw_expmap": 0.010360801260662744,
+    "counts_loss_cached_exposure": 0.01030317172084838
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "dominguez",
+    "z": 1,
+    "counts_loss_raw_expmap": 6.12934615284999e-07,
+    "counts_loss_cached_exposure": 6.072587909189409e-07
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "dominguez",
+    "z": 2,
+    "counts_loss_raw_expmap": 2.0894600312182376e-06,
+    "counts_loss_cached_exposure": 2.0709737357238467e-06
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "dominguez",
+    "z": 4,
+    "counts_loss_raw_expmap": 3.7947462542264887e-06,
+    "counts_loss_cached_exposure": 3.761231510579499e-06
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "gilmore",
+    "z": 1,
+    "counts_loss_raw_expmap": 1.3881723013309255e-06,
+    "counts_loss_cached_exposure": 1.3759077513997298e-06
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "gilmore",
+    "z": 2,
+    "counts_loss_raw_expmap": 7.751365598052118e-06,
+    "counts_loss_cached_exposure": 7.682881263071373e-06
+  },
+  {
+    "gamma": 3.317427783,
+    "model": "gilmore",
+    "z": 4,
+    "counts_loss_raw_expmap": 3.3174861954199386e-05,
+    "counts_loss_cached_exposure": 3.28692659480323e-05
+  }
+]

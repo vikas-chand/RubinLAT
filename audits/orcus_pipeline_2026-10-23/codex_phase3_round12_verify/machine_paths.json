@@ -1,0 +1,92 @@
+[
+  {
+    "file": "engine/askpi.py",
+    "line": 7,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "engine/pipeline_config.py",
+    "line": 7,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "engine/tests/test_autofix.py",
+    "line": 84,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "engine/tests/test_r5.py",
+    "line": 392,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "engine/tests/test_r5_round6.py",
+    "line": 53,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/ASK_PI.md",
+    "line": 21,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/ASK_PI.md",
+    "line": 51,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/ASK_PI.md",
+    "line": 61,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 513,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 526,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 539,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 552,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 565,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 578,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 591,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 604,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 617,
+    "pattern_class": "machine-absolute-path"
+  },
+  {
+    "file": "skills/BUG_CATALOGUE.md",
+    "line": 630,
+    "pattern_class": "machine-absolute-path"
+  }
+]

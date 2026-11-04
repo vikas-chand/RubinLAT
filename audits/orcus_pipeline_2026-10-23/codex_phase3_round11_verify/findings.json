@@ -1,0 +1,116 @@
+{
+  "verdict": "CONFIRMED_WITH_FINDINGS",
+  "findings_count": 1,
+  "blocking_count": 0,
+  "findings": [
+    {
+      "id": "R11V-1",
+      "severity": "low",
+      "blocking": false,
+      "category": "test_reliability",
+      "claim": "The two-process capacity regression reliably records one accepted and one blocked attempt.",
+      "evidence": "The clean set-environment suite returned 716 passed/1 failed: the result file contained only BP, while the database contained exactly one attempt. A controlled independent two-process interleaving produced outcomes BP and OK, both exit codes 0 and one database attempt, yet the same read/overwrite result channel retained only BP. The test and store implementation are byte-identical to Round 10; isolated unmodified tests pass on both versions.",
+      "file": "code/tests/test_store_scheduler.py",
+      "line": 221,
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/code/tests/test_store_scheduler.py",
+      "related_locations": [
+        {
+          "file": "code/tests/test_store_scheduler.py",
+          "line": 223
+        },
+        {
+          "file": "code/tests/test_store_scheduler.py",
+          "line": 244
+        }
+      ],
+      "artifacts": [
+        "tests_set_v2.log",
+        "set_v2.xml",
+        "race_results.json",
+        "scripts/race_check.py"
+      ],
+      "recommendation": "Collect outcomes through a multiprocessing Queue or separate per-process files, and assert child exit codes. Avoid unsynchronized read_text/write_text on one result file.",
+      "blocking_scope": "Pre-existing test-only flake; does not invalidate the two Round-11 repairs or demonstrate a scheduler capacity defect."
+    }
+  ],
+  "live_ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "live_ledger_sha_unchanged": true,
+  "completed_utc": "2026-10-27T05:58:58.460671+00:00",
+  "independent_probes": true,
+  "builder_probe_scripts_reused": false,
+  "scope": {
+    "ft2_cases": 48,
+    "supplementary_cases": 7,
+    "native_rows": 496125,
+    "native_columns": 31,
+    "warning_signs": [
+      "above",
+      "below"
+    ],
+    "protected_files": 9,
+    "report_traces": 29,
+    "byte_hashes_checked": 25792
+  },
+  "tests": {
+    "unset": {
+      "tests": 717,
+      "passed": 717,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failure_ids": []
+    },
+    "set": {
+      "tests": 717,
+      "passed": 716,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failure_ids": [
+        "code.tests.test_store_scheduler::test_two_process_cap_race"
+      ]
+    },
+    "negative": {
+      "tests": 33,
+      "passed": 19,
+      "failed": 14,
+      "errors": 0,
+      "skipped": 0,
+      "failure_ids": [
+        "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[True]",
+        "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[False]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]",
+        "engine.tests.test_r5_round11::test_R10V_1_primary_family_fallback[primary9-position_unit-km]",
+        "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]",
+        "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]",
+        "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[m]",
+        "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[km]",
+        "engine.tests.test_r5_round11::test_R10V_1_moon_uses_same_extension_epoch",
+        "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[above]",
+        "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[below]"
+      ]
+    },
+    "negative_failure_ids_exact": true
+  },
+  "artifacts": [
+    "ft2_results_v2.json",
+    "edge_results_v3.json",
+    "native_results_v2.json",
+    "warning_results.json",
+    "source_review.json",
+    "independent_source.diff",
+    "archive_review.json",
+    "report_audit.json",
+    "tests_summary.json",
+    "race_results.json",
+    "preservation.json"
+  ],
+  "limitations": [
+    "No network or Fermitools were used. Unit tests and synthetic FITS/data probes validate these repairs; no likelihood fit was rerun.",
+    "Earlier historical actions are assessed from retained receipts. The 461775-entry prior inventory is metadata; the verifier additionally checks its own byte hashes of source/tests/report/round11 evidence/live state and logs.",
+    "Superseded verifier attempts are retained. Initial suite 675 passed/42 failed due to guard URI and dir_fd handling, then a set-catalog path assertion stopped the launcher. Corrected clean runs are 717/0 unset and 716/1 set, the latter yielding R11V-1. Initial schema fixtures were corrected after Astropy rewrote header edits; a supplementary control was corrected to use equal SC_POSITION unit representations. See harness_notes.json. No production/test/report/evidence changes were made."
+  ]
+}

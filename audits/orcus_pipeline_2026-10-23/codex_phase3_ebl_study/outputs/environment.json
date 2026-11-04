@@ -1,0 +1,17 @@
+{
+  "fermitools": {
+    "fermitools-data-0.18-0.json": {
+      "name": "fermitools-data",
+      "version": "0.18",
+      "build": "0"
+    },
+    "fermitools-2.2.0-py39h5f0296b_0.json": {
+      "name": "fermitools",
+      "version": "2.2.0",
+      "build": "py39h5f0296b_0"
+    }
+  },
+  "ebltable_version": "0.6.3",
+  "fermitools_python": "/Users/salim/anaconda3/envs/threeML/bin/python",
+  "independent_python": "/Users/salim/anaconda3/bin/python3"
+}

@@ -1,0 +1,7 @@
+/Users/salim/anaconda3/lib/python3.12/site-packages/erfa/core.py:133: ErfaWarning: ERFA function "utctai" yielded 3 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+/Users/salim/anaconda3/lib/python3.12/site-packages/erfa/core.py:133: ErfaWarning: ERFA function "taiutc" yielded 3 of "dubious year (Note 4)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+/Users/salim/anaconda3/lib/python3.12/site-packages/erfa/core.py:133: ErfaWarning: ERFA function "epv00" yielded 3 of "warning: date outsidethe range 1900-2100 AD"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+{"cases": 43, "failed": ["schema_nonposition_unit", "schema_dimension", "schema_null", "schema_display"], "native_passed": true}

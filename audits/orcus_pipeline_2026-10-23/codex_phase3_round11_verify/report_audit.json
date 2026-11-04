@@ -1,0 +1,411 @@
+{
+  "traces": [
+    {
+      "report_line": 1658,
+      "claim": "Six original FT2 probes pass",
+      "artifact": "after_probes.json:ft2_cases",
+      "actual": 6,
+      "verified": true
+    },
+    {
+      "report_line": 1658,
+      "claim": "51910.25 epoch exercised",
+      "artifact": "after_probes.json:ft2_cases[].decoded_geometry",
+      "actual": 51910.25,
+      "verified": true
+    },
+    {
+      "report_line": 1658,
+      "claim": "51911.25 epoch exercised",
+      "artifact": "after_probes.json:ft2_cases[].decoded_geometry",
+      "actual": 51911.25,
+      "verified": true
+    },
+    {
+      "report_line": 1658,
+      "claim": "496,125 native rows / 31 decoded columns",
+      "artifact": "after_probes.json:native_join; verifier native_results_v2.json",
+      "actual": {
+        "rows": 496125,
+        "columns": 31
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1654,
+      "claim": "One floating point MJD rounding unit",
+      "artifact": "engine/r5_moon.py:22; edge_results_v3.json:epoch_ulp_0/1/2",
+      "actual": "tolerance = abs(np.spacing(max(abs(ref), abs(split))))",
+      "verified": true
+    },
+    {
+      "report_line": 1664,
+      "claim": "1 degree aperture",
+      "artifact": "warning_parity.json:settings; warning_results.json:settings,boundaries",
+      "actual": 1.0,
+      "verified": true
+    },
+    {
+      "report_line": 1664,
+      "claim": "at or above 1 GeV",
+      "artifact": "warning_parity.json:settings; warning_results.json:settings,boundaries",
+      "actual": 1000.0,
+      "verified": true
+    },
+    {
+      "report_line": 1664,
+      "claim": "5 degree source radius",
+      "artifact": "warning_parity.json:settings; warning_results.json:settings,boundaries",
+      "actual": 5.0,
+      "verified": true
+    },
+    {
+      "report_line": 1664,
+      "claim": "strict >3 sigma threshold",
+      "artifact": "warning_parity.json:settings; warning_results.json:settings,boundaries",
+      "actual": 3.0,
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "unset: 717 passed / 0 failed; zero errors/skips",
+      "artifact": "unset.xml",
+      "actual": {
+        "tests": 717,
+        "passed": 717,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_ids": []
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "unset two dependency warnings",
+      "artifact": "tests_unset.log",
+      "actual": "717 passed, 2 warnings in 247.70s (0:04:07)",
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "set: 717 passed / 0 failed; zero errors/skips",
+      "artifact": "set.xml",
+      "actual": {
+        "tests": 717,
+        "passed": 717,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_ids": []
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "set two dependency warnings",
+      "artifact": "tests_set.log",
+      "actual": "717 passed, 2 warnings in 245.61s (0:04:05)",
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "round10_negative: 19 passed / 14 failed; zero errors/skips",
+      "artifact": "negative.xml",
+      "actual": {
+        "tests": 33,
+        "passed": 19,
+        "failed": 14,
+        "errors": 0,
+        "skipped": 0,
+        "failure_ids": [
+          "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[True]",
+          "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[False]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]",
+          "engine.tests.test_r5_round11::test_R10V_1_primary_family_fallback[primary9-position_unit-km]",
+          "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]",
+          "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]",
+          "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[m]",
+          "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[km]",
+          "engine.tests.test_r5_round11::test_R10V_1_moon_uses_same_extension_epoch",
+          "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[above]",
+          "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[below]"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "before_fix: 19 passed / 14 failed; zero errors/skips",
+      "artifact": "before_tests.xml",
+      "actual": {
+        "tests": 33,
+        "passed": 19,
+        "failed": 14,
+        "errors": 0,
+        "skipped": 0,
+        "failure_ids": [
+          "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[True]",
+          "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[False]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]",
+          "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]",
+          "engine.tests.test_r5_round11::test_R10V_1_primary_family_fallback[primary9-position_unit-km]",
+          "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]",
+          "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]",
+          "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[m]",
+          "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[km]",
+          "engine.tests.test_r5_round11::test_R10V_1_moon_uses_same_extension_epoch",
+          "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[above]",
+          "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[below]"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1671,
+      "claim": "99 passing Round-9/10/11 focused cases",
+      "artifact": "focused_v2.xml",
+      "actual": {
+        "tests": 99,
+        "passed": 99,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_ids": []
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "33 new cases pass",
+      "artifact": "unset.xml:test_r5_round11",
+      "actual": 33,
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "14 negative failure IDs match the pre-edit run",
+      "artifact": "negative.xml; before_tests.xml",
+      "actual": [
+        "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[True]",
+        "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[False]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]",
+        "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]",
+        "engine.tests.test_r5_round11::test_R10V_1_primary_family_fallback[primary9-position_unit-km]",
+        "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]",
+        "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]",
+        "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[m]",
+        "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[km]",
+        "engine.tests.test_r5_round11::test_R10V_1_moon_uses_same_extension_epoch",
+        "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[above]",
+        "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[below]"
+      ],
+      "verified": true
+    },
+    {
+      "report_line": 1671,
+      "claim": "Initial deepcopy/BufferedReader failed attempt retained",
+      "artifact": "focused.log",
+      "actual": "cannot pickle 'BufferedReader' instances",
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "Round-10 archive SHA256",
+      "artifact": "phase3_round10_worktree.tar.gz",
+      "actual": "1d224af4d2489c37bf8e64d9618be3a1e620895ac23055835942ca598c8bd166",
+      "verified": true
+    },
+    {
+      "report_line": 1668,
+      "claim": "163 original source/input files unchanged in scratch snapshot",
+      "artifact": "baseline.json:source_sha256; independent snapshot hashes",
+      "actual": 163,
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "Three production changes and one new regression file",
+      "artifact": "independent_source.diff; source_review.json",
+      "actual": [
+        "engine/r5_moon.py",
+        "engine/r5_neighbours.py",
+        "engine/r5_data.py"
+      ],
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "Nine protected files unchanged",
+      "artifact": "baseline.json:protected; independent Round-10 comparison",
+      "actual": 9,
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "67 live state/log files unchanged",
+      "artifact": "live_baseline.json; current read-only hashes",
+      "actual": {
+        "count": 67,
+        "changes": []
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "461,775 prior metadata entries unchanged except authorized report",
+      "artifact": "prior_metadata.jsonl; current stat comparison",
+      "actual": {
+        "entries": 461775,
+        "changes": [],
+        "authorized": [
+          "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md"
+        ]
+      },
+      "verified": true
+    },
+    {
+      "report_line": 1650,
+      "claim": "Earlier report body retained verbatim",
+      "artifact": "REPORT_phase3_before.md; REPORT_phase3.md",
+      "actual": "be71c71fa97610f2b028c888c5bbb123cadd0cf9c49ddede89e07058f4351aa2",
+      "verified": true
+    },
+    {
+      "report_line": 1640,
+      "claim": "Two requested repairs complete",
+      "artifact": "ft2_results_v2.json; warning_results.json",
+      "actual": 2,
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "Ledger SHA256 unchanged",
+      "artifact": "RubinLAT_data/state/ledger.sqlite3",
+      "actual": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+      "verified": true
+    },
+    {
+      "report_line": 1673,
+      "claim": "Project HEAD/index unchanged",
+      "artifact": "baseline.json:head,index_sha256; .git/worktrees/orcus-pipeline",
+      "actual": {
+        "head": "d13b1107b58371e7c3f6183cebbd9e677caf8501",
+        "index": "dd4cc1cda7ac03ac0df33bcf1aa4863437db3a65c01c35494316cef35b6b8ad1"
+      },
+      "verified": true
+    }
+  ],
+  "all_numeric_claims_supported": true,
+  "links": [
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round11.md",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/codex_phase3_round10_verify/VERIFY_round10.md",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_moon.py:9",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_moon.py:44",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py:222",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/tests/test_r5_round11.py:39",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_neighbours.py:99",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/tests/test_r5_round11.py:144",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/before_probes.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/after_probes.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/scripts/verify_probes.py",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/warning_parity.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/scripts/verify_warning_parity.py",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/tests_unset.log",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/tests_set.log",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/tests_negative.log",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/tests_summary.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/scripts/run_tests.sh",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/environment.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/focused.log",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/focused_v2.log",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/preservation.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/source_changes.diff",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/final_source.json",
+      "exists": true
+    },
+    {
+      "target": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_replay/WORK_STATE.txt",
+      "exists": true
+    }
+  ],
+  "all_links_exist": true,
+  "historical_limits": "Historical execution/no-network/no-fit assertions are supported by retained receipts and test fixtures; past system activity cannot be independently re-observed. Prior preservation inventory is metadata, not a content hash inventory. This verifier adds its own byte hashes for source/tests/report/evidence/live state."
+}

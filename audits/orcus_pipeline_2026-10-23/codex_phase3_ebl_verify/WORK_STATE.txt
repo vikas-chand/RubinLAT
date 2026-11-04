@@ -1,0 +1,14 @@
+COMPLETE: independent EBL verification.
+Verdict: CONFIRMED_WITH_FINDINGS; 1 low-severity presentation finding; 0 blocking.
+Report: VERIFY_ebl.md. Findings: findings.json. All evidence: outputs/INDEX.md.
+E1: full photon/energy-flux reporting inventory and source quotes.
+E2: own raw-table interpolation; all horizons within 0.37%; thresholds 1.175944/0.838120.
+E3: own response folding and Poisson likelihood for 160 cases; bias agreement <0.01 percentage point; 41-index sweep confirms maxima.
+E3b: 10/8/8 bins; 25 PNG markers + 1 UL checked; independent Bayesian posterior, likelihood differences and aperture counts verified.
+E4: fresh live-state copy; 1/48 with redshift, matching class counts.
+E5: decorator names checked; Prefactor kernel verified; redshift-only behavioral probe on private copy confirms no anchor change.
+No study script imported or run. No network, commits, source edits, full test suite, or writes outside ebl_verify.
+Fermitools used only for response/background export and parameter-name inspection; zero fits and zero EBL evaluations; serial read-open live flock, activated threeML, scratch inputs.
+Preservation: 228 monitored files unchanged; live ledger SHA d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8 unchanged.
+Concurrent engine/fssc_probe.py, tests, report and round13_replay excluded from preservation checks.
+No remaining work or approvals required for this brief. Source study left unchanged.

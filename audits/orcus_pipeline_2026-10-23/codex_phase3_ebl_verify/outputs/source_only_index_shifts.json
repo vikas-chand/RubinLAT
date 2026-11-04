@@ -1,0 +1,142 @@
+[
+  {
+    "window": "short",
+    "gamma": 1.8988692643,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.015354590451480687
+  },
+  {
+    "window": "short",
+    "gamma": 1.8988692643,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.047295392990047924
+  },
+  {
+    "window": "short",
+    "gamma": 2.0,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.011323581871029997
+  },
+  {
+    "window": "short",
+    "gamma": 2.0,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.03662380215570504
+  },
+  {
+    "window": "short",
+    "gamma": 2.441617489,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.002516370539969781
+  },
+  {
+    "window": "short",
+    "gamma": 2.441617489,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.010433991867702996
+  },
+  {
+    "window": "short",
+    "gamma": 2.695492791,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.0009589647703358573
+  },
+  {
+    "window": "short",
+    "gamma": 2.695492791,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.004673191224627615
+  },
+  {
+    "window": "short",
+    "gamma": 3.317427783,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 7.624031186725944e-05
+  },
+  {
+    "window": "short",
+    "gamma": 3.317427783,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.0005652914957425814
+  },
+  {
+    "window": "medium",
+    "gamma": 1.8988692643,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.01768391194758623
+  },
+  {
+    "window": "medium",
+    "gamma": 1.8988692643,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.05323225894129702
+  },
+  {
+    "window": "medium",
+    "gamma": 2.0,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.013077488005661664
+  },
+  {
+    "window": "medium",
+    "gamma": 2.0,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.041336042049011645
+  },
+  {
+    "window": "medium",
+    "gamma": 2.441617489,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.002929291401224443
+  },
+  {
+    "window": "medium",
+    "gamma": 2.441617489,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.011886046577499254
+  },
+  {
+    "window": "medium",
+    "gamma": 2.695492791,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 0.0011183274781711994
+  },
+  {
+    "window": "medium",
+    "gamma": 2.695492791,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.005341240878566911
+  },
+  {
+    "window": "medium",
+    "gamma": 3.317427783,
+    "model": "dominguez",
+    "z": 4,
+    "shift": 8.890301397590505e-05
+  },
+  {
+    "window": "medium",
+    "gamma": 3.317427783,
+    "model": "gilmore",
+    "z": 4,
+    "shift": 0.0006469677449074673
+  }
+]

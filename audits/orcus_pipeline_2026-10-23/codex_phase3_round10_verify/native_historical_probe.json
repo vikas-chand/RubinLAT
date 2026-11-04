@@ -1,0 +1,263 @@
+{
+  "window": {
+    "start": 808099200.0,
+    "stop": 808963200.0,
+    "duration": 864000,
+    "sun_min_deg": 36.70795023248994,
+    "sun_max_deg": 45.938551010358154,
+    "sun_mean_deg": 41.29432013104591,
+    "moon_min_deg": 12.624958187077707,
+    "moon_mean_deg": 37.00158213175491,
+    "livetime": 179348.7749322492,
+    "label": "A_30_40_2",
+    "part": "A",
+    "sun_bin": "30-40"
+  },
+  "fermitools_seconds": 8.447758540999999,
+  "fit_calls": 0,
+  "model_hashes_before": {
+    "model_free_diffuse.xml": "f0bb1389cefb8b40d9909111d984f37fc4b6f365c76b2630ff8343bccaba2106",
+    "model_g2.xml": "b28ad15e389aa49af47de2a95a3408fedc380ad86a71503c7e91cf3aec4c95ed",
+    "model.xml": "79997ae6a9b939467ec2dca3bbf9105c1bcf4a52bcf13987eaf9c251be3e8e71"
+  },
+  "model_hashes_after": {
+    "model_free_diffuse.xml": "f0bb1389cefb8b40d9909111d984f37fc4b6f365c76b2630ff8343bccaba2106",
+    "model_g2.xml": "b28ad15e389aa49af47de2a95a3408fedc380ad86a71503c7e91cf3aec4c95ed",
+    "model.xml": "79997ae6a9b939467ec2dca3bbf9105c1bcf4a52bcf13987eaf9c251be3e8e71"
+  },
+  "model_unchanged": true,
+  "native_diagnostic": {
+    "neighbour_check": {
+      "sources": [
+        {
+          "name": "4FGL J1215.1+0731",
+          "display_name": "1ES 1212+078",
+          "ra": 183.7895050048828,
+          "dec": 7.522200107574463,
+          "distance_deg": 3.278795003890991,
+          "flux1000": 3.072151977256965e-10,
+          "variability_index": 31.26192855834961,
+          "above_median": true,
+          "variable": true,
+          "status": "ok",
+          "observed": 0,
+          "predicted": 1.4398966229570775,
+          "sigma": -0.7161406499687075,
+          "one_sided_p": 0.23695225283924556,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1216.1+0930",
+          "display_name": "TXS 1213+097",
+          "ra": 184.04150390625,
+          "dec": 9.509599685668945,
+          "distance_deg": 3.0448567867279053,
+          "flux1000": 3.403756998476837e-10,
+          "variability_index": 19.019506454467773,
+          "above_median": true,
+          "variable": false,
+          "status": "ok",
+          "observed": 0,
+          "predicted": 1.4477413749527015,
+          "sigma": -0.7221514214600012,
+          "one_sided_p": 0.23510069318947202,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1216.2+0537",
+          "display_name": "4FGL J1216.2+0537",
+          "ra": 184.0612030029297,
+          "dec": 5.624800205230713,
+          "distance_deg": 4.06003475189209,
+          "flux1000": 6.928067841638352e-11,
+          "variability_index": 33.34394073486328,
+          "above_median": false,
+          "variable": true,
+          "status": "ok",
+          "observed": 0,
+          "predicted": 1.4685926654904111,
+          "sigma": -0.7380260980626929,
+          "one_sided_p": 0.23024929505761946,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1222.5+0414",
+          "display_name": "4C +04.42",
+          "ra": 185.62710571289062,
+          "dec": 4.238900184631348,
+          "distance_deg": 4.459217548370361,
+          "flux1000": 8.71709704419743e-10,
+          "variability_index": 187.79364013671875,
+          "above_median": true,
+          "variable": true,
+          "status": "skipped",
+          "skip_reason": "aperture outside fitted region (including one-pixel edge margin)",
+          "observed": null,
+          "predicted": null,
+          "sigma": null,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1226.7+0637",
+          "display_name": "1RXS J122645.2+063906",
+          "ra": 186.68569946289062,
+          "dec": 6.627999782562256,
+          "distance_deg": 1.8902438879013062,
+          "flux1000": 1.5253284746385987e-10,
+          "variability_index": 27.960559844970703,
+          "above_median": false,
+          "variable": true,
+          "status": "ok",
+          "observed": 0,
+          "predicted": 1.4425751073557147,
+          "sigma": -0.7181953279308599,
+          "one_sided_p": 0.2363184291491619,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1230.8+1223",
+          "display_name": "M 87",
+          "ra": 187.71229553222656,
+          "dec": 12.388299942016602,
+          "distance_deg": 3.9598801136016846,
+          "flux1000": 1.646989988834946e-09,
+          "variability_index": 24.338146209716797,
+          "above_median": true,
+          "variable": false,
+          "status": "ok",
+          "observed": 2,
+          "predicted": 2.9958658871279193,
+          "sigma": -0.19137236907485075,
+          "one_sided_p": 0.42411693313265464,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1239.4+0728",
+          "display_name": "PKS 1236+077",
+          "ra": 189.86199951171875,
+          "dec": 7.470900058746338,
+          "distance_deg": 3.0618367195129395,
+          "flux1000": 3.4644556667906556e-10,
+          "variability_index": 17.45950698852539,
+          "above_median": true,
+          "variable": false,
+          "status": "ok",
+          "observed": 3,
+          "predicted": 1.7260941085007753,
+          "sigma": 0.6754958274537528,
+          "one_sided_p": 0.24968040072163625,
+          "warning": null
+        },
+        {
+          "name": "4FGL J1239.5+0443",
+          "display_name": "MG1 J123931+0443",
+          "ra": 189.88540649414062,
+          "dec": 4.728400230407715,
+          "distance_deg": 4.7669758796691895,
+          "flux1000": 4.752313209621661e-09,
+          "variability_index": 2879.997314453125,
+          "above_median": true,
+          "variable": true,
+          "status": "ok",
+          "observed": 15,
+          "predicted": 5.891614926798966,
+          "sigma": 3.041845693357969,
+          "one_sided_p": 0.0011756619864767212,
+          "warning": "Catalog source MG1 J123931+0443 (4.77\u00b0 from the target) is 3.04 \u03c3 brighter than its catalog flux in this window; the frozen background model does not follow its variability."
+        }
+      ],
+      "catalog": {
+        "role": "gll_psc_v35.fit",
+        "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit",
+        "sha256": "e3b3ea278412b7bda4c259ab558f00b76605be59eb84e44086a862a179ffc3e6",
+        "bytes": 7819200
+      },
+      "catalog_version": "v35",
+      "catalog_variability_threshold": 27.68824961053616,
+      "catalog_threshold_keyword": "LAT_Point_Source_Catalog:VARMIN",
+      "catalog_flux1000_median": 2.7707397487475305e-10,
+      "status": "ok",
+      "settings": {
+        "radius_deg": 5.0,
+        "aperture_deg": 1.0,
+        "emin_mev": 1000.0,
+        "sigma": 3.0,
+        "subpixels": 9,
+        "method": "poisson_exact_v1"
+      },
+      "warnings": [
+        "Catalog source MG1 J123931+0443 (4.77\u00b0 from the target) is 3.04 \u03c3 brighter than its catalog flux in this window; the frozen background model does not follow its variability."
+      ],
+      "interpretation": "Aperture residual against the total catalog-background model, including diffuse emission and fitted target; not a deblended source-flux measurement.",
+      "trials": "Per-source exact Poisson warning, not corrected for multiple sources/windows.",
+      "inputs": [
+        {
+          "role": "neighbour_counts.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/native_historical/neighbour_counts.fits",
+          "sha256": "dd09d4ad4bccc242a42a57d07c2ba45acbfe6de4089fdc9b9e1acff2665e4539",
+          "bytes": 3873600
+        },
+        {
+          "role": "neighbour_events.npz",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/native_historical/neighbour_events.npz",
+          "sha256": "732f0ac90471c21515fa1cc8f0e722c5effa51a9316df52091b1a598b0dd9eea",
+          "bytes": 4550
+        }
+      ]
+    },
+    "neighbour_warnings": [
+      "Catalog source MG1 J123931+0443 (4.77\u00b0 from the target) is 3.04 \u03c3 brighter than its catalog flux in this window; the frozen background model does not follow its variability."
+    ]
+  },
+  "independent_native": [
+    {
+      "source": "4FGL J1215.1+0731",
+      "observed": 0,
+      "predicted": 1.4399815662844286,
+      "sigma": -0.7162058484253476,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1216.1+0930",
+      "observed": 0,
+      "predicted": 1.4476577028827693,
+      "sigma": -0.722087422140304,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1216.2+0537",
+      "observed": 0,
+      "predicted": 1.468813839737424,
+      "sigma": -0.7381936995787024,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1226.7+0637",
+      "observed": 0,
+      "predicted": 1.4425226006642289,
+      "sigma": -0.7181550735794662,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1230.8+1223",
+      "observed": 2,
+      "predicted": 2.995823283496349,
+      "sigma": -0.1913479674919633,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1239.4+0728",
+      "observed": 3,
+      "predicted": 1.7259365948185281,
+      "sigma": 0.6756273411536154,
+      "warning": false
+    },
+    {
+      "source": "4FGL J1239.5+0443",
+      "observed": 15,
+      "predicted": 5.891423029232987,
+      "sigma": 3.041940222715765,
+      "warning": true
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+[
+ {
+  "label": null,
+  "value": {
+   "ladder_to_10d": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000,
+    6000,
+    7000,
+    8000,
+    9000,
+    10000,
+    20000,
+    30000,
+    40000,
+    50000,
+    60000,
+    70000,
+    80000,
+    90000,
+    100000,
+    200000,
+    300000,
+    400000,
+    500000,
+    600000,
+    700000,
+    800000,
+    864000
+   ],
+   "continuation_rule_text": "Spec line 951 (R5 checkpoint table, last row): \"| 10 d to the class horizon | the same rule continued (DESIGN): 1e6 s to 1e7 s, then 1e7 s | until t_stop (D54) |\". Spec line 953: \"At t_stop the event gets final products, its status becomes ENDED, and it is no longer scheduled.\" The PI's words (line 937): \"and then we follow it for long time as we can hope from science cases\", \"and then we stop\". My reading follows the pattern of the earlier rows (span, step): the step is 1e6 s from 1e6 s through 1e7 s, giving 1e6, 2e6, ..., 1e7 (10 checkpoints; 1e6 is included because the 1e5-s step stops at 8.64e5 s, so neither 9e5 nor 1e6 is in the first 27). After that the step is 1e7 s (2e7, 3e7, ...), always truncated at t_stop. t_stop = max(10 d, end of the class's last section-3 window) (line 1011), and it is appended as the final checkpoint when it is not on the grid. With this reading consecutive cumulative windows never differ by more than x2, consistent with line 990.",
+   "cases": [
+    {
+     "name": "(a) GRB with precise T0",
+     "cls": "F1 GRB",
+     "t_stop_s": 864000,
+     "t_stop_citation": "Spec line 229 (section 3.1 F1): decision windows '10, 100, 500, 4000, 1e4 s; [1e4, 1e5] s', so the last window ends at 1e5 s (also line 87). D54, line 998-999: 'max(10 d, the end of the family's last section-3 window), e.g. GRB/FXT 10 d'; ruling at line 1011. t_stop = max(864000, 100000) = 864000 s = 10 d.",
+     "bracket_s": 0,
+     "checkpoints_s": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      864000
+     ],
+     "merged_note": "Bracket 0: nothing merges, and D55 applies only to an optical T0 bracket (line 1012). 27 checkpoints, and the last one, 864000 s, is t_stop. The first light-curve bin is [0, 1e3] s. The TS map/SED is made at 1e4, 1e5 and 8.64e5 s; 8.64e5 s is both a decade mark and t_stop.",
+     "decade_marks_s": [
+      10000,
+      100000,
+      864000
+     ]
+    },
+    {
+     "name": "(b) CCSN with 2-day bracket",
+     "cls": "F6 CCSN",
+     "t_stop_s": 2678400,
+     "t_stop_citation": "Spec line 234 (section 3.1 F6): decision windows '1, 3, 5, 7, 14, 31 d', so the last window ends at 31 d (also line 94, 'T0+{1, 3, 5, 7, 14, 31} d'). D54, line 999: 'CCSN 31 d'; ruling at line 1011. t_stop = max(864000, 2678400) = 2678400 s.",
+     "bracket_s": 172800,
+     "checkpoints_s": [
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      864000,
+      1000000,
+      2000000,
+      2678400
+     ],
+     "merged_note": "The full ladder to t_stop has 30 checkpoints: 27, plus 1e6 and 2e6, plus t_stop. 19 checkpoints are shorter than 172800 s (1e3 through 1e5 s) and merge into the first checkpoint beyond the bracket, 2e5 s, so its cumulative window and first light-curve bin are [T0, T0+2e5 s]. 11 checkpoints remain. 3e6 s is beyond t_stop and is dropped; t_stop (2678400 s, 31 d) is appended as the final checkpoint. The decade marks 1e4 and 1e5 s are merged away; 8.64e5 s is kept, and so is 1e6 s by the power-of-ten extension.",
+     "decade_marks_s": [
+      864000,
+      1000000
+     ]
+    },
+    {
+     "name": "(c) TDE with 1-day bracket",
+     "cls": "F7 TDE",
+     "t_stop_s": 11232000,
+     "t_stop_citation": "Spec line 235 (section 3.1 F7): '[0, 1e5], [1e5, 1e6], [1e6, 1e7] s; 130-d block' (also line 95). D54, line 999: 'TDE 1e7 s plus the 130-d block'; ruling at line 1011. The block's anchor is not specified; R3 note line 124: 'numeric encoding assumes discovery0'. With the block = [0, 130 d], the last end = max(1e7, 1.1232e7) = 1.1232e7 s, and t_stop = max(864000, 11232000) = 11232000 s = 130 d. Alternative reading, with the block after 1e7 s: t_stop = 2.1232e7 s (22 checkpoints after the merge, adding 2e7).",
+     "bracket_s": 86400,
+     "checkpoints_s": [
+      90000,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      864000,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000,
+      10000000,
+      11232000
+     ],
+     "merged_note": "The full ladder to t_stop has 38 checkpoints: 27, plus 1e6..1e7 (10), plus t_stop. 17 checkpoints are shorter than 86400 s (1e3..1e4 s and 2e4..8e4 s) and merge into the first checkpoint beyond the bracket, 9e4 s, so its window and first light-curve bin are [T0, T0+9e4 s]. 21 checkpoints remain. 2e7 s is beyond t_stop; t_stop (11232000 s) is appended. The decade mark 1e4 s is merged away; 1e5 s and 8.64e5 s are kept, and so are 1e6 and 1e7 s by the extension.",
+     "decade_marks_s": [
+      100000,
+      864000,
+      1000000,
+      10000000
+     ]
+    },
+    {
+     "name": "(d) SLSN-I with 5-day bracket",
+     "cls": "F4 SLSN",
+     "t_stop_s": 31536000,
+     "t_stop_citation": "Spec line 232 (section 3.1 F4): decision window '365 d' from discovery/t_fd (also line 90, '[t_disc, t_disc+365 d]'). D54, line 999: 'IIn and SLSN 1 yr'; ruling at line 1011. With 1 yr = 365 d per line 232, t_stop = max(864000, 31536000) = 31536000 s.",
+     "bracket_s": 432000,
+     "checkpoints_s": [
+      500000,
+      600000,
+      700000,
+      800000,
+      864000,
+      1000000,
+      2000000,
+      3000000,
+      4000000,
+      5000000,
+      6000000,
+      7000000,
+      8000000,
+      9000000,
+      10000000,
+      20000000,
+      30000000,
+      31536000
+     ],
+     "merged_note": "The full ladder to t_stop has 40 checkpoints: 27, plus 1e6..1e7 (10), plus 2e7 and 3e7, plus t_stop. 22 checkpoints are shorter than 432000 s (1e3 through 4e5 s) and merge into the first checkpoint beyond the bracket, 5e5 s, so its window and first light-curve bin are [T0, T0+5e5 s]. 18 checkpoints remain. 4e7 s is beyond t_stop; t_stop (31536000 s = 365 d) is appended. The decade marks 1e4 and 1e5 s are merged away; 8.64e5 s is kept, and so are 1e6 and 1e7 s by the extension.",
+     "decade_marks_s": [
+      864000,
+      1000000,
+      10000000
+     ]
+    },
+    {
+     "name": "(e) FXT/EP event with bracket 0",
+     "cls": "F2 FXT",
+     "t_stop_s": 864000,
+     "t_stop_citation": "Spec line 230 (section 3.1 F2): decision windows '10, 1e2, 1e3, 1e4, 1e5 s', so the last window ends at 1e5 s (also line 88). D54, line 998-999: 'GRB/FXT 10 d'; ruling at line 1011. t_stop = max(864000, 100000) = 864000 s. An EP-WXT event that has a GRB routes to F1 (line 87), which gives the same t_stop.",
+     "bracket_s": 0,
+     "checkpoints_s": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      864000
+     ],
+     "merged_note": "Bracket 0: nothing merges, and the trigger-based EP T0 is precise to 1e3 s or better (line 982). This is the same 27-checkpoint ladder as the GRB. 864000 s is both the 10-d decade mark and t_stop.",
+     "decade_marks_s": [
+      10000,
+      100000,
+      864000
+     ]
+    }
+   ],
+   "ambiguities": [
+    "Decade marks within 10 d: line 960 lists only '(1e4 s, 1e5 s, 10 d)'. So 10 d (8.64e5 s, which is not a power of ten) IS a decade mark, and 1e3 s (a power of ten, and the first checkpoint) is NOT. The PI's own words (line 934) were '1000 seconds analysis, 10k seconds analysis, 1 day analysis, 10days analysis', which mention 1e3 s and 1 d and not 1e5 s.",
+    "Decade marks beyond 10 d are unstated. I used powers of ten (1e6, 1e7, ...). Another reading is consistent with the explicit list: decade marks are the ENDS of each constant-step span (1e4 ends the 1e3 step, 1e5 the 1e4 step, 10 d the 1e5 step). Under that reading 1e7 s (end of the 1e6 step) is a mark and 1e6 s is NOT, by analogy with 1e3 being excluded as the start of a span.",
+    "Both 8.64e5 and 1e6 appear: the 1e5-s step stops at 10 d, so 9e5 s is not a checkpoint and 1e6 s is the first checkpoint after 10 d (light-curve bin [8.64e5, 1e6], 1.36e5 s wide). The reading '1e6 s steps counted from 10 d' (1.864e6, 2.864e6, ...) is possible but contradicts '1e6 s to 1e7 s'.",
+    "Whether t_stop is itself a checkpoint when it is off the grid (31 d, 130 d, 365 d). I appended it, because line 953 gives final products at t_stop and D56 (line 1013) makes a TS map 'at t_stop'. Alternatives: stop at the last grid point at or below t_stop (2e6, 1e7, 3e7 s), or run to the first grid point at or above it (3e6, 2e7, 4e7 s).",
+    "D55, 'merge into the first checkpoint beyond it' (line 984, line 1012). I read it as: every checkpoint t_k < bracket is dropped, and the first checkpoint >= bracket becomes the first cumulative window [T0, T0+t_first] and the first light-curve bin. Not stated: whether it is 'shorter than' (strict <) and 'beyond' (> or >=) when a checkpoint equals the bracket exactly (e.g. bracket 1e5 s). Also not stated: whether the merged checkpoint inherits the decade-mark/TS-map status of the merged 1e4/1e5 s marks (e.g. does 2e5 get a TS map in the CCSN case?). I assumed not.",
+    "The bracket exceeds many checkpoints in (b)-(d): 19, 17 and 22 checkpoints merge into one. The spec does not say whether the bracket value itself (172800, 86400, 432000 s) should become a checkpoint instead of the next grid point, and I read 'first checkpoint beyond it' literally. It also does not say whether the first merged window's x2-ratio guarantee (line 990) still matters, since 2e5/1.728e5 and 9e4/8.64e4 are both close to 1.",
+    "Which instant is T0 for a bracketed optical event: the bracket start t_ln, the end t_fd, or an R3 posterior point. The section-3 class windows are measured from t_ref (F6: 't_fd or the explosion estimate'; F4: 'discovery / t_fd'). If the R5 T0 differs from t_ref, then t_stop relative to T0 shifts by up to the bracket (e.g. CCSN 31 d + 2 d if T0 = t_ln and t_ref = t_fd). I took t_stop relative to T0 with no shift.",
+    "TDE t_stop: D54 says 'TDE 1e7 s plus the 130-d block' (line 999), and the block's anchor is unspecified (R3 note line 124; D50 open). If the block is [0, 130 d] from discovery, as R3 encodes it, t_stop = 1.1232e7 s (my answer). If 'plus' means the block follows 1e7 s, t_stop = 2.1232e7 s, and the checkpoint list gains 2e7 (and t_stop becomes 2.1232e7).",
+    "1 yr for SLSN: section 3 F4 says 365 d (line 232), so t_stop = 3.1536e7 s. A Julian year (365.25 d) would give 3.15576e7 s. Only the final checkpoint changes.",
+    "D54 references the r2 section-3 windows. The R3 designed windows (e.g. F6 [1, 4.92] d, F1 [100, 251] s) are shorter and would not raise t_stop. The R3 note (line 17) says r2 remains the operational baseline. Under D53 the R3 windows run 'alongside', but whether they enter t_stop is not stated.",
+    "Whether D55 applies to a GRB/EP T0 with a non-zero but sub-1e3-s uncertainty. Line 1012 says 'optical T0 bracket' only, so I applied no merge for bracket 0.",
+    "Whether the 27-checkpoint count includes 1e3 s: yes, by the table (line 948, '1e3, 2e3, ..., 1e4 s (10)'). The 1e3-s row starts at 1e3, while later rows start at 2x their step (2e4, 2e5), because 1e4 and 1e5 are already the end of the previous row.",
+    "The GRB/FXT t_stop (10 d) coincides with the 10-d decade mark, so whether it is counted once or twice in products (a decade mark and also t_stop) is unstated. I counted the checkpoint once.",
+    "A checkpoint with no in-view livetime (line 977) runs no fit and is recorded as 'not in LAT view'. It is still a checkpoint in the schedule, so I did not remove any checkpoint for visibility."
+   ]
+  }
+ },
+ {
+  "label": null,
+  "value": {
+   "findings": [
+    {
+     "severity": "BLOCKER",
+     "brief_section": "PI decisions / D54; B1 t_stop_for(class)",
+     "problem": "The brief tells codex to derive t_stop per class from the spec. The spec does not give an unambiguous answer. (1) The engine has only two channels, 'grb' and 'sn'. 'sn' is the default for every unmatched label, and no taxonomy map (D39) exists, so no class key can select F4 to F9. (2) The 'grb' channel holds CHIME FRBs, EP-WXT, AMON events and Orcus afterglow or orphan sources, which belong to F1, F2, F3 or no family at all. (3) Each \u00a73 window is measured from its family's own t_ref (t_fd, discovery, t_peak minus 30 d, optical peak), not from the R5 T0. (4) Three values have more than one reading: IIn, TDE and NOVA. (5) The generic 365-d cheap ladder may or may not count as a '\u00a73 window'. Codex would have to invent a taxonomy and pick values, and that is a science decision.",
+     "evidence": "brief:32-33 \"D54: t_stop = max(10 d, the end of the class's last \u00a73 window). Take the per-class values from the spec\". orcus.py:39 \"return 'grb' if re.search(r'grb|afterglow|orphan', ...) else 'sn'\". phase3_fixtures/README.md:41 \"All of them sit in the `grb` channel today.\" spec:233 \"| F5 IIn | t_peak \u2212 30 d, or t_fd if there is no peak | 1 yr |\". R3:124 \"130-day block anchor is not specified in table\". spec:999 \"TDE 1e7 s plus the 130-d block\".",
+     "fix": "Write the table into the brief, in seconds from T0, with the checkpoint count for each row:\n- **F1 GRB:** 864000 (spec:229, last window ends at 1e5 s); 27 checkpoints.\n- **F2 FXT:** 864000 (spec:230); 27.\n- **F3 ORPH:** 1.0e6 measured from t_fd (spec:231); 28.\n- **F4/F4s SLSN:** 31536000 (spec:232, :91); 40.\n- **F5/F5s IIn:** 31536000 measured from t_peak\u221230 d (spec:233), i.e. 335 d after the peak; 40. Note R3:123's 395-d reading, with D50 open.\n- **F6 CCSN:** 2678400 (spec:234); 30.\n- **F7 TDE:** 11232000 if the 130-d block starts at T0 (spec:235); 38. Its anchor is unspecified (R3:124). spec:999 could instead mean 2.1232e7 s (39 checkpoints).\n- **F7s:** 1e7 (spec:96); 37.\n- **F8 LFBOT:** 69811200, i.e. 808 d (spec:236); 43.\n- **F9 NOVA:** 3024000 from the optical peak; the last 15-d window starts at +20 d (spec:237); 31.\n- **Generic cheap ladder:** 31536000 (spec:227), only if it counts.\n\nThen fix the engine mapping:\n- GCN 'grb' events map to F1, with EP-WXT mapped to F2.\n- Orcus 'grb' sources map to F3.\n- Every 'sn' event gets 864000, the 10-d floor, until a taxonomy map exists. The 365-d generic reading goes to ASK_PI.\n\nWhere a family's t_ref differs from T0, convert: t_stop = window end (MET) \u2212 T0."
+    },
+    {
+     "severity": "BLOCKER",
+     "brief_section": "D52, D56; B3 (TS map and SED)",
+     "problem": "The brief states D52 and D56 side by side and never reconciles them. As written, B3 would run a TS map and an SED at every decade mark for every event. That contradicts D52, under which the full package (POSITION/TS map, SPECTRUM, LIGHTCURVE) runs only for flagged events. One LONG TS map costs 95\u2013130 min. The brief also never says that the R5 per-bin light-curve point is part of the automatic package. The phase-2 LIGHTCURVE product belongs to the flagged 'full' package, so codex could gate the R5 light curve behind the flag. Finally, 'flagged' is never defined.",
+     "evidence": "brief:30 \"D52: the cheap package runs automatically for every event; the full package only for flagged events.\" brief:97 \"TS map and SED only under D56.\" REPORT_phase2.md:190 \"The implemented flags remain TS_g2 >= 9, a triplet hit, or a coincidence.\" REPORT_phase2.md:170 \"POSITION | 5728.538 | 7802.584\".",
+     "fix": "Say this:\n- **Automatic for every event, at each checkpoint (D52 cheap):** the cumulative SUMMARY fit, the per-bin light-curve fit and the counts IMAGE, plus FLASH, COINCIDENCES and DATA as in phase 2. The R5 per-bin point is not the phase-2 LIGHTCURVE product.\n- **Full package:** the TS map (POSITION), the SED (SPECTRUM) and the phase-2 LIGHTCURVE. It runs only after an event is flagged by the existing rule (products.py:196-203: TS_g2 \u2265 9, a triplet hit or a coincidence).\n- **D56 cadence:** D56 sets the cadence inside a flagged event. The full package runs at the checkpoint that flags the event, then at each later decade mark and at t_stop.\n- An unflagged event never gets a TS map or an SED."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "Read-first item 2; D55; B1 merge_for_bracket",
+     "problem": "The brief sends codex to R3 for 'the per-class clock zero and bracket'. R3 has no operational clock estimator. It describes a photometry fit that has not been built and says r2 stays the baseline. So for optical transients T0 and bracket_s are undefined. The brief also gives no rule for a missing last non-detection, and does not say that 'optical transient' means an Orcus source: Orcus afterglow sources sit in the 'grb' channel. Codex might build a clock fit, which is a science change, or pick T0 arbitrarily.",
+     "evidence": "brief:13-14 \"the per-class clock zero and bracket\". R3:17 \"r2 remains the operational baseline until injection validation.\" R3:37 \"For a posterior [t_lo,t_hi], a candidate physical interval [a,b] becomes the conservative union\". spec:983 \"For an optical transient, T0 comes from R3 with a bracket of hours to days.\"",
+     "fix": "Say this:\n- For Orcus sources (meta kind 'source', in either channel), T0 is the existing target t0, the first detection (orcus.py:163; pipeline_stages.py:20).\n- bracket_s = 86400 \u00d7 (first_det_mjd \u2212 t_last_nondet_mjd), taken from the existing photometry_summary.\n- R3 supplies no estimator, so no clock fit is built.\n- The gap [t_ln, t_fd] remains C4's job (spec:86).\n- If t_last_nondet is null, mark the event NO_BRACKET and merge every checkpoint below 10 d into 8.64e5 s. List this case in Objections and ASK_PI."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B3 result; Rules (likelihood conventions)",
+     "problem": "The brief does not say which likelihood profile each checkpoint window uses. The spec chooses SHORT (unbinned) or LONG (binned) by window length, with 1e5 s as the split. The engine chooses by channel, and the GRB-r3 profile fixes the window at [-300, 1000] s. Reusing the phase-2 SUMMARY as-is would fit 1e3-s SN bins with the binned profile and 10-d GRB windows unbinned. The brief also never says that LONG results are NOT_VALIDATED (row 10 fails), or that no p or \u03c3 may be quoted, because no P19 library exists for the R5 ladder.",
+     "evidence": "brief:92-93 \"The result for the cumulative window: TS_g2, flux or UL95, exposure and livetime. Reuse the phase-2 SUMMARY functions.\" spec:148 \"SHORT (unbinned; windows \u2264 1e5 s) | LONG (binned; windows > 1e5 s)\". pipeline_stages.py:22 \"profile = PROFILE_GRB_R3 if target.channel == 'grb' else PROFILE_SN_R3\". spec:993 \"p_alert comes from a P19 null library built on this ladder\".",
+     "fix": "Say this:\n- Each R5 window, cumulative or per-bin, uses the SHORT recipe (GRB-r3 settings, with the window passed as tstart/tstop) when its length is \u2264 1e5 s. It uses the LONG recipe (SN-r3) when the length is > 1e5 s, whatever the channel (spec:148). profiles.py stays untouched.\n- Every LONG checkpoint result is stamped NOT_VALIDATED (spec:368, :753).\n- The event page shows TS_g2 only as a nominal value, with no p or \u03c3 (spec:993)."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B1 due(); B2 Maturity and Data reuse",
+     "problem": "The brief's summary of \u00a74.6/D9 is incomplete. It leaves out the FT1 horizon and the rule that the P0 Orcus snapshot must post-date W_end + 72 h. 'Due for FINAL at its window end + 72 h' reads as wall-clock time, while the spec measures data horizons. due() is confirmed from FT2 TSTOP alone. The brief also says a later checkpoint must not re-download data the event holds, without saying that the FINAL re-fetch must cover the checkpoint's whole cumulative window. If only the increment is re-fetched, corrected FT2 files and late BTIs in earlier data are missed.",
+     "evidence": "brief:84-85 \"It is due for FINAL at its window end + 72 h. At FINAL, re-fetch and compare the order-invariant digest.\" brief:67 \"then confirm from the fetched FT2 TSTOP.\" brief:79 \"a later checkpoint must not re-download data that the event already holds.\" spec:440 \"Both horizons are \u2265 W_end + 72 h; FT2 has been re-fetched after that point; and the P0 snapshot post-dates W_end + 72 h\".",
+     "fix": "Say this:\n- due() and FINAL promotion call the existing product_store.maturity(evidence, T0+t_k) (product_store.py:95-103).\n- PROVISIONAL requires min(FT1, FT2 horizon) \u2265 T0+t_k.\n- FINAL requires both horizons \u2265 T0+t_k+72 h, an FT2 re-fetch after that point, and an Orcus snapshot newer than that point. Wall-clock time sets retry_at only.\n- The FINAL re-fetch covers the whole window [T0, T0+t_k] for FT2 and for the digest comparison (D9; D6, spec:642). It is the one allowed exception to the no-re-download rule.\n- A digest change inside an earlier increment revises every checkpoint whose window contains that increment."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 (state machine); Rules (309 rows)",
+     "problem": "The brief tells codex to read \u00a74.7 but gives R5 items only one rerun trigger, a digest change at FINAL. It says nothing about these cases:\n- A T0 change. This covers a new t_ln or t_fd, and the approved notice T0 replacing a rounded dateobs. The existing GRB rows were planned on rounded dateobs, so their T0 will differ from the new R5 rows for the same event.\n- A position shift greater than 0.05\u00b0.\n- A PROC_VER change.\n- A class change that moves t_stop, possibly after the event is already ENDED.",
+     "evidence": "spec:457 \"New earlier detection, or a new last non-detection ... | t_ref moves: a new revision of every window, same logical jobs\". spec:459 \"Position shift > 0.05\u00b0 (D23) | New revision\". spec:251 \"A change in t_ref makes a new revision of the same logical job\". brief:166 \"Do not modify or re-plan the 309 existing ledger rows.\"",
+     "fix": "Add to B2. On each poll, recompute T0, the position and the class of every scheduled event, then apply these rules:\n- **T0 change:** re-plan every R5 checkpoint as a new revision under the same window_label (spec:457, :251).\n- **Position shift > 0.05\u00b0:** the same (spec:459).\n- **PROC_VER or digest change:** a new revision (spec:463-464).\n- **Class change:** recompute t_stop. A longer t_stop appends checkpoints and reopens an ENDED event. A shorter one never deletes registered rows (spec:429).\n\n`schedule --dry-run` lists the existing GRB rows whose T0 changes under the notice fix as T0-stale, so Claude can revise them live. Phase 3 does not touch them."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Priority",
+     "problem": "The brief's priority rule (earliest due first, GRB channel as tie-break) departs from spec \u00a74.5. Under the spec, GCN SHORT work at PROVISIONAL is always P0 and FINAL reruns are P3. Under the brief's rule, a backlog of SN checkpoints that fell due earlier, including the 298 queued items, would run before a new GCN event's first checkpoints. The tie-break also keys on the 'grb' channel, which includes Orcus afterglow sources that are not GCN events.",
+     "evidence": "brief:86 \"Priority: run the earliest-due work first, and at equal due time the GRB channel first.\" spec:422 \"P0: GCN SHORT at PROVISIONAL, and post-merge canaries.\" spec:425 \"P3: reruns, ordered approved first, then candidates, then stack members.\"",
+     "fix": "Order runnable work by spec \u00a74.5:\n1. P0: checkpoints of GCN events (object_id gcn:\u2026) at PROVISIONAL.\n2. Then optical checkpoints at PROVISIONAL.\n3. Then FINAL promotions that need a refit, as P3 reruns.\n\nWithin each level, run the earliest due first."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B4 schedule step; B5 T0 fix",
+     "problem": "The brief schedules R5 for every new event and applies the notice T0 to every gcn_target event. Of the 158 eligible GCN events, 105 are CHIME FRBs. The fixture README, which the brief tells codex to read, says that the FRB T0 (trigger_time or trigger_time_inf_freq) and whether FRBs are followed at all are PI decisions. The PI approved the notice T0 for GRBs only. D21 says IceCube/AMON events consume the LAT GCNs. The \u00b11 s dateobs hold is Claude's DESIGN, not part of the PI approval, and it would hold FRBs if inf_freq were used.",
+     "evidence": "brief:104 \"schedule: create the R5 checkpoints for every new event\". README.md:49 \"Which of the two is T0, and whether FRBs are followed at all, is a PI decision.\" spec:1015 \"Approved: take the GRB T0 from the instrument trigger notice\". spec:819 \"D21 | IceCube? | Consume the LAT GCNs\".",
+     "fix": "Schedule R5 checkpoints only for GBM, Swift, SVOM and EP-WXT events, and for Orcus sources. `schedule --dry-run` lists CHIME FRB and AMON events as held for the PI, with no checkpoints. Send the FRB T0 choice and 'follow FRBs/IceCube?' to ASK_PI. Label the \u00b11 s hold and the 0.5-s fallback as Claude's DESIGN in the memo, separate from the PI-approved change."
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 last bullet (ENDED)",
+     "problem": "'At t_stop ... marked ENDED. No further checkpoints are scheduled' would end the event before its last checkpoints can reach FINAL, which happens at t_stop + 72 h plus an FT2 re-fetch. Those checkpoints would stay PROVISIONAL forever. The 'final products' would also be built on PROVISIONAL data, although only FINAL rows carry significance.",
+     "evidence": "brief:89 \"At t_stop, the event gets its final products and is marked ENDED. No further checkpoints are scheduled.\" spec:279 \"Significance: only FINAL rows carry significance.\" spec:440 \"FINAL | Both horizons are \u2265 W_end + 72 h\".",
+     "fix": "Say this:\n- At t_stop, no new checkpoint is created.\n- Pending FINAL promotions and the t_stop D56 products still run.\n- The final products are built once the t_stop checkpoint is FINAL.\n- The event becomes ENDED only when every checkpoint is FINAL, not in LAT view, or merged."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B2 Not in LAT view; B3 history table",
+     "problem": "The spec says such a checkpoint runs no fit at all. The brief's 'cumulative result is still reported' does not say whether the cumulative window is refit, which would be a needless refit and a new revision with no new data. 'Not in LAT view' is also a new status, not tied to the spec's no_exposure (which is not a trial). The history table mixes finality and outcome in one column. The livetime definition leaves out the GTI filter.",
+     "evidence": "brief:77-78 \"Never show an upper limit for it. The cumulative result is still reported when the cumulative window has livetime.\" spec:977 \"a checkpoint that adds no in-view livetime runs no fit.\" spec:141 \"Coverage, convergence and validation ... are separate flags.\"",
+     "fix": "Say this:\n- Neither window is fit at that checkpoint. The cumulative row repeats the previous checkpoint's result, marked 'carried forward', with no new revision.\n- Store the bin as no_exposure (not a trial, spec:249) and display it as 'not in LAT view'.\n- In-view livetime is FT2 LIVETIME with \u03b8 < 65\u00b0 inside (DATA_QUAL>0)&&(LAT_CONFIG==1) (spec:83).\n- The history table gets separate finality (WAITING_DATA/PROVISIONAL/FINAL/SUPERSEDED) and outcome (ok/no_exposure/merged) columns."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "PI decisions / D56",
+     "problem": "The brief adds 'and so on' to the spec's list of decade marks (1e4 s, 1e5 s, 10 d). That leaves open whether 1e6 s counts, which falls only 1.4e5 s after 10 d. It also leaves open whether the TS_g2 \u2265 9 trigger applies to the cumulative window, the per-bin window or either. The phase-2 flag takes the maximum over all SUMMARY rows (products.py:197).",
+     "evidence": "brief:36-37 \"decade marks (1e4 s, 1e5 s, 10 d, and so on), at t_stop, or when a checkpoint has TS_g2 \u2265 9.\" spec:960 \"only at the decade marks (1e4 s, 1e5 s, 10 d), at t_stop, or when TS_g2 \u2265 9\".",
+     "fix": "List the exact set: 1e4, 1e5 and 864000 s, then 1e7 s and 1e8 s where they are \u2264 t_stop, plus t_stop. State whether 1e6 s is included (recommended: no). State that the trigger is TS_g2 \u2265 9 in either the cumulative or the per-bin window, consistent with products.py:196-199."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "R5 bullet 4; B1 ladder()",
+     "problem": "The brief does not say whether the post-10 d grid is the multiples of the step (1e6, 2e6, \u2026) or 8.64e5 + k\u00b71e6. The earlier rows of the spec table use multiples of the step, starting at 2e4 and 2e5.",
+     "evidence": "brief:29 \"beyond 10 d, every 1e6 s to 1e7 s and then every 1e7 s, until t_stop.\" spec:951 \"the same rule continued (DESIGN): 1e6 s to 1e7 s, then 1e7 s\".",
+     "fix": "Say: after 864000 s the checkpoints are 1e6, 2e6, \u2026, 1e7 s, then 2e7, 3e7, \u2026 s, each \u2264 t_stop, followed by t_stop itself if it is off the grid. Example for CCSN: 1e6, 2e6, 2678400, giving 30 checkpoints."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "Read-first item 1 (D9) vs B2 Maturity",
+     "problem": "D9 and \u00a74.6 say windows \u2265 1 d run only at FINAL. R5 says every checkpoint is PROVISIONAL first. The brief follows R5 and still sends codex to D9 without saying which rule wins.",
+     "evidence": "spec:807 \"Windows \u2265 1 d run only at FINAL.\" spec:981 \"It is PROVISIONAL, then FINAL at its end + 72 h (\u00a74.6).\" brief:83 \"each checkpoint is PROVISIONAL when first run.\"",
+     "fix": "Add: for R5 checkpoints, R5 overrides D9's '\u2265 1 d only at FINAL' clause (spec:5, :854), so checkpoints of 1 d or longer also run at PROVISIONAL. The F-family windows keep D9."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "PI decisions / D53",
+     "problem": "The brief's D53 leaves out the second clause of the accepted spec default, 'run the R3 class windows alongside as extra counted trials'. The PI accepted 'all spec defaults', so codex may build R3 windows. Those windows are not validated.",
+     "evidence": "spec:996-997 \"keep both the cumulative and the per-bin results (default), and run the R3 class windows alongside as extra counted trials.\" spec:1007 \"all spec defaults are accepted.\" R3:17 \"r2 remains the operational baseline until injection validation.\"",
+     "fix": "Add: the R3 class windows in the D53 default are not built in phase 3, because no R3 ladder replaces r2 until injection validation (R3:17; spec:891). Record this in Objections and ASK_PI."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B4 FSSC outage",
+     "problem": "The 1-h backoff cap contradicts spec \u00a74.9's 6-h cap and the existing RETRY_MAX_SECONDS. Codex may change the shared constant, which would alter the backoff of the existing items.",
+     "evidence": "brief:112 \"is `failed_infra` with exponential backoff capped at 1 h.\" spec:492 \"Backoff starting at 5 min, doubling up to 6 h\". pipeline_config.py:14 \"RETRY_MAX_SECONDS = 21600\".",
+     "fix": "Keep the existing INFRA backoff (supervisor.py:50-52, capped at 21600 s, matching the spec). If a 1-h cap is wanted for FSSC fetches, add it as a new constant used only by fetches, and record it in the memo as a deviation from \u00a74.9."
+    }
+   ]
+  }
+ },
+ {
+  "label": null,
+  "value": {
+   "findings": [
+    {
+     "severity": "BLOCKER",
+     "brief_section": "Header line 5; Step C (lines 165-172); Rules lines 199-200",
+     "problem": "The brief sets the data root to the live ledger, and Step C (the replay and `daemon --once`) never names a different one. Under that root, `daemon --once` calls supervisor.run, which recovers, queues and claims the 298 live queued rows. The replay would also publish into the live products/SN2017egm and rebuild the live site.",
+     "evidence": "BRIEF:5 \"Data root: RUBINLAT_DATA=<worktree>/RubinLAT_data\". pipeline_config.py:26 defaults to REPO/'RubinLAT_data'. supervisor.py:174-178 \"self.ledger.recover_running() self.ledger.ready() ... item = self.ledger.claim()\". A read-only query of that ledger gives 309 rows, 298 queued. phase3_baseline.sha256 hashes \"RubinLAT_data/state/ledger.sqlite3\" byte for byte.",
+     "fix": "Replace line 5 with: \"The live data root is <worktree>/RubinLAT_data; never point RUBINLAT_DATA at it in this phase. Run every Step C command (the replay, `daemon --once`, `schedule`) with RUBINLAT_DATA set to a fresh scratch root, e.g. <worktree>/RubinLAT_data/test_tmp_phase3/<run>/. Seed it with \u2264 3 synthetic items and use --max-per-cycle 1. The daemon and `schedule` refuse to run against <worktree>/RubinLAT_data unless --live is passed. At the end, show that the sha256 of the live ledger.sqlite3 is unchanged.\""
+    },
+    {
+     "severity": "BLOCKER",
+     "brief_section": "B2 (lines 71-75), B1 due() (lines 66-67), B4 step 3 (line 106)",
+     "problem": "R5 rows sent through \"the existing supervisor run\" go to ExistingStages, because the CLI builds `Supervisor(config.REPO, ledger)`. The checkpoint window is lost in three places: (1) plan_window builds only channel windows and labels them with the channel; (2) `_connector` freezes that plan into the r5 row for good; (3) `ExistingStages.prep` for GRB hard-codes the profile's [\u2212300, 1000] s whatever the plan says. On top of that, the fetch re-downloads the full window into a new per-slug directory. pipeline_stages.py is protected, so codex cannot fix any of this there.",
+     "evidence": "rubinlat_orcus.py:68 \"supervisor = Supervisor(config.REPO, ledger)\". supervisor.py:103 \"plan = item['plan'] or plan_window(target)\". pipeline_stages.py:73-74 \"tstart_rel=prof['tstart_rel_s'], tstop_rel=prof['tstop_rel_s']\". pipeline_stages.py:34 \"window_label=target.channel\". AUTOFIX_BRIEF.md:29 lists `engine/pipeline_stages.py` as protected.",
+     "fix": "Add to B2/B4: \"Add a dispatch hook in supervisor.py: a row whose window_label starts with 'r5:' runs through a new FollowupStages class in a new module, never through ExistingStages or plan_window. `schedule` writes the complete checkpoint plan into item['plan'] when it creates the row (t0_met, cumulative and per-bin MET edges, radius, profile, window_label), so `_connector` never calls plan_window for it. The first due estimate is T0 + t_k + rubinlat_run.LATENCY_S. If a checkpoint is claimed before its data exist, it goes back to waiting_data with a new retry_at. It must not raise LatencyError, which lands in failed_infra and increments attempts.\""
+    },
+    {
+     "severity": "BLOCKER",
+     "brief_section": "B4 FSSC outage (lines 111-114)",
+     "problem": "An SSL mismatch is already classified INFRA. An HTTP 5xx, or a 200 page from nasa.gov (the likely next stage of this outage), is not. astroquery never calls raise_for_status on the query POST and raises ValueError when the page has no result URL. failure_category maps that to CODE and opens an incident. Every later item has the same signature, so it parks under that incident. The hold (the tree is dirty) then moves them all to 'held', which ready() never releases, so the queue freezes. The requested SSL-only test would pass without touching this path.",
+     "evidence": "astroquery/fermi/core.py:48-50 \"raise ValueError(\\\"Results did not contain a result url. something went awry\\\")\". astroquery/query.py:280-400: `_request` returns the response with no raise_for_status. supervisor.py:27 \"return 'CODE'\". supervisor.py:54 \"self.autofix.open(item, stage, exc, paths)\". ledger.py:110 releases only 'failed_infra','waiting_data'.",
+     "fix": "Replace the test sentence with: \"The new FSSC fetch wrapper (a new function; fetch.py stays unedited) turns astroquery's 'did not contain a result url' ValueError, any non-2xx response, any redirect off fermi.gsfc.nasa.gov, and ssl/socket/http.client errors into InfraError. Tests mock requests.Session.request three ways: (a) raise requests.exceptions.SSLError (hostname mismatch); (b) return a 503 page; (c) return a 200 nasa.gov HTML page. In each case the item ends in failed_infra and the incidents table stays empty.\""
+    },
+    {
+     "severity": "BLOCKER",
+     "brief_section": "B2 Maturity (lines 83-85); B2 Data reuse (lines 79-82)",
+     "problem": "astroquery caches every FermiLAT query POST for one week, keyed on the exact payload, and fetch.submit cannot turn this off. A FINAL re-fetch of the same MET range at +72 h therefore gets back the PROVISIONAL result URL and the same server output. The digest then matches, and the checkpoint is promoted to FINAL without a real re-fetch, against \u00a74.6 (\"FT2 has been re-fetched after that point\"). A 200 nasa.gov page cached during the outage would also keep failing that query for a week after the FSSC recovers.",
+     "evidence": "astroquery/__init__.py: cache_timeout 604800 and cache_active True. query.py:84-96 builds the cache key from method, url and data. fetch.py:84-89 calls \"FermiLAT.query_object_async(...)\" with no cache control. ~/.astropy/cache/astroquery/FermiLAT/ holds 109 cached responses.",
+     "fix": "Add to B2: \"Every phase-3 FSSC submit runs inside `with astroquery.cache_conf.set_temp('cache_active', False)` in the new wrapper. The FINAL re-fetch records its own query URL and its submit MET (as ft2_refetched_met). FINAL is refused if the query URL equals the PROVISIONAL one. A test proves that a second submit with an identical payload reaches the HTTP mock.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Maturity (lines 83-85); B3 history table (lines 98-100)",
+     "problem": "As build_event is wired today, it can never return FINAL. It computes finality itself from coverage(), where ft1_horizon is the window's gtmktime TSTOP. maturity() needs ft1_horizon \u2265 stop + 72 h plus ft2_refetched_met and snapshot_met, and nothing in the engine sets either. There is a second problem: SUMMARY merges the rows of every window into one record with a single finality field, and validate_record rejects any value other than FINAL, PROVISIONAL or WAITING_DATA. So per-checkpoint FINAL, 'not in LAT view' and 'merged' cannot be stored there.",
+     "evidence": "products.py:116 \"c=science.coverage(source);finality=maturity(c,c['met_stop'])\". product_science.py:48 \"ft1_horizon=stop\". product_store.py:101 \"evidence.get('ft2_refetched_met',-1)>=required\". product_store.py:111 \"if r['finality'] not in ('FINAL','PROVISIONAL','WAITING_DATA')\".",
+     "fix": "Add to B2: \"Add an `evidence=` argument to products.build_event (a listed hook). It carries the FT1 and FT2 horizons measured from the fetch, ft2_refetched_met and snapshot_met, and maturity() uses it in place of coverage(). Keep each checkpoint's finality, and the 'not in LAT view' and 'merged' statuses, in its SUMMARY row and in the follow-up table, never in the record-level finality field. That field is the least mature row's value.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Data reuse (lines 79-82)",
+     "problem": "The prep and fetch code reuse whatever files already exist. The prep functions copy FT2 into the run directory only when it is absent, and force=True does not change that. They also skip gtselect and gtmktime when the outputs exist. fetch writes fixed names and returns 'cached' for any manifest marked ok, whatever the window. A run directory shared across checkpoints, or an in-place 'append', would therefore analyse the previous checkpoint's FT2 and selection without any error. Increments joined at a boundary also risk duplicate FT2 rows and photons, which inflate the livetime.",
+     "evidence": "prep.py:116-117 \"if not (wd / \\\"ft2.fits\\\").exists(): shutil.copy(ft2, wd / \\\"ft2.fits\\\")\". prep.py:120 \"if force or not sel.exists():\". fetch.py:121 writes \"ft2.fits\". fetch.py:125 writes \"ph_list.txt\". fetch.py:141-145 returns \"cached\" on any ok manifest.",
+     "fix": "Add: \"Each checkpoint and each FINAL refit gets a fresh run directory. The per-event increment store writes new, immutable files per horizon (ph_<k>.fits, ft2_merged_<horizon>.fits, ph_list_<horizon>.txt). It never rewrites a file whose sha256 an earlier revision recorded. The FT2 merge sorts on START and drops rows duplicated at the boundary. Photons are de-duplicated on (RUN_ID, EVENT_ID). A test shows that an overlapping increment leaves the livetime unchanged.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B4 step 3 (line 106); Step C first bullet (line 166)",
+     "problem": "file_lock opens the file again and calls flock() each time, so it is not reentrant. On this Mac, a second open+flock in the same process blocks, so nesting it deadlocks the daemon against itself. Supervisor.run already takes supervisor.lock, and Supervisor.one already holds fermitools.lock from prep through products. \"the existing supervisor run, under its lock\" and \"take fermitools.lock for every Fermitools call\" both invite codex to nest these locks.",
+     "evidence": "pipeline_common.py:47-48 \"with path.open('a') as handle: fcntl.flock(handle, fcntl.LOCK_EX ...)\". supervisor.py:169 \"with file_lock(self.data / 'state' / 'supervisor.lock')\". supervisor.py:132 holds fermitools.lock. products.py:118 \"nullcontext() if lock_held else file_lock(...)\".",
+     "fix": "Say: \"The daemon calls Supervisor.run() without taking supervisor.lock itself. R5 stage code that runs inside Supervisor.one passes lock_held=True and never takes fermitools.lock again. Only standalone paths (the replay harness, `schedule`) take a lock directly. Add a test with a timeout showing that a daemon cycle over one r5 item completes.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B4 signals (lines 109-110)",
+     "problem": "Supervisor.stage catches SystemExit and classifies any exit code other than 2 as CODE. A SIGTERM handler that calls sys.exit() during a stage therefore opens an autofix incident and parks the item. Also, \"never leaves a row running\" cannot be met when launchd sends SIGKILL after ExitTimeOut, or during a multi-hour Fermitools stage. The existing contract is to recover such rows at the next start.",
+     "evidence": "supervisor.py:61 \"except (Exception, SystemExit) as exc:\". supervisor.py:25-27 \"if isinstance(exc, SystemExit) and exc.code == 2: return 'INFRA'; return 'CODE'\". ledger.py:124 \"Caller MUST hold supervisor.lock\", called at supervisor.py:174.",
+     "fix": "Replace with: \"The SIGINT/SIGTERM handler only sets a stop flag. It never raises or calls sys.exit. The daemon checks the flag between items (run(maximum=1) per iteration) and between cycles. A row left running by SIGKILL is requeued by recover_running at the next start. Set ExitTimeOut in the plist. Test that a SIGTERM during a stage opens no incident and leaves the row recoverable.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B4 daemon loop (lines 103-108)",
+     "problem": "The brief ignores Supervisor.run's restart_required. After an autofix merge, a long-lived daemon would keep running the old code it has in memory. Meanwhile every pipeline event and product stamp records the new HEAD, so the provenance would be false.",
+     "evidence": "supervisor.py:172-173 \"if git(self.repo, 'rev-parse', 'HEAD') != sha: return {'processed': 0, 'restart_required': True}\". supervisor.py:40 logs \"git_sha=git(self.repo, 'rev-parse', 'HEAD')\" for every event.",
+     "fix": "Add: \"When run() returns restart_required=True, the daemon writes the heartbeat and exits with a distinct nonzero code, so that launchd KeepAlive restarts it on the new code. Test this.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 additive schema (lines 72-73); Rules `schedule --dry-run` (lines 200-201); B2 waiting_data (lines 74-75)",
+     "problem": "There are two problems. First, Ledger.__init__ runs DDL and ALTER on every construction, and the CLI constructs Ledger for every queue command. An additive column added there would be applied to the live DB by the 'dry run' and by `status`, both of which Claude runs live, and that breaks the byte baseline. Second, Ledger.add always inserts with state 'new', and ready() queues every 'new' row whatever its retry_at. If a separate `schedule` runs between add() and the update to waiting_data, every checkpoint is queued at once.",
+     "evidence": "ledger.py:35-36 \"db.execute('ALTER TABLE items ADD COLUMN config_message TEXT')\". rubinlat_orcus.py:67 \"ledger = Ledger(config.data_root())\". ledger.py:109 \"SET state='queued',updated_at=? WHERE state='new' OR\". products.py:41-43 is the existing read-only (mode=ro) pattern.",
+     "fix": "Add: \"`schedule --dry-run` and `status` open SQLite read-only (mode=ro, as products.ledger_items does) and never construct Ledger. Only `schedule` (not the dry run) applies an additive schema change. `schedule` takes supervisor.lock, without nesting it inside run(). A new Ledger method inserts each checkpoint directly as waiting_data with its retry_at, in one transaction.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Priority (lines 86-88)",
+     "problem": "claim() selects queued rows by id, so the due time and the GRB-first rule have no effect. The 298 legacy queued rows (ids \u2264 309) always run before any r5 row. Setting retry_at alone cannot produce the requested order.",
+     "evidence": "ledger.py:116 \"SELECT * FROM items WHERE state='queued' ORDER BY id LIMIT 1\".",
+     "fix": "Say: \"Change Ledger.claim (a listed hook in ledger.py) to order by an explicit due time, then the grb channel first, then id. Define the due time of the 298 legacy rows (e.g. created_at), and say whether r5 checkpoints may run ahead of them. Test the order on a mixed ledger.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B5 (lines 136-139); Rules (lines 199-201)",
+     "problem": "Ledger.add refreshes the payload only for rows in 'new' or 'waiting_data'. All 157 live GRB rows are 'queued', so a re-poll never gives them the precise T0. The single-event call is made only 'per new event'. Unless the brief says otherwise, `schedule` for existing events may copy the rounded T0 from the legacy row's payload, and each event would end up with two T0s.",
+     "evidence": "ledger.py:75 \"if row['state'] in ('new', 'waiting_data'):\". BRIEF:139 \"make one cached single-event call per new event, outside the poll's hot path\". A read-only query of the live ledger gives 157 grb rows, all queued.",
+     "fix": "Add: \"The T0 fix does not reach the 157 queued 'grb' rows; they keep the rounded dateobs unless Claude re-plans them. `schedule` takes each r5 T0 from trigger_time() (the IVORN, or one single-event call), stores the result in the r5 rows' payload meta, and never copies the legacy row's T0. `schedule --dry-run` lists, per event, the old T0, the new T0 and the t0_source.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B5 hold rule (lines 140-141); B4 poll step (line 104)",
+     "problem": "gcn_target can only return a target or None, and the poll loop has no exception boundary. If codex implements 'held with a message' by raising, one mismatched event aborts the GCN poll for every event after it, on every cycle. A failure of the Orcus list call also escapes the poll.",
+     "evidence": "rubinlat_orcus.py:79-83 \"for event in events: target = gcn_target(event); if target: ledger.add(target)\" with no try. rubinlat_orcus.py:71 and :77 call list_sources and list_gcn_events unguarded.",
+     "fix": "Say: \"trigger_time() and gcn_target never raise for a bad event. When |T0 \u2212 dateobs| > 1 s, gcn_target returns the target with meta.t0_conflict set. The poll adds it and sets held_config with config_message. Any per-event exception is logged and the loop continues. An InfraError from the Orcus list calls becomes the heartbeat's last_error, and the cycle continues with scheduling and the run.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B4 plist (lines 117-118); Rules (line 202)",
+     "problem": "A launchd job does not inherit Claude's shell environment, and AutoFix parses RUBINLAT_AUTOFIX_COMMAND as a JSON argv. Set to the literal /usr/bin/true, the variable is not valid JSON, so the daemon crashes at start. If the plist leaves it out, the default is a real `codex exec` agent launch. RUBINLAT_DATA falls back to the live root, and preflight checks the running interpreter's prefix.",
+     "evidence": "autofix.py:49 \"json.loads(configured) if configured else None\". autofix.py:138 \"['codex', 'exec', '-m', 'gpt-6-astra', ...]\". pipeline_config.py:26 default data root. product_config.py:9 \"prefix=Path(os.environ.get('RUBINLAT_CONDA_PREFIX',sys.prefix))\".",
+     "fix": "Add: \"The plist sets EnvironmentVariables RUBINLAT_AUTOFIX_COMMAND to the JSON argv [\\\"/usr/bin/true\\\"] and sets RUBINLAT_DATA explicitly. Its ProgramArguments start with /Users/salim/anaconda3/envs/threeML/bin/python. The daemon refuses to start if RUBINLAT_AUTOFIX_COMMAND is unset. A test parses the plist and checks these keys.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "Tests (lines 174-189)",
+     "problem": "conftest deletes RUBINLAT_AUTOFIX_COMMAND, so a new daemon or supervisor test that builds the default AutoFix and hits a CODE path is held only because the worktree is dirty. After Claude commits phase 3, the same failing test would launch a real codex agent from pytest.",
+     "evidence": "conftest.py:15 \"monkeypatch.delenv('RUBINLAT_AUTOFIX_COMMAND', raising=False)\". autofix.py:117-118 \"if git(self.repo, 'status', '--porcelain'): self.hold(...)\". autofix.py:137-139 default codex argv.",
+     "fix": "Add to Tests: \"Every new daemon or supervisor test passes a stub autofix (or AutoFix(..., agent_command=['/usr/bin/true'])) and uses the toy_repo fixture. No new test builds Supervisor(config.REPO, ledger) with the default AutoFix.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B6 Orcus sources (line 159); D54 table (lines 32-33)",
+     "problem": "151 of the 152 live sn rows have an empty classification. 'Their class from the existing classification' then gives them no D54 family, so codex has to guess. Choosing the 365-d generic family would mean about 40 checkpoints \u00d7 2 fits for each of about 150 events, while \u00a74.2 routes UNCLASSIFIED to no automatic T2.",
+     "evidence": "A read-only query of the live ledger gives payload.classification '' or NULL for 151 of 152 sn rows (one 'II-SLSN'). orcus.py:166 \"'; '.join(str(c.get('classification', '')) for c in classifications)\". spec \u00a74.2: \"Other ML-only label, UNCLASSIFIED ... **no**; only through ESC\".",
+     "fix": "Add to B6: \"Orcus sources with no class, or a class that is not in the D54 table, get no R5 schedule. `schedule --dry-run` shows them as 'unmapped class: PI decision', with counts.\" (Or name the default family explicitly, if the PI has ruled one.)"
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B3 deliverables (lines 92-97); D52 (line 30)",
+     "problem": "With automatic=True, build_event adds POSITION, LIGHTCURVE and SPECTRUM whenever TS_g2 \u2265 9, a FLASH trip or a coincidence occurs, and it runs FLASH for every grb-channel build. Its LIGHTCURVE re-prepares every bin. Reusing it per checkpoint would re-run the full package and rebuild the whole light curve at each checkpoint, against D52, D56 and 'grows by one bin'.",
+     "evidence": "products.py:199 \"if event['channel']=='grb' and 'FLASH' not in records:\". products.py:202-203 \"if r.get('TS_g2',0)>=9 or trip or coinc: extra=[p for p in ('POSITION','LIGHTCURVE','SPECTRUM')\". METHODS LIGHTCURVE: \"New exposure and likelihood preparation in each time bin\".",
+     "fix": "Add: \"R5 checkpoints call build_event with explicit products (SUMMARY and IMAGE; POSITION and SPECTRUM only under D56) and automatic=False. The R5 light curve is built from the stored per-bin checkpoint results and never refits earlier bins. FLASH stays on the legacy channel rows (R2).\""
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B4 FSSC outage (line 112)",
+     "problem": "'Capped at 1 h' conflicts with the code and with the spec. The supervisor's backoff cap comes from pipeline_config, which is protected and set to 6 h, and \u00a74.9 also says 6 h. Codex would have to edit a protected file or special-case supervisor.failure.",
+     "evidence": "pipeline_config.py:14 \"RETRY_MAX_SECONDS = 21600\". supervisor.py:50-51 \"min(config.RETRY_MAX_SECONDS, config.RETRY_BASE_SECONDS * 2 ** ...)\". spec \u00a74.9: \"Backoff starting at 5 min, doubling up to 6 h\". AUTOFIX_BRIEF.md:30 lists pipeline_config.py as protected.",
+     "fix": "Choose one: \"Keep the existing 60 s \u2192 6 h backoff (\u00a74.9)\", or \"Set RETRY_MAX_SECONDS = 3600 in pipeline_config.py (an approved edit to a protected file; it also applies to Orcus failures)\"."
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "Read-first item 2 (lines 13-14); D55 (lines 34-35)",
+     "problem": "The brief sends codex to R3 for the 'per-class clock zero and bracket'. The engine implements none of the R3 clock-zero estimators: the T0 of an Orcus source is its first detection. R3 also says its ladders must be validated by injection before they replace anything.",
+     "evidence": "orcus.py:164 \"AlertTarget(str(orcus_id), ra, dec, summary['first_det_mjd'], ...\". R3 note line 1: \"VERDICT: DESIGNED 6/11 families; UNSOURCED 5\".",
+     "fix": "Say: \"For Orcus sources, T0 = AlertTarget.t0_mjd (first detection), and the D55 bracket = t0_mjd \u2212 t_last_nondet_mjd (NO_BRACKET when that is null). Do not implement R3 clock-zero estimators in this phase.\""
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B2 t_stop (line 89); D55 merge (lines 64-65)",
+     "problem": "ENDED, merged and 'not in LAT view' are not ledger states, and Ledger.update raises ValueError on an unknown state. The brief does not say where these statuses live.",
+     "evidence": "ledger.py:10 \"STATES = ('new', 'waiting_data', 'queued', 'running', 'done', 'failed_infra', 'parked', 'held', 'held_config')\". ledger.py:94-95 raises 'Invalid ledger update'.",
+     "fix": "Say: \"ENDED is an event-level status in the new follow-up table, not an item state. A merged checkpoint gets no ledger row. A 'not in LAT view' bin is a done row whose result is {'status': 'not_in_lat_view'}.\""
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B5 single-event call (lines 136-139)",
+     "problem": "OrcusClient._get uses a 45-s read timeout and a 900-s cache TTL. A single-event response that takes about 10 min will time out (InfraError), and the cache entry expires after 15 min. Unless the T0 is persisted, it will be fetched again.",
+     "evidence": "orcus.py:100-102 \"timeout=(10, 45), allow_redirects=False\". pipeline_config.py:15 \"CACHE_TTL_SECONDS = 900\". Fixture README: \"it took about 10 min when the event had a HEALPix map\".",
+     "fix": "Add: \"Store the resolved T0, t0_source and the response sha256 in the target meta, so each event is fetched once. A timeout on that call leaves the dateobs fallback pending and is retried later; it is not an error.\""
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "B2 (lines 71-73)",
+     "problem": "The existing `products <orcus_id>` command picks the last ledger row with that orcus_id and looks for that row's plan slug under runs/. Once an event has r5 rows, the command resolves to the newest checkpoint row and fails, or picks the wrong run.",
+     "evidence": "products.py:60 \"item=matches[-1]\". products.py:64 \"prefix=f'{oid_hash}_{item[\\\"channel\\\"]}_{int(p[\\\"met_start\\\"])}_{int(p[\\\"met_stop\\\"])}'\".",
+     "fix": "Add: \"resolve_event selects the legacy channel row (window_label == channel) unless an r5 label is asked for explicitly. Add a test with an event that has both kinds of row.\""
+    }
+   ]
+  }
+ },
+ {
+  "label": null,
+  "value": {
+   "findings": [
+    {
+     "severity": "BLOCKER",
+     "brief_section": "B3 (what each checkpoint delivers) and Step C replay",
+     "problem": "The brief never says which likelihood recipe each R5 window uses. The engine picks the recipe by channel. A GRB's cumulative windows from 1e5 s to 10 d would run the unbinned GRB_R3 model, which has no 4FGL field sources and was validated only on 1300 s, so photons from neighbouring sources would inflate TS_g2. An optical source's 1e3-s windows would run the binned SN_R3 model, with free diffuse norms and an n<50 floor. The spec sets the recipe by window duration, not by channel.",
+     "evidence": "engine/pipeline_stages.py:22 \"profile = PROFILE_GRB_R3 if target.channel == 'grb' else PROFILE_SN_R3\"; engine/profiles.py:29,36 \"field sources contribute negligibly in 1300 s\" / \"field_sources=False\"; spec:148 \"SHORT (unbinned; windows \u2264 1e5 s) | LONG (binned; windows > 1e5 s)\"; spec:62 \"The LONG profile has no passing reproduction\"; brief:92-93 \"Reuse the phase-2 SUMMARY functions.\"",
+     "fix": "Replace the B3 result bullet with: \"Each R5 window, cumulative or per-bin, takes its recipe from its duration (spec \u00a72.2), never from the channel. Windows of \u2264 1e5 s use the SHORT unbinned recipe (prep_grb settings: 12\u00b0, zmax 105, roicut yes). Windows of > 1e5 s use the LONG binned recipe (prep_sn settings). profiles.py stays unchanged. The SHORT recipe therefore still has no 4FGL field sources (profiles.py:36) and is validated only on 1300 s, and LONG has no passing reproduction. Every SHORT window longer than 1300 s, and every LONG window, carries 'NOT_VALIDATED: <reason>' in its record, on the event page and on its light-curve point. Each record names its recipe. Raise the missing SHORT field sources (spec P9 fix i) in ASK_PI; do not add them. In the replay, windows of \u2264 1e5 s cut from the cached SN 2017egm LONG preparation are plumbing tests only. Label them so, and do not report their wall times as SHORT costs.\""
+    },
+    {
+     "severity": "BLOCKER",
+     "brief_section": "B2 Data reuse (incremental fetch)",
+     "problem": "Appending as written duplicates and loses data at the seams. Each FSSC query returns the FT2 rows that cover its requested range, so the 30-s row containing a boundary arrives in both increments. Concatenated, those rows double the livetime that gtltcube integrates. Overlapping photon increments double the events that gtselect reads through the @list. If the next query starts at the previous requested stop instead of at the data actually delivered, photons at the seam that arrive late are lost for good, unless the FINAL re-fetch covers the whole window. The engine reads exactly one ft2.fits and an @list of photon files, with no de-duplication.",
+     "evidence": "brief:80-81 \"Fetch only the increment past the event's current horizon and append it, through the photon file list and the FT2.\"; engine/prep.py:117 \"shutil.copy(ft2, wd / \"ft2.fits\")\"; engine/prep.py:121 \"run_gt(\"gtselect\", infile=f\"@{ph_list}\"\"; engine/product_likelihood.py:27 \"UnbinnedObs(str(wd/'diffrsp.fits'), str(wd/'ft2.fits')\"",
+     "fix": "\"Each increment is queried from h \u2212 60 s, where h = min(last delivered FT1 GTI STOP, last FT2 row STOP) of the event's holdings. It is never queried from the previous requested stop. An increment must use the same position, radius and energy range as the earlier queries; otherwise refetch the event from scratch. The merge (a new function; fetch.py unchanged) does three things: it drops duplicate photons by (RUN_ID, EVENT_ID); it writes one ft2.fits whose rows are unique by START, sorted and non-overlapping, and fails with a conflict if two copies of the same row differ; and it takes the union of the FT1 GTIs. After the merge, the FT2 rows must be contiguous across each seam. A gap longer than one row that a full-span query does not also show is a data error, never 'not in LAT view'. Test: two overlapping increments must reproduce the photon count, the summed LIVETIME and the order-invariant digest of one full-span file. The FINAL re-fetch downloads the whole window [T0, T0+t_k], FT1 and FT2, whatever the event already holds. The reuse rule covers PROVISIONAL increments only.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Maturity (PROVISIONAL to FINAL)",
+     "problem": "The spec's order-invariant digest covers only FT1 EVENTS and GTI. The 72 h FINAL re-fetch exists mainly because FT2 is corrected after the fact (BTIs, DATA_QUAL). An FT1-only digest would therefore promote, without a refit, a result whose exposure has changed. PROC_VER, the code, or the Orcus T0 and position can also change while the photons stay the same. A digest over whole held files, rather than the window, would count every later increment as a change. The existing maturity() gate also requires ft2_refetched_met and snapshot_met, which the brief does not mention.",
+     "evidence": "spec:171 \"an order-invariant digest of the EVENTS and GTI data (rows sorted by RUN_ID and EVENT_ID before hashing)\"; spec:440 \"corrected spacecraft files supersede the originals and BTIs are reviewed only after the fact\"; engine/product_store.py:101 \"evidence.get('ft2_refetched_met',-1)>=required and evidence.get('snapshot_met',-1)>=required\"",
+     "fix": "\"The FINAL comparison key of a checkpoint window is one digest over: FT1 rows with TIME inside the window, sorted by (RUN_ID, EVENT_ID); the FT1 GTI clipped to the window; the FT2 SC_DATA rows overlapping the window, sorted by START, with every column that gtmktime and gtltcube read (START, STOP, LIVETIME, RA/DEC_SCZ, RA/DEC_SCX, RA/DEC_ZENITH, DATA_QUAL, LAT_CONFIG); PROC_VER; the anchor (T0 MET, ra, dec); and the code dep_set_sha. Promote without a refit only if every part is identical. Any difference triggers a refit and a revision bump, including a change in FT2 alone or in the photons alone. FINAL also requires ft2_refetched_met and snapshot_met \u2265 W_end + 72 h (product_store.maturity). Tests: FT2 changed, photons unchanged \u2192 refit; photons changed, FT2 unchanged \u2192 refit; a new increment outside the window \u2192 no refit.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Not in LAT view",
+     "problem": "The rule measures livetime as raw FT2 time with \u03b8 < 65\u00b0. The fit uses only GTI time that passes (DATA_QUAL>0)&&(LAT_CONFIG==1), and the SHORT recipe also applies roicut=yes at zmax 105. A bin can therefore have livetime at \u03b8 < 65\u00b0 while the source sits behind the Earth limb or in bad-quality time. That bin is then fitted on zero exposure, and it shows an UL or a QC failure, which the rule forbids. The R5 coverage script also counts whole rows by their START and applies no GTI filter.",
+     "evidence": "brief:76 \"if the per-bin interval adds zero in-view livetime (\u03b8 < 65\u00b0 from the FT2), record \"not in LAT view\"\"; spec:83 \"Census from FT2 only: GTI `(DATA_QUAL>0)&&(LAT_CONFIG==1)`, \u03b8, zenith, livetime\"; audits/.../followup_R5/coverage.py:36 \"infov_live = np.where(th < THETA_MAX, live, 0.0)\"",
+     "fix": "\"The in-view livetime of an interval is the sum of LIVETIME over the FT2 rows, prorated to the interval edges, that pass the window recipe's GTI and have \u03b8 < 65\u00b0 at the row midpoint. The GTI is DATA_QUAL>0 && LAT_CONFIG==1; for SHORT windows it also requires source zenith \u2264 105\u00b0 \u2212 12\u00b0 (roicut). Compute it in numpy from the same FT2 the fit will use. If it is zero, the bin is 'not in LAT view': no fit, no UL, and not a trial (spec \u00a73.2). If FT2 rows are missing inside the interval, the status is ft2_gap (or waiting_data beyond the horizon), never 'not in LAT view'. Test: a bin with \u03b8 < 65\u00b0 but zenith > 93\u00b0 throughout must come out 'not in LAT view'.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Not in LAT view / B3 light-curve point (non-zero but tiny livetime)",
+     "problem": "The brief handles only zero livetime. At 1e3 s the median in-view livetime is 0 and the 90th percentile is about 800 s, so many bins have a few to a few hundred seconds of exposure and fewer than 5 ROI events. For those bins prep_grb returns FAIL_too_few_events (prep_sn does the same below 50 events), the search is skipped, and no UL is published. The spec treats such a window as a measurement with a zero-count UL. With very small exposure, the profile UL also exceeds the fixed grid (top value 1e-3) and returns NO_CROSSING.",
+     "evidence": "engine/prep.py:135 \"if n < 5:\" (returns FAIL_too_few_events); engine/prep.py:204 \"if n < 50:\"; spec:136 \"Zero-count UL | 2.9957/E_int (= \u2212ln 0.05), with E_int from exact power-law quadrature\"; spec:141 \"ok, ok_zero_counts, no_exposure, waiting_data\"",
+     "fix": "\"A window with in-view livetime > 0 is always a measurement. R5 preparation goes through a new wrapper that has no event floor (prep.py's n<5 and n<50 stay unchanged for the old channels). With 0 events, record ok_zero_counts, E_int at \u0393 = 2 from the window exposure, and UL95 = 2.9957/E_int (spec \u00a72.1). With 1 or more events, run the normal \u0393 = 2 fit. A profile UL of NO_CROSSING is shown as 'UL above grid', with its exposure and livetime. None of these cases is 'not in LAT view' or 'unavailable'. Test bins with livetime > 0 and 0, 1 and 3 events.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B1 due()",
+     "problem": "due() is confirmed from the FT2 TSTOP alone, but the spec's PROVISIONAL gate needs both horizons. If FT1 lags FT2, the fit gets the full exposure with photons missing, so flux and UL are biased low. The existing coverage() takes ft1_horizon from the header TSTOP of the gtselect output. In six cached runs that TSTOP equals the requested tmax to within 1 s (selected.fits TSTOP minus the plan stop), so it does not show what data were delivered.",
+     "evidence": "brief:66-67 \"Use the existing latency logic for the first estimate, then confirm from the fetched FT2 TSTOP.\"; spec:439 \"PROVISIONAL | Both horizons are \u2265 W_end.\"; engine/product_science.py:46,48 \"stop=float(hdr['TSTOP'])\" ... \"ft1_horizon=stop\"",
+     "fix": "\"due(t_k) is true only when min(FT1 horizon, FT2 horizon) \u2265 T0 + t_k. The FT1 horizon is the last GTI STOP of the FT1 files as delivered by the FSSC. It is never taken from a header TSTOP, which echoes the requested tmax. The FT2 horizon is the last SC_DATA STOP. Store both horizons in the checkpoint record. Do not use product_science.coverage() for this test.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B3 event page / revisions (\"Each checkpoint that changes a product is a new revision rN\")",
+     "problem": "publish() keys a product by (event, product) alone and rewrites the current record on every publish. If checkpoints become revisions of one SUMMARY, different windows (different trials) are booked as data revisions of a single job. Promoting checkpoint 1e3 s to FINAL 72 h after its end, once later checkpoints exist, rolls the event's current SUMMARY back to the 1000-s window. The rule 'report the newest FINAL revision' then stops meaning anything.",
+     "evidence": "engine/product_store.py:148 \"logical_id=event['name']+':'+product\"; engine/product_store.py:160 \"write_json(current,record)\"; spec:273 \"The value reported is the newest FINAL revision, **never the maximum over revisions**\"",
+     "fix": "\"Each R5 window is its own logical job: logical_id = <event>:<product>:r5:<t_k>:<cum|bin>, stored apart from the phase-2 products. Its revisions rN count only re-runs of that same window: PROVISIONAL, FINAL, a digest change or an anchor change. The event's current SUMMARY and IMAGE point to the cumulative checkpoint with the latest t_k, at its best available maturity. Promoting an earlier checkpoint never moves that pointer back. Test: promote r5:0001000s after r5:0005000s has been published; the pointer must stay on 5000 s.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B3 (no statement on significance)",
+     "problem": "The brief says nothing about significance. Each event gets 27 or more correlated cumulative looks plus 27 or more per-bin looks, and the R5 p_alert needs a P19 null library built on this ladder, which does not exist. If the checkpoint rows go into SUMMARY numbers.rows, the protected verdict takes the maximum TS_g2 over all of them and labels any TS \u2265 9 'LAT excess; watch'. That is the single-window 3\u03c3 threshold; the spec's \u00a73.5 table gives 14.66 for K = 21, and more for 54 looks.",
+     "evidence": "engine/product_policy.py:6 \"return max(rows,key=lambda r:r.get('TS_g2',-1),default={})\"; engine/product_policy.py:15 \"label='LAT excess; watch' if ts>=9\"; spec:993 \"The 27+ windows are strongly correlated, so p_alert comes from a P19 null library built on this ladder\"",
+     "fix": "\"R5 results are measurements, not significance claims. Until a P19 library exists on the R5 ladder (spec R5, \u00a73.3, \u00a72.1 'Reported p'), no checkpoint, and no maximum over the ladder, gets a \u03c3, a p or the 'LAT excess; watch' label. Keep checkpoint rows out of SUMMARY.numbers.rows; product_policy.verdict must never see them. The history table carries 'not trial-calibrated; K = <number of windows with exposure so far, cumulative + per-bin>'. 'Not in LAT view' windows are not trials (spec \u00a73.2). PROVISIONAL rows give at most a watch note (spec \u00a74.6).\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B1 merge_for_bracket (D55)",
+     "problem": "D55 does not say which targets it covers, which T0 the bracket is measured from, whether 'shorter than' is strict, or what happens with no bracket. The 'grb' channel also holds optical sources tagged afterglow or orphan, whose T0 is the photometric first detection. The phase-1 t_last_nondet ignores filter and depth, so a shallow limit minutes before t_fd shrinks the bracket and keeps 1e3-s checkpoints that mean nothing.",
+     "evidence": "engine/orcus.py:39 \"return 'grb' if re.search(r'grb|afterglow|orphan', ' '.join(values), re.I) else 'sn'\"; engine/orcus.py:164 \"str(orcus_id), ra, dec, summary['first_det_mjd'],\"; spec:169 \"phase-1 `photometry_summary` (WT/orcus.py:42-54), which ignores depth and filter for t_ln\"",
+     "fix": "\"D55 applies to every target whose T0 comes from photometry (meta.kind == 'source'), in either channel, and never to GCN targets. T0 = first_det_mjd, unchanged. The bracket is \u0394 = T0 \u2212 t_ln, with t_ln from the spec P1 rule: the latest null-mag row before t_fd, in t_fd's filter, with limiting_mag \u2265 mag(t_fd). Do not use photometry_summary's t_last_nondet, which takes any filter and any depth. Every t_k < \u0394 merges into the first t_k \u2265 \u0394, all measured from T0, and that checkpoint's per-bin window is [T0, T0 + t_k]. Without a merge, the first bin is [T0, T0 + 1e3 s]. With no qualifying t_ln (NO_BRACKET), merge every t_k below 1 d (the generic ladder's first rung, spec \u00a73.1) into the first t_k \u2265 1 d, record no_bracket, and put the rule in ASK_PI. Store \u0394, the photometry rows it came from and the merge map in the event's R5 anchor.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B2 Follow-up items in the ledger (T0 and position changes)",
+     "problem": "Ledger.add replaces the payload of any item still in new or waiting_data. If each checkpoint reads T0 and position from its own payload, a later poll moves only the pending checkpoints. That happens when an earlier optical detection appears, or a GCN notice brings a smaller circle. The done checkpoints keep the old anchor, so the cumulative windows stop nesting and the per-bin edges overlap or leave gaps. The spec makes such a change a new revision of every window.",
+     "evidence": "engine/ledger.py:74-75 \"A pending target can gain photometry; completed/in-flight inputs remain immutable. if row['state'] in ('new', 'waiting_data'):\"; spec:457 \"t_ref moves: a new revision of every window, same logical jobs\"; spec:459 \"Position shift > 0.05\u00b0 (D23) | New revision\"",
+     "fix": "\"At scheduling, freeze one R5 anchor per event in the additive follow-up table: T0 MET, t0_source, t0_precision_s, ra, dec, \u0394, t_stop, the ladder and the merge map. Every checkpoint computes its MET window from the anchor, never from its own payload. Each poll compares a fresh target with the anchor. A T0 change, or a position shift > 0.05\u00b0, writes anchor revision a+1. Every checkpoint, done ones included, then re-runs as a new revision of its own logical job; the change is never applied to pending checkpoints alone. Registered checkpoints are never deleted: ones that leave the ladder are marked not_applicable and kept. Test: a new earlier detection arrives while 3 checkpoints are done and 2 are waiting.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B5 T0 fix (which notice) and B4 schedule",
+     "problem": "'The trigger time in the GCN notice' has no notice-type rule, and gcn_target keeps the smallest circle. For Swift, that circle comes from an XRT_POSITION notice, whose ISOTime is an XRT observation time 81\u2013187 s after the BAT trigger. Every Swift event would then fail the 1 s check and be held. 105 of the 158 eligible events are CHIME FRBs. For them, the T0 key (trigger_time or the dispersion-corrected trigger_time_inf_freq) and whether they get R5 at all are open PI questions. Yet 'every new event' would give each of them 27 or more checkpoints.",
+     "evidence": "phase3_fixtures/README.md:52-53 \"Those are XRT observation times, not T0. A rule of \"take the ISOTime of a notice\" would give a T0 that is 81\u2013187 s late.\"; README.md:33 \"CHIME FRBs | 105\"; README.md:49 \"Which of the two is T0, and whether FRBs are followed at all, is a PI decision.\"; brief:105 \"create the R5 checkpoints for every new event\"",
+     "fix": "\"T0 comes from the stream's trigger record, chosen by notice type, whichever notice supplied the circle: FERMI_GBM_FLT/GND/FIN_POS ISOTime; SWIFT_BAT_GRB_POS_ACK ISOTime (never an XRT or UVOT notice); the einstein_probe.wxt.alert JSON trigger_time; the AMON event time from its content or IVORN. Any other stream takes the dateobs fallback. On the notice path, t0_precision_s is half the last quoted digit (0.005 s for a two-decimal ISOTime). The content exists only on the single-event endpoint; fetch it once per newly eligible event and store it with its sha256. Do not schedule R5 for chime.frb events. Record them as 'ask-pi: FRB T0 and route' and put both questions in ASK_PI.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B5 Tests (GRB 261024A)",
+     "problem": "Every GRB 261024A circle is larger than 1\u00b0 (1.41\u00b0 to 14.77\u00b0 in the fixture). Under the unchanged \u2264 1\u00b0 cut, gcn_target returns None for this event. The mandated test cannot pass through gcn_target unless the cut changes, and the brief forbids that change.",
+     "evidence": "brief:128 \"GRB 261024A from the fixture must give MET 814551785.789 \u00b1 0.01\"; brief:130 \"Do not change the localization choice, the channel rule or the \u2264 1\u00b0 cut.\"; engine/orcus.py:33 \"return 'grb' if radius is not None and 0 <= radius <= 1 else None\"; fixture localizations '320.33000_61.81000_1.41000' \u2026 '332.66670_61.81670_14.76670'",
+     "fix": "\"Test the T0 extractor directly on gcn_event_GRB261024A_slim.json: it must give MET 814551785.79 \u00b1 0.01 from the GBM ISOTime, t0_source = that notice's ivorn and t0_precision_s = 0.005. Assert that gcn_target still returns None for this event, since it has no circle \u2264 1\u00b0. Test gcn_target end to end on gcn_event_SWIFT_2026-10-17T16-05-05.json, where T0 is the BAT ACK at 16:05:05.47 = MET 813945910.47 \u00b1 0.01 and not an XRT time, and on gcn_event_WXT_2026-10-25T07-19-57.json (MET 814605602.40 \u00b1 0.01). Also test the dateobs fallback, and a held target whose mismatch exceeds 1 s.\""
+    },
+    {
+     "severity": "MAJOR",
+     "brief_section": "B1 t_stop_for (D54 table)",
+     "problem": "The engine has only the grb and sn channels plus a free-text classification; nothing assigns a family. The spec examples give no key and no default, so codex will invent the mapping. If an unclassified or SN Ia source falls back to the 10-d floor, its follow-up stops 355 d before the generic ladder's 365 d. The TDE value depends on the 130-d block anchor, which is still open (D50).",
+     "evidence": "brief:32-33 \"Take the per-class values from the spec and put them in one table in code.\"; spec:998-999 \"e.g. GRB/FXT 10 d, CCSN 31 d, TDE 1e7 s plus the 130-d block, IIn and SLSN 1 yr\"; spec:227 \"Generic (cheap only) | t_fd | 1, 3, 10, 30, 100, 365 d\"; timescales note:124 \"130-day block anchor is not specified in table\"",
+     "fix": "\"The D54 table is keyed on the target as the engine sees it, and t_stop is measured from the R5 T0. GCN targets: 864000 s (spec:998). CCSN labels (product_science.is_ccsn): 31 d (spec:234). SLSN and IIn labels: 365 d (spec:232-233, 999). Orphan- or afterglow-tagged sources: 1e6 s (spec:231). Every other label, or none, including SN Ia and unclassified: 365 d, the generic ladder (spec:227). TDE, LFBOT and nova have no label source in the engine today; list them with their spec values and mark TDE PENDING D50. Match on the exact normalized label. Record the matched row and its spec line in the anchor.\""
+    },
+    {
+     "severity": "MINOR",
+     "brief_section": "D52/D56 in 'The PI's decisions' and B3 TS map/SED",
+     "problem": "'Flagged' (D52, and the 2026-10-25 wording of D56) is never defined. The brief's D56 trigger names only TS_g2 \u2265 9 and does not say whether the cumulative fit, the per-bin fit or both count. Phase 2 also flags on a triplet hit or a coincidence. Codex could also confuse this compute trigger with the \u00a75 FLAG level (p_alert < 1.35e-3).",
+     "evidence": "brief:36-37 \"or when a checkpoint has TS_g2 \u2265 9\"; spec:1013 \"D56: TS map and SED only at decade marks, at t_stop, or when flagged.\"; worktree audits/orcus_pipeline_2026-10-23/REPORT_phase2.md:190 \"The implemented flags remain TS_g2 >= 9, a triplet hit, or a coincidence.\"",
+     "fix": "\"'Flagged' (the D52 full package, the D56 TS map and SED) means one of the phase-2 compute flags at that checkpoint: TS_g2 \u2265 9 with fit QC PASS in the cumulative or the per-bin fit, a FLASH triplet hit, or a coincidence. It is a compute trigger, not the \u00a75 FLAG level, and no page or record calls it a FLAG. The TS map and SED run on the cumulative window of the triggering checkpoint.\""
+    }
+   ]
+  }
+ }
+]

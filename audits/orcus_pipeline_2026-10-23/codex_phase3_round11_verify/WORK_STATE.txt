@@ -1,0 +1,13 @@
+COMPLETE: independent Round-11 verification
+VERDICT: CONFIRMED_WITH_FINDINGS; 1 low finding, 0 blocking.
+48 FT2 cases + 7 supplementary controls pass; native 496125 rows / 31 columns identical.
+Both warning signs exact; non-wording parity, identity/digest and FINAL/history/page paths pass.
+Suites: unset 717/0; set 716/1 (R11V-1, inherited test output race). Isolated current/old test passes; deterministic race reproduced.
+Round-10 new tests: 14 expected failures, 19 compatibility passes; no errors/skips.
+Report: 29 traces supported; protected files 9/9 unchanged.
+Final preservation: 25792 byte hashes unchanged; project git state unchanged.
+Live ledger SHA: d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8 (unchanged).
+Deliverables: VERIFY_round11.md, findings.json, scripts/, JSON/log/FITS evidence.
+All writes under this directory; no network, Fermitools, or project commits.
+Initial verifier-only guard/fixture failures are retained and superseded; see findings.json limitations.
+No remaining work.

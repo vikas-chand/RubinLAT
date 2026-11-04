@@ -32,8 +32,8 @@ RA, DEC = 154.773, 46.453          # SN optical position (Table 1); MJDs are UTC
 MET1, MET2 = mjd_to_met(57939.0), mjd_to_met(58051.0)
 T0_MET = mjd_to_met(57896.0)
 FETCH = FETCH / "SN2017egm_W2_v2"  # 5-s-complete refetch
-WD = RUNS / "SN2017egm_W2_r5"          # gated: CLI profile
-WD_PAPER = RUNS / "SN2017egm_W2_r5_paper"  # informational
+WD = RUNS / "SN2017egm_W2_r6_isoedisp"          # gated: CLI profile
+WD_PAPER = RUNS / "SN2017egm_W2_r6_isoedisp_paper"  # informational
 
 
 def one_run(wd, overrides, label):

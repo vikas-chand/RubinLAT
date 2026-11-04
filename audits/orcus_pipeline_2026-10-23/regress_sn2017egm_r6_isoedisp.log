@@ -1,0 +1,318 @@
+time -p gtselect infile=@/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/fetch/SN2017egm_W2_v2/ph_list.txt outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/selected.fits ra=154.773 dec=46.453 rad=15.0 tmin=520905605.0 tmax=530582405.0 emin=100.0 emax=100000.0 zmin=0.0 zmax=100.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.97
+user 0.77
+sys 0.05
+time -p gtmktime scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits sctable="SC_DATA" filter="(DATA_QUAL>0)&&(LAT_CONFIG==1)" roicut=no evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/selected.fits evtable="EVENTS" outfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits" apply_filter=yes overwrite=no header_obstimes=yes tstart=0.0 tstop=0.0 gtifile="default" chatter=2 clobber=yes debug=no gui=no mode="ql"
+real 0.36
+user 0.19
+sys 0.04
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=100.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits
+.....................!
+real 130.05
+user 129.50
+sys 0.41
+time -p gtbin evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ccube.fits algorithm="CCUBE" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile=NONE tbinalg="LIN" tbinfile=NONE nxpix=200 nypix=200 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 rafield="RA" decfield="DEC" proj="STG" hpx_ordering_scheme="RING" hpx_order=3 hpx_ebin=yes hpx_region="" evtable="EVENTS" sctable="SC_DATA" efield="ENERGY" tfield="TIME" chatter=2 clobber=yes debug=no gui=no mode="ql"
+This is gtbin version HEAD
+real 0.33
+user 0.16
+sys 0.03
+time -p gtexpcube2 infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ltcube.fits cmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/bexpmap.fits irfs="P8R3_SOURCE_V3" evtype=3 edisp_bins=-2 nxpix=700 nypix=700 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 proj="STG" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile="NONE" hpx_ordering_scheme="RING" hpx_order=6 bincalc="EDGE" ignorephi=no thmax=180.0 thmin=0.0 table="EXPOSURE" chatter=2 clobber=yes debug=no mode="ql"
+Computing binned exposure map....................!
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 23.08
+user 22.74
+sys 0.19
+time -p gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/bexpmap.fits wmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/srcmaps.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" convol=yes resample=yes rfactor=2 minbinsz=0.1 ptsrc=yes psfcorr=yes emapbnds=yes edisp_bins=-2 copyall=no chatter=2 clobber=yes debug=no gui=no mode="ql"
+Generating SourceMap for 4FGL J0851.9+4845 25....................!
+Generating SourceMap for 4FGL J0901.4+4542 25....................!
+Generating SourceMap for 4FGL J0903.1+4652 25....................!
+Generating SourceMap for 4FGL J0903.5+4057 25....................!
+Generating SourceMap for 4FGL J0904.6+4238 25....................!
+Generating SourceMap for 4FGL J0904.6+5200 25....................!
+Generating SourceMap for 4FGL J0906.7+4950 25....................!
+Generating SourceMap for 4FGL J0910.0+4257 25....................!
+Generating SourceMap for 4FGL J0910.8+3859 25....................!
+Generating SourceMap for 4FGL J0912.2+4127 25....................!
+Generating SourceMap for 4FGL J0916.7+3856 25....................!
+Generating SourceMap for 4FGL J0916.7+5238 25....................!
+Generating SourceMap for 4FGL J0920.9+4441 25....................!
+Generating SourceMap for 4FGL J0922.6+4454 25....................!
+Generating SourceMap for 4FGL J0923.5+3852 25....................!
+Generating SourceMap for 4FGL J0923.5+4125 25....................!
+Generating SourceMap for 4FGL J0923.5+4210 25....................!
+Generating SourceMap for 4FGL J0926.4+5412 25....................!
+Generating SourceMap for 4FGL J0928.5+3916 25....................!
+Generating SourceMap for 4FGL J0928.5+4048 25....................!
+Generating SourceMap for 4FGL J0929.3+5014 25....................!
+Generating SourceMap for 4FGL J0929.6+4621 25....................!
+Generating SourceMap for 4FGL J0930.5+4951 25....................!
+Generating SourceMap for 4FGL J0930.5+5132 25....................!
+Generating SourceMap for 4FGL J0930.7+3502 25....................!
+Generating SourceMap for 4FGL J0932.1+3634 25....................!
+Generating SourceMap for 4FGL J0932.6+5306 25....................!
+Generating SourceMap for 4FGL J0934.3+3926 25....................!
+Generating SourceMap for 4FGL J0937.1+5008 25....................!
+Generating SourceMap for 4FGL J0938.8+5155 25....................!
+Generating SourceMap for 4FGL J0941.7+4125 25....................!
+Generating SourceMap for 4FGL J0943.6+4207 25....................!
+Generating SourceMap for 4FGL J0944.2+5557 25....................!
+Generating SourceMap for 4FGL J0944.6+5729 25....................!
+Generating SourceMap for 4FGL J0945.2+5200 25....................!
+Generating SourceMap for 4FGL J0945.5+4635 25....................!
+Generating SourceMap for 4FGL J0945.7+5759 25....................!
+Generating SourceMap for 4FGL J0946.0+4735 25....................!
+Generating SourceMap for 4FGL J0949.0+4038 25....................!
+Generating SourceMap for 4FGL J0949.7+5819 25....................!
+Generating SourceMap for 4FGL J0950.2+4553 25....................!
+Generating SourceMap for 4FGL J0952.1+3932 25....................!
+Generating SourceMap for 4FGL J0954.2+4913 25....................!
+Generating SourceMap for 4FGL J0955.1+3551 25....................!
+Generating SourceMap for 4FGL J0955.2+4725 25....................!
+Generating SourceMap for 4FGL J0956.0+3936 25....................!
+Generating SourceMap for 4FGL J0957.6+5523 25....................!
+Generating SourceMap for 4FGL J0957.8+3423 25....................!
+Generating SourceMap for 4FGL J0958.0+3222 25....................!
+Generating SourceMap for 4FGL J0958.0+4728 25....................!
+Generating SourceMap for 4FGL J0958.4+5042 25....................!
+Generating SourceMap for 4FGL J0959.1+5719 25....................!
+Generating SourceMap for 4FGL J0959.6+4606 25....................!
+Generating SourceMap for 4FGL J1007.0+3455 25....................!
+Generating SourceMap for 4FGL J1007.6+4253 25....................!
+Generating SourceMap for 4FGL J1008.1+4706 25....................!
+Generating SourceMap for 4FGL J1011.6+3600 25....................!
+Generating SourceMap for 4FGL J1012.7+4228 25....................!
+Generating SourceMap for 4FGL J1013.7+3444 25....................!
+Generating SourceMap for 4FGL J1014.3+4112 25....................!
+Generating SourceMap for 4FGL J1014.6+6126 25....................!
+Generating SourceMap for 4FGL J1014.7+3210 25....................!
+Generating SourceMap for 4FGL J1015.0+4926 25....................!
+Generating SourceMap for 4FGL J1015.6+5553 25....................!
+Generating SourceMap for 4FGL J1017.3+5204 25....................!
+Generating SourceMap for 4FGL J1017.4+5956 25....................!
+Generating SourceMap for 4FGL J1018.4+3540 25....................!
+Generating SourceMap for 4FGL J1018.8+5913 25....................!
+Generating SourceMap for 4FGL J1019.3+5625 25....................!
+Generating SourceMap for 4FGL J1021.3+3805 25....................!
+Generating SourceMap for 4FGL J1021.9+5123 25....................!
+Generating SourceMap for 4FGL J1023.1+3949 25....................!
+Generating SourceMap for 4FGL J1030.7+6118 25....................!
+Generating SourceMap for 4FGL J1031.3+5053 25....................!
+Generating SourceMap for 4FGL J1031.6+6019 25....................!
+Generating SourceMap for 4FGL J1032.0+5725 25....................!
+Generating SourceMap for 4FGL J1032.6+3737 25....................!
+Generating SourceMap for 4FGL J1033.1+4115 25....................!
+Generating SourceMap for 4FGL J1033.5+4221 25....................!
+Generating SourceMap for 4FGL J1033.7+3708 25....................!
+Generating SourceMap for 4FGL J1033.9+6050 25....................!
+Generating SourceMap for 4FGL J1035.3+5541 25....................!
+Generating SourceMap for 4FGL J1035.6+4409 25....................!
+Generating SourceMap for 4FGL J1036.2+5701 25....................!
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+Generating SourceMap for 4FGL J1037.7+5711 25....................!
+Generating SourceMap for 4FGL J1038.5+3926 25....................!
+Generating SourceMap for 4FGL J1039.2+3258 25....................!
+Generating SourceMap for 4FGL J1041.7+3902 25....................!
+Generating SourceMap for 4FGL J1043.0+5316 25....................!
+Generating SourceMap for 4FGL J1046.0+5448 25....................!
+Generating SourceMap for 4FGL J1049.7+5011 25....................!
+Generating SourceMap for 4FGL J1051.4+3942 25....................!
+Generating SourceMap for 4FGL J1051.6+3253 25....................!
+Generating SourceMap for 4FGL J1053.7+4930 25....................!
+Generating SourceMap for 4FGL J1054.2+3926 25....................!
+Generating SourceMap for 4FGL J1057.2+5510 25....................!
+Generating SourceMap for 4FGL J1058.0+4305 25....................!
+Generating SourceMap for 4FGL J1058.6+5627 25....................!
+Generating SourceMap for 4FGL J1100.3+4020 25....................!
+Generating SourceMap for 4FGL J1101.4+4108 25....................!
+Generating SourceMap for 4FGL J1101.5+3904 25....................!
+Generating SourceMap for 4FGL J1102.6+5251 25....................!
+Generating SourceMap for 4FGL J1104.4+3812 25....................!
+Generating SourceMap for 4FGL J1104.9+5748 25....................!
+Generating SourceMap for 4FGL J1105.8+3944 25....................!
+Generating SourceMap for 4FGL J1106.7+3623 25....................!
+Generating SourceMap for 4FGL J1109.6+3735 25....................!
+Generating SourceMap for 4FGL J1109.8+4406 25....................!
+Generating SourceMap for 4FGL J1111.0+3542 25....................!
+Generating SourceMap for 4FGL J1111.8+4858 25....................!
+Generating SourceMap for 4FGL J1113.9+5523 25....................!
+Generating SourceMap for 4FGL J1118.0+5356 25....................!
+Generating SourceMap for 4FGL J1120.8+4212 25....................!
+Generating SourceMap for 4FGL J1122.2+3926 25....................!
+Generating SourceMap for 4FGL J1124.9+4934 25....................!
+Generating SourceMap for 4FGL J1125.1+4811 25....................!
+Generating SourceMap for 4FGL J1127.4+5648 25....................!
+Generating SourceMap for 4FGL J1131.6+4657 25....................!
+Generating SourceMap for 4FGL J1133.1+5135 25....................!
+Generating SourceMap for 4FGL J1138.4+4857 25....................!
+Generating SourceMap for GalDiffuse 25....................!
+Generating SourceMap for IsoDiffuse 25....................!
+Generating SourceMap for SN2017egm 25....................!
+real 219.18
+user 212.22
+sys 6.62
+[gate:CLI-profile] prep: {"status": "ok", "n_events": 42039, "n_4fgl": 120, "fgl_shape_counts": {"PowerLaw": 75, "LogParabola": 44, "PLSuperExpCutoff4": 1}, "wd": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp", "channel": "sn", "npix": 200, "binsz": 0.05, "enumbins": 24, "zmax": 100.0, "edisp_bins": -2, "gal_norm": null, "free_radius": 3.0, "free_sources": []}
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+[gate:CLI-profile] TS=32.19 index=-2.9887986801549338 fit_status=0
+time -p gtselect infile=@/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/fetch/SN2017egm_W2_v2/ph_list.txt outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/selected.fits ra=154.773 dec=46.453 rad=15.0 tmin=520905605.0 tmax=530582405.0 emin=100.0 emax=100000.0 zmin=0.0 zmax=100.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.87
+user 0.81
+sys 0.05
+time -p gtmktime scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ft2.fits sctable="SC_DATA" filter="(DATA_QUAL>0)&&(LAT_CONFIG==1)" roicut=no evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/selected.fits evtable="EVENTS" outfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/gtmktime.fits" apply_filter=yes overwrite=no header_obstimes=yes tstart=0.0 tstop=0.0 gtifile="default" chatter=2 clobber=yes debug=no gui=no mode="ql"
+real 0.26
+user 0.21
+sys 0.04
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=100.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ft2.fits
+.....................!
+real 128.70
+user 128.19
+sys 0.46
+time -p gtbin evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/gtmktime.fits scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ft2.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ccube.fits algorithm="CCUBE" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 denergy=0.0 ebinfile=NONE tbinalg="LIN" tstart=0.0 tstop=0.0 dtime=0.0 tbinfile=NONE snratio=0.0 lcemin=0.0 lcemax=0.0 nxpix=200 nypix=200 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 rafield="RA" decfield="DEC" proj="STG" hpx_ordering_scheme="RING" hpx_order=3 hpx_ebin=yes hpx_region="" evtable="EVENTS" sctable="SC_DATA" efield="ENERGY" tfield="TIME" chatter=2 clobber=yes debug=no gui=no mode="ql"
+This is gtbin version HEAD
+real 0.19
+user 0.15
+sys 0.03
+time -p gtexpcube2 infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ltcube.fits cmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/bexpmap.fits irfs="P8R3_SOURCE_V3" evtype=3 edisp_bins=-2 nxpix=700 nypix=700 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 proj="STG" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile="NONE" hpx_ordering_scheme="RING" hpx_order=6 bincalc="EDGE" ignorephi=no thmax=180.0 thmin=0.0 table="EXPOSURE" chatter=2 clobber=yes debug=no mode="ql"
+Computing binned exposure map....................!
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 21.75
+user 21.52
+sys 0.20
+time -p gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/bexpmap.fits wmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper/srcmaps.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" convol=yes resample=yes rfactor=2 minbinsz=0.1 ptsrc=yes psfcorr=yes emapbnds=yes edisp_bins=-2 copyall=no chatter=2 clobber=yes debug=no gui=no mode="ql"
+Generating SourceMap for 4FGL J0851.9+4845 25....................!
+Generating SourceMap for 4FGL J0901.4+4542 25....................!
+Generating SourceMap for 4FGL J0903.1+4652 25....................!
+Generating SourceMap for 4FGL J0903.5+4057 25....................!
+Generating SourceMap for 4FGL J0904.6+4238 25....................!
+Generating SourceMap for 4FGL J0904.6+5200 25....................!
+Generating SourceMap for 4FGL J0906.7+4950 25....................!
+Generating SourceMap for 4FGL J0910.0+4257 25....................!
+Generating SourceMap for 4FGL J0910.8+3859 25....................!
+Generating SourceMap for 4FGL J0912.2+4127 25....................!
+Generating SourceMap for 4FGL J0916.7+3856 25....................!
+Generating SourceMap for 4FGL J0916.7+5238 25....................!
+Generating SourceMap for 4FGL J0920.9+4441 25....................!
+Generating SourceMap for 4FGL J0922.6+4454 25....................!
+Generating SourceMap for 4FGL J0923.5+3852 25....................!
+Generating SourceMap for 4FGL J0923.5+4125 25....................!
+Generating SourceMap for 4FGL J0923.5+4210 25....................!
+Generating SourceMap for 4FGL J0926.4+5412 25....................!
+Generating SourceMap for 4FGL J0928.5+3916 25....................!
+Generating SourceMap for 4FGL J0928.5+4048 25....................!
+Generating SourceMap for 4FGL J0929.3+5014 25....................!
+Generating SourceMap for 4FGL J0929.6+4621 25....................!
+Generating SourceMap for 4FGL J0930.5+4951 25....................!
+Generating SourceMap for 4FGL J0930.5+5132 25....................!
+Generating SourceMap for 4FGL J0930.7+3502 25....................!
+Generating SourceMap for 4FGL J0932.1+3634 25....................!
+Generating SourceMap for 4FGL J0932.6+5306 25....................!
+Generating SourceMap for 4FGL J0934.3+3926 25....................!
+Generating SourceMap for 4FGL J0937.1+5008 25....................!
+Generating SourceMap for 4FGL J0938.8+5155 25....................!
+Generating SourceMap for 4FGL J0941.7+4125 25....................!
+Generating SourceMap for 4FGL J0943.6+4207 25....................!
+Generating SourceMap for 4FGL J0944.2+5557 25....................!
+Generating SourceMap for 4FGL J0944.6+5729 25....................!
+Generating SourceMap for 4FGL J0945.2+5200 25....................!
+Generating SourceMap for 4FGL J0945.5+4635 25....................!
+Generating SourceMap for 4FGL J0945.7+5759 25....................!
+Generating SourceMap for 4FGL J0946.0+4735 25....................!
+Generating SourceMap for 4FGL J0949.0+4038 25....................!
+Generating SourceMap for 4FGL J0949.7+5819 25....................!
+Generating SourceMap for 4FGL J0950.2+4553 25....................!
+Generating SourceMap for 4FGL J0952.1+3932 25....................!
+Generating SourceMap for 4FGL J0954.2+4913 25....................!
+Generating SourceMap for 4FGL J0955.1+3551 25....................!
+Generating SourceMap for 4FGL J0955.2+4725 25....................!
+Generating SourceMap for 4FGL J0956.0+3936 25....................!
+Generating SourceMap for 4FGL J0957.6+5523 25....................!
+Generating SourceMap for 4FGL J0957.8+3423 25....................!
+Generating SourceMap for 4FGL J0958.0+3222 25....................!
+Generating SourceMap for 4FGL J0958.0+4728 25....................!
+Generating SourceMap for 4FGL J0958.4+5042 25....................!
+Generating SourceMap for 4FGL J0959.1+5719 25....................!
+Generating SourceMap for 4FGL J0959.6+4606 25....................!
+Generating SourceMap for 4FGL J1007.0+3455 25....................!
+Generating SourceMap for 4FGL J1007.6+4253 25....................!
+Generating SourceMap for 4FGL J1008.1+4706 25....................!
+Generating SourceMap for 4FGL J1011.6+3600 25....................!
+Generating SourceMap for 4FGL J1012.7+4228 25....................!
+Generating SourceMap for 4FGL J1013.7+3444 25....................!
+Generating SourceMap for 4FGL J1014.3+4112 25....................!
+Generating SourceMap for 4FGL J1014.6+6126 25....................!
+Generating SourceMap for 4FGL J1014.7+3210 25....................!
+Generating SourceMap for 4FGL J1015.0+4926 25....................!
+Generating SourceMap for 4FGL J1015.6+5553 25....................!
+Generating SourceMap for 4FGL J1017.3+5204 25....................!
+Generating SourceMap for 4FGL J1017.4+5956 25....................!
+Generating SourceMap for 4FGL J1018.4+3540 25....................!
+Generating SourceMap for 4FGL J1018.8+5913 25....................!
+Generating SourceMap for 4FGL J1019.3+5625 25....................!
+Generating SourceMap for 4FGL J1021.3+3805 25....................!
+Generating SourceMap for 4FGL J1021.9+5123 25....................!
+Generating SourceMap for 4FGL J1023.1+3949 25....................!
+Generating SourceMap for 4FGL J1030.7+6118 25....................!
+Generating SourceMap for 4FGL J1031.3+5053 25....................!
+Generating SourceMap for 4FGL J1031.6+6019 25....................!
+Generating SourceMap for 4FGL J1032.0+5725 25....................!
+Generating SourceMap for 4FGL J1032.6+3737 25....................!
+Generating SourceMap for 4FGL J1033.1+4115 25....................!
+Generating SourceMap for 4FGL J1033.5+4221 25....................!
+Generating SourceMap for 4FGL J1033.7+3708 25....................!
+Generating SourceMap for 4FGL J1033.9+6050 25....................!
+Generating SourceMap for 4FGL J1035.3+5541 25....................!
+Generating SourceMap for 4FGL J1035.6+4409 25....................!
+Generating SourceMap for 4FGL J1036.2+5701 25....................!
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+Generating SourceMap for 4FGL J1037.7+5711 25....................!
+Generating SourceMap for 4FGL J1038.5+3926 25....................!
+Generating SourceMap for 4FGL J1039.2+3258 25....................!
+Generating SourceMap for 4FGL J1041.7+3902 25....................!
+Generating SourceMap for 4FGL J1043.0+5316 25....................!
+Generating SourceMap for 4FGL J1046.0+5448 25....................!
+Generating SourceMap for 4FGL J1049.7+5011 25....................!
+Generating SourceMap for 4FGL J1051.4+3942 25....................!
+Generating SourceMap for 4FGL J1051.6+3253 25....................!
+Generating SourceMap for 4FGL J1053.7+4930 25....................!
+Generating SourceMap for 4FGL J1054.2+3926 25....................!
+Generating SourceMap for 4FGL J1057.2+5510 25....................!
+Generating SourceMap for 4FGL J1058.0+4305 25....................!
+Generating SourceMap for 4FGL J1058.6+5627 25....................!
+Generating SourceMap for 4FGL J1100.3+4020 25....................!
+Generating SourceMap for 4FGL J1101.4+4108 25....................!
+Generating SourceMap for 4FGL J1101.5+3904 25....................!
+Generating SourceMap for 4FGL J1102.6+5251 25....................!
+Generating SourceMap for 4FGL J1104.4+3812 25....................!
+Generating SourceMap for 4FGL J1104.9+5748 25....................!
+Generating SourceMap for 4FGL J1105.8+3944 25....................!
+Generating SourceMap for 4FGL J1106.7+3623 25....................!
+Generating SourceMap for 4FGL J1109.6+3735 25....................!
+Generating SourceMap for 4FGL J1109.8+4406 25....................!
+Generating SourceMap for 4FGL J1111.0+3542 25....................!
+Generating SourceMap for 4FGL J1111.8+4858 25....................!
+Generating SourceMap for 4FGL J1113.9+5523 25....................!
+Generating SourceMap for 4FGL J1118.0+5356 25....................!
+Generating SourceMap for 4FGL J1120.8+4212 25....................!
+Generating SourceMap for 4FGL J1122.2+3926 25....................!
+Generating SourceMap for 4FGL J1124.9+4934 25....................!
+Generating SourceMap for 4FGL J1125.1+4811 25....................!
+Generating SourceMap for 4FGL J1127.4+5648 25....................!
+Generating SourceMap for 4FGL J1131.6+4657 25....................!
+Generating SourceMap for 4FGL J1133.1+5135 25....................!
+Generating SourceMap for 4FGL J1138.4+4857 25....................!
+Generating SourceMap for GalDiffuse 25....................!
+Generating SourceMap for IsoDiffuse 25....................!
+Generating SourceMap for SN2017egm 25....................!
+real 222.29
+user 215.44
+sys 6.60
+[info:paper-recipe] prep: {"status": "ok", "n_events": 42039, "n_4fgl": 120, "fgl_shape_counts": {"PowerLaw": 75, "LogParabola": 44, "PLSuperExpCutoff4": 1}, "wd": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper", "channel": "sn", "npix": 200, "binsz": 0.05, "enumbins": 24, "zmax": 100.0, "edisp_bins": -2, "gal_norm": 0.89, "free_radius": 0.0, "free_sources": ["4FGL J1015.0+4926"]}
+[info:paper-recipe] TS=33.07 index=-2.988336739290217 fit_status=0
+
+REGRESSION GATE (TS in [20,40] AND finite Gamma in [1.7,2.6] AND fit_status==0 AND no nuisance at bound): FAIL  [TS=32.2, index=-2.9887986801549338, fit_status=0, at_bound=[]]

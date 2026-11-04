@@ -1,0 +1,48 @@
+{
+  "changed_source_paths": [
+    "engine/r5_data.py",
+    "engine/r5_moon.py",
+    "engine/r5_neighbours.py",
+    "engine/r5_policy.py",
+    "engine/r5_qc.py",
+    "engine/r5_recipes.py",
+    "engine/r5_render.py",
+    "engine/r5_runner.py",
+    "engine/tests/test_r5_round10.py",
+    "engine/tests/test_r5_round4.py",
+    "engine/tests/test_r5_round9.py"
+  ],
+  "reported_diff_paths": [
+    "engine/r5_data.py",
+    "engine/r5_moon.py",
+    "engine/r5_neighbours.py",
+    "engine/r5_policy.py",
+    "engine/r5_qc.py",
+    "engine/r5_recipes.py",
+    "engine/r5_render.py",
+    "engine/r5_runner.py",
+    "engine/tests/test_r5_round10.py",
+    "engine/tests/test_r5_round4.py",
+    "engine/tests/test_r5_round9.py"
+  ],
+  "diff_path_set_matches": true,
+  "source_changes_review": {
+    "engine/r5_qc.py": "relative OR error-distance rule, lower-only target Prefactor exemption, finite-bound unreliable-error fail-closed; free_fit_qc and nested bands rescored without optimizer changes",
+    "engine/r5_neighbours.py": "separate evaluator uses original catalog parameters, fitted target/diffuse; total aperture residual, not source flux; exact Poisson tails; input hashes and FINAL reevaluation",
+    "engine/r5_data.py": "join compares effective metadata before output, but scalar MJDREF inherited from primary can mask extension split epoch (code_probes.json)",
+    "engine/r5_moon.py": "15 degree flag/no cut; header normalization precedence defect at lines 11-14",
+    "engine/r5_policy.py": "Moon/P6/P7 settings only; Sun defaults unchanged; SHORT neighbour_check=None",
+    "engine/r5_runner.py": "FINAL calls recompute at lines 247-249; deep product QC adapted before file hashing/publication",
+    "engine/r5_render.py": "per-source records/warnings exposed in current/history/page; warning wording overattributes total aperture counts",
+    "engine/r5_recipes.py": "QC and P7 after protected fit kernel; fit inputs/kernel unchanged",
+    "engine/r5_identity.py": "unchanged static import closure reaches both new modules; catalog content participates in environment identity",
+    "engine/r5_safety.py": "unchanged HEAVY list keeps neighbour_counts.fits and neighbour_events.npz; direct cleanup probe confirms"
+  },
+  "cleanup": {
+    "manifests": 1,
+    "gtmktime_removed": true,
+    "diagnostic_files_retained": true,
+    "FINAL_ignores_forged_values": true,
+    "corrupted_input_rejected": "Neighbour diagnostic input changed before FINAL"
+  }
+}

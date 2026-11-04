@@ -1,0 +1,506 @@
+[
+  {
+    "label": "A_10_15_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 151,
+    "predicted": 132.0280519460423,
+    "ratio": 0.8743579599075649,
+    "residual": 18.971948053957703
+  },
+  {
+    "label": "A_10_15_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 165,
+    "predicted": 143.99122786130897,
+    "ratio": 0.8726741082503574,
+    "residual": 21.00877213869103
+  },
+  {
+    "label": "A_10_15_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1320,
+    "predicted": 1337.777584874447,
+    "ratio": 1.0134678673291266,
+    "residual": -17.77758487444703
+  },
+  {
+    "label": "A_10_15_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1257,
+    "predicted": 1052.4991685451519,
+    "ratio": 0.837310396615077,
+    "residual": 204.50083145484814
+  },
+  {
+    "label": "A_15_20_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 241,
+    "predicted": 180.65439737607494,
+    "ratio": 0.7496033086144188,
+    "residual": 60.34560262392506
+  },
+  {
+    "label": "A_15_20_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 185,
+    "predicted": 157.58201878762952,
+    "ratio": 0.8517946961493488,
+    "residual": 27.417981212370478
+  },
+  {
+    "label": "A_15_20_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1565,
+    "predicted": 1495.2866154314327,
+    "ratio": 0.9554547063459634,
+    "residual": 69.71338456856734
+  },
+  {
+    "label": "A_15_20_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1529,
+    "predicted": 1354.181874526231,
+    "ratio": 0.8856650585521458,
+    "residual": 174.818125473769
+  },
+  {
+    "label": "A_20_25_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 197,
+    "predicted": 181.00525537407157,
+    "ratio": 0.9188084029140688,
+    "residual": 15.994744625928433
+  },
+  {
+    "label": "A_20_25_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 176,
+    "predicted": 155.57715315409564,
+    "ratio": 0.8839610974664525,
+    "residual": 20.42284684590436
+  },
+  {
+    "label": "A_20_25_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1522,
+    "predicted": 1459.8882463625216,
+    "ratio": 0.9591907006324057,
+    "residual": 62.11175363747839
+  },
+  {
+    "label": "A_20_25_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1413,
+    "predicted": 1380.2097888665216,
+    "ratio": 0.9767939057795624,
+    "residual": 32.79021113347835
+  },
+  {
+    "label": "A_25_30_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 267,
+    "predicted": 192.96677537492747,
+    "ratio": 0.7227220051495411,
+    "residual": 74.03322462507253
+  },
+  {
+    "label": "A_25_30_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 180,
+    "predicted": 161.76879699274514,
+    "ratio": 0.8987155388485841,
+    "residual": 18.231203007254862
+  },
+  {
+    "label": "A_25_30_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1809,
+    "predicted": 1576.2230940645807,
+    "ratio": 0.8713228822910893,
+    "residual": 232.77690593541934
+  },
+  {
+    "label": "A_25_30_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1425,
+    "predicted": 1424.7762887954354,
+    "ratio": 0.9998430096810074,
+    "residual": 0.22371120456455174
+  },
+  {
+    "label": "A_25_30_2",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 284,
+    "predicted": 202.94220726417188,
+    "ratio": 0.7145852368456757,
+    "residual": 81.05779273582812
+  },
+  {
+    "label": "A_25_30_2",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 181,
+    "predicted": 168.24879098611905,
+    "ratio": 0.9295513314150223,
+    "residual": 12.751209013880953
+  },
+  {
+    "label": "A_25_30_2",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1969,
+    "predicted": 1664.9394976739356,
+    "ratio": 0.8455761796210948,
+    "residual": 304.06050232606435
+  },
+  {
+    "label": "A_25_30_2",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1542,
+    "predicted": 1473.2392430622688,
+    "ratio": 0.9554080694307839,
+    "residual": 68.76075693773123
+  },
+  {
+    "label": "A_30_40_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 305,
+    "predicted": 212.78423810787012,
+    "ratio": 0.6976532396979348,
+    "residual": 92.21576189212988
+  },
+  {
+    "label": "A_30_40_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 191,
+    "predicted": 173.06499297303458,
+    "ratio": 0.9060994396493957,
+    "residual": 17.935007026965422
+  },
+  {
+    "label": "A_30_40_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 2108,
+    "predicted": 1762.6072320773176,
+    "ratio": 0.8361514383668489,
+    "residual": 345.3927679226824
+  },
+  {
+    "label": "A_30_40_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1534,
+    "predicted": 1493.1821494896512,
+    "ratio": 0.9733912317403203,
+    "residual": 40.81785051034876
+  },
+  {
+    "label": "A_30_40_2",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 292,
+    "predicted": 219.30229556213067,
+    "ratio": 0.7510352587744201,
+    "residual": 72.69770443786933
+  },
+  {
+    "label": "A_30_40_2",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 185,
+    "predicted": 174.35328962353606,
+    "ratio": 0.942450214181276,
+    "residual": 10.646710376463943
+  },
+  {
+    "label": "A_30_40_2",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 2089,
+    "predicted": 1841.502628323208,
+    "ratio": 0.8815235176271938,
+    "residual": 247.497371676792
+  },
+  {
+    "label": "A_30_40_2",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1476,
+    "predicted": 1462.2363553762764,
+    "ratio": 0.9906750375178024,
+    "residual": 13.763644623723621
+  },
+  {
+    "label": "A_40_50_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 297,
+    "predicted": 250.6642155660561,
+    "ratio": 0.8439872577981686,
+    "residual": 46.3357844339439
+  },
+  {
+    "label": "A_40_50_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 199,
+    "predicted": 191.23466311229777,
+    "ratio": 0.9609782065944611,
+    "residual": 7.765336887702233
+  },
+  {
+    "label": "A_40_50_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 2271,
+    "predicted": 2145.541739939678,
+    "ratio": 0.9447563804225795,
+    "residual": 125.45826006032212
+  },
+  {
+    "label": "A_40_50_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1451,
+    "predicted": 1527.6406710102406,
+    "ratio": 1.0528192081393801,
+    "residual": -76.64067101024057
+  },
+  {
+    "label": "A_40_50_2",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 272,
+    "predicted": 241.0966604086584,
+    "ratio": 0.8863847809141854,
+    "residual": 30.90333959134159
+  },
+  {
+    "label": "A_40_50_2",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 191,
+    "predicted": 184.9812942330875,
+    "ratio": 0.9684884514821336,
+    "residual": 6.01870576691249
+  },
+  {
+    "label": "A_40_50_2",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 2080,
+    "predicted": 2055.645114879955,
+    "ratio": 0.988290920615363,
+    "residual": 24.354885120044855
+  },
+  {
+    "label": "A_40_50_2",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1464,
+    "predicted": 1491.2399688827522,
+    "ratio": 1.0186065361220986,
+    "residual": -27.239968882752237
+  },
+  {
+    "label": "A_50_70_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 233,
+    "predicted": 184.74478807259516,
+    "ratio": 0.7928960861484771,
+    "residual": 48.255211927404844
+  },
+  {
+    "label": "A_50_70_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 153,
+    "predicted": 151.60480018183034,
+    "ratio": 0.9908810469400676,
+    "residual": 1.395199818169658
+  },
+  {
+    "label": "A_50_70_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1588,
+    "predicted": 1484.6295432354343,
+    "ratio": 0.934905253926596,
+    "residual": 103.37045676456569
+  },
+  {
+    "label": "A_50_70_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1331,
+    "predicted": 1342.4791052395424,
+    "ratio": 1.008624421667575,
+    "residual": -11.479105239542378
+  },
+  {
+    "label": "A_70_100_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 375,
+    "predicted": 299.97036055235253,
+    "ratio": 0.7999209614729401,
+    "residual": 75.02963944764747
+  },
+  {
+    "label": "A_70_100_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 249,
+    "predicted": 240.59500632098002,
+    "ratio": 0.9662450053051407,
+    "residual": 8.40499367901998
+  },
+  {
+    "label": "A_70_100_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 3095,
+    "predicted": 2363.527026287823,
+    "ratio": 0.7636597823223984,
+    "residual": 731.472973712177
+  },
+  {
+    "label": "A_70_100_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 2098,
+    "predicted": 2131.889950282827,
+    "ratio": 1.0161534558068765,
+    "residual": -33.88995028282716
+  },
+  {
+    "label": "A_100_181_1",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 173,
+    "predicted": 187.76692602797652,
+    "ratio": 1.0853579539189395,
+    "residual": -14.766926027976524
+  },
+  {
+    "label": "A_100_181_1",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 146,
+    "predicted": 149.2860086012879,
+    "ratio": 1.0225069082279994,
+    "residual": -3.2860086012879037
+  },
+  {
+    "label": "A_100_181_1",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1415,
+    "predicted": 1505.4574946254688,
+    "ratio": 1.0639275580392007,
+    "residual": -90.45749462546883
+  },
+  {
+    "label": "A_100_181_1",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1320,
+    "predicted": 1332.8003690543517,
+    "ratio": 1.0096972492835998,
+    "residual": -12.800369054351677
+  },
+  {
+    "label": "A_100_181_2",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 171,
+    "predicted": 184.58568694331416,
+    "ratio": 1.0794484616568079,
+    "residual": -13.585686943314158
+  },
+  {
+    "label": "A_100_181_2",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 158,
+    "predicted": 156.79311072332553,
+    "ratio": 0.9923614602742122,
+    "residual": 1.2068892766744739
+  },
+  {
+    "label": "A_100_181_2",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1295,
+    "predicted": 1390.9517258214637,
+    "ratio": 1.074093996773331,
+    "residual": -95.9517258214637
+  },
+  {
+    "label": "A_100_181_2",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1349,
+    "predicted": 1493.1267400903432,
+    "ratio": 1.1068396887252359,
+    "residual": -144.12674009034322
+  },
+  {
+    "label": "A_100_181_3",
+    "radius": 5,
+    "side": "opposite",
+    "observed": 176,
+    "predicted": 189.66435100873832,
+    "ratio": 1.077638358004195,
+    "residual": -13.664351008738322
+  },
+  {
+    "label": "A_100_181_3",
+    "radius": 5,
+    "side": "sunward",
+    "observed": 157,
+    "predicted": 152.11278829764387,
+    "ratio": 0.9688712630423176,
+    "residual": 4.887211702356126
+  },
+  {
+    "label": "A_100_181_3",
+    "radius": 15,
+    "side": "opposite",
+    "observed": 1399,
+    "predicted": 1450.4570324646365,
+    "ratio": 1.0367812955429854,
+    "residual": -51.45703246463654
+  },
+  {
+    "label": "A_100_181_3",
+    "radius": 15,
+    "side": "sunward",
+    "observed": 1324,
+    "predicted": 1399.5667837215515,
+    "ratio": 1.0570746100615949,
+    "residual": -75.56678372155147
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "/source_library/source[IsoDiffuse]/@apply_edisp": [
+    "false",
+    null
+  ],
+  "/source_library/source[IsoDiffuse]/spectrum/@apply_edisp": [
+    null,
+    "false"
+  ]
+}

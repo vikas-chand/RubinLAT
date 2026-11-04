@@ -1,0 +1,41 @@
+{
+  "numeric_lines": 123,
+  "numeric_tokens": 719,
+  "checked_table_cells": 370,
+  "table_mismatches": [],
+  "missing_report_links": [],
+  "links_checked": 47,
+  "source_files": 163,
+  "source_hash_mismatches": [],
+  "execution_digest": "b7677f1dc72fe0102641eb675569edba5d753dc6e1cf9863a611369233980b4c",
+  "execution_digest_matches": true,
+  "environment_digest_matches": true,
+  "derived_timings_and_counts": {
+    "fitted windows": 5,
+    "requested windows": 5,
+    "requested windows fitted": 4,
+    "excluded requested windows": 1,
+    "supplemental windows": 1,
+    "likelihood adapter calls": 8,
+    "fixed index calls": 5,
+    "free index calls": 3,
+    "likelihood wall seconds": 492.8682714990002,
+    "preparation measurement seconds": 1752.8069397489996,
+    "all windows seconds": 1766.684744085,
+    "driver seconds": 1805.610180792,
+    "extra diagnostic fits": 0,
+    "failed zero good time preparations": 1
+  },
+  "driver_time_precision": "First attempt is recorded to 1 second from WORK_STATE, so 1805.610 s is arithmetic traceability, not millisecond wall-time accuracy.",
+  "historical_windows": 14,
+  "historical_warning_windows": [
+    "A_30_40_2"
+  ],
+  "late_september_daily_starts": 11,
+  "late_september_all_zero": true,
+  "daemon": {
+    "claimed": 264,
+    "processed": 20,
+    "claim_budget_exhausted": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "short": [
+    {
+      "z": 0.0,
+      "sum_error": 0.0,
+      "delta_error": 0.0
+    },
+    {
+      "z": 1.822,
+      "sum_error": 0.0,
+      "delta_error": 0.0
+    }
+  ],
+  "medium": [
+    {
+      "z": 0.0,
+      "sum_error": 1.8189894035458565e-12,
+      "delta_error": 0.0
+    },
+    {
+      "z": 0.5,
+      "sum_error": 3.637978807091713e-12,
+      "delta_error": 3.637978807091713e-12
+    },
+    {
+      "z": 1.0,
+      "sum_error": 1.8189894035458565e-12,
+      "delta_error": 0.0
+    },
+    {
+      "z": 2.0,
+      "sum_error": -1.8189894035458565e-12,
+      "delta_error": -7.275957614183426e-12
+    }
+  ],
+  "catalog": [
+    {
+      "z": 0.0,
+      "sum_error": 0.0,
+      "delta_error": 0.0
+    },
+    {
+      "z": 0.158,
+      "sum_error": 0.0,
+      "delta_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "zenith_corrected": false,
+  "days": 201,
+  "median_daily_inner_counts": 38.0,
+  "inner": {
+    "split_bin": 70,
+    "met": 803187160.0,
+    "date": "2026-06-15T03:32:35+00:00",
+    "rate_before": 5.991130426740626e-07,
+    "rate_after": 7.465766498685999e-07,
+    "rate_before_error": 1.2569112423112053e-08,
+    "rate_after_error": 1.0057698283417439e-08,
+    "rate_ratio": 1.24613653299276,
+    "ratio_error": 0.031069286415995056,
+    "two_delta_logL": 80.18680057514575,
+    "break_profile_1sigma_dates": [
+      "2026-06-15T03:32:35+00:00",
+      "2026-06-16T03:32:35+00:00"
+    ],
+    "break_profile_1sigma_indices": [
+      70,
+      71
+    ],
+    "sun_at_break": 98.6376450024727,
+    "constant_rate_scan_bootstrap_p": 0.0003332222592469177,
+    "bootstrap_draws": 3000,
+    "shape_models": {
+      "linear_time": {
+        "logL": 21064.491980366518,
+        "AIC": -42124.983960733036,
+        "slope": 0.0868427992691969,
+        "success": true
+      },
+      "linear_sun": {
+        "logL": 21070.406659821176,
+        "AIC": -42136.81331964235,
+        "slope": -0.0968045588114321,
+        "success": false
+      },
+      "inverse_sun": {
+        "logL": 21052.689222868794,
+        "AIC": -42101.37844573759,
+        "slope": 0.06515653415255292,
+        "success": true
+      },
+      "step_time": {
+        "logL": 21078.1829335879,
+        "AIC": -42150.3658671758,
+        "parameter_count": 3
+      }
+    }
+  },
+  "annulus": {
+    "split_bin": 70,
+    "met": 803187160.0,
+    "date": "2026-06-15T03:32:35+00:00",
+    "rate_before": 4.514707043847986e-06,
+    "rate_after": 5.081192549314404e-06,
+    "rate_before_error": 3.4503647706107774e-08,
+    "rate_after_error": 2.6238815647947526e-08,
+    "rate_ratio": 1.1254755845649709,
+    "ratio_error": 0.010380873266268086,
+    "two_delta_logL": 166.59452541614883,
+    "break_profile_1sigma_dates": [
+      "2026-06-15T03:32:35+00:00",
+      "2026-06-15T03:32:35+00:00"
+    ],
+    "break_profile_1sigma_indices": [
+      70
+    ],
+    "sun_at_break": 98.6376450024727,
+    "constant_rate_scan_bootstrap_p": 0.0003332222592469177,
+    "bootstrap_draws": 3000,
+    "shape_models": {
+      "linear_time": {
+        "logL": 253700.74632061576,
+        "AIC": -507397.4926412315,
+        "slope": 0.04389001935388784,
+        "success": true
+      },
+      "linear_sun": {
+        "logL": 253715.77405179152,
+        "AIC": -507427.54810358305,
+        "slope": -0.05055168733601991,
+        "success": true
+      },
+      "inverse_sun": {
+        "logL": 253689.03115975595,
+        "AIC": -507374.0623195119,
+        "slope": 0.038907526907401055,
+        "success": true
+      },
+      "step_time": {
+        "logL": 253736.77168139326,
+        "AIC": -507467.5433627865,
+        "parameter_count": 3
+      }
+    }
+  },
+  "exposure_annulus_vs_center_ratio_range": [
+    1.0,
+    1.0
+  ],
+  "sources": [
+    {
+      "name": "4FGL J1213.6+1306",
+      "assoc": "4C +13.46",
+      "ra": 183.41000366210938,
+      "dec": 13.115400314331055,
+      "flux1000": 6.051485978986193e-10,
+      "blank_sep": 5.778016833072133,
+      "archive_sep": 5.671205099609172,
+      "100": {
+        "radius": 3,
+        "n_before": 813,
+        "n_after": 1515,
+        "exposure_before": 4226064384.0,
+        "exposure_after": 7626038272.0,
+        "rate_before": 1.9237757074360748e-07,
+        "rate_after": 1.9866147348912754e-07,
+        "ratio": 1.0326644250742463,
+        "ratio_error": 0.04489511772966744,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 11,
+        "n_after": 25,
+        "exposure_before": 7708325888.0,
+        "exposure_after": 14186905600.0,
+        "rate_before": 1.427028405366766e-09,
+        "rate_after": 1.7621883661508257e-09,
+        "ratio": 1.2348656547575303,
+        "ratio_error": 0.4467912047266121,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1215.1+0731",
+      "assoc": "1ES 1212+078",
+      "ra": 183.7895050048828,
+      "dec": 7.522200107574463,
+      "flux1000": 3.072151977256965e-10,
+      "blank_sep": 3.278797671438807,
+      "archive_sep": 2.9252384321905085,
+      "100": {
+        "radius": 3,
+        "n_before": 714,
+        "n_after": 1603,
+        "exposure_before": 3787378944.0,
+        "exposure_after": 7319970816.0,
+        "rate_before": 1.8852087698568565e-07,
+        "rate_after": 2.1898994412602862e-07,
+        "ratio": 1.1616217133482594,
+        "ratio_error": 0.052265110293562025,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 6,
+        "n_after": 19,
+        "exposure_before": 6995208704.0,
+        "exposure_after": 13648185344.0,
+        "rate_before": 8.577299482957642e-10,
+        "rate_after": 1.3921264637831694e-09,
+        "ratio": 1.6230358594207948,
+        "ratio_error": 0.7600561788109086,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1216.1+0930",
+      "assoc": "TXS 1213+097",
+      "ra": 184.04150390625,
+      "dec": 9.509599685668945,
+      "flux1000": 3.403756998476837e-10,
+      "blank_sep": 3.04485368262323,
+      "archive_sep": 2.7706939659139196,
+      "100": {
+        "radius": 3,
+        "n_before": 689,
+        "n_after": 1458,
+        "exposure_before": 3929302784.0,
+        "exposure_after": 7417442304.0,
+        "rate_before": 1.7534917461835386e-07,
+        "rate_after": 1.9656371296797888e-07,
+        "ratio": 1.1209845349759888,
+        "ratio_error": 0.051823563226927466,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 8,
+        "n_after": 10,
+        "exposure_before": 7227063296.0,
+        "exposure_after": 13826549760.0,
+        "rate_before": 1.1069503161025034e-09,
+        "rate_after": 7.232462308803784e-10,
+        "ratio": 0.6533682861457405,
+        "ratio_error": 0.30991979027117644,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1222.5+0414",
+      "assoc": "4C +04.42",
+      "ra": 185.62710571289062,
+      "dec": 4.238900184631348,
+      "flux1000": 8.71709704419743e-10,
+      "blank_sep": 4.459221315255737,
+      "archive_sep": 4.268122279018855,
+      "100": {
+        "radius": 3,
+        "n_before": 1233,
+        "n_after": 3821,
+        "exposure_before": 3520504320.0,
+        "exposure_after": 7205308416.0,
+        "rate_before": 3.502339119413437e-07,
+        "rate_after": 5.303034623077542e-07,
+        "ratio": 1.5141408191122512,
+        "ratio_error": 0.049592251890489124,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 8,
+        "n_after": 28,
+        "exposure_before": 6553315840.0,
+        "exposure_after": 13432476672.0,
+        "rate_before": 1.2207560562196252e-09,
+        "rate_after": 2.084500176975256e-09,
+        "ratio": 1.7075485035318434,
+        "ratio_error": 0.6845423005194333,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1225.0+0330",
+      "assoc": "4C +03.23",
+      "ra": 186.2519073486328,
+      "dec": 3.5097999572753906,
+      "flux1000": 4.3623743506415735e-10,
+      "blank_sep": 5.038231984754665,
+      "archive_sep": 4.897088444922886,
+      "100": {
+        "radius": 3,
+        "n_before": 1400,
+        "n_after": 4688,
+        "exposure_before": 3459371776.0,
+        "exposure_after": 7183019520.0,
+        "rate_before": 4.0469775746936084e-07,
+        "rate_after": 6.526503216296425e-07,
+        "ratio": 1.6126857873163625,
+        "ratio_error": 0.04911670914270042,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 12,
+        "n_after": 23,
+        "exposure_before": 6450943488.0,
+        "exposure_after": 13388819456.0,
+        "rate_before": 1.8601930124364468e-09,
+        "rate_after": 1.71785123218559e-09,
+        "ratio": 0.923480101635034,
+        "ratio_error": 0.32885694895654904,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1229.0+0202",
+      "assoc": "3C 273",
+      "ra": 187.2675018310547,
+      "dec": 2.0453999042510986,
+      "flux1000": 4.95487650908899e-09,
+      "blank_sep": 6.462330079815129,
+      "archive_sep": 6.382343443183323,
+      "100": {
+        "radius": 3,
+        "n_before": 1498,
+        "n_after": 5040,
+        "exposure_before": 3345980160.0,
+        "exposure_after": 7144883200.0,
+        "rate_before": 4.477013994010054e-07,
+        "rate_after": 7.053999147249881e-07,
+        "ratio": 1.5756035510917903,
+        "ratio_error": 0.04636585088510474,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 37,
+        "n_after": 184,
+        "exposure_before": 6260763648.0,
+        "exposure_after": 13307463680.0,
+        "rate_before": 5.909822200654331e-09,
+        "rate_after": 1.3826827141864497e-08,
+        "ratio": 2.339635046945,
+        "ratio_error": 0.4215358170235354,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1230.8+1223",
+      "assoc": "M 87",
+      "ra": 187.71229553222656,
+      "dec": 12.388299942016602,
+      "flux1000": 1.646989988834946e-09,
+      "blank_sep": 3.959878457186404,
+      "archive_sep": 4.13902964519695,
+      "100": {
+        "radius": 3,
+        "n_before": 830,
+        "n_after": 1687,
+        "exposure_before": 4084545792.0,
+        "exposure_after": 7626447872.0,
+        "rate_before": 2.0320496874478425e-07,
+        "rate_after": 2.2120389836973896e-07,
+        "ratio": 1.088575243686883,
+        "ratio_error": 0.04615337596223578,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 23,
+        "n_after": 43,
+        "exposure_before": 7478111744.0,
+        "exposure_after": 14202766336.0,
+        "rate_before": 3.0756427273842033e-09,
+        "rate_after": 3.027579204130617e-09,
+        "ratio": 0.9843728522738844,
+        "ratio_error": 0.25429244052822353,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1233.0+1333",
+      "assoc": "",
+      "ra": 188.25979614257812,
+      "dec": 13.55620002746582,
+      "flux1000": 3.548858706903246e-10,
+      "blank_sep": 5.216967600750095,
+      "archive_sep": 5.41042322492424,
+      "100": {
+        "radius": 3,
+        "n_before": 853,
+        "n_after": 1662,
+        "exposure_before": 4171921408.0,
+        "exposure_after": 7717207040.0,
+        "rate_before": 2.0446214503569094e-07,
+        "rate_after": 2.1536288859239934e-07,
+        "ratio": 1.053314238461137,
+        "ratio_error": 0.044364636174392486,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 12,
+        "n_after": 27,
+        "exposure_before": 7619796480.0,
+        "exposure_after": 14356516864.0,
+        "rate_before": 1.574845211613841e-09,
+        "rate_after": 1.8806790153748535e-09,
+        "ratio": 1.194199278446931,
+        "ratio_error": 0.41432067242166093,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1239.4+0728",
+      "assoc": "PKS 1236+077",
+      "ra": 189.86199951171875,
+      "dec": 7.470900058746338,
+      "flux1000": 3.4644556667906556e-10,
+      "blank_sep": 3.0618399930940114,
+      "archive_sep": 3.351460690844398,
+      "100": {
+        "radius": 3,
+        "n_before": 824,
+        "n_after": 2263,
+        "exposure_before": 3655611904.0,
+        "exposure_after": 7336853504.0,
+        "rate_before": 2.254068598196577e-07,
+        "rate_after": 3.084428493449172e-07,
+        "ratio": 1.3683827084574731,
+        "ratio_error": 0.055676254262650215,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 13,
+        "n_after": 18,
+        "exposure_before": 6773585920.0,
+        "exposure_after": 13710845952.0,
+        "rate_before": 1.9192197683084826e-09,
+        "rate_after": 1.3128292785883383e-09,
+        "ratio": 0.6840432243699789,
+        "ratio_error": 0.24897541426867797,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1239.5+0443",
+      "assoc": "MG1 J123931+0443",
+      "ra": 189.88540649414062,
+      "dec": 4.728400230407715,
+      "flux1000": 4.752313209621661e-09,
+      "blank_sep": 4.766973745055792,
+      "archive_sep": 4.901786198066455,
+      "100": {
+        "radius": 3,
+        "n_before": 1002,
+        "n_after": 3351,
+        "exposure_before": 3459955200.0,
+        "exposure_after": 7213929472.0,
+        "rate_before": 2.895991254453237e-07,
+        "rate_after": 4.6451798745836143e-07,
+        "ratio": 1.6040034193613695,
+        "ratio_error": 0.057753531917750164,
+        "complete_aperture": true
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 12,
+        "n_after": 99,
+        "exposure_before": 6445597184.0,
+        "exposure_after": 13474172928.0,
+        "rate_before": 1.861735950516389e-09,
+        "rate_after": 7.347389745479152e-09,
+        "ratio": 3.946526221100908,
+        "ratio_error": 1.2063359258263497,
+        "complete_aperture": true
+      }
+    },
+    {
+      "name": "4FGL J1256.1-0547",
+      "assoc": "3C 279",
+      "ra": 194.04150390625,
+      "dec": -5.788700103759766,
+      "flux1000": 4.0348183460992004e-08,
+      "blank_sep": 15.942613543801217,
+      "archive_sep": 16.002492682481527,
+      "100": {
+        "radius": 3,
+        "n_before": 155,
+        "n_after": 493,
+        "exposure_before": 2810920704.0,
+        "exposure_after": 7054929408.0,
+        "rate_before": 5.514207490073686e-08,
+        "rate_after": 6.98802172904747e-08,
+        "ratio": 1.2672758037536394,
+        "ratio_error": 0.11669959184888533,
+        "complete_aperture": false
+      },
+      "1000": {
+        "radius": 1,
+        "n_before": 0,
+        "n_after": 0,
+        "exposure_before": 5342181376.0,
+        "exposure_after": 12952225792.0,
+        "rate_before": 0.0,
+        "rate_after": 0.0,
+        "ratio": null,
+        "ratio_error": null,
+        "complete_aperture": false
+      }
+    }
+  ]
+}

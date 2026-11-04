@@ -1,0 +1,27 @@
+{
+  "unset": {
+    "tests": 684,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 684,
+    "new_round10_cases": 40
+  },
+  "set": {
+    "tests": 684,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 684,
+    "new_round10_cases": 40
+  },
+  "round9_negative": {
+    "tests": 40,
+    "errors": 0,
+    "failures": 40,
+    "skipped": 0,
+    "passed": 0,
+    "new_round10_cases": 40
+  },
+  "harness_note": "Initial runs had 18 failures each because the verifier write guard resolved dir_fd-relative deletions against cwd. Corrected guard resolves the pinned directory; complete final runs pass. Initial logs retained; no source/test changes."
+}

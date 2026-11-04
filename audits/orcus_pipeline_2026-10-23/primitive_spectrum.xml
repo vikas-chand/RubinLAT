@@ -1,0 +1,1398 @@
+<?xml version='1.0' encoding='utf-8'?>
+<source_library title="SN2017egm + 4FGL-DR4">
+  <source name="SN2017egm" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="1" max="1e6" min="1e-6" name="Prefactor" scale="1e-12" value="1.0" />
+      <parameter free="0" max="-1.0" min="-5.0" name="Index" scale="1.0" value="-2.0" />
+      <parameter free="0" max="2e5" min="30" name="Scale" scale="1.0" value="1000.0" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.773" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.453" />
+    </spatialModel>
+  </source>
+  <source name="GalDiffuse" type="DiffuseSource">
+    <spectrum type="PowerLaw">
+      <parameter free="1" max="10" min="0.1" name="Prefactor" scale="1.0" value="1.0" />
+      <parameter free="0" name="Index" scale="1.0" value="0.0" />
+      <parameter free="0" name="Scale" scale="1.0" value="100" />
+    </spectrum>
+    <spatialModel file="/Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/galdiffuse/gll_iem_v07.fits" type="MapCubeFunction">
+      <parameter free="0" max="1000" min="0.0" name="Normalization" scale="1.0" value="1.0" />
+    </spatialModel>
+  </source>
+  <source name="IsoDiffuse" type="DiffuseSource">
+    <spectrum file="/Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/galdiffuse/iso_P8R3_SOURCE_V3_v1.txt" type="FileFunction" apply_edisp="false">
+      <parameter free="1" max="100" min="0.01" name="Normalization" scale="1.0" value="1.0" />
+    </spectrum>
+    <spatialModel type="ConstantValue">
+      <parameter free="0" name="Value" scale="1.0" value="1.0" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0851.9+4845" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.227297e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5069" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1548.1571" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="132.9934" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="48.7566" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0901.4+4542" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.550351e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.1006" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.3664" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2339.5806" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="135.3691" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="45.7070" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0903.1+4652" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="9.911693e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4178" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="880.9265" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="135.7950" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.8688" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0903.5+4057" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="6.874540e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0263" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3409.3127" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="135.8994" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="40.9621" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0904.6+5200" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="7.425346e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4956" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1123.6715" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="136.1542" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="52.0096" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0904.6+4238" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.031871e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.2890" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1605.7522" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="136.1644" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.6497" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0906.7+4950" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.828750e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4126" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1506.9337" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="136.6943" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.8499" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0910.0+4257" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="9.021203e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.2418" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1693" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="778.8087" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="137.5058" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.9623" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0910.8+3859" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.951607e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0472" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2328.0774" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="137.7091" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="38.9999" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0912.2+4127" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.432553e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5049" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="799.1544" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="138.0559" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.4563" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0916.7+3856" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.086988e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.2957" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1240" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="782.5557" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="139.1898" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="38.9479" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0916.7+5238" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.495216e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.6263" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1732" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="3488.7358" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="139.1906" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="52.6454" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0920.9+4441" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="3.695628e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.4089" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1242" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1211.0056" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="140.2291" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="44.6990" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0922.6+4454" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.762280e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5625" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2133.6670" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="140.6588" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="44.9131" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0923.5+3852" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.823555e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.7297" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1605" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="585.0948" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="140.8850" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="38.8743" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0923.5+4210" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.728706e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.7336" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="625.5756" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="140.8925" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.1752" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0923.5+4125" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.080672e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.1418" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1574" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1033.4694" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="140.8949" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.4283" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0926.4+5412" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.534098e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0218" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3023.3767" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="141.6003" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="54.2081" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0928.5+3916" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.314133e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.3069" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1972.0769" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.1438" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.2763" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0928.5+4048" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.364603e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0105" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2774.2700" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.1451" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="40.8140" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0929.3+5014" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="7.350002e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.0371" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0547" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1260.5793" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.3265" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="50.2352" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0929.6+4621" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.824051e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5905" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="868.5751" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.4036" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.3544" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0930.5+4951" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.878484e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8520" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="6793.8359" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.6254" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.8577" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0930.5+5132" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.822210e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0196" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3342.3315" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.6325" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="51.5438" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0930.7+3502" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.055145e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.9990" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1389" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1559.5995" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="142.6813" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="35.0334" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0932.1+3634" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="9.889055e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.1301" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2949.1162" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="143.0271" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="36.5812" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0932.6+5306" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.331630e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.3986" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0923" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="613.4559" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="143.1590" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="53.1008" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0934.3+3926" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.959037e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.3818" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1130.2739" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="143.5861" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.4365" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0937.1+5008" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.983080e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4631" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="960.1621" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="144.2969" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="50.1437" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0938.8+5155" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.157928e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0849" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3017.6206" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="144.7180" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="51.9192" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0941.7+4125" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.446404e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.5164" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2670" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1111.5596" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="145.4500" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.4216" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0943.6+4207" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.076204e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5488" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1051.0077" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="145.9101" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.1169" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0944.2+5557" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="5.001222e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.0732" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2942" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1645.8868" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.0690" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.9659" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0944.6+5729" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.722218e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9829" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="5273.1309" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.1738" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.4955" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0945.2+5200" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.644029e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.4408" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1089" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="576.0024" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.3162" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="52.0053" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0945.5+4635" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.803215e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9801" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4682.7065" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.3864" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.5992" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0945.7+5759" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="6.442966e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.9298" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1610" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2183.3840" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.4320" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.9871" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0946.0+4735" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.719363e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0281" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3969.0613" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="146.5167" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="47.5849" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0949.0+4038" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.381048e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5392" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="840.6028" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="147.2618" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="40.6367" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0949.7+5819" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.574583e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6424" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="726.4080" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="147.4368" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="58.3283" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0950.2+4553" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.176850e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0279" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2211.8384" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="147.5649" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="45.8863" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0952.1+3932" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.908458e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8614" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="5107.4004" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="148.0470" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.5350" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0954.2+4913" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="9.353654e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.2729" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2592" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="5783.5776" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="148.5534" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.2248" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0955.1+3551" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="6.105154e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.7965" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4706.4189" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="148.7816" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="35.8584" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0955.2+4725" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.371028e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.3299" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2539.6863" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="148.8190" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="47.4261" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0956.0+3936" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.125837e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.2810" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1496.1675" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.0080" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.6055" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0957.6+5523" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.614470e-11" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.8937" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0820" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="809.3663" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.4161" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.3838" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0957.8+3423" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.334205e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0923" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1753.8949" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.4707" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="34.3975" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0958.0+4728" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.419114e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.6441" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2571" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="865.7712" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.5090" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="47.4675" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0958.0+3222" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.163701e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.5114" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1364" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="646.4052" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.5219" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="32.3690" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0958.4+5042" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.156671e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6647" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="593.8162" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.6057" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="50.7000" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0959.1+5719" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.042028e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.3348" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2283.9709" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.7920" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.3248" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J0959.6+4606" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.211524e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6238" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="800.6824" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="149.9162" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.1079" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1007.0+3455" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.233115e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8234" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4314.1636" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="151.7602" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="34.9213" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1007.6+4253" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.649137e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6722" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="597.8364" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="151.9025" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.8889" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1008.1+4706" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="1" max="1e4" min="1e-4" name="Prefactor" scale="5.105115e-16" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.5067" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="13246.0840" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="152.0359" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="47.1120" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1011.6+3600" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="9.159863e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.0123" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2217" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1570.8146" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="152.9052" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="36.0141" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1012.7+4228" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="4.508148e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.6221" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0936" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2750.0564" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.1939" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.4823" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1013.7+3444" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="9.227521e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4966" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="857.3719" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.4487" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="34.7384" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1014.3+4112" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.003316e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4101" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1105.0533" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.5908" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.2083" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1014.6+6126" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="4.434702e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.9302" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.3282" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1917.3728" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.6576" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="61.4371" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1014.7+3210" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.397965e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.6268" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.2287" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="3541.9570" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.6846" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="32.1733" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1015.0+4926" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="6.176240e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.7615" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0440" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1051.6537" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.7680" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.4336" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1015.6+5553" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.165599e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6405" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="666.3484" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="153.9105" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.8893" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1017.3+5204" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.593399e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8787" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4614.9175" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.3484" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="52.0726" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1017.4+5956" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.867894e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.2914" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1968.2015" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.3722" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="59.9499" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1018.4+3540" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.716716e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.4566" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1304" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="610.8440" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.6072" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="35.6802" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1018.8+5913" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="7.815331e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.8457" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1031" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2086.9099" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.7088" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="59.2301" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1019.3+5625" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.895260e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8510" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="5771.9351" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="154.8440" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="56.4189" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1021.3+3805" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.816762e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9051" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="5328.5728" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="155.3440" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="38.0878" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1021.9+5123" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="7.860706e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0859" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3066.3330" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="155.4937" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="51.3868" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1023.1+3949" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="8.294400e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.3112" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0944" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="518.2375" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="155.7885" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.8226" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1030.7+6118" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.810543e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5583" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1761.5364" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="157.6792" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="61.3102" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1031.3+5053" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.948574e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.6382" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0404" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2163.9343" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="157.8454" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="50.8839" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1031.6+6019" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="6.451478e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5693" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1113.1394" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="157.9091" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="60.3178" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1032.0+5725" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="6.686793e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.3577" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.4303" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1522.5236" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.0150" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.4219" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1032.6+3737" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.260335e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.1243" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2311.0881" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.1734" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="37.6234" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1033.1+4115" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="4.570939e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.2991" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0713" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="583.9268" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.2752" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.2620" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1033.5+4221" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.125879e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.7639" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="6321.0825" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.3827" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.3507" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1033.7+3708" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="7.404572e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.2023" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2333.8914" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.4301" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="37.1412" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1033.9+6050" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="3.535038e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.1735" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1037" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1246.2073" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.4849" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="60.8493" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1035.3+5541" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.373832e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.3233" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1562.4972" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.8415" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.6981" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1035.6+4409" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.237595e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5474" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="758.2059" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="158.9225" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="44.1609" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1036.2+5701" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="3.171084e-11" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.2460" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.5182" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="214.5853" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="159.0538" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.0305" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1037.7+5711" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="7.706682e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.7468" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1145" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2382.3469" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="159.4292" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.1920" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1038.5+3926" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.927707e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9820" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4612.7998" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="159.6330" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.4384" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1039.2+3258" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.496631e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4086" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1010.7699" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="159.8129" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="32.9748" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1041.7+3902" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.311313e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9454" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3411.2974" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="160.4411" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.0426" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1043.0+5316" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.624007e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.6609" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1392" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="490.1720" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="160.7579" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="53.2717" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1046.0+5448" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.199825e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4858" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1146.1691" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="161.5189" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="54.8143" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1049.7+5011" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="3.822687e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.1688" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1526" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="947.6570" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="162.4334" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="50.1836" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1051.4+3942" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.033279e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.4562" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1712" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="4763.0527" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="162.8702" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.7159" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1051.6+3253" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.042973e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.1403" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2751.9521" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="162.9114" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="32.8853" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1053.7+4930" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.055950e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9011" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3069.4370" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="163.4253" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.5081" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1054.2+3926" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.305865e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4974" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="992.3674" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="163.5582" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.4352" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1057.2+5510" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.563417e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0037" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3305.6775" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="164.3183" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.1804" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1058.0+4305" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.542560e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.2522" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1822.9080" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="164.5181" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="43.0938" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1058.6+5627" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.460862e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.8790" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0485" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1108.5087" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="164.6652" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="56.4634" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1100.3+4020" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="4.950634e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.6320" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1344" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2920.1072" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="165.0911" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="40.3350" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1101.4+4108" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="2.027699e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8664" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3819.0325" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="165.3702" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="41.1454" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1101.5+3904" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.766770e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.7265" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="846.6044" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="165.3781" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.0694" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1102.6+5251" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="4.058538e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.3028" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.3397" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="848.3311" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="165.6730" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="52.8569" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1104.4+3812" type="PointSource">
+    <spectrum type="PLSuperExpCutoff4">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.583387e-11" value="1.0" />
+      <parameter free="0" max="10.0" min="-10.0" name="IndexS" scale="-1.0" value="1.7446" />
+      <parameter free="0" max="10.0" min="-10.0" name="ExpfactorS" scale="1.0" value="0.0101" />
+      <parameter free="0" max="5.0" min="0.0" name="Index2" scale="1.0" value="0.6569" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1328.1703" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="166.1187" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="38.2070" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1104.9+5748" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.946326e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.6658" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="760.5955" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="166.2395" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="57.8079" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1105.8+3944" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="8.495788e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.1620" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3329.5708" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="166.4589" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.7426" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1106.7+3623" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.208154e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.4518" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1258" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="767.4500" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="166.6879" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="36.3995" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1109.6+3735" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.433633e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9591" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3907.0618" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="167.4092" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="37.5868" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1109.8+4406" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="3.655560e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.9293" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="352.7672" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="167.4603" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="44.1019" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1111.0+3542" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.197989e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0468" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="3208.5967" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="167.7736" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="35.7156" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1111.8+4858" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="1.667378e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.8218" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="6437.3579" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="167.9695" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="48.9798" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1113.9+5523" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.721607e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.0716" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="2149.8447" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="168.4913" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="55.3964" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1118.0+5356" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.365828e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.7312" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0835" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="1790.6028" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="169.5090" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="53.9365" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1120.8+4212" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="1.974941e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.5155" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.0570" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2582.7122" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="170.2006" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="42.2039" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1122.2+3926" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="5.421276e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.4270" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="1367.9375" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="170.5624" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="39.4471" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1124.9+4934" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="7.220659e-14" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.5805" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1324" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="2640.3533" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="171.2428" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="49.5674" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1125.1+4811" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="7.408606e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="1.9565" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.3207" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="3334.2576" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="171.2816" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="48.1941" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1127.4+5648" type="PointSource">
+    <spectrum type="LogParabola">
+      <parameter free="0" max="1e4" min="1e-4" name="norm" scale="2.321508e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="alpha" scale="1.0" value="2.5147" />
+      <parameter free="0" max="2.0" min="-1.0" name="beta" scale="1.0" value="0.1323" />
+      <parameter free="0" max="1e6" min="1.0" name="Eb" scale="1.0" value="558.2598" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="171.8648" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="56.8032" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1131.6+4657" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="6.922517e-15" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="1.9005" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="4142.9668" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="172.9014" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="46.9580" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1133.1+5135" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="4.176458e-12" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="3.1072" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="273.8736" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="173.2999" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="51.5866" />
+    </spatialModel>
+  </source>
+  <source name="4FGL J1138.4+4857" type="PointSource">
+    <spectrum type="PowerLaw">
+      <parameter free="0" max="1e4" min="1e-4" name="Prefactor" scale="6.785055e-13" value="1.0" />
+      <parameter free="0" max="6.0" min="0.0" name="Index" scale="-1.0" value="2.5865" />
+      <parameter free="0" max="1e6" min="1.0" name="Scale" scale="1.0" value="691.9061" />
+    </spectrum>
+    <spatialModel type="SkyDirFunction">
+      <parameter free="0" max="360.0" min="-360.0" name="RA" scale="1.0" value="174.6045" />
+      <parameter free="0" max="90.0" min="-90.0" name="DEC" scale="1.0" value="48.9623" />
+    </spatialModel>
+  </source>
+</source_library>

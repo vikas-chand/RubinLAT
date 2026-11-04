@@ -1,0 +1,18 @@
+{
+  "grid_cases": 160,
+  "grid_max_bias_difference_pp": {
+    "intrinsic_flux_underestimate": 0.009504660129211473,
+    "intrinsic_UL_underestimate": 0.009174014018198395
+  },
+  "fine_bin_counts": {
+    "short": 10,
+    "medium": 8,
+    "catalog": 8
+  },
+  "minimum_predicted_merged_counts": 3.3984444257339907,
+  "PNG_max_pixel_error": 1.0116732841265679,
+  "live_active": 48,
+  "live_with_redshift": 1,
+  "redshift_changes_snapshot_not_anchor": true,
+  "preservation_unchanged": true
+}

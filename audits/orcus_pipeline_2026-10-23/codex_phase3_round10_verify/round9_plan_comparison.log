@@ -1,0 +1,15 @@
+{
+  "checkpoints": 1292,
+  "change_counts": {
+    "/fingerprint": 1292,
+    "/windows/bin/recipe/settings/moon_flag_deg": 1292,
+    "/windows/bin/recipe/settings/neighbour_check": 1292,
+    "/windows/bin/recipe/settings/qc_bound_sigma": 1292,
+    "/windows/bin/recipe/settings/qc_bound_tol_rel": 1292,
+    "/windows/cum/recipe/settings/moon_flag_deg": 1292,
+    "/windows/cum/recipe/settings/neighbour_check": 1292,
+    "/windows/cum/recipe/settings/qc_bound_sigma": 1292,
+    "/windows/cum/recipe/settings/qc_bound_tol_rel": 1292
+  },
+  "unexpected": []
+}

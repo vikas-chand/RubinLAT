@@ -1,0 +1,89 @@
+{
+  "method": "Re-score raw saved QC, with a wider real-run inventory than the reported census.\nNo pipeline or round10 computation is imported. The report census is read only\nafter extracting and scoring the historical raw JSON, to compare coverage.\n",
+  "reported_scope": {
+    "recipe/SHORT": {
+      "unique": 54,
+      "old_pass": 54,
+      "new_pass": 54,
+      "changed": 0,
+      "occurrences": 472
+    },
+    "recipe/MEDIUM": {
+      "unique": 35,
+      "old_pass": 35,
+      "new_pass": 35,
+      "changed": 0,
+      "occurrences": 273
+    },
+    "recipe/LONG": {
+      "unique": 5,
+      "old_pass": 1,
+      "new_pass": 0,
+      "changed": 1,
+      "occurrences": 30
+    },
+    "diagnostic/MEDIUM": {
+      "unique": 14,
+      "old_pass": 13,
+      "new_pass": 2,
+      "changed": 11,
+      "occurrences": 51
+    }
+  },
+  "broader_scope": {
+    "recipe/SHORT": {
+      "unique": 62,
+      "old_pass": 62,
+      "new_pass": 62,
+      "changed": 0,
+      "occurrences": 924
+    },
+    "recipe/MEDIUM": {
+      "unique": 48,
+      "old_pass": 48,
+      "new_pass": 48,
+      "changed": 0,
+      "occurrences": 400
+    },
+    "recipe/LONG": {
+      "unique": 6,
+      "old_pass": 1,
+      "new_pass": 0,
+      "changed": 1,
+      "occurrences": 37
+    },
+    "diagnostic/MEDIUM": {
+      "unique": 14,
+      "old_pass": 13,
+      "new_pass": 2,
+      "changed": 11,
+      "occurrences": 51
+    }
+  },
+  "reported_missing_from_raw": [],
+  "verdict_disagreements": [],
+  "unresolved": [],
+  "zero_target_valid_error": {
+    "status": "PASS",
+    "bad": [],
+    "parameters": [
+      {
+        "source": "target",
+        "param": "Prefactor",
+        "value": 0.0,
+        "error": 0.2,
+        "min": 0.0,
+        "max": 1000000.0,
+        "rules": [
+          "lower_relative",
+          "lower_1sigma"
+        ],
+        "exempt": true,
+        "failed": false
+      }
+    ]
+  },
+  "raw_reference_mismatches": [],
+  "duplicate_references": []
+}
+novel 0

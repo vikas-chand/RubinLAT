@@ -1,0 +1,31 @@
+{
+  "q": 616.355464030351,
+  "loglike": -2089.871820369979,
+  "null_loglike": -3729.764464934412,
+  "TS": 3279.7852891288658,
+  "success": true,
+  "q_ul95_profile": 674.2825430900003,
+  "q_hi68": 651.1402198394625,
+  "q_lo68": 582.8053169155374,
+  "photon_flux": 6.165575020003094e-05,
+  "energy_flux": 8.890459520032063e-08,
+  "npred": 335.7482707893346,
+  "gamma": 1.8988846891645017,
+  "free_success": true,
+  "free_message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+  "high_energy_counts": {
+    "10000.0": {
+      "selected_ROI": 7,
+      "within_1deg": 6
+    },
+    "30000.0": {
+      "selected_ROI": 1,
+      "within_1deg": 0
+    },
+    "50000.0": {
+      "selected_ROI": 0,
+      "within_1deg": 0
+    }
+  },
+  "target": "GRB090902B"
+}

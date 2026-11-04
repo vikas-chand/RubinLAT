@@ -1,0 +1,34 @@
+claims 200
+claims 400
+claims 600
+claims 800
+claims 1000
+claims 1200
+{
+  "initial_copy_sha": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "live_sha": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "waiting": 1292,
+  "claims": 1292,
+  "ids_match": true,
+  "counts": {
+    "cum": {
+      "SHORT": 895,
+      "MEDIUM": 386,
+      "LONG": 11
+    },
+    "bin": {
+      "SHORT": 1279,
+      "MEDIUM": 11,
+      "LONG": 2
+    }
+  },
+  "refresh_code_reruns": 0,
+  "refresh_changes_no_tables": true,
+  "rerun_pending_sum": 0,
+  "attempts_sum": 0,
+  "nonplan_fields_unchanged": true,
+  "other_tables_unchanged": true,
+  "changed_plans": 1292,
+  "plan_revision_rows_added": 2584,
+  "merged_checkpoints_unchanged": 17
+}

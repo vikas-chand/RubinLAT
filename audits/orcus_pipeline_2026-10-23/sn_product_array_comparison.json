@@ -1,0 +1,572 @@
+{
+  "gtmktime.fits": [
+    {
+      "hdu": "PRIMARY",
+      "data_identical": true
+    },
+    {
+      "hdu": "EVENTS",
+      "data_identical": true
+    },
+    {
+      "hdu": "GTI",
+      "data_identical": true
+    }
+  ],
+  "ltcube.fits": [
+    {
+      "hdu": "PRIMARY",
+      "data_identical": true
+    },
+    {
+      "hdu": "EXPOSURE",
+      "data_identical": true
+    },
+    {
+      "hdu": "WEIGHTED_EXPOSURE",
+      "data_identical": true
+    },
+    {
+      "hdu": "CTHETABOUNDS",
+      "data_identical": true
+    },
+    {
+      "hdu": "GTI",
+      "data_identical": true
+    }
+  ],
+  "ccube.fits": [
+    {
+      "hdu": "PRIMARY",
+      "data_identical": true
+    },
+    {
+      "hdu": "EBOUNDS",
+      "data_identical": true
+    },
+    {
+      "hdu": "GTI",
+      "data_identical": true
+    }
+  ],
+  "bexpmap.fits": [
+    {
+      "hdu": "PRIMARY",
+      "data_identical": true
+    },
+    {
+      "hdu": "ENERGIES",
+      "data_identical": true
+    },
+    {
+      "hdu": "GTI",
+      "data_identical": true
+    }
+  ],
+  "srcmaps.fits": [
+    {
+      "hdu": "PRIMARY",
+      "data_identical": true
+    },
+    {
+      "hdu": "GTI",
+      "data_identical": true
+    },
+    {
+      "hdu": "EBOUNDS",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0851.9+4845",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0901.4+4542",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0903.1+4652",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0903.5+4057",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0904.6+4238",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0904.6+5200",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0906.7+4950",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0910.0+4257",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0910.8+3859",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0912.2+4127",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0916.7+3856",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0916.7+5238",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0920.9+4441",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0922.6+4454",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0923.5+3852",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0923.5+4125",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0923.5+4210",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0926.4+5412",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0928.5+3916",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0928.5+4048",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0929.3+5014",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0929.6+4621",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0930.5+4951",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0930.5+5132",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0930.7+3502",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0932.1+3634",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0932.6+5306",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0934.3+3926",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0937.1+5008",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0938.8+5155",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0941.7+4125",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0943.6+4207",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0944.2+5557",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0944.6+5729",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0945.2+5200",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0945.5+4635",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0945.7+5759",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0946.0+4735",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0949.0+4038",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0949.7+5819",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0950.2+4553",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0952.1+3932",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0954.2+4913",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0955.1+3551",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0955.2+4725",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0956.0+3936",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0957.6+5523",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0957.8+3423",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0958.0+3222",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0958.0+4728",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0958.4+5042",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0959.1+5719",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J0959.6+4606",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1007.0+3455",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1007.6+4253",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1008.1+4706",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1011.6+3600",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1012.7+4228",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1013.7+3444",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1014.3+4112",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1014.6+6126",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1014.7+3210",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1015.0+4926",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1015.6+5553",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1017.3+5204",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1017.4+5956",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1018.4+3540",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1018.8+5913",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1019.3+5625",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1021.3+3805",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1021.9+5123",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1023.1+3949",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1030.7+6118",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1031.3+5053",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1031.6+6019",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1032.0+5725",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1032.6+3737",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1033.1+4115",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1033.5+4221",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1033.7+3708",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1033.9+6050",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1035.3+5541",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1035.6+4409",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1036.2+5701",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1037.7+5711",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1038.5+3926",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1039.2+3258",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1041.7+3902",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1043.0+5316",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1046.0+5448",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1049.7+5011",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1051.4+3942",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1051.6+3253",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1053.7+4930",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1054.2+3926",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1057.2+5510",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1058.0+4305",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1058.6+5627",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1100.3+4020",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1101.4+4108",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1101.5+3904",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1102.6+5251",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1104.4+3812",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1104.9+5748",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1105.8+3944",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1106.7+3623",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1109.6+3735",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1109.8+4406",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1111.0+3542",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1111.8+4858",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1113.9+5523",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1118.0+5356",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1120.8+4212",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1122.2+3926",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1124.9+4934",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1125.1+4811",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1127.4+5648",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1131.6+4657",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1133.1+5135",
+      "data_identical": true
+    },
+    {
+      "hdu": "4FGL J1138.4+4857",
+      "data_identical": true
+    },
+    {
+      "hdu": "GalDiffuse",
+      "data_identical": true
+    },
+    {
+      "hdu": "IsoDiffuse",
+      "data_identical": true
+    },
+    {
+      "hdu": "SN2017egm",
+      "data_identical": true
+    }
+  ]
+}

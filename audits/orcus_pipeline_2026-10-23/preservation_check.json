@@ -1,0 +1,14 @@
+{
+  "baseline_files_checked": 440,
+  "baseline_changed": [],
+  "engine_files_checked": 13,
+  "engine_changed_since_reruns_started": [],
+  "r5_files_added": [],
+  "r5_files_missing": [],
+  "unbinned_reports_identical": {
+    "GRB090902B": true,
+    "EMPTYFIELD2": true,
+    "EMPTYFIELD2_inj": true
+  },
+  "r5_latest_mtime_utc": "2026-08-01T04:50:42.649717+00:00"
+}

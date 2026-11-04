@@ -1,0 +1,20 @@
+{
+  "z": 1.822,
+  "free": {
+    "q": 616.0842146602682,
+    "loglike": -2089.2479150753247,
+    "null_loglike": -3729.764464934412,
+    "TS": 3281.0330997181745,
+    "success": true,
+    "q_ul95_profile": 673.9914897651229,
+    "q_hi68": 650.8570616425485,
+    "q_lo68": 582.5455467602981,
+    "photon_flux": 6.151425231117715e-05,
+    "energy_flux": 8.113473064234078e-08,
+    "npred": 335.71518907570305,
+    "gamma": 1.888690938579192,
+    "free_success": true,
+    "free_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL"
+  },
+  "delta_2logL": 1.2478105893087559
+}

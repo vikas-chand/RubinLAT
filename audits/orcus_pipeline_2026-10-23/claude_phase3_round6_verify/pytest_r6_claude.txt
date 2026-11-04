@@ -1,0 +1,38 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................F............... [ 61%]
+........................................................................ [ 73%]
+........................................................................ [ 85%]
+........................................................................ [ 97%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+________________________ test_credentials_before_schema ________________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt/test_credentials_before_schema0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703f208c20>
+
+    def test_credentials_before_schema(tmp_path,monkeypatch):
+        monkeypatch.setattr('engine.r5_daemon.OrcusClient',lambda **k:(_ for _ in ()).throw(ConfigError('missing credentials')))
+        with pytest.raises(ConfigError):schedule(tmp_path,live=True)
+>       assert list(tmp_path.iterdir())==[]
+E       AssertionError: assert [PosixPath('/...hema0/state')] == []
+E         
+E         Left contains one more item: PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt/test_credentials_before_schema0/state')
+E         Use -v to get more diff
+
+engine/tests/test_r5_round3.py:443: AssertionError
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round3.py::test_credentials_before_schema - Asser...
+1 failed, 588 passed, 2 warnings in 167.31s (0:02:47)

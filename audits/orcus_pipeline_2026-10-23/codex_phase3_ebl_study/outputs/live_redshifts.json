@@ -1,0 +1,482 @@
+[
+  {
+    "id": "gcn:293",
+    "name": "gcn:293",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:292",
+    "name": "gcn:292",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:290",
+    "name": "gcn:290",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:284",
+    "name": "gcn:284",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:286",
+    "name": "gcn:286",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:259",
+    "name": "gcn:259",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:252",
+    "name": "gcn:252",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:251",
+    "name": "gcn:251",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:250",
+    "name": "gcn:250",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:233",
+    "name": "gcn:233",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:230",
+    "name": "gcn:230",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:229",
+    "name": "gcn:229",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:223",
+    "name": "gcn:223",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:219",
+    "name": "gcn:219",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:215",
+    "name": "gcn:215",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:205",
+    "name": "gcn:205",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:203",
+    "name": "gcn:203",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:202",
+    "name": "gcn:202",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:199",
+    "name": "gcn:199",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:194",
+    "name": "gcn:194",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:195",
+    "name": "gcn:195",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:183",
+    "name": "gcn:183",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:174",
+    "name": "gcn:174",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:28",
+    "name": "gcn:28",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:27",
+    "name": "gcn:27",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:66",
+    "name": "gcn:66",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:23",
+    "name": "gcn:23",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:22",
+    "name": "gcn:22",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:65",
+    "name": "gcn:65",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:20",
+    "name": "gcn:20",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:19",
+    "name": "gcn:19",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:21",
+    "name": "gcn:21",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:18",
+    "name": "gcn:18",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:17",
+    "name": "gcn:17",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:16",
+    "name": "gcn:16",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:25",
+    "name": "gcn:25",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:15",
+    "name": "gcn:15",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:24",
+    "name": "gcn:24",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:14",
+    "name": "gcn:14",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:8",
+    "name": "gcn:8",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:7",
+    "name": "gcn:7",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:6",
+    "name": "gcn:6",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:5",
+    "name": "gcn:5",
+    "classification": "GCN",
+    "class_label": "GRB",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:4",
+    "name": "gcn:4",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:3",
+    "name": "gcn:3",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:2",
+    "name": "gcn:2",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "gcn:1",
+    "name": "gcn:1",
+    "classification": "GCN",
+    "class_label": "FXT",
+    "redshift": null,
+    "redshift_origin": null,
+    "raw_redshift": null,
+    "raw_redshift_origin": null
+  },
+  {
+    "id": "ZTF26aaujcck",
+    "name": "ZTF26aaujcck",
+    "classification": "II-SLSN",
+    "class_label": "SLSN",
+    "redshift": 0.03,
+    "redshift_origin": null,
+    "raw_redshift": 0.03,
+    "raw_redshift_origin": null
+  }
+]

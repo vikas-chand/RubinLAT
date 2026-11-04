@@ -1,0 +1,3 @@
+ran t_k=200000; bin record? True
+after reconcile: window end - now_met = 100000 s; retry_at - now = 143200 s; rerun_pending=0
+refresh_code scheduled 0 ; item retry_at - now = 143200 s; rerun_pending=0 state=waiting_data

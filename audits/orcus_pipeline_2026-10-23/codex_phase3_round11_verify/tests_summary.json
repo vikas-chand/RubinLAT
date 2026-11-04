@@ -1,0 +1,44 @@
+{
+  "unset": {
+    "tests": 717,
+    "passed": 717,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_ids": []
+  },
+  "set": {
+    "tests": 717,
+    "passed": 716,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failure_ids": [
+      "code.tests.test_store_scheduler::test_two_process_cap_race"
+    ]
+  },
+  "negative": {
+    "tests": 33,
+    "passed": 19,
+    "failed": 14,
+    "errors": 0,
+    "skipped": 0,
+    "failure_ids": [
+      "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[True]",
+      "engine.tests.test_r5_round11::test_R10V_1_verifier_epoch_probes[False]",
+      "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]",
+      "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]",
+      "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]",
+      "engine.tests.test_r5_round11::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]",
+      "engine.tests.test_r5_round11::test_R10V_1_primary_family_fallback[primary9-position_unit-km]",
+      "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]",
+      "engine.tests.test_r5_round11::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]",
+      "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[m]",
+      "engine.tests.test_r5_round11::test_R10V_1_position_unit_join_uses_effective_metadata[km]",
+      "engine.tests.test_r5_round11::test_R10V_1_moon_uses_same_extension_epoch",
+      "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[above]",
+      "engine.tests.test_r5_round11::test_R10V_2_warning_record_FINAL_history_page[below]"
+    ]
+  },
+  "negative_failure_ids_exact": true
+}

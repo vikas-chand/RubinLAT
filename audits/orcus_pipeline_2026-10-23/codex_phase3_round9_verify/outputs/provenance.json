@@ -1,0 +1,1200 @@
+{
+  "A_10_15_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T00:03:28.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T00:03:28.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T00:03:28.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_15_20_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T00:14:07.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T00:14:07.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T00:14:07.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_20_25_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T00:41:17.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T00:41:17.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T00:41:17.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_25_30_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T00:51:40.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T00:51:40.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T00:51:40.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_25_30_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:02:00.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:02:00.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:02:00.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_30_40_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:12:24.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:12:24.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:12:24.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_30_40_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:22:48.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:22:48.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:22:48.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_40_50_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:33:05.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:33:05.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:33:05.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_40_50_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:43:34.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:43:34.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:43:34.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_50_70_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T01:54:06.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T01:54:06.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T01:54:06.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_70_100_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:04:30.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:04:30.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T02:04:30.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_100_181_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:14:52.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:14:52.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T02:14:52.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_100_181_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:25:17.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:25:17.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T02:25:17.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "A_100_181_3": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:35:41.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:35:41.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.60894,8.39365,15)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "POS(RA,DEC)",
+        "DSVAL4": "CIRCLE(186.95,8.5,15)",
+        "DSTYP5": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL5": "1:1",
+        "DSTYP6": "ENERGY",
+        "DSVAL6": "100:100000",
+        "DSTYP7": "ZENITH_ANGLE",
+        "DSVAL7": "0:100"
+      },
+      {
+        "DATE": "2026-10-27T02:35:41.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:45:55.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:45:55.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:45:55.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_1": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:47:59.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:47:59.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:47:59.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:50:01.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:50:01.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:50:01.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_2": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:52:05.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:52:05.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:52:05.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_3": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:54:10.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:54:10.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:54:10.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_3": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:56:16.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:56:16.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:56:16.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_4": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T02:58:18.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T02:58:18.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T02:58:18.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_4": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T03:00:22.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T03:00:22.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T03:00:22.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_5": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T03:02:23.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T03:02:23.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T03:02:23.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_5": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T03:04:25.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T03:04:25.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T03:04:25.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_near_6": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T03:06:27.9999",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T03:06:27.9999",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T03:06:27.9999",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  },
+  "B_far_6": {
+    "ft2.fits": [
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "FILENAME": "L261024105610F357373F93_SC00.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "spacecraftDatabase v7.3.0",
+        "PROC_VER": 310
+      },
+      {
+        "DATE": "2026-10-24T10:56:12",
+        "ORIGIN": "FSSC"
+      }
+    ],
+    "gtmktime.fits": [
+      {
+        "DATE": "2026-10-27T03:08:31.0000",
+        "FILENAME": "gtmktime.fits",
+        "ORIGIN": "FSSC",
+        "CREATOR": "photonDatabase v7.3.0",
+        "PROC_VER": 305
+      },
+      {
+        "DATE": "2026-10-27T03:08:31.0000",
+        "ORIGIN": "FSSC",
+        "PASS_VER": "P8R3",
+        "DSTYP1": "BIT_MASK(EVENT_CLASS,128,P8R3)",
+        "DSVAL1": "1:1",
+        "DSTYP2": "POS(RA,DEC)",
+        "DSVAL2": "CIRCLE(186.95,8.5,12)",
+        "DSTYP3": "TIME",
+        "DSVAL3": "TABLE",
+        "DSTYP4": "BIT_MASK(EVENT_TYPE,3,P8R3)",
+        "DSVAL4": "1:1",
+        "DSTYP5": "ENERGY",
+        "DSVAL5": "100:100000",
+        "DSTYP6": "ZENITH_ANGLE",
+        "DSVAL6": "0:105"
+      },
+      {
+        "DATE": "2026-10-27T03:08:31.0000",
+        "ORIGIN": "FSSC"
+      }
+    ]
+  }
+}

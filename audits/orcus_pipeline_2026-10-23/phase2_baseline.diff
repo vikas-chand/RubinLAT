@@ -1,0 +1,32 @@
+diff --git a/engine/connector.py b/engine/connector.py
+index adccc47..53a52a5 100644
+--- a/engine/connector.py
++++ b/engine/connector.py
+@@ -62,6 +62,12 @@ class AlertTarget:
+     classification: str
+     epoch_scale: str = "utc"   # "tai" for LSST midpointMjdTai epochs
+     meta: dict = field(default_factory=dict)
++    origin: str | None = None
++    t_last_nondet_mjd: float | None = None
++    redshift: float | None = None
++    classifications: list = field(default_factory=list)
++    group_ids: list[int] = field(default_factory=list)
++    orcus_id: str | None = None
+ 
+     @property
+     def t0_met(self) -> float:
+diff --git a/engine/prep.py b/engine/prep.py
+index 3e1639d..58b899e 100644
+--- a/engine/prep.py
++++ b/engine/prep.py
+@@ -84,8 +84,8 @@ def _iso_block(norm: float | None = None):
+     no leverage to fit, and a free iso norm bound-sticks — codex run-2)."""
+     free = "1" if norm is None else "0"
+     val = 1.0 if norm is None else norm
+-    return f"""  <source name="IsoDiffuse" type="DiffuseSource" apply_edisp="false">
+-    <spectrum file="{ISO_SOURCE}" type="FileFunction">
++    return f"""  <source name="IsoDiffuse" type="DiffuseSource">
++    <spectrum file="{ISO_SOURCE}" type="FileFunction" apply_edisp="false">
+       <parameter free="{free}" max="100" min="0.01" name="Normalization" scale="1.0" value="{val}"/>
+     </spectrum>
+     <spatialModel type="ConstantValue">

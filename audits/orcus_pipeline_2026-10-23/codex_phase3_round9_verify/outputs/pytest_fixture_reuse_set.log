@@ -1,0 +1,55 @@
+................F........F...F.F........................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 67%]
+........................................................................ [ 78%]
+........................................................................ [ 89%]
+....................................................................     [100%]
+=================================== FAILURES ===================================
+___________________ test_merge_end_to_end_and_applied_dedup ____________________
+engine/tests/test_autofix.py:96: in test_merge_end_to_end_and_applied_dedup
+    assert row['status'] == 'merged', row['metadata'].get('reason')
+E   AssertionError: Verification/merge failed: CalledProcessError: Command '['git', '-C', '/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/fixture_reuse_set/test_merge_end_to_end_and_appl0/repo', 'apply', '--check', '--index']' returned non-zero exit status 1.
+E   assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+______________________ test_manual_approval_runs_verifier ______________________
+engine/tests/test_autofix.py:162: in test_manual_approval_runs_verifier
+    assert manager.decide(incident['id'], True)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+________________ test_supervisor_to_agent_to_restart_to_result _________________
+engine/tests/test_autofix.py:220: in test_supervisor_to_agent_to_restart_to_result
+    assert finish(manager, incident)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+_____________ test_rejected_items_are_not_requeued_by_a_later_fix ______________
+engine/tests/test_autofix.py:250: in test_rejected_items_are_not_requeued_by_a_later_fix
+    assert finish(manager, retry)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED engine/tests/test_autofix.py::test_merge_end_to_end_and_applied_dedup
+FAILED engine/tests/test_autofix.py::test_manual_approval_runs_verifier - Ass...
+FAILED engine/tests/test_autofix.py::test_supervisor_to_agent_to_restart_to_result
+FAILED engine/tests/test_autofix.py::test_rejected_items_are_not_requeued_by_a_later_fix
+4 failed, 640 passed, 2 warnings in 266.69s (0:04:26)

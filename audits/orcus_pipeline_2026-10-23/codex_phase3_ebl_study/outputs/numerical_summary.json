@@ -1,0 +1,208 @@
+{
+  "agreement": {
+    "dominguez": {
+      "max_abs_tau": 0.013730399596027176,
+      "max_abs_transmission": 0.005588555950313268,
+      "max_rel_tau_above_001": 0.051209815890576056,
+      "median_rel_tau_above_001": 0.002805609165500494
+    },
+    "gilmore": {
+      "max_abs_tau": 0.013750963335232846,
+      "max_abs_transmission": 0.0033279525607397,
+      "max_rel_tau_above_001": 0.037325610857782895,
+      "median_rel_tau_above_001": 0.0048397609555728156
+    }
+  },
+  "photon_counts_gamma2": {
+    "short": {
+      "dominguez": 0.0028504578975655503,
+      "gilmore": 0.010265548825969972
+    },
+    "medium": {
+      "dominguez": 0.0035172884164517138,
+      "gilmore": 0.012412710980658548
+    }
+  },
+  "thresholds_gamma2": [
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.0016822055417067272,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.0016822055417067272,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.0016822055417067272,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": 1.175944061211767,
+      "loss_at_z4": 0.12033194213022291,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": 1.5029518862937574,
+      "loss_at_z4": 0.12033194213022291,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "dominguez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": 1.5833871467495284,
+      "loss_at_z4": 0.12033194213022291,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.006077138993688447,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.006077138993688447,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.006077138993688447,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": 0.8381201159054726,
+      "loss_at_z4": 0.2638645135760872,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": 1.0023425392063403,
+      "loss_at_z4": 0.2638645135760872,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "gilmore",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": 1.0340691805731166,
+      "loss_at_z4": 0.2638645135760872,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.003207594417338644,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.003207594417338644,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "photon_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": null,
+      "loss_at_z4": 0.003207594417338644,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "5pct",
+      "fraction": 0.05,
+      "redshift_crossing": 1.0489928866092066,
+      "loss_at_z4": 0.1843847191980007,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "short_earlier_norm_error",
+      "fraction": 0.06813612609933058,
+      "redshift_crossing": 1.2776261947657155,
+      "loss_at_z4": 0.1843847191980007,
+      "definition": "(intrinsic-observed)/intrinsic"
+    },
+    {
+      "model": "saldana-lopez",
+      "gamma": 2.0,
+      "quantity": "energy_flux",
+      "comparison": "medium_earlier_flux_error",
+      "fraction": 0.0721402330957543,
+      "redshift_crossing": 1.3290889819770313,
+      "loss_at_z4": 0.1843847191980007,
+      "definition": "(intrinsic-observed)/intrinsic"
+    }
+  ]
+}

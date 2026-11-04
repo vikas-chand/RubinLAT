@@ -1,0 +1,4155 @@
+[
+  {
+    "label": "SN CLI profile",
+    "r5": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r5",
+      "target": "SN2017egm",
+      "likelihood": {
+        "ts": 28.874819394906808,
+        "detected": true,
+        "index": -2.4883545500597686,
+        "index_err": 0.33927187327271263,
+        "flux": 1.700737240720378e-08,
+        "flux_err": 8.716815969154344e-09,
+        "upper_limit": null,
+        "npred": 110.70467229577481,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1008.1+4706",
+              "param": "Prefactor",
+              "value": 3.857827642634011,
+              "error": 3.3848017690119936,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GalDiffuse",
+              "param": "Prefactor",
+              "value": 0.4078194244002814,
+              "error": 0.34088967469332054,
+              "min": 0.1,
+              "max": 10.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.553454421390497,
+              "error": 0.23102544516824394,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.8212361733086324,
+              "error": 0.23130588664130655,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.4883545500597686,
+              "error": 0.33927187327271263,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": null
+      },
+      "norms": {
+        "4FGL J0851.9+4845": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.227297e-13,
+          "free": false
+        },
+        "4FGL J0901.4+4542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.550351e-14,
+          "free": false
+        },
+        "4FGL J0903.1+4652": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.911693e-13,
+          "free": false
+        },
+        "4FGL J0903.5+4057": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.87454e-15,
+          "free": false
+        },
+        "4FGL J0904.6+4238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.031871e-13,
+          "free": false
+        },
+        "4FGL J0904.6+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.425346e-14,
+          "free": false
+        },
+        "4FGL J0906.7+4950": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.82875e-14,
+          "free": false
+        },
+        "4FGL J0910.0+4257": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.021203e-13,
+          "free": false
+        },
+        "4FGL J0910.8+3859": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.951607e-14,
+          "free": false
+        },
+        "4FGL J0912.2+4127": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.432553e-12,
+          "free": false
+        },
+        "4FGL J0916.7+3856": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.086988e-12,
+          "free": false
+        },
+        "4FGL J0916.7+5238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.495216e-14,
+          "free": false
+        },
+        "4FGL J0920.9+4441": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.695628e-12,
+          "free": false
+        },
+        "4FGL J0922.6+4454": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.76228e-14,
+          "free": false
+        },
+        "4FGL J0923.5+3852": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.823555e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.080672e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.728706e-13,
+          "free": false
+        },
+        "4FGL J0926.4+5412": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.534098e-14,
+          "free": false
+        },
+        "4FGL J0928.5+3916": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.314133e-14,
+          "free": false
+        },
+        "4FGL J0928.5+4048": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.364603e-14,
+          "free": false
+        },
+        "4FGL J0929.3+5014": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.350002e-13,
+          "free": false
+        },
+        "4FGL J0929.6+4621": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.824051e-13,
+          "free": false
+        },
+        "4FGL J0930.5+4951": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.878484e-15,
+          "free": false
+        },
+        "4FGL J0930.5+5132": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.82221e-15,
+          "free": false
+        },
+        "4FGL J0930.7+3502": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.055145e-13,
+          "free": false
+        },
+        "4FGL J0932.1+3634": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.889055e-15,
+          "free": false
+        },
+        "4FGL J0932.6+5306": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.33163e-12,
+          "free": false
+        },
+        "4FGL J0934.3+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.959037e-13,
+          "free": false
+        },
+        "4FGL J0937.1+5008": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.98308e-13,
+          "free": false
+        },
+        "4FGL J0938.8+5155": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.157928e-14,
+          "free": false
+        },
+        "4FGL J0941.7+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.446404e-13,
+          "free": false
+        },
+        "4FGL J0943.6+4207": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.076204e-13,
+          "free": false
+        },
+        "4FGL J0944.2+5557": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.001222e-14,
+          "free": false
+        },
+        "4FGL J0944.6+5729": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.722218e-15,
+          "free": false
+        },
+        "4FGL J0945.2+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.644029e-12,
+          "free": false
+        },
+        "4FGL J0945.5+4635": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.803215e-15,
+          "free": false
+        },
+        "4FGL J0945.7+5759": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.442966e-14,
+          "free": false
+        },
+        "4FGL J0946.0+4735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.719363e-15,
+          "free": false
+        },
+        "4FGL J0949.0+4038": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.381048e-13,
+          "free": false
+        },
+        "4FGL J0949.7+5819": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.574583e-13,
+          "free": false
+        },
+        "4FGL J0950.2+4553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.17685e-14,
+          "free": false
+        },
+        "4FGL J0952.1+3932": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.908458e-15,
+          "free": false
+        },
+        "4FGL J0954.2+4913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.353654e-15,
+          "free": false
+        },
+        "4FGL J0955.1+3551": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.105154e-15,
+          "free": false
+        },
+        "4FGL J0955.2+4725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.371028e-14,
+          "free": false
+        },
+        "4FGL J0956.0+3936": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.125837e-14,
+          "free": false
+        },
+        "4FGL J0957.6+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.61447e-11,
+          "free": false
+        },
+        "4FGL J0957.8+3423": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.334205e-13,
+          "free": false
+        },
+        "4FGL J0958.0+3222": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.163701e-12,
+          "free": false
+        },
+        "4FGL J0958.0+4728": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.419114e-12,
+          "free": false
+        },
+        "4FGL J0958.4+5042": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.156671e-12,
+          "free": false
+        },
+        "4FGL J0959.1+5719": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042028e-14,
+          "free": false
+        },
+        "4FGL J0959.6+4606": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.211524e-13,
+          "free": false
+        },
+        "4FGL J1007.0+3455": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.233115e-14,
+          "free": false
+        },
+        "4FGL J1007.6+4253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.649137e-13,
+          "free": false
+        },
+        "4FGL J1008.1+4706": {
+          "value": 3.857827642634011,
+          "error": 3.3848017690119936,
+          "scale": 5.105115e-16,
+          "free": true
+        },
+        "4FGL J1011.6+3600": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.159863e-14,
+          "free": false
+        },
+        "4FGL J1012.7+4228": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.508148e-14,
+          "free": false
+        },
+        "4FGL J1013.7+3444": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.227521e-13,
+          "free": false
+        },
+        "4FGL J1014.3+4112": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.003316e-13,
+          "free": false
+        },
+        "4FGL J1014.6+6126": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.434702e-14,
+          "free": false
+        },
+        "4FGL J1014.7+3210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.397965e-14,
+          "free": false
+        },
+        "4FGL J1015.0+4926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.17624e-12,
+          "free": false
+        },
+        "4FGL J1015.6+5553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.165599e-13,
+          "free": false
+        },
+        "4FGL J1017.3+5204": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.593399e-15,
+          "free": false
+        },
+        "4FGL J1017.4+5956": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.867894e-14,
+          "free": false
+        },
+        "4FGL J1018.4+3540": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.716716e-12,
+          "free": false
+        },
+        "4FGL J1018.8+5913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.815331e-14,
+          "free": false
+        },
+        "4FGL J1019.3+5625": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.89526e-15,
+          "free": false
+        },
+        "4FGL J1021.3+3805": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.816762e-15,
+          "free": false
+        },
+        "4FGL J1021.9+5123": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.860706e-15,
+          "free": false
+        },
+        "4FGL J1023.1+3949": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.2944e-12,
+          "free": false
+        },
+        "4FGL J1030.7+6118": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.810543e-14,
+          "free": false
+        },
+        "4FGL J1031.3+5053": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.948574e-13,
+          "free": false
+        },
+        "4FGL J1031.6+6019": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.451478e-13,
+          "free": false
+        },
+        "4FGL J1032.0+5725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.686793e-14,
+          "free": false
+        },
+        "4FGL J1032.6+3737": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.260335e-13,
+          "free": false
+        },
+        "4FGL J1033.1+4115": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.570939e-12,
+          "free": false
+        },
+        "4FGL J1033.5+4221": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.125879e-15,
+          "free": false
+        },
+        "4FGL J1033.7+3708": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.404572e-14,
+          "free": false
+        },
+        "4FGL J1033.9+6050": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.535038e-12,
+          "free": false
+        },
+        "4FGL J1035.3+5541": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.373832e-14,
+          "free": false
+        },
+        "4FGL J1035.6+4409": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.237595e-13,
+          "free": false
+        },
+        "4FGL J1036.2+5701": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.171084e-11,
+          "free": false
+        },
+        "4FGL J1037.7+5711": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.706682e-13,
+          "free": false
+        },
+        "4FGL J1038.5+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.927707e-15,
+          "free": false
+        },
+        "4FGL J1039.2+3258": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.496631e-13,
+          "free": false
+        },
+        "4FGL J1041.7+3902": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.311313e-14,
+          "free": false
+        },
+        "4FGL J1043.0+5316": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.624007e-12,
+          "free": false
+        },
+        "4FGL J1046.0+5448": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.199825e-13,
+          "free": false
+        },
+        "4FGL J1049.7+5011": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.822687e-13,
+          "free": false
+        },
+        "4FGL J1051.4+3942": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.033279e-14,
+          "free": false
+        },
+        "4FGL J1051.6+3253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042973e-14,
+          "free": false
+        },
+        "4FGL J1053.7+4930": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.05595e-14,
+          "free": false
+        },
+        "4FGL J1054.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.305865e-13,
+          "free": false
+        },
+        "4FGL J1057.2+5510": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.563417e-14,
+          "free": false
+        },
+        "4FGL J1058.0+4305": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.54256e-14,
+          "free": false
+        },
+        "4FGL J1058.6+5627": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.460862e-12,
+          "free": false
+        },
+        "4FGL J1100.3+4020": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.950634e-14,
+          "free": false
+        },
+        "4FGL J1101.4+4108": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.027699e-14,
+          "free": false
+        },
+        "4FGL J1101.5+3904": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.76677e-13,
+          "free": false
+        },
+        "4FGL J1102.6+5251": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.058538e-13,
+          "free": false
+        },
+        "4FGL J1104.4+3812": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.583387e-11,
+          "free": false
+        },
+        "4FGL J1104.9+5748": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.946326e-13,
+          "free": false
+        },
+        "4FGL J1105.8+3944": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.495788e-15,
+          "free": false
+        },
+        "4FGL J1106.7+3623": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.208154e-12,
+          "free": false
+        },
+        "4FGL J1109.6+3735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.433633e-14,
+          "free": false
+        },
+        "4FGL J1109.8+4406": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.65556e-12,
+          "free": false
+        },
+        "4FGL J1111.0+3542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.197989e-14,
+          "free": false
+        },
+        "4FGL J1111.8+4858": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.667378e-15,
+          "free": false
+        },
+        "4FGL J1113.9+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.721607e-14,
+          "free": false
+        },
+        "4FGL J1118.0+5356": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.365828e-13,
+          "free": false
+        },
+        "4FGL J1120.8+4212": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.974941e-13,
+          "free": false
+        },
+        "4FGL J1122.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.421276e-14,
+          "free": false
+        },
+        "4FGL J1124.9+4934": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.220659e-14,
+          "free": false
+        },
+        "4FGL J1125.1+4811": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.408606e-15,
+          "free": false
+        },
+        "4FGL J1127.4+5648": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.321508e-12,
+          "free": false
+        },
+        "4FGL J1131.6+4657": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.922517e-15,
+          "free": false
+        },
+        "4FGL J1133.1+5135": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.176458e-12,
+          "free": false
+        },
+        "4FGL J1138.4+4857": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.785055e-13,
+          "free": false
+        },
+        "GalDiffuse": {
+          "value": 0.4078194244002814,
+          "error": 0.34088967469332054,
+          "scale": 1.0,
+          "free": true
+        },
+        "IsoDiffuse": {
+          "value": 1.553454421390497,
+          "error": 0.23102544516824394,
+          "scale": 1.0,
+          "free": true
+        },
+        "SN2017egm": {
+          "value": 0.8212361733086324,
+          "error": 0.23130588664130655,
+          "scale": 1e-12,
+          "free": true
+        }
+      },
+      "gate": {
+        "gate": "PASS",
+        "ts": 28.874819394906808,
+        "index": -2.4883545500597686,
+        "fit_status": 0,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1008.1+4706",
+              "param": "Prefactor",
+              "value": 3.857827642634011,
+              "error": 3.3848017690119936,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GalDiffuse",
+              "param": "Prefactor",
+              "value": 0.4078194244002814,
+              "error": 0.34088967469332054,
+              "min": 0.1,
+              "max": 10.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.553454421390497,
+              "error": 0.23102544516824394,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.8212361733086324,
+              "error": 0.23130588664130655,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.4883545500597686,
+              "error": 0.33927187327271263,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ts_range": [
+          20,
+          40
+        ],
+        "gamma_range": [
+          1.7,
+          2.6
+        ],
+        "window_mjd": [
+          57939,
+          58051
+        ],
+        "profile": "SN-r3",
+        "profile_overrides": {},
+        "paper_recipe_crosscheck": {
+          "ts": 30.04675944623159,
+          "index": -2.6794649324526887,
+          "fit_status": 0,
+          "overrides": {
+            "gal_norm": 0.89,
+            "free_radius_deg": 0.0,
+            "free_sources": [
+              "4FGL J1015.0+4926"
+            ]
+          }
+        }
+      }
+    },
+    "r6": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp",
+      "target": "SN2017egm",
+      "likelihood": {
+        "ts": 32.19157631111739,
+        "detected": true,
+        "index": -2.9887986801549338,
+        "index_err": 0.38564737719127445,
+        "flux": 3.193562335462916e-08,
+        "flux_err": 1.1359119732661605e-08,
+        "upper_limit": null,
+        "npred": 187.63179570754193,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1008.1+4706",
+              "param": "Prefactor",
+              "value": 3.690990355076321,
+              "error": 3.290310843524401,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GalDiffuse",
+              "param": "Prefactor",
+              "value": 0.8834906721616606,
+              "error": 0.41482354640181174,
+              "min": 0.1,
+              "max": 10.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.1910223492736753,
+              "error": 0.2767599584251003,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.6503284708740283,
+              "error": 0.29820012479117713,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.9887986801549338,
+              "error": 0.38564737719127445,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": null
+      },
+      "norms": {
+        "4FGL J0851.9+4845": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.227297e-13,
+          "free": false
+        },
+        "4FGL J0901.4+4542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.550351e-14,
+          "free": false
+        },
+        "4FGL J0903.1+4652": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.911693e-13,
+          "free": false
+        },
+        "4FGL J0903.5+4057": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.87454e-15,
+          "free": false
+        },
+        "4FGL J0904.6+4238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.031871e-13,
+          "free": false
+        },
+        "4FGL J0904.6+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.425346e-14,
+          "free": false
+        },
+        "4FGL J0906.7+4950": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.82875e-14,
+          "free": false
+        },
+        "4FGL J0910.0+4257": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.021203e-13,
+          "free": false
+        },
+        "4FGL J0910.8+3859": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.951607e-14,
+          "free": false
+        },
+        "4FGL J0912.2+4127": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.432553e-12,
+          "free": false
+        },
+        "4FGL J0916.7+3856": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.086988e-12,
+          "free": false
+        },
+        "4FGL J0916.7+5238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.495216e-14,
+          "free": false
+        },
+        "4FGL J0920.9+4441": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.695628e-12,
+          "free": false
+        },
+        "4FGL J0922.6+4454": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.76228e-14,
+          "free": false
+        },
+        "4FGL J0923.5+3852": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.823555e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.080672e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.728706e-13,
+          "free": false
+        },
+        "4FGL J0926.4+5412": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.534098e-14,
+          "free": false
+        },
+        "4FGL J0928.5+3916": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.314133e-14,
+          "free": false
+        },
+        "4FGL J0928.5+4048": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.364603e-14,
+          "free": false
+        },
+        "4FGL J0929.3+5014": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.350002e-13,
+          "free": false
+        },
+        "4FGL J0929.6+4621": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.824051e-13,
+          "free": false
+        },
+        "4FGL J0930.5+4951": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.878484e-15,
+          "free": false
+        },
+        "4FGL J0930.5+5132": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.82221e-15,
+          "free": false
+        },
+        "4FGL J0930.7+3502": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.055145e-13,
+          "free": false
+        },
+        "4FGL J0932.1+3634": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.889055e-15,
+          "free": false
+        },
+        "4FGL J0932.6+5306": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.33163e-12,
+          "free": false
+        },
+        "4FGL J0934.3+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.959037e-13,
+          "free": false
+        },
+        "4FGL J0937.1+5008": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.98308e-13,
+          "free": false
+        },
+        "4FGL J0938.8+5155": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.157928e-14,
+          "free": false
+        },
+        "4FGL J0941.7+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.446404e-13,
+          "free": false
+        },
+        "4FGL J0943.6+4207": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.076204e-13,
+          "free": false
+        },
+        "4FGL J0944.2+5557": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.001222e-14,
+          "free": false
+        },
+        "4FGL J0944.6+5729": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.722218e-15,
+          "free": false
+        },
+        "4FGL J0945.2+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.644029e-12,
+          "free": false
+        },
+        "4FGL J0945.5+4635": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.803215e-15,
+          "free": false
+        },
+        "4FGL J0945.7+5759": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.442966e-14,
+          "free": false
+        },
+        "4FGL J0946.0+4735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.719363e-15,
+          "free": false
+        },
+        "4FGL J0949.0+4038": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.381048e-13,
+          "free": false
+        },
+        "4FGL J0949.7+5819": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.574583e-13,
+          "free": false
+        },
+        "4FGL J0950.2+4553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.17685e-14,
+          "free": false
+        },
+        "4FGL J0952.1+3932": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.908458e-15,
+          "free": false
+        },
+        "4FGL J0954.2+4913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.353654e-15,
+          "free": false
+        },
+        "4FGL J0955.1+3551": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.105154e-15,
+          "free": false
+        },
+        "4FGL J0955.2+4725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.371028e-14,
+          "free": false
+        },
+        "4FGL J0956.0+3936": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.125837e-14,
+          "free": false
+        },
+        "4FGL J0957.6+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.61447e-11,
+          "free": false
+        },
+        "4FGL J0957.8+3423": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.334205e-13,
+          "free": false
+        },
+        "4FGL J0958.0+3222": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.163701e-12,
+          "free": false
+        },
+        "4FGL J0958.0+4728": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.419114e-12,
+          "free": false
+        },
+        "4FGL J0958.4+5042": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.156671e-12,
+          "free": false
+        },
+        "4FGL J0959.1+5719": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042028e-14,
+          "free": false
+        },
+        "4FGL J0959.6+4606": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.211524e-13,
+          "free": false
+        },
+        "4FGL J1007.0+3455": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.233115e-14,
+          "free": false
+        },
+        "4FGL J1007.6+4253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.649137e-13,
+          "free": false
+        },
+        "4FGL J1008.1+4706": {
+          "value": 3.690990355076321,
+          "error": 3.290310843524401,
+          "scale": 5.105115e-16,
+          "free": true
+        },
+        "4FGL J1011.6+3600": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.159863e-14,
+          "free": false
+        },
+        "4FGL J1012.7+4228": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.508148e-14,
+          "free": false
+        },
+        "4FGL J1013.7+3444": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.227521e-13,
+          "free": false
+        },
+        "4FGL J1014.3+4112": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.003316e-13,
+          "free": false
+        },
+        "4FGL J1014.6+6126": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.434702e-14,
+          "free": false
+        },
+        "4FGL J1014.7+3210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.397965e-14,
+          "free": false
+        },
+        "4FGL J1015.0+4926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.17624e-12,
+          "free": false
+        },
+        "4FGL J1015.6+5553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.165599e-13,
+          "free": false
+        },
+        "4FGL J1017.3+5204": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.593399e-15,
+          "free": false
+        },
+        "4FGL J1017.4+5956": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.867894e-14,
+          "free": false
+        },
+        "4FGL J1018.4+3540": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.716716e-12,
+          "free": false
+        },
+        "4FGL J1018.8+5913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.815331e-14,
+          "free": false
+        },
+        "4FGL J1019.3+5625": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.89526e-15,
+          "free": false
+        },
+        "4FGL J1021.3+3805": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.816762e-15,
+          "free": false
+        },
+        "4FGL J1021.9+5123": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.860706e-15,
+          "free": false
+        },
+        "4FGL J1023.1+3949": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.2944e-12,
+          "free": false
+        },
+        "4FGL J1030.7+6118": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.810543e-14,
+          "free": false
+        },
+        "4FGL J1031.3+5053": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.948574e-13,
+          "free": false
+        },
+        "4FGL J1031.6+6019": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.451478e-13,
+          "free": false
+        },
+        "4FGL J1032.0+5725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.686793e-14,
+          "free": false
+        },
+        "4FGL J1032.6+3737": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.260335e-13,
+          "free": false
+        },
+        "4FGL J1033.1+4115": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.570939e-12,
+          "free": false
+        },
+        "4FGL J1033.5+4221": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.125879e-15,
+          "free": false
+        },
+        "4FGL J1033.7+3708": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.404572e-14,
+          "free": false
+        },
+        "4FGL J1033.9+6050": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.535038e-12,
+          "free": false
+        },
+        "4FGL J1035.3+5541": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.373832e-14,
+          "free": false
+        },
+        "4FGL J1035.6+4409": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.237595e-13,
+          "free": false
+        },
+        "4FGL J1036.2+5701": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.171084e-11,
+          "free": false
+        },
+        "4FGL J1037.7+5711": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.706682e-13,
+          "free": false
+        },
+        "4FGL J1038.5+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.927707e-15,
+          "free": false
+        },
+        "4FGL J1039.2+3258": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.496631e-13,
+          "free": false
+        },
+        "4FGL J1041.7+3902": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.311313e-14,
+          "free": false
+        },
+        "4FGL J1043.0+5316": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.624007e-12,
+          "free": false
+        },
+        "4FGL J1046.0+5448": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.199825e-13,
+          "free": false
+        },
+        "4FGL J1049.7+5011": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.822687e-13,
+          "free": false
+        },
+        "4FGL J1051.4+3942": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.033279e-14,
+          "free": false
+        },
+        "4FGL J1051.6+3253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042973e-14,
+          "free": false
+        },
+        "4FGL J1053.7+4930": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.05595e-14,
+          "free": false
+        },
+        "4FGL J1054.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.305865e-13,
+          "free": false
+        },
+        "4FGL J1057.2+5510": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.563417e-14,
+          "free": false
+        },
+        "4FGL J1058.0+4305": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.54256e-14,
+          "free": false
+        },
+        "4FGL J1058.6+5627": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.460862e-12,
+          "free": false
+        },
+        "4FGL J1100.3+4020": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.950634e-14,
+          "free": false
+        },
+        "4FGL J1101.4+4108": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.027699e-14,
+          "free": false
+        },
+        "4FGL J1101.5+3904": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.76677e-13,
+          "free": false
+        },
+        "4FGL J1102.6+5251": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.058538e-13,
+          "free": false
+        },
+        "4FGL J1104.4+3812": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.583387e-11,
+          "free": false
+        },
+        "4FGL J1104.9+5748": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.946326e-13,
+          "free": false
+        },
+        "4FGL J1105.8+3944": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.495788e-15,
+          "free": false
+        },
+        "4FGL J1106.7+3623": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.208154e-12,
+          "free": false
+        },
+        "4FGL J1109.6+3735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.433633e-14,
+          "free": false
+        },
+        "4FGL J1109.8+4406": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.65556e-12,
+          "free": false
+        },
+        "4FGL J1111.0+3542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.197989e-14,
+          "free": false
+        },
+        "4FGL J1111.8+4858": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.667378e-15,
+          "free": false
+        },
+        "4FGL J1113.9+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.721607e-14,
+          "free": false
+        },
+        "4FGL J1118.0+5356": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.365828e-13,
+          "free": false
+        },
+        "4FGL J1120.8+4212": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.974941e-13,
+          "free": false
+        },
+        "4FGL J1122.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.421276e-14,
+          "free": false
+        },
+        "4FGL J1124.9+4934": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.220659e-14,
+          "free": false
+        },
+        "4FGL J1125.1+4811": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.408606e-15,
+          "free": false
+        },
+        "4FGL J1127.4+5648": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.321508e-12,
+          "free": false
+        },
+        "4FGL J1131.6+4657": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.922517e-15,
+          "free": false
+        },
+        "4FGL J1133.1+5135": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.176458e-12,
+          "free": false
+        },
+        "4FGL J1138.4+4857": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.785055e-13,
+          "free": false
+        },
+        "GalDiffuse": {
+          "value": 0.8834906721616606,
+          "error": 0.41482354640181174,
+          "scale": 1.0,
+          "free": true
+        },
+        "IsoDiffuse": {
+          "value": 1.1910223492736753,
+          "error": 0.2767599584251003,
+          "scale": 1.0,
+          "free": true
+        },
+        "SN2017egm": {
+          "value": 0.6503284708740283,
+          "error": 0.29820012479117713,
+          "scale": 1e-12,
+          "free": true
+        }
+      },
+      "gate": {
+        "gate": "FAIL",
+        "ts": 32.19157631111739,
+        "index": -2.9887986801549338,
+        "fit_status": 0,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1008.1+4706",
+              "param": "Prefactor",
+              "value": 3.690990355076321,
+              "error": 3.290310843524401,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GalDiffuse",
+              "param": "Prefactor",
+              "value": 0.8834906721616606,
+              "error": 0.41482354640181174,
+              "min": 0.1,
+              "max": 10.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.1910223492736753,
+              "error": 0.2767599584251003,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.6503284708740283,
+              "error": 0.29820012479117713,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.9887986801549338,
+              "error": 0.38564737719127445,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ts_range": [
+          20,
+          40
+        ],
+        "gamma_range": [
+          1.7,
+          2.6
+        ],
+        "window_mjd": [
+          57939,
+          58051
+        ],
+        "profile": "SN-r3",
+        "profile_overrides": {},
+        "paper_recipe_crosscheck": {
+          "ts": 33.06917711835558,
+          "index": -2.988336739290217,
+          "fit_status": 0,
+          "overrides": {
+            "gal_norm": 0.89,
+            "free_radius_deg": 0.0,
+            "free_sources": [
+              "4FGL J1015.0+4926"
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "SN paper-recipe crosscheck (informational)",
+    "r5": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r5_paper",
+      "target": "SN2017egm",
+      "likelihood": {
+        "ts": 30.04675944623159,
+        "detected": true,
+        "index": -2.6794649324526887,
+        "index_err": 0.328152633944732,
+        "flux": 2.25554865412507e-08,
+        "flux_err": 9.548579842493324e-09,
+        "upper_limit": null,
+        "npred": 140.278922045584,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1015.0+4926",
+              "param": "norm",
+              "value": 0.7634083383243085,
+              "error": 0.06687310059176887,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.2513444228086936,
+              "error": 0.0379681772068477,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.7912102557785659,
+              "error": 0.2501070205121617,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.6794649324526887,
+              "error": 0.328152633944732,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": null
+      },
+      "norms": {
+        "4FGL J0851.9+4845": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.227297e-13,
+          "free": false
+        },
+        "4FGL J0901.4+4542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.550351e-14,
+          "free": false
+        },
+        "4FGL J0903.1+4652": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.911693e-13,
+          "free": false
+        },
+        "4FGL J0903.5+4057": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.87454e-15,
+          "free": false
+        },
+        "4FGL J0904.6+4238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.031871e-13,
+          "free": false
+        },
+        "4FGL J0904.6+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.425346e-14,
+          "free": false
+        },
+        "4FGL J0906.7+4950": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.82875e-14,
+          "free": false
+        },
+        "4FGL J0910.0+4257": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.021203e-13,
+          "free": false
+        },
+        "4FGL J0910.8+3859": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.951607e-14,
+          "free": false
+        },
+        "4FGL J0912.2+4127": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.432553e-12,
+          "free": false
+        },
+        "4FGL J0916.7+3856": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.086988e-12,
+          "free": false
+        },
+        "4FGL J0916.7+5238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.495216e-14,
+          "free": false
+        },
+        "4FGL J0920.9+4441": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.695628e-12,
+          "free": false
+        },
+        "4FGL J0922.6+4454": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.76228e-14,
+          "free": false
+        },
+        "4FGL J0923.5+3852": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.823555e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.080672e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.728706e-13,
+          "free": false
+        },
+        "4FGL J0926.4+5412": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.534098e-14,
+          "free": false
+        },
+        "4FGL J0928.5+3916": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.314133e-14,
+          "free": false
+        },
+        "4FGL J0928.5+4048": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.364603e-14,
+          "free": false
+        },
+        "4FGL J0929.3+5014": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.350002e-13,
+          "free": false
+        },
+        "4FGL J0929.6+4621": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.824051e-13,
+          "free": false
+        },
+        "4FGL J0930.5+4951": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.878484e-15,
+          "free": false
+        },
+        "4FGL J0930.5+5132": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.82221e-15,
+          "free": false
+        },
+        "4FGL J0930.7+3502": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.055145e-13,
+          "free": false
+        },
+        "4FGL J0932.1+3634": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.889055e-15,
+          "free": false
+        },
+        "4FGL J0932.6+5306": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.33163e-12,
+          "free": false
+        },
+        "4FGL J0934.3+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.959037e-13,
+          "free": false
+        },
+        "4FGL J0937.1+5008": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.98308e-13,
+          "free": false
+        },
+        "4FGL J0938.8+5155": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.157928e-14,
+          "free": false
+        },
+        "4FGL J0941.7+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.446404e-13,
+          "free": false
+        },
+        "4FGL J0943.6+4207": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.076204e-13,
+          "free": false
+        },
+        "4FGL J0944.2+5557": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.001222e-14,
+          "free": false
+        },
+        "4FGL J0944.6+5729": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.722218e-15,
+          "free": false
+        },
+        "4FGL J0945.2+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.644029e-12,
+          "free": false
+        },
+        "4FGL J0945.5+4635": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.803215e-15,
+          "free": false
+        },
+        "4FGL J0945.7+5759": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.442966e-14,
+          "free": false
+        },
+        "4FGL J0946.0+4735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.719363e-15,
+          "free": false
+        },
+        "4FGL J0949.0+4038": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.381048e-13,
+          "free": false
+        },
+        "4FGL J0949.7+5819": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.574583e-13,
+          "free": false
+        },
+        "4FGL J0950.2+4553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.17685e-14,
+          "free": false
+        },
+        "4FGL J0952.1+3932": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.908458e-15,
+          "free": false
+        },
+        "4FGL J0954.2+4913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.353654e-15,
+          "free": false
+        },
+        "4FGL J0955.1+3551": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.105154e-15,
+          "free": false
+        },
+        "4FGL J0955.2+4725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.371028e-14,
+          "free": false
+        },
+        "4FGL J0956.0+3936": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.125837e-14,
+          "free": false
+        },
+        "4FGL J0957.6+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.61447e-11,
+          "free": false
+        },
+        "4FGL J0957.8+3423": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.334205e-13,
+          "free": false
+        },
+        "4FGL J0958.0+3222": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.163701e-12,
+          "free": false
+        },
+        "4FGL J0958.0+4728": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.419114e-12,
+          "free": false
+        },
+        "4FGL J0958.4+5042": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.156671e-12,
+          "free": false
+        },
+        "4FGL J0959.1+5719": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042028e-14,
+          "free": false
+        },
+        "4FGL J0959.6+4606": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.211524e-13,
+          "free": false
+        },
+        "4FGL J1007.0+3455": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.233115e-14,
+          "free": false
+        },
+        "4FGL J1007.6+4253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.649137e-13,
+          "free": false
+        },
+        "4FGL J1008.1+4706": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.105115e-16,
+          "free": false
+        },
+        "4FGL J1011.6+3600": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.159863e-14,
+          "free": false
+        },
+        "4FGL J1012.7+4228": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.508148e-14,
+          "free": false
+        },
+        "4FGL J1013.7+3444": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.227521e-13,
+          "free": false
+        },
+        "4FGL J1014.3+4112": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.003316e-13,
+          "free": false
+        },
+        "4FGL J1014.6+6126": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.434702e-14,
+          "free": false
+        },
+        "4FGL J1014.7+3210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.397965e-14,
+          "free": false
+        },
+        "4FGL J1015.0+4926": {
+          "value": 0.7634083383243085,
+          "error": 0.06687310059176887,
+          "scale": 6.17624e-12,
+          "free": true
+        },
+        "4FGL J1015.6+5553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.165599e-13,
+          "free": false
+        },
+        "4FGL J1017.3+5204": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.593399e-15,
+          "free": false
+        },
+        "4FGL J1017.4+5956": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.867894e-14,
+          "free": false
+        },
+        "4FGL J1018.4+3540": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.716716e-12,
+          "free": false
+        },
+        "4FGL J1018.8+5913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.815331e-14,
+          "free": false
+        },
+        "4FGL J1019.3+5625": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.89526e-15,
+          "free": false
+        },
+        "4FGL J1021.3+3805": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.816762e-15,
+          "free": false
+        },
+        "4FGL J1021.9+5123": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.860706e-15,
+          "free": false
+        },
+        "4FGL J1023.1+3949": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.2944e-12,
+          "free": false
+        },
+        "4FGL J1030.7+6118": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.810543e-14,
+          "free": false
+        },
+        "4FGL J1031.3+5053": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.948574e-13,
+          "free": false
+        },
+        "4FGL J1031.6+6019": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.451478e-13,
+          "free": false
+        },
+        "4FGL J1032.0+5725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.686793e-14,
+          "free": false
+        },
+        "4FGL J1032.6+3737": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.260335e-13,
+          "free": false
+        },
+        "4FGL J1033.1+4115": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.570939e-12,
+          "free": false
+        },
+        "4FGL J1033.5+4221": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.125879e-15,
+          "free": false
+        },
+        "4FGL J1033.7+3708": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.404572e-14,
+          "free": false
+        },
+        "4FGL J1033.9+6050": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.535038e-12,
+          "free": false
+        },
+        "4FGL J1035.3+5541": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.373832e-14,
+          "free": false
+        },
+        "4FGL J1035.6+4409": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.237595e-13,
+          "free": false
+        },
+        "4FGL J1036.2+5701": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.171084e-11,
+          "free": false
+        },
+        "4FGL J1037.7+5711": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.706682e-13,
+          "free": false
+        },
+        "4FGL J1038.5+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.927707e-15,
+          "free": false
+        },
+        "4FGL J1039.2+3258": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.496631e-13,
+          "free": false
+        },
+        "4FGL J1041.7+3902": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.311313e-14,
+          "free": false
+        },
+        "4FGL J1043.0+5316": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.624007e-12,
+          "free": false
+        },
+        "4FGL J1046.0+5448": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.199825e-13,
+          "free": false
+        },
+        "4FGL J1049.7+5011": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.822687e-13,
+          "free": false
+        },
+        "4FGL J1051.4+3942": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.033279e-14,
+          "free": false
+        },
+        "4FGL J1051.6+3253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042973e-14,
+          "free": false
+        },
+        "4FGL J1053.7+4930": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.05595e-14,
+          "free": false
+        },
+        "4FGL J1054.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.305865e-13,
+          "free": false
+        },
+        "4FGL J1057.2+5510": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.563417e-14,
+          "free": false
+        },
+        "4FGL J1058.0+4305": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.54256e-14,
+          "free": false
+        },
+        "4FGL J1058.6+5627": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.460862e-12,
+          "free": false
+        },
+        "4FGL J1100.3+4020": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.950634e-14,
+          "free": false
+        },
+        "4FGL J1101.4+4108": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.027699e-14,
+          "free": false
+        },
+        "4FGL J1101.5+3904": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.76677e-13,
+          "free": false
+        },
+        "4FGL J1102.6+5251": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.058538e-13,
+          "free": false
+        },
+        "4FGL J1104.4+3812": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.583387e-11,
+          "free": false
+        },
+        "4FGL J1104.9+5748": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.946326e-13,
+          "free": false
+        },
+        "4FGL J1105.8+3944": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.495788e-15,
+          "free": false
+        },
+        "4FGL J1106.7+3623": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.208154e-12,
+          "free": false
+        },
+        "4FGL J1109.6+3735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.433633e-14,
+          "free": false
+        },
+        "4FGL J1109.8+4406": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.65556e-12,
+          "free": false
+        },
+        "4FGL J1111.0+3542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.197989e-14,
+          "free": false
+        },
+        "4FGL J1111.8+4858": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.667378e-15,
+          "free": false
+        },
+        "4FGL J1113.9+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.721607e-14,
+          "free": false
+        },
+        "4FGL J1118.0+5356": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.365828e-13,
+          "free": false
+        },
+        "4FGL J1120.8+4212": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.974941e-13,
+          "free": false
+        },
+        "4FGL J1122.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.421276e-14,
+          "free": false
+        },
+        "4FGL J1124.9+4934": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.220659e-14,
+          "free": false
+        },
+        "4FGL J1125.1+4811": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.408606e-15,
+          "free": false
+        },
+        "4FGL J1127.4+5648": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.321508e-12,
+          "free": false
+        },
+        "4FGL J1131.6+4657": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.922517e-15,
+          "free": false
+        },
+        "4FGL J1133.1+5135": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.176458e-12,
+          "free": false
+        },
+        "4FGL J1138.4+4857": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.785055e-13,
+          "free": false
+        },
+        "GalDiffuse": {
+          "value": 0.89,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.2513444228086936,
+          "error": 0.0379681772068477,
+          "scale": 1.0,
+          "free": true
+        },
+        "SN2017egm": {
+          "value": 0.7912102557785659,
+          "error": 0.2501070205121617,
+          "scale": 1e-12,
+          "free": true
+        }
+      },
+      "gate": null
+    },
+    "r6": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp_paper",
+      "target": "SN2017egm",
+      "likelihood": {
+        "ts": 33.06917711835558,
+        "detected": true,
+        "index": -2.988336739290217,
+        "index_err": 0.3516286108666246,
+        "flux": 3.220849264646624e-08,
+        "flux_err": 1.031323666910043e-08,
+        "upper_limit": null,
+        "npred": 189.24843424436042,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "4FGL J1015.0+4926",
+              "param": "norm",
+              "value": 0.761654400325912,
+              "error": 0.06686068983455848,
+              "min": 0.0001,
+              "max": 10000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "IsoDiffuse",
+              "param": "Normalization",
+              "value": 1.2090390569668363,
+              "error": 0.03744375122665067,
+              "min": 0.01,
+              "max": 100.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Prefactor",
+              "value": 0.6564312668648034,
+              "error": 0.28797905667376394,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "SN2017egm",
+              "param": "Index",
+              "value": -2.988336739290217,
+              "error": 0.3516286108666246,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": null
+      },
+      "norms": {
+        "4FGL J0851.9+4845": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.227297e-13,
+          "free": false
+        },
+        "4FGL J0901.4+4542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.550351e-14,
+          "free": false
+        },
+        "4FGL J0903.1+4652": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.911693e-13,
+          "free": false
+        },
+        "4FGL J0903.5+4057": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.87454e-15,
+          "free": false
+        },
+        "4FGL J0904.6+4238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.031871e-13,
+          "free": false
+        },
+        "4FGL J0904.6+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.425346e-14,
+          "free": false
+        },
+        "4FGL J0906.7+4950": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.82875e-14,
+          "free": false
+        },
+        "4FGL J0910.0+4257": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.021203e-13,
+          "free": false
+        },
+        "4FGL J0910.8+3859": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.951607e-14,
+          "free": false
+        },
+        "4FGL J0912.2+4127": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.432553e-12,
+          "free": false
+        },
+        "4FGL J0916.7+3856": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.086988e-12,
+          "free": false
+        },
+        "4FGL J0916.7+5238": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.495216e-14,
+          "free": false
+        },
+        "4FGL J0920.9+4441": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.695628e-12,
+          "free": false
+        },
+        "4FGL J0922.6+4454": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.76228e-14,
+          "free": false
+        },
+        "4FGL J0923.5+3852": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.823555e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.080672e-12,
+          "free": false
+        },
+        "4FGL J0923.5+4210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.728706e-13,
+          "free": false
+        },
+        "4FGL J0926.4+5412": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.534098e-14,
+          "free": false
+        },
+        "4FGL J0928.5+3916": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.314133e-14,
+          "free": false
+        },
+        "4FGL J0928.5+4048": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.364603e-14,
+          "free": false
+        },
+        "4FGL J0929.3+5014": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.350002e-13,
+          "free": false
+        },
+        "4FGL J0929.6+4621": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.824051e-13,
+          "free": false
+        },
+        "4FGL J0930.5+4951": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.878484e-15,
+          "free": false
+        },
+        "4FGL J0930.5+5132": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.82221e-15,
+          "free": false
+        },
+        "4FGL J0930.7+3502": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.055145e-13,
+          "free": false
+        },
+        "4FGL J0932.1+3634": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.889055e-15,
+          "free": false
+        },
+        "4FGL J0932.6+5306": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.33163e-12,
+          "free": false
+        },
+        "4FGL J0934.3+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.959037e-13,
+          "free": false
+        },
+        "4FGL J0937.1+5008": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.98308e-13,
+          "free": false
+        },
+        "4FGL J0938.8+5155": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.157928e-14,
+          "free": false
+        },
+        "4FGL J0941.7+4125": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.446404e-13,
+          "free": false
+        },
+        "4FGL J0943.6+4207": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.076204e-13,
+          "free": false
+        },
+        "4FGL J0944.2+5557": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.001222e-14,
+          "free": false
+        },
+        "4FGL J0944.6+5729": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.722218e-15,
+          "free": false
+        },
+        "4FGL J0945.2+5200": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.644029e-12,
+          "free": false
+        },
+        "4FGL J0945.5+4635": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.803215e-15,
+          "free": false
+        },
+        "4FGL J0945.7+5759": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.442966e-14,
+          "free": false
+        },
+        "4FGL J0946.0+4735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.719363e-15,
+          "free": false
+        },
+        "4FGL J0949.0+4038": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.381048e-13,
+          "free": false
+        },
+        "4FGL J0949.7+5819": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.574583e-13,
+          "free": false
+        },
+        "4FGL J0950.2+4553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.17685e-14,
+          "free": false
+        },
+        "4FGL J0952.1+3932": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.908458e-15,
+          "free": false
+        },
+        "4FGL J0954.2+4913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.353654e-15,
+          "free": false
+        },
+        "4FGL J0955.1+3551": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.105154e-15,
+          "free": false
+        },
+        "4FGL J0955.2+4725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.371028e-14,
+          "free": false
+        },
+        "4FGL J0956.0+3936": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.125837e-14,
+          "free": false
+        },
+        "4FGL J0957.6+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.61447e-11,
+          "free": false
+        },
+        "4FGL J0957.8+3423": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.334205e-13,
+          "free": false
+        },
+        "4FGL J0958.0+3222": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.163701e-12,
+          "free": false
+        },
+        "4FGL J0958.0+4728": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.419114e-12,
+          "free": false
+        },
+        "4FGL J0958.4+5042": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.156671e-12,
+          "free": false
+        },
+        "4FGL J0959.1+5719": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042028e-14,
+          "free": false
+        },
+        "4FGL J0959.6+4606": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.211524e-13,
+          "free": false
+        },
+        "4FGL J1007.0+3455": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.233115e-14,
+          "free": false
+        },
+        "4FGL J1007.6+4253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.649137e-13,
+          "free": false
+        },
+        "4FGL J1008.1+4706": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.105115e-16,
+          "free": false
+        },
+        "4FGL J1011.6+3600": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.159863e-14,
+          "free": false
+        },
+        "4FGL J1012.7+4228": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.508148e-14,
+          "free": false
+        },
+        "4FGL J1013.7+3444": {
+          "value": 1.0,
+          "error": null,
+          "scale": 9.227521e-13,
+          "free": false
+        },
+        "4FGL J1014.3+4112": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.003316e-13,
+          "free": false
+        },
+        "4FGL J1014.6+6126": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.434702e-14,
+          "free": false
+        },
+        "4FGL J1014.7+3210": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.397965e-14,
+          "free": false
+        },
+        "4FGL J1015.0+4926": {
+          "value": 0.761654400325912,
+          "error": 0.06686068983455848,
+          "scale": 6.17624e-12,
+          "free": true
+        },
+        "4FGL J1015.6+5553": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.165599e-13,
+          "free": false
+        },
+        "4FGL J1017.3+5204": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.593399e-15,
+          "free": false
+        },
+        "4FGL J1017.4+5956": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.867894e-14,
+          "free": false
+        },
+        "4FGL J1018.4+3540": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.716716e-12,
+          "free": false
+        },
+        "4FGL J1018.8+5913": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.815331e-14,
+          "free": false
+        },
+        "4FGL J1019.3+5625": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.89526e-15,
+          "free": false
+        },
+        "4FGL J1021.3+3805": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.816762e-15,
+          "free": false
+        },
+        "4FGL J1021.9+5123": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.860706e-15,
+          "free": false
+        },
+        "4FGL J1023.1+3949": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.2944e-12,
+          "free": false
+        },
+        "4FGL J1030.7+6118": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.810543e-14,
+          "free": false
+        },
+        "4FGL J1031.3+5053": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.948574e-13,
+          "free": false
+        },
+        "4FGL J1031.6+6019": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.451478e-13,
+          "free": false
+        },
+        "4FGL J1032.0+5725": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.686793e-14,
+          "free": false
+        },
+        "4FGL J1032.6+3737": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.260335e-13,
+          "free": false
+        },
+        "4FGL J1033.1+4115": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.570939e-12,
+          "free": false
+        },
+        "4FGL J1033.5+4221": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.125879e-15,
+          "free": false
+        },
+        "4FGL J1033.7+3708": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.404572e-14,
+          "free": false
+        },
+        "4FGL J1033.9+6050": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.535038e-12,
+          "free": false
+        },
+        "4FGL J1035.3+5541": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.373832e-14,
+          "free": false
+        },
+        "4FGL J1035.6+4409": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.237595e-13,
+          "free": false
+        },
+        "4FGL J1036.2+5701": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.171084e-11,
+          "free": false
+        },
+        "4FGL J1037.7+5711": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.706682e-13,
+          "free": false
+        },
+        "4FGL J1038.5+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.927707e-15,
+          "free": false
+        },
+        "4FGL J1039.2+3258": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.496631e-13,
+          "free": false
+        },
+        "4FGL J1041.7+3902": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.311313e-14,
+          "free": false
+        },
+        "4FGL J1043.0+5316": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.624007e-12,
+          "free": false
+        },
+        "4FGL J1046.0+5448": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.199825e-13,
+          "free": false
+        },
+        "4FGL J1049.7+5011": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.822687e-13,
+          "free": false
+        },
+        "4FGL J1051.4+3942": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.033279e-14,
+          "free": false
+        },
+        "4FGL J1051.6+3253": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.042973e-14,
+          "free": false
+        },
+        "4FGL J1053.7+4930": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.05595e-14,
+          "free": false
+        },
+        "4FGL J1054.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.305865e-13,
+          "free": false
+        },
+        "4FGL J1057.2+5510": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.563417e-14,
+          "free": false
+        },
+        "4FGL J1058.0+4305": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.54256e-14,
+          "free": false
+        },
+        "4FGL J1058.6+5627": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.460862e-12,
+          "free": false
+        },
+        "4FGL J1100.3+4020": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.950634e-14,
+          "free": false
+        },
+        "4FGL J1101.4+4108": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.027699e-14,
+          "free": false
+        },
+        "4FGL J1101.5+3904": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.76677e-13,
+          "free": false
+        },
+        "4FGL J1102.6+5251": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.058538e-13,
+          "free": false
+        },
+        "4FGL J1104.4+3812": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.583387e-11,
+          "free": false
+        },
+        "4FGL J1104.9+5748": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.946326e-13,
+          "free": false
+        },
+        "4FGL J1105.8+3944": {
+          "value": 1.0,
+          "error": null,
+          "scale": 8.495788e-15,
+          "free": false
+        },
+        "4FGL J1106.7+3623": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.208154e-12,
+          "free": false
+        },
+        "4FGL J1109.6+3735": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.433633e-14,
+          "free": false
+        },
+        "4FGL J1109.8+4406": {
+          "value": 1.0,
+          "error": null,
+          "scale": 3.65556e-12,
+          "free": false
+        },
+        "4FGL J1111.0+3542": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.197989e-14,
+          "free": false
+        },
+        "4FGL J1111.8+4858": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.667378e-15,
+          "free": false
+        },
+        "4FGL J1113.9+5523": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.721607e-14,
+          "free": false
+        },
+        "4FGL J1118.0+5356": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.365828e-13,
+          "free": false
+        },
+        "4FGL J1120.8+4212": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.974941e-13,
+          "free": false
+        },
+        "4FGL J1122.2+3926": {
+          "value": 1.0,
+          "error": null,
+          "scale": 5.421276e-14,
+          "free": false
+        },
+        "4FGL J1124.9+4934": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.220659e-14,
+          "free": false
+        },
+        "4FGL J1125.1+4811": {
+          "value": 1.0,
+          "error": null,
+          "scale": 7.408606e-15,
+          "free": false
+        },
+        "4FGL J1127.4+5648": {
+          "value": 1.0,
+          "error": null,
+          "scale": 2.321508e-12,
+          "free": false
+        },
+        "4FGL J1131.6+4657": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.922517e-15,
+          "free": false
+        },
+        "4FGL J1133.1+5135": {
+          "value": 1.0,
+          "error": null,
+          "scale": 4.176458e-12,
+          "free": false
+        },
+        "4FGL J1138.4+4857": {
+          "value": 1.0,
+          "error": null,
+          "scale": 6.785055e-13,
+          "free": false
+        },
+        "GalDiffuse": {
+          "value": 0.89,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.2090390569668363,
+          "error": 0.03744375122665067,
+          "scale": 1.0,
+          "free": true
+        },
+        "SN2017egm": {
+          "value": 0.6564312668648034,
+          "error": 0.28797905667376394,
+          "scale": 1e-12,
+          "free": true
+        }
+      },
+      "gate": null
+    }
+  },
+  {
+    "label": "GRB 090902B",
+    "r5": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/GRB090902B_r5",
+      "target": "GRB090902B",
+      "likelihood": {
+        "ts": 3279.785282101896,
+        "detected": true,
+        "index": -1.8988692643237854,
+        "index_err": 0.04614017992266977,
+        "flux": 6.174932268220571e-05,
+        "flux_err": 3.5534227232384954e-06,
+        "upper_limit": null,
+        "npred": 335.79713212175074,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "GRB090902B",
+              "param": "Prefactor",
+              "value": 7007.993889029016,
+              "error": 477.4975553262191,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GRB090902B",
+              "param": "Index",
+              "value": -1.8988692643237854,
+              "error": 0.04614017992266977,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "GRB090902B": {
+          "value": 7007.993889029016,
+          "error": 477.4975553262191,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": {
+        "gate": "PASS",
+        "ts": 3279.785282101896,
+        "ts_threshold": 1000.0,
+        "fit_status": 0,
+        "d_refined_xrt_deg": 0.003979119251521602,
+        "pos_threshold_deg": 0.1,
+        "refined": {
+          "best_ra": 264.93874453232763,
+          "best_dec": 27.31999954904288,
+          "ts_max": 3280.220947265625,
+          "r90_stat_deg": 0.040000000317318006,
+          "r68_stat_deg": 0.0282842713462052,
+          "map_half_width_deg": 0.5,
+          "r90_at_map_edge": false,
+          "offset_from_seed_deg": 0.014142135673094745
+        },
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "GRB090902B",
+              "param": "Prefactor",
+              "value": 7007.993889029016,
+              "error": 477.4975553262191,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GRB090902B",
+              "param": "Index",
+              "value": -1.8988692643237854,
+              "error": 0.04614017992266977,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "sigma_sys_deg": 0.036810219287872314,
+        "r90_total_deg": 0.08854360456745133,
+        "source": "fresh_ssc_fetch"
+      }
+    },
+    "r6": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/GRB090902B_r6_isoedisp",
+      "target": "GRB090902B",
+      "likelihood": {
+        "ts": 3279.785282101896,
+        "detected": true,
+        "index": -1.8988692643237854,
+        "index_err": 0.04614017992266977,
+        "flux": 6.174932268220571e-05,
+        "flux_err": 3.5534227232384954e-06,
+        "upper_limit": null,
+        "npred": 335.79713212175074,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "GRB090902B",
+              "param": "Prefactor",
+              "value": 7007.993889029016,
+              "error": 477.4975553262191,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GRB090902B",
+              "param": "Index",
+              "value": -1.8988692643237854,
+              "error": 0.04614017992266977,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "GRB090902B": {
+          "value": 7007.993889029016,
+          "error": 477.4975553262191,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": {
+        "gate": "PASS",
+        "ts": 3279.785282101896,
+        "ts_threshold": 1000.0,
+        "fit_status": 0,
+        "d_refined_xrt_deg": 0.003979119251521602,
+        "pos_threshold_deg": 0.1,
+        "refined": {
+          "best_ra": 264.93874453232763,
+          "best_dec": 27.31999954904288,
+          "ts_max": 3280.220947265625,
+          "r90_stat_deg": 0.040000000317318006,
+          "r68_stat_deg": 0.0282842713462052,
+          "map_half_width_deg": 0.5,
+          "r90_at_map_edge": false,
+          "offset_from_seed_deg": 0.014142135673094745
+        },
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "GRB090902B",
+              "param": "Prefactor",
+              "value": 7007.993889029016,
+              "error": 477.4975553262191,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "GRB090902B",
+              "param": "Index",
+              "value": -1.8988692643237854,
+              "error": 0.04614017992266977,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "sigma_sys_deg": 0.036810219287872314,
+        "r90_total_deg": 0.08854360456745133,
+        "source": "fresh_ssc_fetch"
+      }
+    }
+  },
+  {
+    "label": "Empty field",
+    "r5": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r5",
+      "target": "EMPTYFIELD2",
+      "likelihood": {
+        "ts": -1.0309520348528167e-07,
+        "detected": false,
+        "index": -2.0,
+        "index_err": 0.0,
+        "flux": null,
+        "flux_err": null,
+        "upper_limit": 9.059368740062083e-07,
+        "npred": 9.480933067696763e-06,
+        "fit_status": 0,
+        "ul_method": "bayesian_calc_int_95",
+        "ul_status": "ok",
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 1.6295519661130654e-06,
+              "error": 0.0063090061603211355,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": {
+          "all_frozen": true,
+          "ul_frac": 0.95,
+          "ul_flux": 9.059368740062083e-07,
+          "ul_value": 90.64759756570591,
+          "ul_trapz": 93.78427011050876,
+          "ul_spl": 90.64759756570591,
+          "peak_fitstatus": 0,
+          "peak_value": 1.6295519661130654e-06,
+          "peak_dvalue": 0.0063090061603211355,
+          "peak_loglike": -143.0288276883701,
+          "prof_ul_frac1": 0.95,
+          "prof_ul_dlogL1": -1.920729410347062,
+          "prof_ul_value1": 59.49763242130483,
+          "prof_ul_frac2": 0.8999999999999999,
+          "prof_ul_dlogL2": -1.3527717270477064,
+          "prof_ul_value2": 42.12829657929673,
+          "flux_emin": 100,
+          "flux_emax": 100000
+        },
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "EMPTYFIELD2": {
+          "value": 1.6295519661130654e-06,
+          "error": 0.0063090061603211355,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": {
+        "gate": "PASS",
+        "ts_empty": -1.0309520348528167e-07,
+        "ul95": 9.059368740062083e-07,
+        "ul_method": "bayesian_calc_int_95",
+        "ul_status": "ok",
+        "fit_status_empty": 0,
+        "ts_injected": 62.86353236564844,
+        "n_injected_analyzed": 11,
+        "fit_status_injected": 0,
+        "inj_flux_factor": 3.0,
+        "fit_quality_empty": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 1.6295519661130654e-06,
+              "error": 0.0063090061603211355,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "fit_quality_injected": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 245.12911574581145,
+              "error": 113.16493581147733,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Index",
+              "value": -2.1442419780699153,
+              "error": 0.319287682568894,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": {
+          "all_frozen": true,
+          "ul_frac": 0.95,
+          "ul_flux": 9.059368740062083e-07,
+          "ul_value": 90.64759756570591,
+          "ul_trapz": 93.78427011050876,
+          "ul_spl": 90.64759756570591,
+          "peak_fitstatus": 0,
+          "peak_value": 1.6295519661130654e-06,
+          "peak_dvalue": 0.0063090061603211355,
+          "peak_loglike": -143.0288276883701,
+          "prof_ul_frac1": 0.95,
+          "prof_ul_dlogL1": -1.920729410347062,
+          "prof_ul_value1": 59.49763242130483,
+          "prof_ul_frac2": 0.8999999999999999,
+          "prof_ul_dlogL2": -1.3527717270477064,
+          "prof_ul_value2": 42.12829657929673,
+          "flux_emin": 100,
+          "flux_emax": 100000
+        },
+        "ul_reference_index": 2.0,
+        "sim_index": 2.0,
+        "seed": {
+          "ra": 354.0,
+          "dec": -11.75,
+          "nearest_4fgl_deg": 4.375
+        }
+      }
+    },
+    "r6": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r6_isoedisp",
+      "target": "EMPTYFIELD2",
+      "likelihood": {
+        "ts": -1.0309520348528167e-07,
+        "detected": false,
+        "index": -2.0,
+        "index_err": 0.0,
+        "flux": null,
+        "flux_err": null,
+        "upper_limit": 9.059368740062083e-07,
+        "npred": 9.480933067696763e-06,
+        "fit_status": 0,
+        "ul_method": "bayesian_calc_int_95",
+        "ul_status": "ok",
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 1.6295519661130654e-06,
+              "error": 0.0063090061603211355,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": {
+          "all_frozen": true,
+          "ul_frac": 0.95,
+          "ul_flux": 9.059368740062083e-07,
+          "ul_value": 90.64759756570591,
+          "ul_trapz": 93.78427011050876,
+          "ul_spl": 90.64759756570591,
+          "peak_fitstatus": 0,
+          "peak_value": 1.6295519661130654e-06,
+          "peak_dvalue": 0.0063090061603211355,
+          "peak_loglike": -143.0288276883701,
+          "prof_ul_frac1": 0.95,
+          "prof_ul_dlogL1": -1.920729410347062,
+          "prof_ul_value1": 59.49763242130483,
+          "prof_ul_frac2": 0.8999999999999999,
+          "prof_ul_dlogL2": -1.3527717270477064,
+          "prof_ul_value2": 42.12829657929673,
+          "flux_emin": 100,
+          "flux_emax": 100000
+        },
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "EMPTYFIELD2": {
+          "value": 1.6295519661130654e-06,
+          "error": 0.0063090061603211355,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": {
+        "gate": "PASS",
+        "ts_empty": -1.0309520348528167e-07,
+        "ul95": 9.059368740062083e-07,
+        "ul_method": "bayesian_calc_int_95",
+        "ul_status": "ok",
+        "fit_status_empty": 0,
+        "ts_injected": 62.86353236564844,
+        "n_injected_analyzed": 11,
+        "fit_status_injected": 0,
+        "inj_flux_factor": 3.0,
+        "fit_quality_empty": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 1.6295519661130654e-06,
+              "error": 0.0063090061603211355,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "fit_quality_injected": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 245.12911574581145,
+              "error": 113.16493581147733,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Index",
+              "value": -2.1442419780699153,
+              "error": 0.319287682568894,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": {
+          "all_frozen": true,
+          "ul_frac": 0.95,
+          "ul_flux": 9.059368740062083e-07,
+          "ul_value": 90.64759756570591,
+          "ul_trapz": 93.78427011050876,
+          "ul_spl": 90.64759756570591,
+          "peak_fitstatus": 0,
+          "peak_value": 1.6295519661130654e-06,
+          "peak_dvalue": 0.0063090061603211355,
+          "peak_loglike": -143.0288276883701,
+          "prof_ul_frac1": 0.95,
+          "prof_ul_dlogL1": -1.920729410347062,
+          "prof_ul_value1": 59.49763242130483,
+          "prof_ul_frac2": 0.8999999999999999,
+          "prof_ul_dlogL2": -1.3527717270477064,
+          "prof_ul_value2": 42.12829657929673,
+          "flux_emin": 100,
+          "flux_emax": 100000
+        },
+        "ul_reference_index": 2.0,
+        "sim_index": 2.0,
+        "seed": {
+          "ra": 354.0,
+          "dec": -11.75,
+          "nearest_4fgl_deg": 4.375
+        }
+      }
+    }
+  },
+  {
+    "label": "Empty field + injection",
+    "r5": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r5_inj",
+      "target": "EMPTYFIELD2",
+      "likelihood": {
+        "ts": 62.86353236564844,
+        "detected": true,
+        "index": -2.1442419780699153,
+        "index_err": 0.319287682568894,
+        "flux": 2.9880175229094295e-06,
+        "flux_err": 1.0235043160506617e-06,
+        "upper_limit": null,
+        "npred": 11.443482144610755,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 245.12911574581145,
+              "error": 113.16493581147733,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Index",
+              "value": -2.1442419780699153,
+              "error": 0.319287682568894,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "EMPTYFIELD2": {
+          "value": 245.12911574581145,
+          "error": 113.16493581147733,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": null
+    },
+    "r6": {
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r6_isoedisp_inj",
+      "target": "EMPTYFIELD2",
+      "likelihood": {
+        "ts": 62.86353236564844,
+        "detected": true,
+        "index": -2.1442419780699153,
+        "index_err": 0.319287682568894,
+        "flux": 2.9880175229094295e-06,
+        "flux_err": 1.0235043160506617e-06,
+        "upper_limit": null,
+        "npred": 11.443482144610755,
+        "fit_status": 0,
+        "ul_method": null,
+        "ul_status": null,
+        "fit_quality": {
+          "ret_code": 0,
+          "free_params": [
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Prefactor",
+              "value": 245.12911574581145,
+              "error": 113.16493581147733,
+              "min": 1e-06,
+              "max": 1000000.0,
+              "at_bound": false,
+              "error_ok": true
+            },
+            {
+              "source": "EMPTYFIELD2",
+              "param": "Index",
+              "value": -2.1442419780699153,
+              "error": 0.319287682568894,
+              "min": -5.0,
+              "max": -1.0,
+              "at_bound": false,
+              "error_ok": true
+            }
+          ],
+          "nuisance_at_bound": [],
+          "bad_errors": [],
+          "covariance_available": true,
+          "bound_tol_rel": 0.01
+        },
+        "ul_diagnostics": null,
+        "ul_reference_index": 2.0
+      },
+      "norms": {
+        "EMPTYFIELD2": {
+          "value": 245.12911574581145,
+          "error": 113.16493581147733,
+          "scale": 1e-12,
+          "free": true
+        },
+        "GalDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        },
+        "IsoDiffuse": {
+          "value": 1.0,
+          "error": null,
+          "scale": 1.0,
+          "free": false
+        }
+      },
+      "gate": null
+    }
+  }
+]

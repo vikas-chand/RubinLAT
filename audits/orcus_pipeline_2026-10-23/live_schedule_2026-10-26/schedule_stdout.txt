@@ -1,0 +1,34 @@
+{
+  "poll": {
+    "counts": {
+      "gcn_polled": 1,
+      "gcn_eligible": 160,
+      "sources": 152,
+      "sources_available": 152
+    },
+    "last_error": null
+  },
+  "schedule": {
+    "legacy": {
+      "done": 11,
+      "queued": 298
+    },
+    "r5": {
+      "done": 17,
+      "waiting_data": 1292
+    },
+    "events": {
+      "ACTIVE": 48,
+      "held_config": 264
+    },
+    "backlog_lane_hours": 109.21473039558241,
+    "cost_model": {
+      "SHORT": 117.99746390791937,
+      "LONG": 345.08601156250006,
+      "IMAGE": 1.4703597062105722,
+      "MEDIUM": 328.1126448300769,
+      "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase3_costs.json",
+      "caveat": "SHORT/LONG/IMAGE use C3 means; MEDIUM uses all 13 C4 prep+fit times. All samples retained. Excludes optional deep products, transfers and future refits."
+    }
+  }
+}

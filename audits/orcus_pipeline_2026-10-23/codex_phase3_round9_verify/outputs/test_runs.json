@@ -1,0 +1,64 @@
+{
+  "snapshot_sha256": "eb659119f31df0349e3a8cfc39166465e5ba3ed209efc576e4cecaced9396bdd",
+  "runs": [
+    {
+      "label": "unset",
+      "command": [
+        "/Users/salim/anaconda3/bin/python3",
+        "-B",
+        "-m",
+        "pytest",
+        "engine/tests",
+        "code/tests",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/pytest_unset"
+      ],
+      "returncode": 1,
+      "seconds": 33.963495083968155,
+      "RUBINLAT_FGL": null
+    },
+    {
+      "label": "set",
+      "command": [
+        "/Users/salim/anaconda3/bin/python3",
+        "-B",
+        "-m",
+        "pytest",
+        "engine/tests",
+        "code/tests",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/pytest_set"
+      ],
+      "returncode": 1,
+      "seconds": 33.11249249998946,
+      "RUBINLAT_FGL": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit"
+    },
+    {
+      "label": "round8_negative",
+      "command": [
+        "/Users/salim/anaconda3/bin/python3",
+        "-B",
+        "-m",
+        "pytest",
+        "engine/tests/test_r5_round9.py",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/pytest_round8_negative"
+      ],
+      "returncode": 1,
+      "seconds": 1.1732420830521733,
+      "RUBINLAT_FGL": null
+    }
+  ]
+}

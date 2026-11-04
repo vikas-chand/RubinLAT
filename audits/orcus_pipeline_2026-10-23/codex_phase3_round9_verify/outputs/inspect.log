@@ -1,0 +1,36 @@
+{
+  "ledger": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "protected": 750,
+  "evidence_files": 306821,
+  "ephemeris_cache": {
+    "/Users/salim/.astropy/cache/download/url/2a3c17f98da3b443013427a431404846/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?214.926%2C%20-69.361",
+    "/Users/salim/.astropy/cache/download/url/38b5f7f7662293b7a95112b2e82c6383/url": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat",
+    "/Users/salim/.astropy/cache/download/url/a64f624d47f309eac9ccb16f834cb995/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?212.8%2C%2061.0",
+    "/Users/salim/.astropy/cache/download/url/1ce148cf17badcc9ee27303f265603d2/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?221.442%2C%2039.0668",
+    "/Users/salim/.astropy/cache/download/url/4178cbabf3022318cba36037224615ff/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?308.597%2C%206.9196",
+    "/Users/salim/.astropy/cache/download/url/6fa4a79eee0b3b0dfae4b701e4818ce2/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?109.26%2C%2010.76",
+    "/Users/salim/.astropy/cache/download/url/dd24cda58249110bcfff979564660baf/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?142.34%2C%20-17.23",
+    "/Users/salim/.astropy/cache/download/url/c639dae81e402bc7bd4df1d643d7145e/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?%2A",
+    "/Users/salim/.astropy/cache/download/url/18b5ef1d8f9e94af036a2989dc6394f1/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?355.671%2C%2047.478",
+    "/Users/salim/.astropy/cache/download/url/dd8d8f7356602f828101e2d2056486e2/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?GRB260226%2A",
+    "/Users/salim/.astropy/cache/download/url/0b082426cda92b3d734756d6020dd07d/url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "/Users/salim/.astropy/cache/download/url/a8105a346861e38b35974d71e3e273d0/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?6.54%2C%20-67.1",
+    "/Users/salim/.astropy/cache/download/url/c1bae0dabae9228b2463dc92a122f75c/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?201.7%2C%2075.1",
+    "/Users/salim/.astropy/cache/download/url/9df27cb28ddaba7986084fcfb76eb1ef/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?335.29%2C%2024.44",
+    "/Users/salim/.astropy/cache/download/url/00781ca377801ecf216f4a293712a0d0/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?269.754%2C%2045.3634",
+    "/Users/salim/.astropy/cache/download/url/8921e7e12a2a5ae8095b63d4fbbcc679/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?81.4%2C%20-71.1",
+    "/Users/salim/.astropy/cache/download/url/a77301f8aaa2a9b4a2b41551c1b15525/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?86.77%2C%2058.55",
+    "/Users/salim/.astropy/cache/download/url/c6f5ecb312caa7e5589fd3f8edbd743c/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?173.136%2C%2027.7129",
+    "/Users/salim/.astropy/cache/download/url/c11cbcdca05d27134375ab6d03db9ae7/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?132.375%2C%2057.057",
+    "/Users/salim/.astropy/cache/download/url/a6544b52901e92919d92fc83884b0fb7/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?332.456%2C%20-38.628",
+    "/Users/salim/.astropy/cache/download/url/4c45c08f4c79bd8bbd3b8467796022f1/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?147.426%2C%2070.5036",
+    "/Users/salim/.astropy/cache/download/url/8ba0b2d5668f6f3338cf0f96d127afad/url": "https://cds.unistra.fr/cgi-bin/nph-sesame/SNV?170.94%2C%208.93"
+  }
+}
+RECIPE {'name': 'MEDIUM', 'release': 'SN-r3-frozen', 'settings': {'release': 'SN-r3-frozen', 'channel': 'sn', 'select_radius_deg': 15.0, 'emin_mev': 100.0, 'emax_mev': 100000.0, 'zmax_deg': 100.0, 'evclass': 128, 'evtype': 3, 'irf': 'P8R3_SOURCE_V3', 'mktime_filter': '(DATA_QUAL>0)&&(LAT_CONFIG==1)', 'roicut': 'no', 'npix': 200, 'binsz_deg': 0.05, 'enumbins': 24, 'proj': 'STG', 'edisp_bins': -2, 'fgl_radius_deg': 15.0, 'fgl_exact_shapes': True, 'fgl_exclude_radius_deg': 0.1, 'gal_norm': 1.0, 'free_radius_deg': 0.0, 'free_sources': [], 'detection_ts': 25.0, 'free_index_refit_ts': 10.0, 'bound_tol_frac': 0.001, 'ul_method': 'bayesian_calc_int_95', 'monitor_days': 365.0, 'sun_flag_deg': 25.0, 'moon_flag_deg': 10.0, 'sun_cut_deg': 0, 'iso_norm': 1.0}, 'validation': 'NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction'}
+EXAMPLE DIFFUSE {'logL_frozen': -3251.5675742062826, 'logL_free': -3246.5510031090635, 'two_dlogL': 10.03314219443837, 'norms': {'GalDiffuse': {'value': 2.1050175442347925, 'error': 0.1295278598335818, 'scale': 1.0}, 'IsoDiffuse': {'value': 0.010004922832465365, 'error': 0.0030939970574562687, 'scale': 1.0}}, 'fit_status': 0, 'fit_qc': {'ret_code': 0, 'free_params': [{'source': 'GalDiffuse', 'param': 'Prefactor', 'value': 2.1050175442347925, 'error': 0.1295278598335818, 'min': 0.1, 'max': 10.0, 'at_bound': False, 'error_ok': True}, {'source': 'IsoDiffuse', 'param': 'Normalization', 'value': 0.010004922832465365, 'error': 0.0030939970574562687, 'min': 0.01, 'max': 100.0, 'at_bound': True, 'error_ok': True}, {'source': 'Round9_blank', 'param': 'Prefactor', 'value': 8.086087355252403e-05, 'error': 0.021323702674967564, 'min': 0.0, 'max': 1000000.0, 'at_bound': False, 'error_ok': True}], 'nuisance_at_bound': ['IsoDiffuse:Normalization'], 'bad_errors': [], 'covariance_available': True, 'bound_tol_rel': 0.001, 'minuit': {'user_valid': True, 'has_covariance': True, 'covariance_status': 3, 'minimum_valid': True, 'covariance_accurate': True, 'edm': 4.49658946031143e-05}, 'status': 'FAIL'}, 'frozen_diffuse': {'GalDiffuse': {'Prefactor': {'value': 1.0, 'free': False}, 'Index': {'value': 0.0, 'free': False}, 'Scale': {'value': 100.0, 'free': False}}, 'IsoDiffuse': {'Normalization': {'value': 1.0, 'free': False}}}, 'recipe_square_predicted': 351.8672308429044, 'recipe_square_observed': 413.0, 'recipe_square_pred_over_obs': 0.8519787671741027, 'wall_seconds': 7.422972542000025}
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/archive/ph_0000.fits [('PRIMARY', 'None'), ('EVENTS', '(122430,)'), ('GTI', '(3046,)')]
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/archive/ft2.fits [('PRIMARY', 'None'), ('SC_DATA', '(496125,)')]
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_10_15_1/roi_counts/frozen_model_counts.fits [('PRIMARY', '(24, 320, 320)'), ('GTI', '(153,)'), ('EBOUNDS', '(24,)')]
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_10_15_1/gtmktime.fits [('PRIMARY', 'None'), ('EVENTS', '(2577,)'), ('GTI', '(153,)')]
+/Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/jplephem/JPLEPH.405 [('PRIMARY', 'None'), ('DE1', '(156,)'), ('DE2', '(13,)'), ('DE3', '(1142,)')]

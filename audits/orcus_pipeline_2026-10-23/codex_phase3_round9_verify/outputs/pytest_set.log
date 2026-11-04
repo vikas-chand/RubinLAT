@@ -1,0 +1,2147 @@
+EEEEEE.EEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......................... [ 11%]
+...............E........................................................ [ 22%]
+............................EEEEE.EE...EEEEEEEEEEEE......EEE.......E.... [ 33%]
+........................E.....EEEEEEE.E........................EEE...E.. [ 44%]
+..................EE.E..E.........EE.........EEEE.EE.....E...EE...E....E [ 55%]
+..E....E..E...E.................E.EEEEEEEEEE.............EE...EEEEEEE.EE [ 67%]
+E.....EEEEEEE.E......E........E....E.E.EEEEE.......EEEE.........EE...... [ 78%]
+................EEE..EEEEEEEEEEEE.E..................................... [ 89%]
+....................................................................     [100%]
+==================================== ERRORS ====================================
+__ ERROR at setup of test_acquisition_budget_shortened_timeout_misclassified ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_acquisition_dataconflict_delivery_wedges_event _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_dataconflict_delivery_wedges_event_runner _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_dead_pending_forever_starves_final_age[never_ready] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_dead_pending_forever_starves_final_age[http_404] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_dead_pending_forever_starves_final_fairness _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_content_error_drops_pending_truncated_fits_code_incident[html_error_page] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_content_error_drops_pending_truncated_fits_code_incident[truncated_fits] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_acquisition_sibling_checkpoints_duplicate_submits ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_final_uses_older_delivery_than_provisional_runner _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_acquisition_hard_kill_loses_pending __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_acquisition_abandoned_pending_dirs_never_reclaimed ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_acquisition_content_error_drops_pending_truncated_fits_code_incident_resume _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________________ ERROR at setup of test_signature_normalization ________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_merge_end_to_end_and_applied_dedup ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_held_candidates[protected-Protected path] _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_held_candidates[base_pass-did not fail] ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_held_candidates[ignored_data-Ignored runtime/protected] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_held_candidates[collection_error-collection errors] __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_held_candidates[suite_fail-suite failed] ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+______ ERROR at setup of test_held_candidates[missing-Missing reproducer] ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_daily_limit_refusal __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________________ ERROR at setup of test_signature_attempt_limit ________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____________ ERROR at setup of test_manual_approval_runs_verifier _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____________ ERROR at setup of test_one_agent_and_dirty_tree_hold _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________________ ERROR at setup of test_bundle_redaction ____________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_smoke_hook_can_hold __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_supervisor_to_agent_to_restart_to_result ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_daily_and_attempt_counts_survive_manager_restart ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_rejected_items_are_not_requeued_by_a_later_fix _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/orcus.py] __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/connector.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/results.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/profiles.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_allowlist_protects_every_other_path[engine/prep.py] __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/fetch.py] __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/fgl_xml.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/rubinlat_search.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/product_science.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/product_likelihood.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/product_store.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/products.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/new_unknown.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_allowlist_protects_every_other_path[engine/pipeline_stages.py] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_cli_poll_twice_and_dry_run_with_mock_http _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_config_category_never_opens_agent_and_requeue _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_runner_infra_no_incident[error0] ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_runner_infra_no_incident[error1] ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_runner_infra_no_incident[error2] ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_wait_does_not_increment_attempts ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____________ ERROR at setup of test_no_exposure_and_no_refit_bins _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_daemon_lock_signal_heartbeat[False] __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_daemon_lock_signal_heartbeat[True] ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_new_science_paths_protected[r5_policy] _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+______ ERROR at setup of test_new_science_paths_protected[trigger_clock] _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_new_science_paths_protected[r5_state] _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_new_science_paths_protected[r5_data] __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_new_science_paths_protected[r5_recipes] ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_new_science_paths_protected[r5_maturity] ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_new_science_paths_protected[r5_products] ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_new_science_paths_protected[r5_runner] _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_new_science_paths_protected[r5_daemon] _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_new_science_paths_protected[orcus] ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________________ ERROR at setup of test_integration_protected _________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_same_inputs_promote_without_refit ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_outage_http_to_runner_boundary[ssl] __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_outage_http_to_runner_boundary[503] __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_outage_http_to_runner_boundary[nasa] __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+______ ERROR at setup of test_code_change_queues_p3_preserves_ended_event ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R3_interrupted_update_rebuilds_stale_dependent_product _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_C19_execution_set_excludes_tests_renderers_cli _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_C15_dirty_code_change_requires_restart_before_claim __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_daemon_claims_waiting_item_once_per_cycle[C13] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_daemon_claims_waiting_item_once_per_cycle[C29] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_data_wait_backoff_15min_to_6h[C30] ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_data_wait_backoff_15min_to_6h[C36] ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_cycle_wall_time_cap __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______________ ERROR at setup of test_C25_last_error_is_per_run _______________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_C15_dirty_change_between_claims_stops_before_next ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_C11_coincidence_fires_once_then_only_later_marks ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+______ ERROR at setup of test_C08_FINAL_earlier_mark_does_not_build_deep _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_renderer_changes_do_not_invalidate_execution_set ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_W_state_7_cleanup_failure_cannot_reclassify_checkpoint _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_B2_disk_guard_claims_nothing_then_resumes _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____________ ERROR at setup of test_W_runner_6_ft2_gap_is_requeried ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_W_daemon_0_nonblocking_rate_limit_has_no_attempt_or_backoff _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_X2_restart_closure_and_science_identity ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_W_daemon_3_execution_imports_eagerly __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_W_runner_0_no_exposure_is_rechecked_at_FINAL ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_W_runner_2_P3_no_exposure_rerun_remains_admitted ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_W_runner_3_empty_bin_at_decade_still_fits_cumulative __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_W_runner_4_carried_cumulative_values_are_shown _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_X4_corrected_acquisition_queues_covered_done_windows __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_X5_retire_products_between_vanished_and_surviving_trigger _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____________ ERROR at setup of test_W_acquisition_1_gap_not_reused _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________________ ERROR at setup of test_W_state_5_final_empty _________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________________ ERROR at setup of test_W_state_6_carried ___________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________________ ERROR at setup of test_W_daemon_4_restart_set _________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_W_runner_0_unchanged_no_exposure_reaches_FINAL _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_X6_poll_transport_failure_keeps_pending_item_URL ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_W_acquisition_4_later_deep_product_reprepares_cleaned_run _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____________ ERROR at setup of test_B2_disk_low_cannot_tick_agent _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_X4_real_FT2_correction_invalidates_closed_checkpoint __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_daemon_1_policy_reread_saved_environment_explicit ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_daemon_3_environment_identity_bounded_P3[catalog] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_daemon_3_environment_identity_bounded_P3[diffuse] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_daemon_3_environment_identity_bounded_P3[caldb] ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_daemon_3_environment_identity_bounded_P3[fermitools] __
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_daemon_4_operational_doc_change_only_restarts _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_daemon_5_autofix_holds_behavior[monkeypatch] ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_daemon_5_autofix_holds_behavior[constant] _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_daemon_5_autofix_holds_behavior[early_return] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_daemon_5_autofix_holds_behavior[live_concat] ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_daemon_5_autofix_holds_behavior[exit_mapping] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____________ ERROR at setup of test_deletion_3_one_repreparation ______________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_deletion_1_partial_cleanup_reprepares _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_disk_1_enospc_waits_without_incident[ft2_copy] _____
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_disk_1_enospc_waits_without_incident[gtselect] _____
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_disk_3_measurement_waits_without_attempt ________
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done] _
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled] __
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once] _
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_disk_4_deletion_3_single_reprepare_actual_run _____
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_disk_6_cleanup_pfiles_and_published_duplicates _____
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_disk_3_repeated_disk_low_keeps_attempts ________
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_disk_2_interrupted_running_prep_reclaimed_before_low_guard _
+engine/tests/test_r5_round5_disk.py:29: in popen
+    return real(argv, *a, **k)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_state_coincidence_trigger_moves_later _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_state_coinc_deep_withdrawn_at_final __________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________ ERROR at setup of test_state_render_failure_reclassifies_final ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_state_render_failure_reclassifies_final_reconcile ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_state_gap_delivery_reopens_final ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____________ ERROR at setup of test_state_carry_from_unexposed_cum _____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_state_carried_row_wrong_finality ____________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_state_render_failure_reclassifies_final_isolated ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_________ ERROR at setup of test_R5_3_cli_policy_reaches_runner_record _________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_P1_runner_final_recomputes_exclusion_and_page _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________ ERROR at setup of test_R5_3_medium_CLI_cut_reaches_record ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_2_reanchor_preserves_retry_and_claim_priority[refresh-move] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_2_reanchor_preserves_retry_and_claim_priority[refresh-timing] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-move] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-timing] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_R6_2_timing_revision_fetches_once_at_due ________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_5_digest_migration_uses_bounded_refresh[round5_formula] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_5_digest_migration_uses_bounded_refresh[code_formula] _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_R6_5_digest_migration_uses_bounded_refresh[policy] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_ ERROR at setup of test_R6_5_same_execution_delivery_correction_still_propagates _
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_P3_long_final_recomputes_and_page ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_P3_scheduled_without_record_replans_at_fetch ______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_M1_final_recomputes_records_history_page[1000] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_M1_final_recomputes_records_history_page[200000] ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_M1_final_recomputes_records_history_page[3000000] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_______ ERROR at setup of test_dry_run_never_fetches_or_loads_fermitools _______
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_science_outcomes_are_results_and_csv_is_idempotent ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__ ERROR at setup of test_each_stage_code_failure_routes_incident[connector] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_each_stage_code_failure_routes_incident[fetch] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+_____ ERROR at setup of test_each_stage_code_failure_routes_incident[prep] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_each_stage_code_failure_routes_incident[search] ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+____ ERROR at setup of test_each_stage_code_failure_routes_incident[report] ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_infra_backoff[exc0] __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_infra_backoff[exc1] __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_infra_backoff[exc2] __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+__________________ ERROR at setup of test_infra_backoff[exc3] __________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+________________ ERROR at setup of test_no_photons_is_recorded _________________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___________ ERROR at setup of test_poll_twice_and_pending_photometry ___________
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+=============================== warnings summary ===============================
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+engine/tests/test_r5.py::test_fssc_failures[ssl]
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+ERROR engine/tests/round5_acquisition/test_repro_dataconflict.py::test_acquisition_dataconflict_delivery_wedges_event
+ERROR engine/tests/round5_acquisition/test_repro_dataconflict_event.py::test_acquisition_dataconflict_delivery_wedges_event_runner
+ERROR engine/tests/round5_acquisition/test_repro_dead_pending.py::test_acquisition_dead_pending_forever_starves_final_age[never_ready]
+ERROR engine/tests/round5_acquisition/test_repro_dead_pending.py::test_acquisition_dead_pending_forever_starves_final_age[http_404]
+ERROR engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py::test_acquisition_dead_pending_forever_starves_final_fairness
+ERROR engine/tests/round5_acquisition/test_repro_download_error.py::test_acquisition_content_error_drops_pending_truncated_fits_code_incident[html_error_page]
+ERROR engine/tests/round5_acquisition/test_repro_download_error.py::test_acquisition_content_error_drops_pending_truncated_fits_code_incident[truncated_fits]
+ERROR engine/tests/round5_acquisition/test_repro_dup_submit.py::test_acquisition_sibling_checkpoints_duplicate_submits
+ERROR engine/tests/round5_acquisition/test_repro_final_older_runner.py::test_acquisition_final_uses_older_delivery_than_provisional_runner
+ERROR engine/tests/round5_acquisition/test_repro_kill.py::test_acquisition_hard_kill_loses_pending
+ERROR engine/tests/round5_acquisition/test_repro_orphan_pending.py::test_acquisition_abandoned_pending_dirs_never_reclaimed
+ERROR engine/tests/round5_acquisition/test_repro_truncated_resume.py::test_acquisition_content_error_drops_pending_truncated_fits_code_incident_resume
+ERROR engine/tests/test_autofix.py::test_signature_normalization - RuntimeErr...
+ERROR engine/tests/test_autofix.py::test_merge_end_to_end_and_applied_dedup
+ERROR engine/tests/test_autofix.py::test_held_candidates[protected-Protected path]
+ERROR engine/tests/test_autofix.py::test_held_candidates[base_pass-did not fail]
+ERROR engine/tests/test_autofix.py::test_held_candidates[ignored_data-Ignored runtime/protected]
+ERROR engine/tests/test_autofix.py::test_held_candidates[collection_error-collection errors]
+ERROR engine/tests/test_autofix.py::test_held_candidates[suite_fail-suite failed]
+ERROR engine/tests/test_autofix.py::test_held_candidates[missing-Missing reproducer]
+ERROR engine/tests/test_autofix.py::test_daily_limit_refusal - RuntimeError: ...
+ERROR engine/tests/test_autofix.py::test_signature_attempt_limit - RuntimeErr...
+ERROR engine/tests/test_autofix.py::test_manual_approval_runs_verifier - Runt...
+ERROR engine/tests/test_autofix.py::test_one_agent_and_dirty_tree_hold - Runt...
+ERROR engine/tests/test_autofix.py::test_bundle_redaction - RuntimeError: Ver...
+ERROR engine/tests/test_autofix.py::test_smoke_hook_can_hold - RuntimeError: ...
+ERROR engine/tests/test_autofix.py::test_supervisor_to_agent_to_restart_to_result
+ERROR engine/tests/test_autofix.py::test_daily_and_attempt_counts_survive_manager_restart
+ERROR engine/tests/test_autofix.py::test_rejected_items_are_not_requeued_by_a_later_fix
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/orcus.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/connector.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/results.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/profiles.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/prep.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/fetch.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/fgl_xml.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/rubinlat_search.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/product_science.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/product_likelihood.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/product_store.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/products.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/new_unknown.py]
+ERROR engine/tests/test_autofix.py::test_allowlist_protects_every_other_path[engine/pipeline_stages.py]
+ERROR engine/tests/test_cli.py::test_cli_poll_twice_and_dry_run_with_mock_http
+ERROR engine/tests/test_products.py::test_config_category_never_opens_agent_and_requeue
+ERROR engine/tests/test_r5.py::test_runner_infra_no_incident[error0] - Runtim...
+ERROR engine/tests/test_r5.py::test_runner_infra_no_incident[error1] - Runtim...
+ERROR engine/tests/test_r5.py::test_runner_infra_no_incident[error2] - Runtim...
+ERROR engine/tests/test_r5.py::test_wait_does_not_increment_attempts - Runtim...
+ERROR engine/tests/test_r5.py::test_no_exposure_and_no_refit_bins - RuntimeEr...
+ERROR engine/tests/test_r5.py::test_daemon_lock_signal_heartbeat[False] - Run...
+ERROR engine/tests/test_r5.py::test_daemon_lock_signal_heartbeat[True] - Runt...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_policy] - ...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[trigger_clock]
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_state] - R...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_data] - Ru...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_recipes]
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_maturity]
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_products]
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_runner] - ...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[r5_daemon] - ...
+ERROR engine/tests/test_r5.py::test_new_science_paths_protected[orcus] - Runt...
+ERROR engine/tests/test_r5.py::test_integration_protected - RuntimeError: Ver...
+ERROR engine/tests/test_r5.py::test_same_inputs_promote_without_refit - Runti...
+ERROR engine/tests/test_r5.py::test_outage_http_to_runner_boundary[ssl] - Run...
+ERROR engine/tests/test_r5.py::test_outage_http_to_runner_boundary[503] - Run...
+ERROR engine/tests/test_r5.py::test_outage_http_to_runner_boundary[nasa] - Ru...
+ERROR engine/tests/test_r5.py::test_code_change_queues_p3_preserves_ended_event
+ERROR engine/tests/test_r5_round2.py::test_R3_interrupted_update_rebuilds_stale_dependent_product
+ERROR engine/tests/test_r5_round2.py::test_C19_execution_set_excludes_tests_renderers_cli
+ERROR engine/tests/test_r5_round2.py::test_C15_dirty_code_change_requires_restart_before_claim
+ERROR engine/tests/test_r5_round2.py::test_daemon_claims_waiting_item_once_per_cycle[C13]
+ERROR engine/tests/test_r5_round2.py::test_daemon_claims_waiting_item_once_per_cycle[C29]
+ERROR engine/tests/test_r5_round2.py::test_data_wait_backoff_15min_to_6h[C30]
+ERROR engine/tests/test_r5_round2.py::test_data_wait_backoff_15min_to_6h[C36]
+ERROR engine/tests/test_r5_round2.py::test_cycle_wall_time_cap - RuntimeError...
+ERROR engine/tests/test_r5_round2.py::test_C25_last_error_is_per_run - Runtim...
+ERROR engine/tests/test_r5_round2.py::test_C15_dirty_change_between_claims_stops_before_next
+ERROR engine/tests/test_r5_round2.py::test_C11_coincidence_fires_once_then_only_later_marks
+ERROR engine/tests/test_r5_round2.py::test_C08_FINAL_earlier_mark_does_not_build_deep
+ERROR engine/tests/test_r5_round2.py::test_renderer_changes_do_not_invalidate_execution_set
+ERROR engine/tests/test_r5_round3.py::test_W_state_7_cleanup_failure_cannot_reclassify_checkpoint
+ERROR engine/tests/test_r5_round3.py::test_B2_disk_guard_claims_nothing_then_resumes
+ERROR engine/tests/test_r5_round3.py::test_W_runner_6_ft2_gap_is_requeried - ...
+ERROR engine/tests/test_r5_round3.py::test_W_daemon_0_nonblocking_rate_limit_has_no_attempt_or_backoff
+ERROR engine/tests/test_r5_round3.py::test_X2_restart_closure_and_science_identity
+ERROR engine/tests/test_r5_round3.py::test_W_daemon_3_execution_imports_eagerly
+ERROR engine/tests/test_r5_round3.py::test_W_runner_0_no_exposure_is_rechecked_at_FINAL
+ERROR engine/tests/test_r5_round3.py::test_W_runner_2_P3_no_exposure_rerun_remains_admitted
+ERROR engine/tests/test_r5_round3.py::test_W_runner_3_empty_bin_at_decade_still_fits_cumulative
+ERROR engine/tests/test_r5_round3.py::test_W_runner_4_carried_cumulative_values_are_shown
+ERROR engine/tests/test_r5_round3.py::test_X4_corrected_acquisition_queues_covered_done_windows
+ERROR engine/tests/test_r5_round3.py::test_X5_retire_products_between_vanished_and_surviving_trigger
+ERROR engine/tests/test_r5_round3.py::test_W_acquisition_1_gap_not_reused - R...
+ERROR engine/tests/test_r5_round3.py::test_W_state_5_final_empty - RuntimeErr...
+ERROR engine/tests/test_r5_round3.py::test_W_state_6_carried - RuntimeError: ...
+ERROR engine/tests/test_r5_round3.py::test_W_daemon_4_restart_set - RuntimeEr...
+ERROR engine/tests/test_r5_round3.py::test_W_runner_0_unchanged_no_exposure_reaches_FINAL
+ERROR engine/tests/test_r5_round3.py::test_X6_poll_transport_failure_keeps_pending_item_URL
+ERROR engine/tests/test_r5_round3.py::test_W_acquisition_4_later_deep_product_reprepares_cleaned_run
+ERROR engine/tests/test_r5_round3.py::test_B2_disk_low_cannot_tick_agent - Ru...
+ERROR engine/tests/test_r5_round3.py::test_X4_real_FT2_correction_invalidates_closed_checkpoint
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_1_policy_reread_saved_environment_explicit
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[catalog]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[diffuse]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[caldb]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[fermitools]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_4_operational_doc_change_only_restarts
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_5_autofix_holds_behavior[monkeypatch]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_5_autofix_holds_behavior[constant]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_5_autofix_holds_behavior[early_return]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_5_autofix_holds_behavior[live_concat]
+ERROR engine/tests/test_r5_round5_daemon.py::test_daemon_5_autofix_holds_behavior[exit_mapping]
+ERROR engine/tests/test_r5_round5_deletion.py::test_deletion_3_one_repreparation
+ERROR engine/tests/test_r5_round5_deletion.py::test_deletion_1_partial_cleanup_reprepares
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_1_enospc_waits_without_incident[ft2_copy]
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_1_enospc_waits_without_incident[gtselect]
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_3_measurement_waits_without_attempt
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done]
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled]
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once]
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_4_deletion_3_single_reprepare_actual_run
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_6_cleanup_pfiles_and_published_duplicates
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_3_repeated_disk_low_keeps_attempts
+ERROR engine/tests/test_r5_round5_disk.py::test_disk_2_interrupted_running_prep_reclaimed_before_low_guard
+ERROR engine/tests/test_r5_round5_state.py::test_state_coincidence_trigger_moves_later
+ERROR engine/tests/test_r5_round5_state.py::test_state_coinc_deep_withdrawn_at_final
+ERROR engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final
+ERROR engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final_reconcile
+ERROR engine/tests/test_r5_round5_state.py::test_state_gap_delivery_reopens_final
+ERROR engine/tests/test_r5_round5_state.py::test_state_carry_from_unexposed_cum
+ERROR engine/tests/test_r5_round5_state.py::test_state_carried_row_wrong_finality
+ERROR engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final_isolated
+ERROR engine/tests/test_r5_round6.py::test_R5_3_cli_policy_reaches_runner_record
+ERROR engine/tests/test_r5_round6.py::test_P1_runner_final_recomputes_exclusion_and_page
+ERROR engine/tests/test_r5_round6.py::test_R5_3_medium_CLI_cut_reaches_record
+ERROR engine/tests/test_r5_round7.py::test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs
+ERROR engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[refresh-move]
+ERROR engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[refresh-timing]
+ERROR engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-move]
+ERROR engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-timing]
+ERROR engine/tests/test_r5_round7.py::test_R6_2_timing_revision_fetches_once_at_due
+ERROR engine/tests/test_r5_round7.py::test_R6_5_digest_migration_uses_bounded_refresh[round5_formula]
+ERROR engine/tests/test_r5_round7.py::test_R6_5_digest_migration_uses_bounded_refresh[code_formula]
+ERROR engine/tests/test_r5_round7.py::test_R6_5_digest_migration_uses_bounded_refresh[policy]
+ERROR engine/tests/test_r5_round7.py::test_R6_5_same_execution_delivery_correction_still_propagates
+ERROR engine/tests/test_r5_round8.py::test_P3_long_final_recomputes_and_page
+ERROR engine/tests/test_r5_round8.py::test_P3_scheduled_without_record_replans_at_fetch
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[1000]
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[200000]
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[3000000]
+ERROR engine/tests/test_supervisor.py::test_dry_run_never_fetches_or_loads_fermitools
+ERROR engine/tests/test_supervisor.py::test_science_outcomes_are_results_and_csv_is_idempotent
+ERROR engine/tests/test_supervisor.py::test_each_stage_code_failure_routes_incident[connector]
+ERROR engine/tests/test_supervisor.py::test_each_stage_code_failure_routes_incident[fetch]
+ERROR engine/tests/test_supervisor.py::test_each_stage_code_failure_routes_incident[prep]
+ERROR engine/tests/test_supervisor.py::test_each_stage_code_failure_routes_incident[search]
+ERROR engine/tests/test_supervisor.py::test_each_stage_code_failure_routes_incident[report]
+ERROR engine/tests/test_supervisor.py::test_infra_backoff[exc0] - RuntimeErro...
+ERROR engine/tests/test_supervisor.py::test_infra_backoff[exc1] - RuntimeErro...
+ERROR engine/tests/test_supervisor.py::test_infra_backoff[exc2] - RuntimeErro...
+ERROR engine/tests/test_supervisor.py::test_infra_backoff[exc3] - RuntimeErro...
+ERROR engine/tests/test_supervisor.py::test_no_photons_is_recorded - RuntimeE...
+ERROR engine/tests/test_supervisor.py::test_poll_twice_and_pending_photometry
+479 passed, 2 warnings, 165 errors in 32.89s

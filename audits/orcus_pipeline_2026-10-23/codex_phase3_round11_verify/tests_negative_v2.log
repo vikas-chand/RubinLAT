@@ -1,0 +1,464 @@
+FF.FFFF...............FFF...FFFFF                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_R10V_1_verifier_epoch_probes[True] ____________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_verifier_epoch_pro0')
+different_extension = True
+
+    @pytest.mark.parametrize('different_extension', [True, False])
+    def test_R10V_1_verifier_epoch_probes(tmp_path, different_extension):
+        """Both exact verifier probes: no output for conflicts, join for agreement."""
+        a = ft2(tmp_path/'a.fits', primary={'MJDREF':51910.25 if different_extension else 51000.25},
+                extension={'MJDREFI':51910., 'MJDREFF':.25})
+        b = ft2(tmp_path/'b.fits', 10., primary={'MJDREF':51910.25 if different_extension else 52000.25},
+                extension={'MJDREFI':51911. if different_extension else 51910., 'MJDREFF':.25})
+        dest = tmp_path/'joined.fits'
+        if different_extension:
+>           with pytest.raises(r5_data.DataConflict, match='metadata'):
+E           Failed: DID NOT RAISE <class 'engine.r5_data.DataConflict'>
+
+engine/tests/test_r5_round11.py:47: Failed
+___________________ test_R10V_1_verifier_epoch_probes[False] ___________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_verifier_epoch_pro1')
+different_extension = False
+
+    @pytest.mark.parametrize('different_extension', [True, False])
+    def test_R10V_1_verifier_epoch_probes(tmp_path, different_extension):
+        """Both exact verifier probes: no output for conflicts, join for agreement."""
+        a = ft2(tmp_path/'a.fits', primary={'MJDREF':51910.25 if different_extension else 51000.25},
+                extension={'MJDREFI':51910., 'MJDREFF':.25})
+        b = ft2(tmp_path/'b.fits', 10., primary={'MJDREF':51910.25 if different_extension else 52000.25},
+                extension={'MJDREFI':51911. if different_extension else 51910., 'MJDREFF':.25})
+        dest = tmp_path/'joined.fits'
+        if different_extension:
+            with pytest.raises(r5_data.DataConflict, match='metadata'):
+                r5_data.join_spacecraft([a, b], dest)
+            assert not list(tmp_path.glob('joined.fits*'))
+        else:
+>           r5_data.join_spacecraft([a, b], dest)
+
+engine/tests/test_r5_round11.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = [PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase...rcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_verifier_epoch_pro1/b.fits')]
+dest = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_verifier_epoch_pro1/joined.fits')
+
+    def join_spacecraft(paths, dest):
+        """Join one delivery's FT2 chunks, preserving ColDefs and decoded fields."""
+        with fits.open(paths[0], memmap=False) as h:
+            output = fits.HDUList([x.copy() for x in h])
+        from engine.r5_moon import geometry_metadata
+        geometry=geometry_metadata(output['SC_DATA'],output[0].header)
+        columns = output['SC_DATA'].columns
+        fields = {c.name: [] for c in columns}
+        for path in paths:
+            with fits.open(path, memmap=False) as h:
+                current=geometry_metadata(h['SC_DATA'],h[0].header)
+                differences=[k for k in geometry if current[k]!=geometry[k]]
+                if differences:
+>                   raise DataConflict('FT2 chunk effective geometry/time metadata differ: '+', '.join(differences)+' in '+str(path))
+E                   engine.r5_data.DataConflict: FT2 chunk effective geometry/time metadata differ: mjdrefi in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_verifier_epoch_pro1/b.fits
+
+engine/r5_data.py:235: DataConflict
+___ test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0] ___
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_extension_family_p1')
+primary = {'MJDREFF': 0.1, 'MJDREFI': 51000.0}, extension = {'MJDREFI': 51910.0}
+field = 'mjdreff', expected = 0.0
+
+    @pytest.mark.parametrize('primary,extension,field,expected', [
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREF':51910.25}, 'mjdrefi', 51910.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFI':51910.}, 'mjdreff', 0.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFF':.25}, 'mjdrefi', 0.),
+        ({'RADESYS':'FK4'}, {'RADECSYS':' fk5 '}, 'radecsys', 'FK5'),
+        ({'RADECSYS':'FK4'}, {'RADESYS':' icrs '}, 'radecsys', 'ICRS'),
+        ({'EQUINOX':1950.}, {'EQUINOX':2000.}, 'equinox', 2000.),
+        ({'TIMESYS':'UTC'}, {'TIMESYS':' TT '}, 'timesys', 'tt'),
+        ({'TIMEREF':'SOLARSYSTEM'}, {'TIMEREF':' local '}, 'timeref', 'LOCAL'),
+        ({'TIMEUNIT':'d'}, {'TIMEUNIT':'s'}, 'timeunit', 's'),
+        ({'TIMEZERO':100.}, {'TIMEZERO':0.}, 'timezero', 0.),
+        ({'TUNIT3':'km'}, {'TUNIT3':'m'}, 'position_unit', 'm'),
+    ])
+    def test_R10V_1_extension_family_precedence(tmp_path, primary, extension, field, expected):
+        p = ft2(tmp_path/'scope.fits', primary=primary, extension=extension)
+>       assert metadata(p)[field] == expected
+E       assert 0.09999999999854481 == 0.0
+
+engine/tests/test_r5_round11.py:74: AssertionError
+___ test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0] ___
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_extension_family_p2')
+primary = {'MJDREFF': 0.1, 'MJDREFI': 51000.0}, extension = {'MJDREFF': 0.25}
+field = 'mjdrefi', expected = 0.0
+
+    @pytest.mark.parametrize('primary,extension,field,expected', [
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREF':51910.25}, 'mjdrefi', 51910.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFI':51910.}, 'mjdreff', 0.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFF':.25}, 'mjdrefi', 0.),
+        ({'RADESYS':'FK4'}, {'RADECSYS':' fk5 '}, 'radecsys', 'FK5'),
+        ({'RADECSYS':'FK4'}, {'RADESYS':' icrs '}, 'radecsys', 'ICRS'),
+        ({'EQUINOX':1950.}, {'EQUINOX':2000.}, 'equinox', 2000.),
+        ({'TIMESYS':'UTC'}, {'TIMESYS':' TT '}, 'timesys', 'tt'),
+        ({'TIMEREF':'SOLARSYSTEM'}, {'TIMEREF':' local '}, 'timeref', 'LOCAL'),
+        ({'TIMEUNIT':'d'}, {'TIMEUNIT':'s'}, 'timeunit', 's'),
+        ({'TIMEZERO':100.}, {'TIMEZERO':0.}, 'timezero', 0.),
+        ({'TUNIT3':'km'}, {'TUNIT3':'m'}, 'position_unit', 'm'),
+    ])
+    def test_R10V_1_extension_family_precedence(tmp_path, primary, extension, field, expected):
+        p = ft2(tmp_path/'scope.fits', primary=primary, extension=extension)
+>       assert metadata(p)[field] == expected
+E       assert 51000.0 == 0.0
+
+engine/tests/test_r5_round11.py:74: AssertionError
+__ test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5] ___
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_extension_family_p3')
+primary = {'RADESYS': 'FK4'}, extension = {'RADECSYS': ' fk5 '}
+field = 'radecsys', expected = 'FK5'
+
+    @pytest.mark.parametrize('primary,extension,field,expected', [
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREF':51910.25}, 'mjdrefi', 51910.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFI':51910.}, 'mjdreff', 0.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFF':.25}, 'mjdrefi', 0.),
+        ({'RADESYS':'FK4'}, {'RADECSYS':' fk5 '}, 'radecsys', 'FK5'),
+        ({'RADECSYS':'FK4'}, {'RADESYS':' icrs '}, 'radecsys', 'ICRS'),
+        ({'EQUINOX':1950.}, {'EQUINOX':2000.}, 'equinox', 2000.),
+        ({'TIMESYS':'UTC'}, {'TIMESYS':' TT '}, 'timesys', 'tt'),
+        ({'TIMEREF':'SOLARSYSTEM'}, {'TIMEREF':' local '}, 'timeref', 'LOCAL'),
+        ({'TIMEUNIT':'d'}, {'TIMEUNIT':'s'}, 'timeunit', 's'),
+        ({'TIMEZERO':100.}, {'TIMEZERO':0.}, 'timezero', 0.),
+        ({'TUNIT3':'km'}, {'TUNIT3':'m'}, 'position_unit', 'm'),
+    ])
+    def test_R10V_1_extension_family_precedence(tmp_path, primary, extension, field, expected):
+        p = ft2(tmp_path/'scope.fits', primary=primary, extension=extension)
+>       assert metadata(p)[field] == expected
+
+engine/tests/test_r5_round11.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round11.py:35: in metadata
+    return r5_moon.geometry_metadata(h['SC_DATA'], h[0].header)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+table = <astropy.io.fits.hdu.table.BinTableHDU object at 0x131a0ad50>
+primary = SIMPLE  =                    T / conforms to FITS standard                      
+BITPIX  =                    8 / arra...                                      
+RADESYS = 'FK4     '                                                            
+
+    def geometry_metadata(table, primary=None):
+        """Effective FT2 geometry conventions, also included in the science digest."""
+        h=dict(primary or {});h.update(table.header)
+        if 'RADESYS' in h and 'RADECSYS' in h and str(h['RADESYS']).strip().upper()!=str(h['RADECSYS']).strip().upper():
+>           raise ConfigError('Conflicting FT2 RADESYS/RADECSYS')
+E           engine.pipeline_common.ConfigError: Conflicting FT2 RADESYS/RADECSYS
+
+engine/r5_moon.py:13: ConfigError
+__ test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS] __
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_extension_family_p4')
+primary = {'RADECSYS': 'FK4'}, extension = {'RADESYS': ' icrs '}
+field = 'radecsys', expected = 'ICRS'
+
+    @pytest.mark.parametrize('primary,extension,field,expected', [
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREF':51910.25}, 'mjdrefi', 51910.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFI':51910.}, 'mjdreff', 0.),
+        ({'MJDREFI':51000., 'MJDREFF':.1}, {'MJDREFF':.25}, 'mjdrefi', 0.),
+        ({'RADESYS':'FK4'}, {'RADECSYS':' fk5 '}, 'radecsys', 'FK5'),
+        ({'RADECSYS':'FK4'}, {'RADESYS':' icrs '}, 'radecsys', 'ICRS'),
+        ({'EQUINOX':1950.}, {'EQUINOX':2000.}, 'equinox', 2000.),
+        ({'TIMESYS':'UTC'}, {'TIMESYS':' TT '}, 'timesys', 'tt'),
+        ({'TIMEREF':'SOLARSYSTEM'}, {'TIMEREF':' local '}, 'timeref', 'LOCAL'),
+        ({'TIMEUNIT':'d'}, {'TIMEUNIT':'s'}, 'timeunit', 's'),
+        ({'TIMEZERO':100.}, {'TIMEZERO':0.}, 'timezero', 0.),
+        ({'TUNIT3':'km'}, {'TUNIT3':'m'}, 'position_unit', 'm'),
+    ])
+    def test_R10V_1_extension_family_precedence(tmp_path, primary, extension, field, expected):
+        p = ft2(tmp_path/'scope.fits', primary=primary, extension=extension)
+>       assert metadata(p)[field] == expected
+
+engine/tests/test_r5_round11.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round11.py:35: in metadata
+    return r5_moon.geometry_metadata(h['SC_DATA'], h[0].header)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+table = <astropy.io.fits.hdu.table.BinTableHDU object at 0x131a0a300>
+primary = SIMPLE  =                    T / conforms to FITS standard                      
+BITPIX  =                    8 / arra...                                      
+RADECSYS= 'FK4     '                                                            
+
+    def geometry_metadata(table, primary=None):
+        """Effective FT2 geometry conventions, also included in the science digest."""
+        h=dict(primary or {});h.update(table.header)
+        if 'RADESYS' in h and 'RADECSYS' in h and str(h['RADESYS']).strip().upper()!=str(h['RADECSYS']).strip().upper():
+>           raise ConfigError('Conflicting FT2 RADESYS/RADECSYS')
+E           engine.pipeline_common.ConfigError: Conflicting FT2 RADESYS/RADECSYS
+
+engine/r5_moon.py:13: ConfigError
+________ test_R10V_1_primary_family_fallback[primary9-position_unit-km] ________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_primary_family_fal9')
+primary = {'TUNIT3': 'km'}, field = 'position_unit', expected = 'km'
+
+    @pytest.mark.parametrize('primary,field,expected', [
+        ({'MJDREF':51911.25}, 'mjdrefi', 51911.),
+        ({'MJDREFI':51911., 'MJDREFF':.25}, 'mjdreff', .25),
+        ({'EQUINOX':1950.}, 'equinox', 1950.),
+        ({'RADESYS':'ICRS'}, 'radecsys', 'ICRS'),
+        ({'RADECSYS':'ICRS'}, 'radecsys', 'ICRS'),
+        ({'TIMESYS':'UTC'}, 'timesys', 'utc'),
+        ({'TIMEREF':'SOLARSYSTEM'}, 'timeref', 'SOLARSYSTEM'),
+        ({'TIMEUNIT':'d'}, 'timeunit', 'd'),
+        ({'TIMEZERO':100.}, 'timezero', 100.),
+        ({'TUNIT3':'km'}, 'position_unit', 'km'),
+    ])
+    def test_R10V_1_primary_family_fallback(tmp_path, primary, field, expected):
+        p = ft2(tmp_path/'fallback.fits', primary=primary, unit=None)
+>       assert metadata(p)[field] == expected
+E       AssertionError: assert 'm' == 'km'
+E         
+E         - km
+E         + m
+
+engine/tests/test_r5_round11.py:91: AssertionError
+______ test_R10V_1_same_scope_contradictions_rejected[conflict0-primary] _______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_same_scope_contrad0')
+scope = 'primary'
+conflict = {'MJDREF': 51910.25, 'MJDREFF': 0.25, 'MJDREFI': 51911.0}
+
+    @pytest.mark.parametrize('scope', ['primary', 'extension'])
+    @pytest.mark.parametrize('conflict', [
+        {'MJDREF':51910.25, 'MJDREFI':51911., 'MJDREFF':.25},
+        {'RADESYS':'ICRS', 'RADECSYS':'FK5'},
+    ])
+    def test_R10V_1_same_scope_contradictions_rejected(tmp_path, scope, conflict):
+        p = ft2(tmp_path/'conflict.fits', **{scope:conflict})
+>       with pytest.raises(ConfigError, match='Conflicting FT2'):
+E       Failed: DID NOT RAISE <class 'engine.pipeline_common.ConfigError'>
+
+engine/tests/test_r5_round11.py:101: Failed
+_____ test_R10V_1_same_scope_contradictions_rejected[conflict0-extension] ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_same_scope_contrad1')
+scope = 'extension'
+conflict = {'MJDREF': 51910.25, 'MJDREFF': 0.25, 'MJDREFI': 51911.0}
+
+    @pytest.mark.parametrize('scope', ['primary', 'extension'])
+    @pytest.mark.parametrize('conflict', [
+        {'MJDREF':51910.25, 'MJDREFI':51911., 'MJDREFF':.25},
+        {'RADESYS':'ICRS', 'RADECSYS':'FK5'},
+    ])
+    def test_R10V_1_same_scope_contradictions_rejected(tmp_path, scope, conflict):
+        p = ft2(tmp_path/'conflict.fits', **{scope:conflict})
+>       with pytest.raises(ConfigError, match='Conflicting FT2'):
+E       Failed: DID NOT RAISE <class 'engine.pipeline_common.ConfigError'>
+
+engine/tests/test_r5_round11.py:101: Failed
+__________ test_R10V_1_position_unit_join_uses_effective_metadata[m] ___________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join0')
+primary_unit = 'm'
+
+    @pytest.mark.parametrize('primary_unit', ['m', 'km'])
+    def test_R10V_1_position_unit_join_uses_effective_metadata(tmp_path, primary_unit):
+        a = ft2(tmp_path/'a.fits', primary={'TUNIT3':primary_unit}, unit=None)
+        b = ft2(tmp_path/'b.fits', 10., unit='m')
+        dest = tmp_path/'joined.fits'
+        if primary_unit == 'm':
+>           r5_data.join_spacecraft([a, b], dest)
+
+engine/tests/test_r5_round11.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = [PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase...rcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join0/b.fits')]
+dest = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join0/joined.fits')
+
+    def join_spacecraft(paths, dest):
+        """Join one delivery's FT2 chunks, preserving ColDefs and decoded fields."""
+        with fits.open(paths[0], memmap=False) as h:
+            output = fits.HDUList([x.copy() for x in h])
+        from engine.r5_moon import geometry_metadata
+        geometry=geometry_metadata(output['SC_DATA'],output[0].header)
+        columns = output['SC_DATA'].columns
+        fields = {c.name: [] for c in columns}
+        for path in paths:
+            with fits.open(path, memmap=False) as h:
+                current=geometry_metadata(h['SC_DATA'],h[0].header)
+                differences=[k for k in geometry if current[k]!=geometry[k]]
+                if differences:
+                    raise DataConflict('FT2 chunk effective geometry/time metadata differ: '+', '.join(differences)+' in '+str(path))
+                if str(h['SC_DATA'].columns) != str(columns):
+>                   raise DataConflict('FT2 chunk column definitions differ')
+E                   engine.r5_data.DataConflict: FT2 chunk column definitions differ
+
+engine/r5_data.py:237: DataConflict
+__________ test_R10V_1_position_unit_join_uses_effective_metadata[km] __________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join1')
+primary_unit = 'km'
+
+    @pytest.mark.parametrize('primary_unit', ['m', 'km'])
+    def test_R10V_1_position_unit_join_uses_effective_metadata(tmp_path, primary_unit):
+        a = ft2(tmp_path/'a.fits', primary={'TUNIT3':primary_unit}, unit=None)
+        b = ft2(tmp_path/'b.fits', 10., unit='m')
+        dest = tmp_path/'joined.fits'
+        if primary_unit == 'm':
+            r5_data.join_spacecraft([a, b], dest)
+            assert metadata(dest)['position_unit'] == 'm'
+            with fits.open(dest) as h:
+                assert np.array_equal(h['SC_DATA'].data['SC_POSITION'], [[7e6, 0., 0.]]*2)
+        else:
+            with pytest.raises(r5_data.DataConflict, match='position_unit'):
+>               r5_data.join_spacecraft([a, b], dest)
+
+engine/tests/test_r5_round11.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = [PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase...rcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join1/b.fits')]
+dest = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join1/joined.fits')
+
+    def join_spacecraft(paths, dest):
+        """Join one delivery's FT2 chunks, preserving ColDefs and decoded fields."""
+        with fits.open(paths[0], memmap=False) as h:
+            output = fits.HDUList([x.copy() for x in h])
+        from engine.r5_moon import geometry_metadata
+        geometry=geometry_metadata(output['SC_DATA'],output[0].header)
+        columns = output['SC_DATA'].columns
+        fields = {c.name: [] for c in columns}
+        for path in paths:
+            with fits.open(path, memmap=False) as h:
+                current=geometry_metadata(h['SC_DATA'],h[0].header)
+                differences=[k for k in geometry if current[k]!=geometry[k]]
+                if differences:
+                    raise DataConflict('FT2 chunk effective geometry/time metadata differ: '+', '.join(differences)+' in '+str(path))
+                if str(h['SC_DATA'].columns) != str(columns):
+>                   raise DataConflict('FT2 chunk column definitions differ')
+E                   engine.r5_data.DataConflict: FT2 chunk column definitions differ
+
+engine/r5_data.py:237: DataConflict
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_position_unit_join1')
+primary_unit = 'km'
+
+    @pytest.mark.parametrize('primary_unit', ['m', 'km'])
+    def test_R10V_1_position_unit_join_uses_effective_metadata(tmp_path, primary_unit):
+        a = ft2(tmp_path/'a.fits', primary={'TUNIT3':primary_unit}, unit=None)
+        b = ft2(tmp_path/'b.fits', 10., unit='m')
+        dest = tmp_path/'joined.fits'
+        if primary_unit == 'm':
+            r5_data.join_spacecraft([a, b], dest)
+            assert metadata(dest)['position_unit'] == 'm'
+            with fits.open(dest) as h:
+                assert np.array_equal(h['SC_DATA'].data['SC_POSITION'], [[7e6, 0., 0.]]*2)
+        else:
+>           with pytest.raises(r5_data.DataConflict, match='position_unit'):
+E           AssertionError: Regex pattern did not match.
+E            Regex: 'position_unit'
+E            Input: 'FT2 chunk column definitions differ'
+
+engine/tests/test_r5_round11.py:126: AssertionError
+__________________ test_R10V_1_moon_uses_same_extension_epoch __________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_1_moon_uses_same_ext0')
+
+    def test_R10V_1_moon_uses_same_extension_epoch(tmp_path):
+        a = ft2(tmp_path/'a.fits', primary={'MJDREF':51000.25},
+                extension={'MJDREFI':51910., 'MJDREFF':.25})
+        b = ft2(tmp_path/'b.fits', primary={'MJDREF':52000.25},
+                extension={'MJDREFI':51910., 'MJDREFF':.25})
+        window = dict(met_start=0., met_stop=10., recipe=r5_policy.recipe(864000))
+        first = r5_moon.moon_separation(a, window, 10., 20.)
+        second = r5_moon.moon_separation(b, window, 10., 20.)
+        assert first['moon_status'] == 'ok'
+>       assert first == second
+E       AssertionError: assert {'moon_epheme...55518402, ...} == {'moon_epheme...60339439, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'moon_min_deg': 130.98968755518402} != {'moon_min_deg': 83.12723760339439}
+E         {'moon_mean_deg': 130.98968755518402} != {'moon_mean_deg': 83.12723760339439}
+E         Use -v to get more diff
+
+engine/tests/test_r5_round11.py:140: AssertionError
+_____________ test_R10V_2_warning_record_FINAL_history_page[above] _____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_2_warning_record_FIN0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x131a02810>
+direction = 'above'
+
+    @pytest.mark.parametrize('direction', ['above', 'below'])
+    def test_R10V_2_warning_record_FINAL_history_page(tmp_path, monkeypatch, direction):
+        cat, cube, ev = inputs(tmp_path)
+        monkeypatch.setenv('RUBINLAT_FGL', str(cat))
+        with fits.open(cat, mode='update') as h:
+            h[1].data['Variability_Index'][0] = 31
+        if direction == 'below':
+            np.savez(ev, ra=[], dec=[], energy=[])
+            with fits.open(cube, mode='update') as h:
+                h[0].data *= 10
+        settings = r5_policy.recipe(864000)['settings']['neighbour_check']
+        result = r5_neighbours.evaluate(cube, ev, dict(ra=10., dec=20.), settings)
+        source = next(s for s in result['neighbour_check']['sources'] if s['name'] == 'bright')
+        assert source['observed'] == (50 if direction == 'above' else 0)
+        assert abs(source['sigma']) > settings['sigma'] == 3.
+        expected = (f"Counts around catalog source bright (0.00° from the target) are {abs(source['sigma']):.2f} σ {direction} "
+                    "the frozen-model prediction in this window; variability of that source is a likely cause, "
+                    "and the frozen background model does not follow it.")
+>       assert source['warning'] == expected
+E       AssertionError: assert 'Catalog sour... variability.' == 'Counts aroun...ot follow it.'
+E         
+E         - Counts around catalog source bright (0.00° from the target) are 10.90 σ above the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it.
+E         + Catalog source bright (0.00° from the target) is 10.90 σ brighter than its catalog flux in this window; the frozen background model does not follow its variability.
+
+engine/tests/test_r5_round11.py:161: AssertionError
+_____________ test_R10V_2_warning_record_FINAL_history_page[below] _____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_negative_v2/test_R10V_2_warning_record_FIN1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x131a0f920>
+direction = 'below'
+
+    @pytest.mark.parametrize('direction', ['above', 'below'])
+    def test_R10V_2_warning_record_FINAL_history_page(tmp_path, monkeypatch, direction):
+        cat, cube, ev = inputs(tmp_path)
+        monkeypatch.setenv('RUBINLAT_FGL', str(cat))
+        with fits.open(cat, mode='update') as h:
+            h[1].data['Variability_Index'][0] = 31
+        if direction == 'below':
+            np.savez(ev, ra=[], dec=[], energy=[])
+            with fits.open(cube, mode='update') as h:
+                h[0].data *= 10
+        settings = r5_policy.recipe(864000)['settings']['neighbour_check']
+        result = r5_neighbours.evaluate(cube, ev, dict(ra=10., dec=20.), settings)
+        source = next(s for s in result['neighbour_check']['sources'] if s['name'] == 'bright')
+        assert source['observed'] == (50 if direction == 'above' else 0)
+        assert abs(source['sigma']) > settings['sigma'] == 3.
+        expected = (f"Counts around catalog source bright (0.00° from the target) are {abs(source['sigma']):.2f} σ {direction} "
+                    "the frozen-model prediction in this window; variability of that source is a likely cause, "
+                    "and the frozen background model does not follow it.")
+>       assert source['warning'] == expected
+E       AssertionError: assert 'Catalog sour... variability.' == 'Counts aroun...ot follow it.'
+E         
+E         - Counts around catalog source bright (0.00° from the target) are 10.91 σ below the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it.
+E         + Catalog source bright (0.00° from the target) is 10.91 σ fainter than its catalog flux in this window; the frozen background model does not follow its variability.
+
+engine/tests/test_r5_round11.py:161: AssertionError
+- generated xml file: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/negative_v2.xml -
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_verifier_epoch_probes[True]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_verifier_epoch_probes[False]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_extension_family_precedence[primary1-extension1-mjdreff-0.0]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_extension_family_precedence[primary2-extension2-mjdrefi-0.0]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_extension_family_precedence[primary3-extension3-radecsys-FK5]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_extension_family_precedence[primary4-extension4-radecsys-ICRS]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_primary_family_fallback[primary9-position_unit-km]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_same_scope_contradictions_rejected[conflict0-primary]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_same_scope_contradictions_rejected[conflict0-extension]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_position_unit_join_uses_effective_metadata[m]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_position_unit_join_uses_effective_metadata[km]
+FAILED engine/tests/test_r5_round11.py::test_R10V_1_moon_uses_same_extension_epoch
+FAILED engine/tests/test_r5_round11.py::test_R10V_2_warning_record_FINAL_history_page[above]
+FAILED engine/tests/test_r5_round11.py::test_R10V_2_warning_record_FINAL_history_page[below]
+14 failed, 19 passed in 1.43s

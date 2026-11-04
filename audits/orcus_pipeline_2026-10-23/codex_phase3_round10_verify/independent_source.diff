@@ -1,0 +1,645 @@
+--- round9/engine/r5_data.py
++++ round10/engine/r5_data.py
+@@ -223,10 +223,16 @@
+     """Join one delivery's FT2 chunks, preserving ColDefs and decoded fields."""
+     with fits.open(paths[0], memmap=False) as h:
+         output = fits.HDUList([x.copy() for x in h])
++    from engine.r5_moon import geometry_metadata
++    geometry=geometry_metadata(output['SC_DATA'],output[0].header)
+     columns = output['SC_DATA'].columns
+     fields = {c.name: [] for c in columns}
+     for path in paths:
+         with fits.open(path, memmap=False) as h:
++            current=geometry_metadata(h['SC_DATA'],h[0].header)
++            differences=[k for k in geometry if current[k]!=geometry[k]]
++            if differences:
++                raise DataConflict('FT2 chunk effective geometry/time metadata differ: '+', '.join(differences)+' in '+str(path))
+             if str(h['SC_DATA'].columns) != str(columns):
+                 raise DataConflict('FT2 chunk column definitions differ')
+             for c in columns:
+@@ -287,7 +293,7 @@
+                     versions[role].add(str(h[ext].header.get('PROC_VER',h[0].header.get('PROC_VER','UNKNOWN'))))
+                     if role=='FT2' and 'SC_POSITION' in rows.names:
+                         from engine.r5_moon import geometry_metadata
+-                        moon_geometry.add(json.dumps(geometry_metadata(h[ext]),sort_keys=True))
++                        moon_geometry.add(json.dumps(geometry_metadata(h[ext],h[0].header),sort_keys=True))
+                 cols = rows.names if role=='FT1' else [n for n in SC_COLUMNS if n in rows.names]
+                 (events if role=='FT1' else sc).append({n:np.array(rows.field(n)[mask]) for n in cols})
+     def canonical(parts, keys):
+@@ -366,7 +372,7 @@
+         table=h['SC_DATA']
+         rows=table.data[(table.data['STOP']>a)&(table.data['START']<b)].copy()
+         from engine.r5_moon import geometry_metadata
+-        geometry=geometry_metadata(table)
++        geometry=geometry_metadata(table,h[0].header)
+     intervals=[]
+     for p in ph_files:
+         with fits.open(p,memmap=False) as h:
+--- round9/engine/r5_moon.py
++++ round10/engine/r5_moon.py
+@@ -6,15 +6,17 @@
+ from engine.pipeline_common import ConfigError
+ 
+ 
+-def geometry_metadata(table):
++def geometry_metadata(table, primary=None):
+     """Effective FT2 geometry conventions, also included in the science digest."""
+-    h=table.header
+-    return dict(mjdrefi=float(h.get('MJDREFI',h.get('MJDREF',51910.))),
+-                mjdreff=float(h.get('MJDREFF',64.184/86400 if 'MJDREF' not in h else 0.)),
+-                timesys=str(h.get('TIMESYS','TT')).strip().lower(),
++    h=dict(primary or {});h.update(table.header)
++    if 'RADESYS' in h and 'RADECSYS' in h and str(h['RADESYS']).strip().upper()!=str(h['RADECSYS']).strip().upper():
++        raise ConfigError('Conflicting FT2 RADESYS/RADECSYS')
++    ref=float(h['MJDREF']) if 'MJDREF' in h else float(h.get('MJDREFI',51910.))+float(h.get('MJDREFF',64.184/86400))
++    return dict(mjdrefi=float(np.floor(ref)),mjdreff=float(ref-np.floor(ref)),
++                timesys=str(h.get('TIMESYS','TT')).strip().lower(),timeref=str(h.get('TIMEREF','LOCAL')).strip().upper(),
+                 timezero=float(h.get('TIMEZERO',0.)),timeunit=str(h.get('TIMEUNIT','s')),
+                 position_unit=(table.columns['SC_POSITION'].unit or 'm') if 'SC_POSITION' in table.columns.names else None,
+-                equinox=float(h.get('EQUINOX',2000.)),radecsys=str(h.get('RADECSYS','FK5')).strip())
++                equinox=float(h.get('EQUINOX',2000.)),radecsys=str(h.get('RADESYS',h.get('RADECSYS','FK5'))).strip().upper())
+ 
+ 
+ def spacecraft_moon_angles(start,position,ra,dec,geometry):
+@@ -43,7 +45,7 @@
+     return np.degrees(np.arctan2(np.linalg.norm(np.cross(relative,source),axis=1),np.sum(relative*source,axis=1)))
+ 
+ 
+-def moon_separation(ft2,window,ra,dec,ph_files=(),flag_deg=10.):
++def moon_separation(ft2,window,ra,dec,ph_files=(),flag_deg=15.):
+     from engine.r5_data import diagnostic_rows
+     rows,weight,geometry=diagnostic_rows(ft2,window,ra,dec,ph_files)
+     result=dict(moon_min_deg=None,moon_mean_deg=None,moon_flag_deg=flag_deg,
+--- round9/engine/r5_neighbours.py
++++ round10/engine/r5_neighbours.py
+@@ -0,0 +1,160 @@
++"""P7 catalog-variability warnings; evaluate only, never fit or alter a recipe."""
++from pathlib import Path
++import math
++import numpy as np
++from astropy.io import fits
++from astropy.wcs import WCS
++from astropy.coordinates import SkyCoord
++from astropy import units as u
++from scipy.stats import poisson, norm
++from engine.pipeline_common import ConfigError
++from engine.product_store import file_record
++
++
++def separation(ra,dec,lon,lat):
++    a,b,c,d=map(np.radians,(ra,dec,lon,lat))
++    h=np.clip(np.sin((b-d)/2)**2+np.cos(b)*np.cos(d)*np.sin((a-c)/2)**2,0,1)
++    return np.degrees(2*np.arctan2(np.sqrt(h),np.sqrt(1-h)))
++
++
++def candidates(path,ra,dec,radius=5.):
++    with fits.open(path,memmap=False) as h:
++        t=h['LAT_Point_Source_Catalog']; rows=t.data
++        threshold=float(t.header['VARMIN'])
++        flux=np.asarray(rows['Flux1000'],float);median=float(np.median(flux[np.isfinite(flux)]))
++        dist=separation(rows['RAJ2000'],rows['DEJ2000'],ra,dec)
++        use=(dist<=radius)&((flux>median)|(rows['Variability_Index']>threshold))
++        sources=[]
++        for i in np.flatnonzero(use):
++            row=rows[i];name=str(row['Source_Name']).strip()
++            association=str(row['ASSOC1']).strip() if 'ASSOC1' in rows.names else ''
++            sources.append(dict(name=name,display_name=association or name,ra=float(row['RAJ2000']),dec=float(row['DEJ2000']),
++                distance_deg=float(dist[i]),flux1000=float(flux[i]),variability_index=float(row['Variability_Index']),
++                above_median=bool(flux[i]>median),variable=bool(row['Variability_Index']>threshold)))
++        return dict(sources=sources,catalog=file_record(path),catalog_version=t.header.get('VERSION'),
++                    catalog_variability_threshold=threshold,catalog_threshold_keyword='LAT_Point_Source_Catalog:VARMIN',
++                    catalog_flux1000_median=median)
++
++
++def poisson_sigma(observed,predicted):
++    """Inclusive exact one-sided Poisson tail; signed normal equivalent.
++
++    No Gaussian counts approximation or fitted-error estimate. Inclusive discrete
++    tails are conservative. The sign is descriptive when the tail exceeds 1/2.
++    The two-sided test at 3 sigma is equivalently tail < normal.sf(3).
++    """
++    if not math.isfinite(predicted) or predicted<0:raise ConfigError('Invalid neighbour model prediction')
++    if observed==predicted:return 0.,1.
++    bright=observed>predicted
++    logp=float(poisson.logsf(observed-1,predicted) if bright else poisson.logcdf(observed,predicted))
++    from scipy.special import ndtri_exp
++    z=max(0.,float(-ndtri_exp(logp)))
++    return (z if bright else -z),float(np.exp(logp))
++
++
++def aperture(wcs,shape,ra,dec,radius,subpixels):
++    """Require the entire sky aperture within the actual fitted pixel footprint."""
++    ny,nx=shape;center=SkyCoord(ra*u.deg,dec*u.deg)
++    ring=center.directional_offset_by(np.linspace(0,360,1441)*u.deg,radius*u.deg)
++    x,y=wcs.world_to_pixel_values(ring.ra.deg,ring.dec.deg)
++    # One pixel inward is a conservative allowance for curved projected edges.
++    # Apertures closer to the edge are skipped, never partially integrated.
++    if not (np.isfinite(x).all() and np.isfinite(y).all() and
++            x.min()>=.5 and x.max()<=nx-1.5 and y.min()>=.5 and y.max()<=ny-1.5):return None
++    yy,xx=np.indices(shape);weight=np.zeros(shape)
++    for dx in (np.arange(subpixels)+.5)/subpixels-.5:
++        for dy in (np.arange(subpixels)+.5)/subpixels-.5:
++            lon,lat=wcs.pixel_to_world_values(xx+dx,yy+dy)
++            weight+=(separation(lon,lat,ra,dec)<=radius)/(subpixels**2)
++    return weight
++
++
++def evaluate(cube,events,event,settings,catalog=None):
++    from engine.r5_identity import catalog_path
++    result=candidates(catalog or catalog_path(),event['ra'],event['dec'],settings['radius_deg'])
++    with fits.open(cube,memmap=False) as h:
++        # EBOUNDS uses keV, as written by gtbin. Enforce the boundary: no partial bin.
++        unit=str(h['EBOUNDS'].columns['E_MIN'].unit or 'keV')
++        lo=np.asarray(h['EBOUNDS'].data['E_MIN'],float)*u.Unit(unit).to(u.MeV)
++        if not np.any(np.isclose(lo,settings['emin_mev'],rtol=2e-5)):
++            raise ConfigError('Neighbour energy cut must match a fitted cube bin edge')
++        model=np.asarray(h[0].data,dtype=float)[lo>=settings['emin_mev']*(1-2e-5)].sum(axis=0)
++        wcs=WCS(h[0].header).celestial
++        included=set(h['CATALOG_SOURCES'].data['NAME']) if 'CATALOG_SOURCES' in h else None
++    with np.load(events) as ev:
++        use=ev['energy']>=settings['emin_mev'];ra=ev['ra'][use];dec=ev['dec'][use]
++    warnings=[]
++    for source in result['sources']:
++        if included is not None and source['name'] not in included:
++            source.update(status='skipped',skip_reason='catalog source absent from recipe model (target exclusion or unsupported spectrum)',observed=None,predicted=None,sigma=None,warning=None)
++            continue
++        weight=aperture(wcs,model.shape,source['ra'],source['dec'],settings['aperture_deg'],settings['subpixels'])
++        if weight is None:
++            source.update(status='skipped',skip_reason='aperture outside fitted region (including one-pixel edge margin)',observed=None,predicted=None,sigma=None,warning=None)
++            continue
++        observed=int(np.count_nonzero(separation(ra,dec,source['ra'],source['dec'])<=settings['aperture_deg']))
++        predicted=float(np.sum(model*weight));z,p=poisson_sigma(observed,predicted)
++        warning=None
++        if abs(z)>settings['sigma']:
++            direction='brighter' if z>0 else 'fainter'
++            warning=(f"Catalog source {source['display_name']} ({source['distance_deg']:.2f}° from the target) is {abs(z):.2f} σ {direction} "
++                     "than its catalog flux in this window; the frozen background model does not follow its variability.")
++            warnings.append(warning)
++        source.update(status='ok',observed=observed,predicted=predicted,sigma=z,one_sided_p=p,warning=warning)
++    result.update(status='ok',settings=settings,warnings=warnings,
++        interpretation='Aperture residual against the total catalog-background model, including diffuse emission and fitted target; not a deblended source-flux measurement.',
++        trials='Per-source exact Poisson warning, not corrected for multiple sources/windows.',
++        inputs=[file_record(cube),file_record(events)])
++    return dict(neighbour_check=result,neighbour_warnings=warnings)
++
++
++def diagnose(wd,event,window,*,zero_counts=False):
++    settings=window['recipe']['settings'].get('neighbour_check')
++    if settings is None:return dict(neighbour_check=dict(status='not_applicable_SHORT'),neighbour_warnings=[])
++    wd=Path(wd)
++    model='model.xml' if zero_counts else 'model_g2.xml'
++    if not (wd/model).is_file() or not (wd/'ccube.fits').is_file():
++        return dict(neighbour_check=dict(status='unavailable_no_fitted_model'),neighbour_warnings=[])
++    from engine.product_likelihood import open_likelihood
++    from xml.etree import ElementTree as ET
++    like=open_likelihood(wd,model)
++    if zero_counts:
++        like.normPar(event['source_name']).setValue(0.);like.syncSrcParams(event['source_name'])
++    # Separate evaluator: reset only catalog sources to their original values.
++    # This also keeps the warning meaningful for LONG's released catalog norms.
++    # The fit object, XML and likelihood recipe are untouched.
++    catalog_names=[]
++    for source in ET.parse(wd/'model.xml').getroot().findall('source'):
++        name=source.attrib['name']
++        if not name.startswith('4FGL '):continue
++        catalog_names.append(name)
++        spectrum=like[name].funcs['Spectrum']
++        for p in source.findall('spectrum/parameter'):
++            par=spectrum.getParam(p.attrib['name']);par.setValue(float(p.attrib['value']))
++        like.syncSrcParams(name)
++    cube=wd/'neighbour_counts.fits';events=wd/'neighbour_events.npz'
++    like.writeModelMap(str(cube));del like
++    with fits.open(wd/'ccube.fits',memmap=False) as h:energy=h['EBOUNDS'].copy()
++    with fits.open(cube,mode='update') as h:
++        if 'EBOUNDS' not in h:h.append(energy)
++        h.append(fits.BinTableHDU.from_columns([fits.Column(name='NAME',format='32A',array=catalog_names)],name='CATALOG_SOURCES'))
++    with fits.open(wd/'gtmktime.fits',memmap=False) as h:
++        ev=h['EVENTS'].data;use=ev['ENERGY']>=settings['emin_mev']
++        np.savez_compressed(events,ra=ev['RA'][use],dec=ev['DEC'][use],energy=ev['ENERGY'][use])
++    return evaluate(cube,events,event,settings)
++
++
++def recompute(numbers,window,event):
++    """FINAL promotion: re-integrate retained model and photons, without a fit.
++
++    Same science digest guarantees identical delivery/window/recipe/catalog/code.
++    These small evaluation inputs survive run cleanup; hashes bind them to the
++    immutable record. Changed delivery or identity takes the normal fit path.
++    """
++    if 'neighbour_check' not in numbers:return {}
++    prior=numbers['neighbour_check']
++    if prior.get('status')!='ok':return dict(neighbour_check=prior,neighbour_warnings=numbers.get('neighbour_warnings',[]))
++    for entry in prior['inputs']:
++        if file_record(entry['path'])['sha256']!=entry['sha256']:
++            raise ConfigError('Neighbour diagnostic input changed before FINAL')
++    return evaluate(prior['inputs'][0]['path'],prior['inputs'][1]['path'],event,window['recipe']['settings']['neighbour_check'])
+--- round9/engine/r5_policy.py
++++ round10/engine/r5_policy.py
+@@ -12,7 +12,7 @@
+ DAY = 86400
+ DECADE_MARKS = (10000, 100000, 864000, 10000000, 100000000)  # DESIGN, B3
+ POLICIES = {'unmapped stream': 'hold', 'unmapped class': 'hold', 'no_bracket': 'hold',
+-            'sun_flag_deg':25., 'sun_cut_deg':25., 'moon_flag_deg':10.}
++            'sun_flag_deg':25., 'sun_cut_deg':25., 'moon_flag_deg':15.}
+ POLICY_OPTIONS = ('hold', '10 d floor', '365 d generic ladder')
+ CLASS_TABLE = {
+     'F1': dict(label='GRB', t_stop_s=864000, spec_line=229),
+@@ -106,6 +106,8 @@
+     if not valid_policies(effective): raise ValueError('Unknown R5 policy')
+     p.update(sun_flag_deg=effective['sun_flag_deg'],moon_flag_deg=effective['moon_flag_deg'],
+              sun_cut_deg=effective['sun_cut_deg'] if not short else None)
++    p.update(qc_bound_sigma=1.,qc_bound_tol_rel=.001,neighbour_check=(None if short else dict(
++        radius_deg=5.,aperture_deg=1.,emin_mev=1000.,sigma=3.,subpixels=9,method='poisson_exact_v1')))
+     if medium:
+         p.update(release='SN-r3-frozen', gal_norm=1.0, iso_norm=1.0,
+                  free_radius_deg=0.0, free_sources=[])
+--- round9/engine/r5_qc.py
++++ round10/engine/r5_qc.py
+@@ -0,0 +1,50 @@
++"""PI P6: rescore saved fit parameters without changing the likelihood kernel."""
++import copy
++import math
++
++
++def rescore(qc, target, *, sigma=1., relative=.001):
++    q=copy.deepcopy(qc)
++    stuck=[]
++    for p in q.get('free_params',[]):
++        value=float(p['value']); rules=[]
++        error=p.get('error')
++        reliable=isinstance(error,(int,float)) and math.isfinite(error) and error>0
++        for side,key in (('lower','min'),('upper','max')):
++            bound=float(p[key])
++            if not math.isfinite(bound): continue
++            distance=abs(value-bound)
++            if distance<=relative*max(abs(bound),abs(value),1e-30):rules.append(side+'_relative')
++            if reliable and distance<=sigma*error:rules.append(side+'_1sigma')
++        # Unknown uncertainty cannot establish separation from either finite limit.
++        if not reliable and any(math.isfinite(float(p[k])) for k in ('min','max')):
++            rules.append('error_unreliable')
++        exempt=(p['source']==target and p['param']=='Prefactor' and bool(rules)
++                and all(rule.startswith('lower_') for rule in rules))
++        p.update(at_bound=bool(rules),at_bound_rules=rules,bound_exempt=exempt)
++        if rules and not exempt:stuck.append(p['source']+':'+p['param'])
++    q.update(nuisance_at_bound=stuck,bound_tol_rel=relative,bound_sigma=sigma,
++             bound_error_policy='fail closed for missing, nonfinite or nonpositive error; cannot establish distance from limits')
++    if stuck:q['status']='FAIL'
++    return q
++
++
++def apply(numbers,target,settings):
++    """Both fixed-index and free-index QC, for every R5 recipe."""
++    for key in ('fit_qc','free_fit_qc'):
++        if key in numbers:
++            numbers[key]=rescore(numbers[key],target,sigma=settings['qc_bound_sigma'],relative=settings['qc_bound_tol_rel'])
++    if 'fit_qc' in numbers:numbers['fit_qc_status']=numbers['fit_qc']['status']
++    if numbers.get('fit_qc',{}).get('status')=='FAIL':numbers.update(outcome='fit_failed',display='QC_FAIL')
++    return numbers
++
++
++def apply_tree(value,target,settings):
++    """R5 deep products carry the same gate in every saved band-fit record."""
++    if isinstance(value,list):
++        for row in value:apply_tree(row,target,settings)
++    elif isinstance(value,dict):
++        if 'fit_qc' in value or 'free_fit_qc' in value:apply(value,target,settings)
++        for key,child in value.items():
++            if key not in ('fit_qc','free_fit_qc'):apply_tree(child,target,settings)
++    return value
+--- round9/engine/r5_recipes.py
++++ round10/engine/r5_recipes.py
+@@ -158,6 +158,10 @@
+             r = dict(outcome='fit_failed',TS_g2=None,photon_flux=None,ul95_profile=None,
+                      fit_qc={'status':'FAIL','reason':redact(str(exc))},display='QC_FAIL')
+         if r.get('profile_status')=='NO_CROSSING' and r.get('display')!='QC_FAIL': r['display'] = 'UL above grid'
++    from engine.r5_qc import apply
++    apply(r,event['source_name'],window['recipe']['settings'])
++    from engine.r5_neighbours import diagnose
++    r.update(diagnose(wd,event,window,zero_counts=n==0))
+     r['models']=[file_record(Path(wd)/name) for name in ('model.xml','model_g2.xml','model_free.xml') if (Path(wd)/name).exists()]
+     return clean(dict(r,n_events=n,exposure=eint,livetime=live,recipe=window['recipe']['name'],
+                       validation=window['recipe']['validation']))
+--- round9/engine/r5_render.py
++++ round10/engine/r5_render.py
+@@ -47,6 +47,7 @@
+                     generated_utc=own['generated_utc'] if active and own else None,record_path=r['record_path'] if active else None,
+                     carried_revision=r['revision'] if carried else None,carried_record=r['record_path'] if carried else None,
+                     TS_free=numbers.get('TS_free'),gamma=numbers.get('gamma'),gamma_err=numbers.get('gamma_err'),
++                    neighbour_warnings=numbers.get('neighbour_warnings'),neighbour_check=numbers.get('neighbour_check'),
+                     sun_min_deg=numbers.get('sun_min_deg'),sun_mean_deg=numbers.get('sun_mean_deg'),sun_warning=numbers.get('sun_warning'),
+                     moon_min_deg=numbers.get('moon_min_deg'),moon_mean_deg=numbers.get('moon_mean_deg'),moon_warning=numbers.get('moon_warning'),
+                     sun_cut_deg=numbers.get('sun_cut_deg'),sun_cut_livetime_s=numbers.get('sun_cut_livetime_s'),
+@@ -65,6 +66,7 @@
+                 livetime=n.get('livetime'),qc=n.get('fit_qc',{}).get('status'),qc_reason=qc_reason(n.get('fit_qc',{})),display=n.get('display'),recipe=old['interval']['recipe']['name'],
+                 TS_free=n.get('TS_free'),gamma=n.get('gamma'),gamma_err=n.get('gamma_err'),
+                 free_qc=n.get('free_fit_qc',{}).get('status'),free_qc_reason=qc_reason(n.get('free_fit_qc',{})),
++                neighbour_warnings=n.get('neighbour_warnings'),neighbour_check=n.get('neighbour_check'),
+                 moon_min_deg=n.get('moon_min_deg'),moon_mean_deg=n.get('moon_mean_deg'),moon_warning=n.get('moon_warning'),
+                 validation=old['interval']['recipe']['validation'],revision=old['revision'],generated_utc=old['generated_utc'],record_path=str(path)))
+     return sorted(rows,key=lambda r:(r['t_k'],r['role'],not r['current'],r.get('revision') or 0)),len(exposed)
+@@ -97,7 +99,7 @@
+         for ext in ('png','pdf'): fig.savefig(base/('lightcurve.'+ext),bbox_inches='tight',dpi=300)
+         plt.close(fig)
+     def cell(value): return escape('—' if value is None else str(value))
+-    headers = ('t_k','role','finality','outcome','qc','qc_reason','free_qc','free_qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','moon_min_deg','moon_mean_deg','moon_warning','recipe','validation','revision','generated_utc')
++    headers = ('t_k','role','finality','outcome','qc','qc_reason','free_qc','free_qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','moon_min_deg','moon_mean_deg','moon_warning','neighbour_warnings','recipe','validation','revision','generated_utc')
+     lines = ['<!doctype html><meta charset="utf-8"><title>R5 '+escape(oid)+'</title>',
+              '<style>body{font:16px serif;margin:2em}table{border-collapse:collapse}td,th{padding:.4em;border:1px solid #aaa}img{max-width:800px}</style>',
+              '<h1>R5 '+escape(oid)+'</h1>',f'<p>not trial-calibrated; K = {k}</p>',
+--- round9/engine/r5_runner.py
++++ round10/engine/r5_runner.py
+@@ -48,6 +48,14 @@
+         elif product=='POSITION': numbers,files = science.position(run,event,out)
+         elif product=='SPECTRUM': numbers,files = science.spectrum(run,event,out,summary,100.,1e5)
+         else: raise ValueError(product)
++        from engine.r5_qc import apply_tree
++        settings=json.loads((run/'prep_meta.json').read_text())['recipe']['settings']
++        apply_tree(numbers,event['source_name'],settings)
++        # New product artifacts are still private here; publish consistent QC in
++        # the record, per-band JSON and partial-spectrum receipt.
++        for path in out.rglob('*.json'):
++            value=json.loads(path.read_text());apply_tree(value,event['source_name'],settings);write_json(path,value)
++        files=[dict(f,**file_record(f['path'])) if str(f['path']).endswith('.json') else f for f in files]
+         files += figure(product,numbers,event,files,out)
+         return clean(numbers),files
+ 
+@@ -232,10 +240,13 @@
+                                ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('sun_flag_deg',25.))
+             from engine.r5_moon import moon_separation
+             sun.update(moon_separation(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],
+-                       ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('moon_flag_deg',10.)))
++                       ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('moon_flag_deg',15.)))
+             live = visibility(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],ctx['bundle'].get('ph_files',()))
+             sun.update({k:v for k,v in live.items() if k.startswith('sun_cut_') or k=='pre_sun_livetime_s'})
+             if prior and prior['science_digest']==key and prior['plan']['fingerprint']==item['plan']['fingerprint']:
++                if ctx['finality']=='FINAL':
++                    from engine.r5_neighbours import recompute
++                    sun.update(recompute(prior['numbers'],window,ctx['event']))
+                 records[role] = products.promote(self.data,prior,ctx['evidence'],ctx['stamp'],numbers=dict(prior['numbers'],**sun)) if ctx['finality']=='FINAL' else prior
+                 changed[role] = False
+                 continue
+--- round9/engine/tests/test_r5_round10.py
++++ round10/engine/tests/test_r5_round10.py
+@@ -0,0 +1,234 @@
++"""PI P5/P6/P7 and independent-verifier R9V-2/R9V-3 regressions."""
++import copy
++import importlib
++import json
++import shutil
++from pathlib import Path
++import numpy as np
++import pytest
++from astropy.io import fits
++from astropy.wcs import WCS
++from engine import r5_policy,r5_data,r5_products as products
++from engine.tests.test_r5 import target,state_target,bundle,prepared,T0,MockStages,NoAgent
++from engine.tests.test_r5_round9 import add_position
++from engine.tests.test_r5_round6 import with_sun
++
++
++def qc_module():return importlib.import_module('engine.r5_qc')
++def neighbours():return importlib.import_module('engine.r5_neighbours')
++def q(value=.01002,error=.012,min=.01,max=100,source='IsoDiffuse',param='Normalization'):
++    return dict(status='PASS',free_params=[dict(source=source,param=param,value=value,error=error,min=min,max=max,at_bound=False)],nuisance_at_bound=[],bad_errors=[],covariance_available=True)
++
++
++@pytest.mark.parametrize('duration',[1000,100000,864000,3000000])
++def test_P5_moon15_no_cut_and_Sun25(duration):
++    p=r5_policy.recipe(duration)['settings']
++    assert p['moon_flag_deg']==15. and 'moon_cut_deg' not in p
++    assert p['sun_cut_deg']==(None if duration<=100000 else 25.)
++    assert r5_policy.recipe(duration,{'moon_flag_deg':8})['settings']['moon_flag_deg']==8
++
++
++def test_P6_R9V_2_round9_near_floor_values():
++    # R9V outputs/v4_table.csv A_70_100_1, rounded value requested by brief.
++    out=qc_module().rescore(q(value=.01002,error=.0035923777970343503),'target')
++    assert out['status']=='FAIL' and out['free_params'][0]['at_bound_rules']==['lower_1sigma']
++    assert out['nuisance_at_bound']==['IsoDiffuse:Normalization']
++
++
++@pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
++def test_P6_unreliable_error_fails_closed(error):
++    out=qc_module().rescore(q(value=50.,error=error),'target')
++    assert out['status']=='FAIL' and out['free_params'][0]['at_bound_rules']==['error_unreliable']
++
++
++@pytest.mark.parametrize('value,error,expected,rules',[(.01,.001,'FAIL',['lower_relative','lower_1sigma']),
++    (99.,1.,'FAIL',['upper_1sigma']),(50.,.1,'PASS',[])])
++def test_P6_relative_or_one_sigma_inclusive(value,error,expected,rules):
++    out=qc_module().rescore(q(value=value,error=error),'target')
++    assert out['status']==expected and out['free_params'][0]['at_bound_rules']==rules
++
++
++def test_P6_only_target_Prefactor_lower_exempt():
++    m=qc_module()
++    out=m.rescore(q(value=.1,min=0,error=1,source='target',param='Prefactor'),'target')
++    assert out['status']=='PASS' and out['free_params'][0]['bound_exempt']
++    for override in ({'value':99.5},{'param':'Index'},{'source':'4FGL neighbour'},{'error':None}):
++        args=dict(value=.1,min=0,error=1,source='target',param='Prefactor');args.update(override)
++        assert m.rescore(q(**args),'target')['status']=='FAIL'
++
++
++@pytest.mark.parametrize('duration',[1000,864000,3000000])
++def test_P6_every_recipe_fixed_and_free_QC_adapter(tmp_path,duration):
++    from engine.r5_recipes import measurement
++    b=bundle(tmp_path/'run',count=1);wd=tmp_path/'run';shutil.copyfile(b['ph_files'][0],wd/'gtmktime.fits')
++    calls=[]
++    def fit(*a,**kw):
++        calls.append(kw)
++        return dict(TS_g2=25.,photon_flux=1e-8,ul95_profile=2e-8,fit_status=0,fit_qc=q(),free_fit_qc=q(),TS_free=30.)
++    n=measurement(wd,dict(source_name='target',ra=10,dec=20),{'recipe':r5_policy.recipe(duration)},10.,fit=fit,exposure=100.)
++    assert n['fit_qc']['status']==n['free_fit_qc']['status']=='FAIL'
++    assert n['display']=='QC_FAIL' and n['outcome']=='fit_failed'
++    assert n['TS_g2']==25. and n['photon_flux']==1e-8 and n['ul95_profile']==2e-8
++    assert len(calls)==(1 if duration<=100000 else 2)
++
++
++@pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
++    ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
++    ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
++def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
++    a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
++    b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
++    add_position(a);add_position(b)
++    with fits.open(b,mode='update') as h:
++        if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
++        else:h['SC_DATA'].header[key]=value
++    dest=tmp_path/'joined.fits'
++    with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
++        r5_data.join_spacecraft([a,b],dest)
++    assert not dest.exists() and not list(tmp_path.glob('joined.fits.*'))
++    # Consistent native-style defaults and decoded position column still join.
++    with fits.open(b,mode='update') as h:
++        if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]='m'
++        else:del h['SC_DATA'].header[key]
++    r5_data.join_spacecraft([a,b],dest)
++    with fits.open(dest) as h:assert len(h['SC_DATA'].data)==2
++
++
++def test_R9V_3_primary_header_inheritance(tmp_path):
++    paths=[bundle(tmp_path/str(i),start=T0+1000*i,stop=T0+1000*(i+1))['sc_files'][0] for i in range(2)]
++    for p in paths:add_position(p)
++    with fits.open(paths[1],mode='update') as h:h[0].header['TIMEREF']='SOLARSYSTEM'
++    with pytest.raises(r5_data.DataConflict,match='timeref'):r5_data.join_spacecraft(paths,tmp_path/'bad.fits')
++
++
++def catalog(path):
++    names=['bright','variable','quiet','outside','edge']
++    cols=[fits.Column(name='Source_Name',format='20A',array=names),
++        fits.Column(name='RAJ2000',format='D',array=[10.,11.,12.,16.,14.8]),
++        fits.Column(name='DEJ2000',format='D',array=[20.]*5),
++        fits.Column(name='Flux1000',format='D',array=[10.,1.,2.,20.,12.]),
++        fits.Column(name='Variability_Index',format='D',array=[0.,31.,0.,40.,0.])]
++    t=fits.BinTableHDU.from_columns(cols,name='LAT_Point_Source_Catalog');t.header['VARMIN']=30.;t.header['VERSION']='test'
++    fits.HDUList([fits.PrimaryHDU(),t]).writeto(path);return path
++
++
++def inputs(tmp_path):
++    cat=catalog(tmp_path/'cat.fits');w=WCS(naxis=2);w.wcs.crpix=[50.5,50.5];w.wcs.cdelt=[-.1,.1];w.wcs.crval=[10,20];w.wcs.ctype=['RA---STG','DEC--STG']
++    eb=fits.BinTableHDU.from_columns([fits.Column(name='E_MIN',format='D',unit='keV',array=[1e6,1e7])],name='EBOUNDS')
++    cube=tmp_path/'cube.fits';fits.HDUList([fits.PrimaryHDU(np.full((2,100,100),.01),header=w.to_header()),eb]).writeto(cube)
++    ev=tmp_path/'events.npz';np.savez(ev,ra=np.full(50,10.),dec=np.full(50,20.),energy=np.full(50,1500.))
++    return cat,cube,ev
++
++
++def test_P7_catalog_own_threshold_and_selection(tmp_path):
++    out=neighbours().candidates(catalog(tmp_path/'c.fits'),10,20)
++    assert out['catalog_variability_threshold']==30
++    assert {s['name'] for s in out['sources']}=={'variable','edge'} # median=10, strictly above
++    assert out['catalog_flux1000_median']==10
++
++
++@pytest.mark.parametrize('observed,predicted,sign',[(12,1,1),(0,10,-1),(1,.9,0)])
++def test_P7_exact_small_count_both_directions(observed,predicted,sign):
++    z,p=neighbours().poisson_sigma(observed,predicted)
++    if sign:assert z*sign>3 and p<.0013498981
++    else:assert abs(z)<3
++    if observed==0:assert p==pytest.approx(np.exp(-predicted))
++
++
++def test_P7_aperture_counts_edges_FINAL_hash_and_no_fit(tmp_path,monkeypatch):
++    m=neighbours();cat,cube,ev=inputs(tmp_path);monkeypatch.setenv('RUBINLAT_FGL',str(cat))
++    # Include central bright source; do not alter selection rule for the test.
++    with fits.open(cat,mode='update') as h:h[1].data['Variability_Index'][0]=31
++    window=dict(recipe=r5_policy.recipe(864000));event=dict(ra=10.,dec=20.)
++    n=m.evaluate(cube,ev,event,window['recipe']['settings']['neighbour_check'])
++    rows={r['name']:r for r in n['neighbour_check']['sources']}
++    assert rows['bright']['observed']==50 and rows['bright']['sigma']>3 and rows['bright']['warning']
++    assert rows['edge']['status']=='skipped' and rows['edge']['observed'] is None
++    # Recompute, rather than trust recorded warning/significance.
++    bad=copy.deepcopy(n);bad['neighbour_check']['sources'][0]['observed']=-1;bad['neighbour_warnings']=[]
++    assert m.recompute(bad,window,event)==n
++    with ev.open('ab') as f:f.write(b'changed')
++    with pytest.raises(Exception,match='changed before FINAL'):m.recompute(n,window,event)
++
++
++def test_P7_SHORT_excluded_and_identity_digest(tmp_path):
++    m=neighbours()
++    assert m.diagnose(tmp_path,{},dict(recipe=r5_policy.recipe(1000)))['neighbour_check']['status']=='not_applicable_SHORT'
++    from engine.r5_identity import import_closure
++    assert {'engine/r5_neighbours.py','engine/r5_qc.py'}.issubset(import_closure(Path(__file__).resolve().parents[2]))
++    a=r5_policy.anchor_for(target(),'s');b=prepared(tmp_path/'ad',bundle(tmp_path/'raw'))
++    w=dict(met_start=T0,met_stop=T0+1000,recipe=r5_policy.recipe(864000));old=copy.deepcopy(w)
++    old['recipe']['settings']['neighbour_check']['sigma']=4
++    assert r5_data.window_digest(b,w,a,'same')!=r5_data.window_digest(b,old,a,'same')
++
++
++def test_P5_P6_P7_bounded_P3_and_unmeasured_claim(tmp_path,monkeypatch):
++    from engine.r5_daemon import refresh_code
++    from engine.tests.test_r5_round3 import published
++    # Ensure this case fails on round9 as a test, not at collection.
++    assert r5_policy.recipe(864000)['settings']['moon_flag_deg']==15
++    state=state_target(tmp_path);items=state.items()[:4]
++    old_records=[]
++    for item in items[:3]:
++        plan=copy.deepcopy(item['plan'])
++        for w in plan['windows'].values():
++            w['recipe']['settings']['moon_flag_deg']=10
++            w['recipe']['settings'].pop('qc_bound_sigma');w['recipe']['settings'].pop('qc_bound_tol_rel');w['recipe']['settings'].pop('neighbour_check')
++        from engine.product_store import digest
++        plan.pop('fingerprint');plan['fingerprint']=digest(plan)
++        with state.connect() as db:db.execute('UPDATE r5_items SET plan=? WHERE id=?',(json.dumps(plan),item['id']))
++        old_records.append(published(state,state.get(item['id']),'bin'))
++    oldbytes={r['record_path']:Path(r['record_path']).read_bytes() for r in old_records}
++    assert refresh_code(state,now=0,limit=2,stamp={'dep_set_sha':'old'})==2
++    assert sum(i['rerun_pending'] for i in state.items())==2
++    assert state.get(items[3]['id'])['rerun_pending']==0
++    assert refresh_code(state,now=0,limit=2,stamp={'dep_set_sha':'old'})==1
++    assert all(Path(p).read_bytes()==v for p,v in oldbytes.items())
++    row=state.replan(state.get(items[0]['id']))
++    assert row['plan']['windows']['cum']['recipe']['settings']['qc_bound_sigma']==1
++
++
++def test_P7_FINAL_runner_history_page(tmp_path,toy_repo,monkeypatch):
++    m=neighbours();from engine.r5_runner import R5Runner
++    state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+3400000));with_sun(b['ft2'],100.,20.)
++    runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),clock=lambda:r5_policy.wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
++    item=next(i for i in state.items() if i['t_k']==200000);runner.one(item)
++    calls=[]
++    def recompute(n,w,e):
++        calls.append(w);return dict(neighbour_check={'status':'ok','sources':[{'name':'example'}]},neighbour_warnings=['Catalog source example (1.00° from the target) is 4.00 σ brighter than its catalog flux in this window; the frozen background model does not follow its variability.'])
++    monkeypatch.setattr(m,'recompute',recompute)
++    b['evidence'].update(snapshot_met=T0+3400000,ft2_refetched_met=T0+3400000,full_window_refetch=True,provisional_query_url='old')
++    runner.one(state.get(item['id']))
++    assert len(calls)==2
++    page=Path(products.render(state.data,state,item['orcus_id'],plot=False))
++    assert 'Catalog source example' in page.read_text()
++    assert any((r.get('neighbour_check') or {}).get('sources') for r in json.loads((page.parent/'history.json').read_text())['rows'])
++
++
++def test_P6_deep_product_band_QC():
++    m=qc_module();n=dict(rows=[dict(fit_qc=q(),free_fit_qc=q(),TS_g2=20.)])
++    m.apply_tree(n,'target',r5_policy.recipe(864000)['settings'])
++    assert n['rows'][0]['fit_qc']['status']==n['rows'][0]['free_fit_qc']['status']=='FAIL'
++    assert n['rows'][0]['TS_g2']==20. and n['rows'][0]['display']=='QC_FAIL'
++
++
++@pytest.mark.parametrize('zero',[False,True])
++def test_P7_evaluation_only_restores_catalog_and_never_fits(tmp_path,monkeypatch,zero):
++    from types import SimpleNamespace
++    m=neighbours();cat,cube,ev=inputs(tmp_path);monkeypatch.setenv('RUBINLAT_FGL',str(cat))
++    xml='<source_library><source name="4FGL example"><spectrum><parameter name="norm" value="1"/></spectrum></source></source_library>'
++    (tmp_path/'model.xml').write_text(xml);(tmp_path/'model_g2.xml').write_text(xml.replace('value="1"','value="9"'))
++    before=(tmp_path/'model_g2.xml').read_bytes();shutil.copyfile(cube,tmp_path/'ccube.fits')
++    raw=bundle(tmp_path/'raw',count=1);shutil.copyfile(raw['ph_files'][0],tmp_path/'gtmktime.fits')
++    assigned=[]
++    class Like:
++        def __getitem__(self,key):return SimpleNamespace(funcs={'Spectrum':SimpleNamespace(getParam=lambda n:SimpleNamespace(setValue=lambda x:assigned.append((key,n,x))))})
++        def syncSrcParams(self,*a):pass
++        def normPar(self,key):return SimpleNamespace(setValue=lambda x:assigned.append((key,'Prefactor',x)))
++        def writeModelMap(self,path):shutil.copyfile(cube,path)
++        def fit(self,*a,**kw):raise AssertionError('Diagnostic must never fit')
++    monkeypatch.setattr('engine.product_likelihood.open_likelihood',lambda *a,**k:Like())
++    result=m.diagnose(tmp_path,dict(ra=10.,dec=20.,source_name='target'),dict(recipe=r5_policy.recipe(864000)),zero_counts=zero)
++    assert ('4FGL example','norm',1.) in assigned
++    assert (('target','Prefactor',0.) in assigned)==zero
++    assert (tmp_path/'model_g2.xml').read_bytes()==before and result['neighbour_check']['status']=='ok'
+--- round9/engine/tests/test_r5_round4.py
++++ round10/engine/tests/test_r5_round4.py
+@@ -32,11 +32,11 @@
+     before=copy.deepcopy(PROFILE_SN_R3)
+     r=r5_policy.recipe(200000)
+     expected=json.loads(json.dumps(PROFILE_SN_R3))
+-    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[],sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=10.)
++    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[],sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=15.,qc_bound_sigma=1.,qc_bound_tol_rel=.001,neighbour_check=dict(radius_deg=5.,aperture_deg=1.,emin_mev=1000.,sigma=3.,subpixels=9,method='poisson_exact_v1'))
+     assert r['settings']==expected and r['release']=='SN-r3-frozen'
+     assert r['validation']=='NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction'
+-    assert r5_policy.recipe(2592001)['settings']==dict(json.loads(json.dumps(PROFILE_SN_R3)),sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=10.)
+-    assert r5_policy.recipe(100000)['settings']==dict(json.loads(json.dumps(PROFILE_GRB_R3)),sun_cut_deg=None,sun_flag_deg=25.,moon_flag_deg=10.)
++    assert r5_policy.recipe(2592001)['settings']==dict(json.loads(json.dumps(PROFILE_SN_R3)),sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=15.,qc_bound_sigma=1.,qc_bound_tol_rel=.001,neighbour_check=dict(radius_deg=5.,aperture_deg=1.,emin_mev=1000.,sigma=3.,subpixels=9,method='poisson_exact_v1'))
++    assert r5_policy.recipe(100000)['settings']==dict(json.loads(json.dumps(PROFILE_GRB_R3)),sun_cut_deg=None,sun_flag_deg=25.,moon_flag_deg=15.,qc_bound_sigma=1.,qc_bound_tol_rel=.001,neighbour_check=None)
+     r['settings']['gal_norm']=7
+     assert PROFILE_SN_R3==before and r5_policy.recipe(200000)['settings']['gal_norm']==1.
+ 
+--- round9/engine/tests/test_r5_round9.py
++++ round10/engine/tests/test_r5_round9.py
+@@ -40,7 +40,7 @@
+ @pytest.mark.parametrize('duration',[1000,100000,100001,864000,3000000])
+ def test_M1_policy_all_recipes(duration):
+     r=r5_policy.recipe(duration)
+-    assert r['settings']['moon_flag_deg']==10.
++    assert r['settings']['moon_flag_deg']==15.
+     assert r5_policy.recipe(duration,{'moon_flag_deg':7})['settings']['moon_flag_deg']==7
+     assert r['settings']['sun_cut_deg']==(None if duration<=100000 else 25.)
+ 

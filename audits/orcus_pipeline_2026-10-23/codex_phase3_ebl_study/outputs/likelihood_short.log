@@ -1,0 +1,25 @@
+Opening short
+BASE short {'q': 616.355464030351, 'loglike': -2089.871820369979, 'null_loglike': -3729.764464934412, 'TS': 3279.7852891288658, 'success': True, 'q_ul95_profile': 674.2825430900003, 'q_hi68': 651.1402198394625, 'q_lo68': 582.8053169155374, 'photon_flux': 6.165575020003094e-05, 'energy_flux': 8.890459520032063e-08, 'npred': 335.7482707893346, 'gamma': 1.8988846891645017, 'free_success': True, 'free_message': 'CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH', 'high_energy_counts': {'10000.0': {'selected_ROI': 7, 'within_1deg': 6}, '30000.0': {'selected_ROI': 1, 'within_1deg': 0}, '50000.0': {'selected_ROI': 0, 'within_1deg': 0}}, 'target': 'GRB090902B'}
+Response grid short: gamma 1.89887 complete
+Response grid short: gamma 2.00000 complete
+Response grid short: gamma 2.44162 complete
+Response grid short: gamma 2.69549 complete
+Response grid short: gamma 3.31743 complete
+Real EBL refits short, z=0.03 complete
+Real EBL refits short, z=0.1 complete
+Real EBL refits short, z=0.3 complete
+Real EBL refits short, z=0.5 complete
+Real EBL refits short, z=1 complete
+Real EBL refits short, z=2 complete
+Real EBL refits short, z=3 complete
+Real EBL refits short, z=4 complete
+Fine bins short: 1/10
+Fine bins short: 2/10
+Fine bins short: 3/10
+Fine bins short: 4/10
+Fine bins short: 5/10
+Fine bins short: 6/10
+Fine bins short: 7/10
+Fine bins short: 8/10
+Fine bins short: 9/10
+Fine bins short: 10/10

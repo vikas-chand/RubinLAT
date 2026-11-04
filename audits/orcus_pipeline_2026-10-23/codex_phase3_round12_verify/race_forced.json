@@ -1,0 +1,33 @@
+{
+  "old": {
+    "child_exits": [
+      0,
+      0
+    ],
+    "observed_outcomes": [
+      "BP",
+      "OK"
+    ],
+    "retained": [
+      "OK\n"
+    ],
+    "sql_attempts": 1,
+    "schedule": "Both old reads finish before BP writes; OK writes last. New writes rendezvous and use same order."
+  },
+  "fixed": {
+    "child_exits": [
+      0,
+      0
+    ],
+    "observed_outcomes": [
+      "BP",
+      "OK"
+    ],
+    "retained": [
+      "BP\n",
+      "OK\n"
+    ],
+    "sql_attempts": 1,
+    "schedule": "Both old reads finish before BP writes; OK writes last. New writes rendezvous and use same order."
+  }
+}

@@ -1,0 +1,115 @@
+{
+ "sent_by_id": 1,
+ "id": 290,
+ "trigger_id": "08500000682",
+ "event_users_ids": null,
+ "summary": null,
+ "modified": "2026-10-25T14:08:50.011145",
+ "summary_history": null,
+ "created_at": "2026-10-25T12:28:35.866710",
+ "aliases": [
+  "EP#08500000682",
+  "EP261025a"
+ ],
+ "tach_id": null,
+ "gracedb_log": {},
+ "dateobs": "2026-10-25T07:19:57",
+ "gracedb_labels": {},
+ "gcnevent_users": [],
+ "localizations": [
+  {
+   "dateobs": "2026-10-25T07:19:57",
+   "contour": "<removed by Claude>",
+   "modified": "2026-10-25T12:28:40.612121",
+   "id": 437,
+   "created_at": "2026-10-25T12:28:36.062932",
+   "uniq": "<removed by Claude>",
+   "localization_name": "2.55400_60.76300_0.03700",
+   "sent_by_id": 1,
+   "notice_id": 493,
+   "probdensity": "<removed by Claude>",
+   "properties": [
+    {
+     "data": {
+      "area_90": 0.01978373582871018,
+      "probability_500": 1.0
+     },
+     "sent_by_id": 1,
+     "id": 437,
+     "created_at": "2026-10-25T12:28:38.858849",
+     "localization_id": 437,
+     "modified": "2026-10-25T12:28:38.858849"
+    }
+   ],
+   "tags": [
+    {
+     "localization_id": 437,
+     "modified": "2026-10-25T12:28:38.858849",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 1016,
+     "created_at": "2026-10-25T12:28:38.858849"
+    },
+    {
+     "localization_id": 437,
+     "modified": "2026-10-25T12:28:38.858849",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 1017,
+     "created_at": "2026-10-25T12:28:38.858849"
+    },
+    {
+     "localization_id": 437,
+     "modified": "2026-10-25T12:28:38.858849",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 1018,
+     "created_at": "2026-10-25T12:28:38.858849"
+    },
+    {
+     "localization_id": 437,
+     "modified": "2026-10-25T12:28:38.858849",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 1019,
+     "created_at": "2026-10-25T12:28:38.858849"
+    }
+   ],
+   "center": {
+    "ra": 2.554,
+    "dec": 60.763,
+    "gal_lat": -1.706739580203852,
+    "gal_lon": 117.9169630026055,
+    "ebv": 0.794535756111145
+   }
+  }
+ ],
+ "gcn_notices": [
+  {
+   "id": 493,
+   "dateobs": "2026-10-25T07:19:57",
+   "ivorn": "WXT-2026-10-25T07:19:57",
+   "notice_type": "einstein_probe.wxt.alert",
+   "stream": "WXT",
+   "date": "2026-10-25T07:19:57",
+   "notice_format": "json",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-25T12:28:36.042367",
+   "modified": "2026-10-25T12:28:38.857703",
+   "sent_by_id": 1,
+   "content": "{\"$schema\": \"https://gcn.nasa.gov/schema/v4.1.0/gcn/notices/einstein_probe/wxt/alert.schema.json\", \"instrument\": \"WXT\", \"trigger_time\": \"2026-10-25T07:19:57.400Z\", \"id\": [\"08500000682\"], \"ra\": 2.554, \"dec\": 60.763, \"ra_dec_error\": 0.037, \"image_energy_range\": [0.5, 4.0], \"net_count_rate\": 0.012, \"image_snr\": 10.6, \"additional_info\": \"The net count rate is derived from an accumulated image (up to 20 min) in 0.5-4 keV, assuming a constant flux. However, it can be significantly lower than the actual count rate of a burst with a duration much shorter than 20 min.\", \"notice_type\": \"einstein_probe.wxt.alert\"}"
+  }
+ ],
+ "properties": [],
+ "detectors": [],
+ "gcn_triggers": [],
+ "tags": [
+  "Einstein Probe",
+  "X-ray"
+ ],
+ "lightcurve": null,
+ "event_users": [],
+ "comments": [],
+ "summaries": []
+}

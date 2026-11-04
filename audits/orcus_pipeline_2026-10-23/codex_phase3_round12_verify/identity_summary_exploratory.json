@@ -1,0 +1,73 @@
+{
+  "total": 1309,
+  "round11_round12_final_plans_identical": true,
+  "original_plans_identical": true,
+  "round12_reconcile_changes": 0,
+  "round12_code_refresh_reruns": 0,
+  "nonplan_deltas": 0,
+  "plan_changes_on_claim": 1309,
+  "identities": {
+    "round11": {
+      "dep_set_sha": "aa88cd64c7c2db77e42408aef7b1845cac69a789a13a5640138963a49d299205",
+      "runtime_sha": "07bfa7a977dc4f8dd0d57417e9c0b4abeaea1d9efd7a4291689c5dc9f14276fb",
+      "environment_sha256": "c477631f91b507291ba06d909b678ee7876e2586232401ac12114ce584cf8e77"
+    },
+    "round12": {
+      "dep_set_sha": "3a81c4f2cc895cd4112c0ca26850451b4f6cdfbe740c958bb80555a6421d5df7",
+      "runtime_sha": "c8329c123a73e87c4271d3a5d02f3d85979ff5137174a0c5395d6cea37def7ca",
+      "environment_sha256": "c477631f91b507291ba06d909b678ee7876e2586232401ac12114ce584cf8e77"
+    }
+  },
+  "code_files_changed": [
+    "engine/r5_data.py"
+  ],
+  "code_files_new": [],
+  "counts_by_recipe": {
+    "bin": {
+      "SHORT": {
+        "checkpoints": 1296,
+        "settings_updated_on_claim": 1296,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      },
+      "MEDIUM": {
+        "checkpoints": 11,
+        "settings_updated_on_claim": 11,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      },
+      "LONG": {
+        "checkpoints": 2,
+        "settings_updated_on_claim": 2,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      }
+    },
+    "cum": {
+      "SHORT": {
+        "checkpoints": 912,
+        "settings_updated_on_claim": 912,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      },
+      "MEDIUM": {
+        "checkpoints": 386,
+        "settings_updated_on_claim": 386,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      },
+      "LONG": {
+        "checkpoints": 11,
+        "settings_updated_on_claim": 11,
+        "r12_specific_plan_changes": 0,
+        "reruns": 0,
+        "invalidated": 0
+      }
+    }
+  }
+}

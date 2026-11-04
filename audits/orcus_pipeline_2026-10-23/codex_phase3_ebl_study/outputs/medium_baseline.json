@@ -1,0 +1,31 @@
+{
+  "q": 4.313035989933041,
+  "loglike": -12477.33240777323,
+  "null_loglike": -12785.145540425388,
+  "TS": 615.6262653043159,
+  "success": true,
+  "q_ul95_profile": 4.786787078528506,
+  "q_hi68": 4.598222228273039,
+  "q_lo68": 4.035906214369783,
+  "photon_flux": 4.31667024573156e-07,
+  "energy_flux": 2.1502349590972818e-10,
+  "npred": 479.6131605226099,
+  "gamma": 2.4412578116015404,
+  "free_success": true,
+  "free_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+  "high_energy_counts": {
+    "10000.0": {
+      "selected_ROI": 32,
+      "within_1deg": 0
+    },
+    "30000.0": {
+      "selected_ROI": 8,
+      "within_1deg": 0
+    },
+    "50000.0": {
+      "selected_ROI": 3,
+      "within_1deg": 0
+    }
+  },
+  "target": "Round6_target"
+}

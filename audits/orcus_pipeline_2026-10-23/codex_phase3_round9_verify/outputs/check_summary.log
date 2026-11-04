@@ -1,0 +1,207 @@
+{
+  "max_sun_min_delta_deg": 0.008904340187740445,
+  "max_sun_mean_delta_deg": 0.00891206884458029,
+  "max_moon_min_delta_deg": 0.006496119646662635,
+  "max_livetime_delta_s": 2.9103830456733704e-11,
+  "max_predicted_fraction_delta": 5.3601852344264955e-05,
+  "max_square_fraction_delta": 0.002618805897822707,
+  "counts_mismatches": [],
+  "V4": {
+    "rows": [
+      {
+        "label": "A_10_15_1",
+        "isotropic": 0.010004922832465365,
+        "error": 0.0030939970574562687,
+        "distance_from_floor_sigma": 0.0015910915149390174,
+        "physical_covariance_correlation": -0.9782090563078225,
+        "refit_MINUIT_correlation": -0.03151868296363164,
+        "refit_logL_change": 4.258274339008494e-05
+      },
+      {
+        "label": "A_15_20_1",
+        "isotropic": 0.010112222742813008,
+        "error": 0.010422567848673769,
+        "distance_from_floor_sigma": 0.010767283498882433,
+        "physical_covariance_correlation": -0.9741329255956541,
+        "refit_MINUIT_correlation": -0.023178076694747477,
+        "refit_logL_change": 0.00047311436173913535
+      },
+      {
+        "label": "A_20_25_1",
+        "isotropic": 0.12699066292569475,
+        "error": 0.5585247972859617,
+        "distance_from_floor_sigma": 0.20946368629322676,
+        "physical_covariance_correlation": -0.9691535244069659,
+        "refit_MINUIT_correlation": -0.9785588361602244,
+        "refit_logL_change": 0.0011303498563393077
+      },
+      {
+        "label": "A_25_30_1",
+        "isotropic": 0.010249167446644359,
+        "error": 0.017343233875791404,
+        "distance_from_floor_sigma": 0.01436683887381346,
+        "physical_covariance_correlation": -0.9718234050110898,
+        "refit_MINUIT_correlation": -0.047051490440750326,
+        "refit_logL_change": 0.00039812335489841644
+      },
+      {
+        "label": "A_25_30_2",
+        "isotropic": 0.010274203056160128,
+        "error": 0.018092826134510062,
+        "distance_from_floor_sigma": 0.015155346882879485,
+        "physical_covariance_correlation": -0.9754447718170765,
+        "refit_MINUIT_correlation": -0.06613357575507842,
+        "refit_logL_change": 0.0005853505963386851
+      },
+      {
+        "label": "A_30_40_1",
+        "isotropic": 0.010516503529141295,
+        "error": 0.03272596023229721,
+        "distance_from_floor_sigma": 0.015782685228333135,
+        "physical_covariance_correlation": -0.9745176464093906,
+        "refit_MINUIT_correlation": -0.045534901321835734,
+        "refit_logL_change": 0.0008779370373304118
+      },
+      {
+        "label": "A_30_40_2",
+        "isotropic": 0.013476792666975997,
+        "error": 0.1071165480360996,
+        "distance_from_floor_sigma": 0.0324580350162542,
+        "physical_covariance_correlation": -0.9755438033201154,
+        "refit_MINUIT_correlation": -0.33452215317994083,
+        "refit_logL_change": 0.0021716054461649037
+      },
+      {
+        "label": "A_40_50_1",
+        "isotropic": 0.013843502025814875,
+        "error": 0.12100122103408653,
+        "distance_from_floor_sigma": 0.031764159013999906,
+        "physical_covariance_correlation": -0.9800753603164254,
+        "refit_MINUIT_correlation": -0.9204522697462864,
+        "refit_logL_change": 0.0016556583505007438
+      },
+      {
+        "label": "A_40_50_2",
+        "isotropic": 0.7799863630043553,
+        "error": 0.6903020297188786,
+        "distance_from_floor_sigma": 1.115434012729077,
+        "physical_covariance_correlation": -0.980855764210899,
+        "refit_MINUIT_correlation": -0.9832134943915286,
+        "refit_logL_change": 9.8183745649294e-06
+      },
+      {
+        "label": "A_50_70_1",
+        "isotropic": 0.012659695945531402,
+        "error": 0.09296362090632648,
+        "distance_from_floor_sigma": 0.028610072624122587,
+        "physical_covariance_correlation": -0.9788132941663074,
+        "refit_MINUIT_correlation": 0.09037832892603147,
+        "refit_logL_change": 0.001558487664169661
+      },
+      {
+        "label": "A_70_100_1",
+        "isotropic": 0.010019427402947584,
+        "error": 0.0035923777970343503,
+        "distance_from_floor_sigma": 0.005407950957614217,
+        "physical_covariance_correlation": -0.9772975303346411,
+        "refit_MINUIT_correlation": -0.02020567384899587,
+        "refit_logL_change": 0.00010396762627351563
+      },
+      {
+        "label": "A_100_181_1",
+        "isotropic": 1.144682807131322,
+        "error": 0.7456138574780417,
+        "distance_from_floor_sigma": 1.5218102450097482,
+        "physical_covariance_correlation": -0.9834178987383653,
+        "refit_MINUIT_correlation": -0.9829681316425931,
+        "refit_logL_change": 0.0005750171339968801
+      },
+      {
+        "label": "A_100_181_2",
+        "isotropic": 0.6586056987246338,
+        "error": 0.6767785562364652,
+        "distance_from_floor_sigma": 0.9583721185427337,
+        "physical_covariance_correlation": -0.9774529868328531,
+        "refit_MINUIT_correlation": -0.9759071231193198,
+        "refit_logL_change": 0.0013440863131108927
+      },
+      {
+        "label": "A_100_181_3",
+        "isotropic": 0.5570994360743883,
+        "error": 0.6811564481421796,
+        "distance_from_floor_sigma": 0.8031920384319562,
+        "physical_covariance_correlation": -0.9740397853538556,
+        "refit_MINUIT_correlation": -0.9803909456380004,
+        "refit_logL_change": 0.0007359787496170611
+      }
+    ],
+    "late_within_3percent_floor": 5,
+    "late_within_6percent_floor": 6,
+    "late_within_40percent_floor": 9,
+    "late_within_1sigma_floor": 10,
+    "physical_correlation_range": [
+      -0.9834178987383653,
+      -0.9691535244069659
+    ]
+  },
+  "provenance_header_values": {
+    "ft2.fits:DATE": [
+      "2026-10-24T10:56:12"
+    ],
+    "ft2.fits:FILENAME": [
+      "L261024105610F357373F93_SC00.fits"
+    ],
+    "ft2.fits:ORIGIN": [
+      "FSSC"
+    ],
+    "ft2.fits:CREATOR": [
+      "spacecraftDatabase v7.3.0"
+    ],
+    "ft2.fits:PROC_VER": [
+      "310"
+    ],
+    "gtmktime.fits:DATE": [
+      "2026-10-27T00:03:28.9999",
+      "2026-10-27T00:14:07.9999",
+      "2026-10-27T00:41:17.9999",
+      "2026-10-27T00:51:40.0000",
+      "2026-10-27T01:02:00.0000",
+      "2026-10-27T01:12:24.0000",
+      "2026-10-27T01:22:48.0000",
+      "2026-10-27T01:33:05.9999",
+      "2026-10-27T01:43:34.0000",
+      "2026-10-27T01:54:06.0000",
+      "2026-10-27T02:04:30.9999",
+      "2026-10-27T02:14:52.0000",
+      "2026-10-27T02:25:17.9999",
+      "2026-10-27T02:35:41.9999",
+      "2026-10-27T02:45:55.9999",
+      "2026-10-27T02:47:59.0000",
+      "2026-10-27T02:50:01.9999",
+      "2026-10-27T02:52:05.9999",
+      "2026-10-27T02:54:10.0000",
+      "2026-10-27T02:56:16.0000",
+      "2026-10-27T02:58:18.9999",
+      "2026-10-27T03:00:22.0000",
+      "2026-10-27T03:02:23.9999",
+      "2026-10-27T03:04:25.0000",
+      "2026-10-27T03:06:27.9999",
+      "2026-10-27T03:08:31.0000"
+    ],
+    "gtmktime.fits:FILENAME": [
+      "gtmktime.fits"
+    ],
+    "gtmktime.fits:ORIGIN": [
+      "FSSC"
+    ],
+    "gtmktime.fits:CREATOR": [
+      "photonDatabase v7.3.0"
+    ],
+    "gtmktime.fits:PROC_VER": [
+      "305"
+    ],
+    "gtmktime.fits:PASS_VER": [
+      "P8R3"
+    ]
+  }
+}

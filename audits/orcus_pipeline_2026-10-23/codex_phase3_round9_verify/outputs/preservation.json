@@ -1,0 +1,10 @@
+{
+  "hashed_files": 750,
+  "hash_changes": [],
+  "evidence_files": 306821,
+  "evidence_stat_changes": [],
+  "unexpected_evidence_files": [],
+  "live_ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "live_ledger_unchanged": true,
+  "scope": "Full hashes for engine/code/report/live state+logs and top-level round9 artifacts; size/mtime for all earlier and round9 evidence. No SQLite connection opened to live ledger."
+}
