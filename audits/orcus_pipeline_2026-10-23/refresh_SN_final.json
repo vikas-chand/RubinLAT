@@ -1,0 +1,56 @@
+{
+  "report": {
+    "schema_version": "1.0",
+    "revision": 5,
+    "supersedes": "SN2017egm_FermiLAT_search_report_r4.json",
+    "generated_utc": "2026-10-24T23:14:50.948211+00:00",
+    "event": {
+      "name": "SN 2017egm",
+      "source_name": "SN2017egm",
+      "orcus_id": null,
+      "ra": 154.773,
+      "dec": 46.453,
+      "t0_met": 517190405.0,
+      "channel": "sn",
+      "class": "",
+      "window": "on_demand",
+      "t_last_nondet_mjd": null,
+      "first_det_mjd": null
+    },
+    "outcome": "PROVISIONAL: LAT excess; watch; TS_g2=25.89 (on_demand); not trial-calibrated.",
+    "product_hashes": {
+      "COINCIDENCES": "c6ceacc35153791abf4edd7904450a32955f0c41152a7b816ec34acf406d409b",
+      "DATA": "5823f21ef97c1e74e48d3556b95793ea62d12575dba5bdbf75fcfa83fe245703",
+      "FLASH": "84b69b0e17cb799cab7d1fac49ee29399b1750dc18370178b531e5074a605b9c",
+      "IMAGE": "fb989f2c29684ec90a8459c9c9f9d1b358dfc839c321d2a1070a707630f41bf8",
+      "LIGHTCURVE": "d069300ba2ac248d486baf25378280f527ee769ae7dbdfbd5d6c2817650bd7f9",
+      "POSITION": "d25d063cda861b7c12ed442c75ad51072a72a381e72740691ba87c79b78557fb",
+      "SPECTRUM": "6a9c358886278da7c38af5e1c75ab23f538c558fc3ad2554bcb13e587a74070d",
+      "SUMMARY": "00845eaa48740af7bff20f390782d752df36469d883968f0712cff09d60e80c9"
+    },
+    "product_manifest_sha256": "66a97573f13ea651c71460bd7e545418d2f1a9f104768ca7404a179e8fec094e",
+    "result_ids": {
+      "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+      "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+      "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+      "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+      "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+      "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+      "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+      "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+    },
+    "data_horizon": {
+      "met_start": 520905605.0,
+      "met_stop": 530582405.0,
+      "ft1_horizon": 530582405.0,
+      "ft2_horizon": 530582460.6
+    },
+    "validation": "NOT_VALIDATED",
+    "trials": "No calibrated p-value supplied",
+    "pdf_filename": "SN2017egm_FermiLAT_search_report_r5.pdf",
+    "regeneration_command": "python -m engine.rubinlat_orcus products SN2017egm",
+    "renderer_sha": "a7444ca09d037434bc325097d871996f0bd800e10e0c01e81b75556a3b12197e",
+    "pdf_sha256": "6435bb11755e01998d47b11e9eed8d20c66bdcb631494b5781d537e7c989f544"
+  },
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html"
+}

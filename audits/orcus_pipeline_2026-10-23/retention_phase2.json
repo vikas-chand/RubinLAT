@@ -1,0 +1,581 @@
+{
+  "utc": "2026-10-24T23:18:26.672137+00:00",
+  "deleted_source_maps": 20,
+  "bytes_deleted": 8604581760,
+  "non_srcmap_files_unchanged": 1746,
+  "external_SN_srcmaps_unchanged": {
+    "role": "srcmaps.fits",
+    "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/srcmaps.fits",
+    "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+    "bytes": 496281600
+  },
+  "receipts": [
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:05.260790+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:06.176378+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/srcmaps.fits",
+          "sha256": "325823a29c167fc08bf5b233382011dd08df85349f4f224304757ed6b083f7eb",
+          "bytes": 364161600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_000/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:07.089123+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/srcmaps.fits",
+          "sha256": "775765262beeae3693d88fed205c09cd33c289c49d6f458a857eb0a134ad7e2c",
+          "bytes": 364161600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_001/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:08.014612+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/srcmaps.fits",
+          "sha256": "2b9e53dc07ec19600650ccd6c18ff3138a4696fab3fe4b12259668fb64e6da5b",
+          "bytes": 364161600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11/bin_002/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:08.926053+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:09.848921+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:10.765134+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:11.686845+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:12.609348+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "AT2026nlu",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:13.536704+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/srcmaps.fits",
+          "sha256": "6c33765a45e1d2ed69a9c938e3ab216e3a2025cc8404b74dfc82bcbdce9fbb7f",
+          "bytes": 364190400
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+          "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+          "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+          "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+          "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+          "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+          "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+          "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp",
+      "result": {
+        "status": "read_only_reference"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:14.408238+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/srcmaps.fits",
+          "sha256": "bf932aeca0147fa15925d46c460fa97cb0a6711fa470cdbf264b05e147bc6480",
+          "bytes": 496264320
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:15.540456+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/srcmaps.fits",
+          "sha256": "f32d026f75628b689375c879ce76eb62c1fd47e0b1843e1290a03c4b9f076184",
+          "bytes": 496264320
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:16.667170+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/srcmaps.fits",
+          "sha256": "49a60053191694e9e792f957e299e93d96687fc013fad8c302657d23677cb2ca",
+          "bytes": 496264320
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002 --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:17.787875+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:18.944293+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:20.066310+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:21.209695+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:22.340982+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:23.463894+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    },
+    {
+      "event": "SN2017egm",
+      "run_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run",
+      "result": {
+        "schema_version": "1.0",
+        "utc": "2026-10-24T23:18:24.605455+00:00",
+        "file": {
+          "role": "srcmaps.fits",
+          "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/srcmaps.fits",
+          "sha256": "bc9226b84236cfee76cc34f8fba52ccb4c18120e4f46923dd5c0e7b9d2163262",
+          "bytes": 496281600
+        },
+        "regenerate_command": "/Users/salim/anaconda3/envs/threeML/bin/python -m engine.product_science regenerate-srcmaps /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run --data-root /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data",
+        "gtsrcmaps_command": "gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/ft2.fits expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/bexpmap.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce/run/srcmaps.fits irfs=P8R3_SOURCE_V3 edisp_bins=-2 ptsrc=yes",
+        "lock": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/state/fermitools.lock",
+        "product_hashes": {
+          "SUMMARY": "a92c4e6f52ef029e9185da275812914113c17d31d49e39e53bae13fbfcaf024a",
+          "IMAGE": "aafdb76b3160cfa8865b6f40e7bdddb681932329c10e506c510309196fcde99f",
+          "POSITION": "28ee452544dab994b2474a1dfbb7730a86e24aefc0d52a19cca751c2f1998fb1",
+          "LIGHTCURVE": "d46f218141bfe6d851866743916348ccec591ebe2c9f8598f4a771ed9e88b0f2",
+          "SPECTRUM": "64d00f60dce1ffd578d35a724dfb8b718ce07c313bcef9f8cbab42df55e626b0",
+          "FLASH": "bce0886e0e8f065d1559802a9323fa40ca50affca845e07da2ff82253afa0a52",
+          "COINCIDENCES": "28ad73bfbf87ad8ca064bfff7a542c79e24ca5006eec32971d1d9f00d6daa8e2",
+          "DATA": "1abec02be66c7a1edfc320bdd10e7647106ee62e3330dd59785b64b22509df7f"
+        },
+        "status": "deleted"
+      }
+    }
+  ]
+}

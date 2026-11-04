@@ -1,0 +1,154 @@
+{
+  "verdict": "PARTIAL",
+  "event": "R5_SN2017egm_cache_replay",
+  "checkpoints": 11,
+  "measurements": [
+    {
+      "t_k": 1000,
+      "wall_seconds": 1.9159390829999996,
+      "state": "held_config",
+      "outcome": null,
+      "finality": "WAITING_DATA",
+      "config_message": "PARTIAL replay: cached selected.fits has ZENITH_ANGLE 0:100; SHORT requires 0:105; raw photons unavailable",
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 2000,
+      "wall_seconds": 1.9737484590000003,
+      "state": "held_config",
+      "outcome": null,
+      "finality": "WAITING_DATA",
+      "config_message": "PARTIAL replay: cached selected.fits has ZENITH_ANGLE 0:100; SHORT requires 0:105; raw photons unavailable",
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 3000,
+      "wall_seconds": 0.42431866599999957,
+      "state": "waiting_data",
+      "outcome": "ft2_gap",
+      "finality": "WAITING_DATA",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 4000,
+      "wall_seconds": 0.43289762499999984,
+      "state": "waiting_data",
+      "outcome": "ft2_gap",
+      "finality": "WAITING_DATA",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 5000,
+      "wall_seconds": 1.6003266660000008,
+      "state": "done",
+      "outcome": "no_exposure",
+      "finality": "PROVISIONAL",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 6000,
+      "wall_seconds": 2.7094282090000004,
+      "state": "done",
+      "outcome": "no_exposure",
+      "finality": "PROVISIONAL",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 7000,
+      "wall_seconds": 3.8135714170000004,
+      "state": "done",
+      "outcome": "no_exposure",
+      "finality": "PROVISIONAL",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 8000,
+      "wall_seconds": 4.934174125,
+      "state": "done",
+      "outcome": "no_exposure",
+      "finality": "PROVISIONAL",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 9000,
+      "wall_seconds": 6.103568959,
+      "state": "done",
+      "outcome": "no_exposure",
+      "finality": "PROVISIONAL",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 10000,
+      "wall_seconds": 6.196521209000004,
+      "state": "waiting_data",
+      "outcome": "ft2_gap",
+      "finality": "WAITING_DATA",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    },
+    {
+      "t_k": 20000,
+      "wall_seconds": 6.076365041999999,
+      "state": "waiting_data",
+      "outcome": "ft2_gap",
+      "finality": "WAITING_DATA",
+      "config_message": null,
+      "fit_count": 0,
+      "timing_kind": "cached-input coverage/scheduler plumbing; not SHORT science cost"
+    }
+  ],
+  "source_hashes": {
+    "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/selected.fits": "f911d2a42a3577fb37165dcc681d5748d9e4b2210239d47d0e57649626f9bb30",
+    "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ft2.fits": "d4cb963010f36a8bf61b880a2f4f0b867e035df70197f556760f7f4b4e3e6079"
+  },
+  "cache_limitations": [
+    "selected photons have zenith<=100 rather than SHORT <=105",
+    "FT2 maximum contiguous span 6039.449791 s; cumulative 10 ks contains gaps"
+  ],
+  "scientific_fits": 0,
+  "fermitools_calls": 0,
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/replay_27e0b0caf1/r5_products/db8a6109831cae0eef9d9557/index.html",
+  "scratch_root": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/replay_27e0b0caf1",
+  "outage_root": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/outage_78181da4fd",
+  "heartbeat": {
+    "utc": "2026-10-25T20:06:25.198286+00:00",
+    "cycle": 1,
+    "processed": 1,
+    "legacy": {},
+    "r5": {
+      "failed_infra": 1,
+      "queued": 23,
+      "waiting_data": 3
+    },
+    "events": {
+      "ACTIVE": 1
+    },
+    "backlog_lane_hours": 2.47165879195463,
+    "cost_model": {
+      "SHORT": 119.76,
+      "LONG": 417.4612724443335,
+      "IMAGE": 1.8267211659999987,
+      "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase2_costs.json",
+      "caveat": "LONG estimated from fresh 3-bin phase-2 preparation; excludes optional deep work and changed-input refits"
+    },
+    "last_error": "InfraError: FSSC transport SSLError",
+    "restart_required": false
+  }
+}

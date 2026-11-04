@@ -7,3 +7,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Snapshot tarballs and arrays stay on local disk (2026-11-04).
+*.tar.gz
+*.npz
+*.fits.gz
+
+# Secrets (Orcus API token etc.) never enter git.
+.env
+.env.*

@@ -1,0 +1,46 @@
+{
+  "path": "/Users/salim/Desktop/Projects/LATfollowups_search/GRB261010A/report/GRB261010A_FermiLAT_search_report_r1.json",
+  "sha256": "0789c5dec42180a560a28c8d798a60649197a30a9296b8e1ffa5dcdbc350f471",
+  "windows": [
+    {
+      "window": "W1",
+      "interval": [
+        -10,
+        80
+      ],
+      "ts_free": -7.09217502503634e-08,
+      "ul95": 9.129038702980201e-06,
+      "exact_R5_matches": []
+    },
+    {
+      "window": "W2",
+      "interval": [
+        -300,
+        1000
+      ],
+      "ts_free": 5.4591293023370895,
+      "ul95": 2.0870222117779505e-06,
+      "exact_R5_matches": []
+    },
+    {
+      "window": "W3",
+      "interval": [
+        80,
+        10000
+      ],
+      "ts_free": 2.8986604685173916,
+      "ul95": 8.868483325323954e-07,
+      "exact_R5_matches": []
+    },
+    {
+      "window": "W4",
+      "interval": [
+        0,
+        86400
+      ],
+      "ts_free": 3.4224610958572157,
+      "ul95": 1.187573787634395e-07,
+      "exact_R5_matches": []
+    }
+  ]
+}

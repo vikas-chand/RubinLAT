@@ -1,0 +1,139 @@
+{
+  "reason": "Disk-demo claim must not analyse checkpoints beyond C3 requested ranges. Harness-only retry suppression; no science code change.",
+  "rows": [
+    {
+      "id": 18,
+      "event": "GRB261010A_C3",
+      "t_k": 90000,
+      "previous_retry_at": 1791793023.1622124,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 19,
+      "event": "GRB261010A_C3",
+      "t_k": 100000,
+      "previous_retry_at": 1791803023.162212,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 20,
+      "event": "GRB261010A_C3",
+      "t_k": 200000,
+      "previous_retry_at": 1791903023.1622121,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 21,
+      "event": "GRB261010A_C3",
+      "t_k": 300000,
+      "previous_retry_at": 1792003023.1622121,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 22,
+      "event": "GRB261010A_C3",
+      "t_k": 400000,
+      "previous_retry_at": 1792103023.1622117,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 23,
+      "event": "GRB261010A_C3",
+      "t_k": 500000,
+      "previous_retry_at": 1792203023.162212,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 24,
+      "event": "GRB261010A_C3",
+      "t_k": 600000,
+      "previous_retry_at": 1792303023.162212,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 25,
+      "event": "GRB261010A_C3",
+      "t_k": 700000,
+      "previous_retry_at": 1792403023.1622121,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 26,
+      "event": "GRB261010A_C3",
+      "t_k": 800000,
+      "previous_retry_at": 1792503023.1622121,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 27,
+      "event": "GRB261010A_C3",
+      "t_k": 864000,
+      "previous_retry_at": 1792567023.162212,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 49,
+      "event": "SN_field_C3",
+      "t_k": 400000,
+      "previous_retry_at": 1791750395.0000002,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 50,
+      "event": "SN_field_C3",
+      "t_k": 500000,
+      "previous_retry_at": 1791850394.9999998,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 51,
+      "event": "SN_field_C3",
+      "t_k": 600000,
+      "previous_retry_at": 1791950394.9999998,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 52,
+      "event": "SN_field_C3",
+      "t_k": 700000,
+      "previous_retry_at": 1792050395.0,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 53,
+      "event": "SN_field_C3",
+      "t_k": 800000,
+      "previous_retry_at": 1792150395.0,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 54,
+      "event": "SN_field_C3",
+      "t_k": 864000,
+      "previous_retry_at": 1792214394.9999998,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 55,
+      "event": "SN_field_C3",
+      "t_k": 1000000,
+      "previous_retry_at": 1792350394.9999998,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 56,
+      "event": "SN_field_C3",
+      "t_k": 2000000,
+      "previous_retry_at": 1793350395.0000002,
+      "temporary_retry_at": 1000000000000.0
+    },
+    {
+      "id": 57,
+      "event": "SN_field_C3",
+      "t_k": 2678400,
+      "previous_retry_at": 1794028794.9999998,
+      "temporary_retry_at": 1000000000000.0
+    }
+  ],
+  "restored": true
+}

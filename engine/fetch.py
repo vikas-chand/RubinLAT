@@ -81,6 +81,11 @@ def submit(ra: float, dec: float, radius_deg: float,
     from astropy.coordinates import SkyCoord
     import astropy.units as u
     from astroquery.fermi import FermiLAT
+    try:
+        from engine.fssc_rate import reserve
+    except ImportError:  # legacy script mode
+        from fssc_rate import reserve
+    reserve()
     return FermiLAT.query_object_async(
         SkyCoord(ra * u.deg, dec * u.deg, frame="fk5"),
         searchradius=str(radius_deg),

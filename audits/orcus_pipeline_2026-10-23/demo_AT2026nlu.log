@@ -1,0 +1,66 @@
+Drm_Cache::update Measured counts < 0 4FGL J2234.7+0943 23 -3.02061e-12 1.65673e-12
+0.0929244 0.0776362 0.0559608 0.0351935 0.021384 0.0110799 0.00612557 0.00291261 0.00153034 0.000683936 0.000347694 0.000150486 6.64581e-05 2.60021e-05 1.20165e-05 5.18466e-06 2.15618e-06 7.32156e-07 1.90722e-07 4.07798e-08 7.02118e-09 8.10292e-10 4.92691e-11 1.65673e-12 
+Matplotlib is building the font cache; this may take a moment.
+{"event": "AT 2026nlu", "product": "SUMMARY", "wall_seconds": 117.048213083, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e"}
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 61163.500359 from DATE-OBS.
+Set MJD-END to 61337.114872 from DATE-END'. [astropy.wcs.wcs]
+time -p gtpsf expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/runs/225e816c90a073bd_sn_799502436_814502729/d13b1107b583_attempt1/ltcube.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/image_4bbe37a0cf77/psf_1gev.fits outtable="PSF" irfs="P8R3_SOURCE_V3" evtype=3 ra=351.2539581 dec=14.9817976 emin=1000.0 emax=1000.1 nenergies=2 thetamax=20.0 ntheta=1000 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 0.97
+user 0.23
+sys 0.04
+{"event": "AT 2026nlu", "product": "IMAGE", "wall_seconds": 1.8267211659999987, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/image_4bbe37a0cf77"}
+{"event": "AT 2026nlu", "product": "COINCIDENCES", "wall_seconds": 0.1412814579999946, "status": "pending", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/coincidences_4add4ff7ef95"}
+{"event": "AT 2026nlu", "product": "DATA", "wall_seconds": 0.3163997500000022, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_2ed2b88ddbe6"}
+{"event": "AT 2026nlu", "product": "FLASH", "wall_seconds": 0.13242591699999195, "status": "not_applicable", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/flash_96f9122f07fc"}
+{
+  "event": "AT 2026nlu",
+  "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/REPORT/AT2026nlu_FermiLAT_search_report_r1.pdf",
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html",
+  "costs": [
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 117.048213083,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "IMAGE",
+      "wall_seconds": 1.8267211659999987,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/image_4bbe37a0cf77"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "COINCIDENCES",
+      "wall_seconds": 0.1412814579999946,
+      "status": "pending",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/coincidences_4add4ff7ef95"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "DATA",
+      "wall_seconds": 0.3163997500000022,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_2ed2b88ddbe6"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "FLASH",
+      "wall_seconds": 0.13242591699999195,
+      "status": "not_applicable",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/flash_96f9122f07fc"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 1.3426687919999978,
+      "status": "built"
+    }
+  ],
+  "retention": {
+    "status": "disabled"
+  }
+}

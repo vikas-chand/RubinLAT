@@ -1,0 +1,3 @@
+dry_run created [] modified [] deleted []
+schedule created ['logs/r5_poll.jsonl', 'logs/r5_poll.lock', 'state/r5_policies.json'] modified ['state/ledger.sqlite3'] deleted ['state/ledger.sqlite3-shm', 'state/ledger.sqlite3-wal']
+daemon created ['logs/r5_poll.jsonl', 'logs/r5_poll.lock', 'state/daemon_heartbeat.json', 'state/r5_policies.json'] modified ['state/ledger.sqlite3'] deleted ['state/ledger.sqlite3-shm', 'state/ledger.sqlite3-wal']

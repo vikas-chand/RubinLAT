@@ -214,19 +214,19 @@ def test_kill_restart_no_loss(tmp_path):
 
 # --- concurrent depth-cap race (two processes) --------------------------------
 
-def _racer(path, lid, fp, barrier_file):
+def _racer(path, lid, fp, result_file):
     s = Store(path, queue_depth_cap=1)
     try:
         s.new_attempt(lid, fp)
-        Path(barrier_file).write_text(Path(barrier_file).read_text() + "OK\n")
+        Path(result_file).write_text("OK\n")
     except Backpressure:
-        Path(barrier_file).write_text(Path(barrier_file).read_text() + "BP\n")
+        Path(result_file).write_text("BP\n")
     finally:
         s.close()
 
 
-def test_two_process_cap_race(tmp_path):
-    """M1a #7: transactional capacity — two processes, cap=1, exactly one wins."""
+def test_R11V_1_two_process_cap_race(tmp_path):
+    """M1a #7 / R11V-1: capacity is atomic; each child owns its result file."""
     path = str(tmp_path / "race.db")
     s = Store(path, queue_depth_cap=1)
     key = identity.kafka_key("lasair", "t", 0, 1)
@@ -235,13 +235,25 @@ def test_two_process_cap_race(tmp_path):
     lid = s.ensure_job("31004", 0, "SN", "PROFILE_SN-r1", "SN_W1")
     fp, _ = s.add_revision(lid, dict(EXEC_INPUT))
     s.close()
-    barrier = tmp_path / "barrier.txt"; barrier.write_text("")
+    results = [tmp_path / f"result_{i}.txt" for i in range(2)]
     ctx = mp.get_context("spawn")
-    ps = [ctx.Process(target=_racer, args=(path, lid, fp, str(barrier))) for _ in range(2)]
-    for p in ps: p.start()
-    for p in ps: p.join(timeout=30)
-    result = barrier.read_text()
-    assert result.count("OK") == 1 and result.count("BP") == 1
+    ps = [ctx.Process(target=_racer, args=(path, lid, fp, str(result))) for result in results]
+    try:
+        for p in ps: p.start()
+        for p in ps:
+            p.join(timeout=30)
+            assert p.exitcode == 0, f"Child {p.pid} exited with {p.exitcode}"
+        assert sorted(result.read_text() for result in results) == ["BP\n", "OK\n"]
+        s = Store(path, queue_depth_cap=1)
+        try:
+            assert len(s.attempts_for(lid, fp)) == 1
+        finally:
+            s.close()
+    finally:
+        for p in ps:
+            if p.is_alive():
+                p.terminate()
+                p.join(timeout=5)
 
 
 # --- scheduler decisions / fail-closed exposure -------------------------------

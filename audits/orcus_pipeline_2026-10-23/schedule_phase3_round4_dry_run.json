@@ -1,0 +1,3931 @@
+{
+  "dry_run": true,
+  "legacy_rows": 309,
+  "events": [
+    {
+      "orcus_id": "ZTF26abahbox",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 800967295.0025799,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aazknmk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 802160946.9967875,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aayxpgz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 801380907.0003259,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aayhboi",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799502436.0003147,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "170230829219315739",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797139160.8993489,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaubove",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 798374444.999345,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "170230829273841725",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797139160.8993489,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aatbuhc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797853782.0019233,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaulhso",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799129377.0003098,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaujcck",
+      "class_row": {
+        "family": "F4",
+        "label": "SLSN",
+        "t_stop_s": 31536000,
+        "spec_line": 232
+      },
+      "hold": "no_bracket",
+      "old_t0_met": 798201162.999666,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauwgwl",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799826263.0016152,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauxkmg",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799061126.9964921,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauunhp",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799311643.001591,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauwdrs",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799826140.9961615,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aavilqo",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799923810.0012618,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauiwxl",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 798631409.0019379,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aauybpk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799833576.0012972,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aavlhox",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 799836639.0022252,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaudcrj",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 798367365.9967842,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "313853517398802512",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 787470816.5858525,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "313853517457522696",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 787470816.5858525,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "313853517449658442",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 787470816.5858525,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "170019717277810735",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 792997991.058715,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "313985345684242460",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 787470816.5858525,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarcjhh",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796189388.9993417,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "313888627101794342",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 788169107.4464458,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aanpaao",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795423942.9996822,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarcbcv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796800948.9958274,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaoaixm",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795417068.9983833,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqzgcc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796537706.0028706,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarjisj",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797055987.0041597,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aapvzxc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796029921.9967875,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aardzfu",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796035642.9987075,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarfioz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796130068.00354,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aapszhs",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795778886.0019121,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqwscq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796035276.999687,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqzlik",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796967990.0038499,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aappgss",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795597651.9968035,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqzleq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796035276.999687,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarkpgw",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797227113.0041468,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqxhgb",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796793674.0035031,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqwzoa",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796105602.0031933,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarjkei",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797053040.0038499,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarkqap",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797059689.0022252,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarlmyq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797055824.0019057,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aasawsr",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797055539.0028882,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aapcspb",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795688561.9990561,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aardniy",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796967908.0015991,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqwaao",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796535268.0022541,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarddto",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796968194.0028641,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaqxfls",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796028984.0038466,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aargfat",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794918616.0022396,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aashjpg",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796126154.9993771,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarlohp",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796122238.003524,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaodcvl",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795688358.0000017,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarazqb",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796806919.0025526,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aasgweg",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796032953.9974409,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarqney",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797234580.9967923,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aapgvkd",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796038758.0038595,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aapyqjm",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796032914.0028882,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaptccq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795869661.9977701,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaroywd",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797250960.0003276,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarlziu",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796985965.9990448,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aanfqhc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795607182.0032094,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarfiot",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796993191.0003307,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarobjk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795609324.9996724,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF20abyylgi",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket; missing T0",
+      "old_t0_met": null,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarumsz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 797329625.9993482,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakolhc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794551315.000655,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aarlxmq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796131387.0031852,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalcavs",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794644852.0035046,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aargoww",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 796993988.9993417,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakddnm",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793532320.0016055,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakyery",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794467480.0006229,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aamftxr",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794728988.0038354,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalabsr",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794548143.9996693,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaklfaa",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794725432.9980928,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalnbhe",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; missing T0",
+      "old_t0_met": null,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaadlaa",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 789645807.9996902,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalpwur",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794644893.0003049,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalsfub",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794730307.9971182,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalqabk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795156983.0009762,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalobdy",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794728988.0038354,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakdjni",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793791252.9996741,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aamiuow",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794916510.0022364,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aamusoo",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794923673.9964906,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aamupqq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794923010.0038338,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalqsjj",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794917782.0003259,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahiuxq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793531002.9977653,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalrwrg",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794916510.0022364,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaltcet",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795264162.0022509,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakjohp",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794482180.0015974,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakxzfi",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794642182.001612,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajrjtr",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793607631.9958451,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajilre",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794116770.0022284,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahpkqy",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793531993.00354,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakdeng",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794661218.9974489,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakjrtv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794555331.9958452,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaicyfr",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793535688.0032125,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakyzem",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794911017.0012925,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakroun",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 792761486.996484,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalcpif",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 795159637.0015877,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalsrls",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793537335.9968084,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajqbmw",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793803277.9961679,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajpoid",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793969670.0019169,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajvrex",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794547288.0003291,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaivdmt",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793801237.0035368,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakpmyz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794559134.0019379,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalbeox",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794722985.0009505,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakxxdk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794552970.001294,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahtcvh",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 792588589.0016022,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakyyre",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794912279.9964938,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalskvl",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794743386.0022235,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakqfbs",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794479630.0006229,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakittq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793968120.9968004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajyjqu",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793800415.9961615,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakqedz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794912360.9964969,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakrsab",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794911627.9961679,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakkeas",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793976143.00354,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakjamd",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794911221.0003066,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakkegd",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794055933.9996773,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aalssct",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794911832.0038321,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakpvoi",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; missing T0",
+      "old_t0_met": null,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aainuct",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793436649.9987382,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajryzn",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793952874.9996724,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakqgyq",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794912279.9964938,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaksvti",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794486489.9964857,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaibaza",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793693653.9958435,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahjycg",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793537335.9968084,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajrjnv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793789784.0009632,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaiyura",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793794768.002254,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahqsvy",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793615973.0000097,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaivbqt",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793531492.9980848,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahjxsw",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793537295.0000081,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakjdfd",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794482983.0031965,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakcnyn",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793516603.003532,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajikwk",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793423512.9996661,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakslyp",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793540486.9961727,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajnekv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794466768.9977604,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaiedvz",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793714046.0028785,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajowek",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793529956.0025591,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajvsis",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794461164.998706,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahfrag",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793517815.9990448,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakvazl",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794461573.9990222,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajxvpp",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793974419.9974362,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aaicula",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793533303.0003371,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahyyny",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793519557.9958322,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakiunc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794729749.9999839,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aakjynh",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794659377.0012844,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aajnayv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 794034892.9990593,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF25acchxhv",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 787758576.9987124,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "ZTF26aahuhpc",
+      "class_row": {
+        "hold": "unmapped class"
+      },
+      "hold": "unmapped class; no_bracket",
+      "old_t0_met": 793539473.9993739,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:284",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 814438201.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:286",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 814421005.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:278",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814161537.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:274",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814087642.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:273",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814071767.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:272",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814045370.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:271",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814044229.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:270",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 814036358.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:269",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813989707.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:268",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813983180.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:267",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813976815.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:266",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813971569.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:259",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813945910.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:258",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813943017.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:256",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813900452.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:253",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813816475.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:252",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813814985.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:251",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813778677.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:250",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813762942.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:245",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813758801.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:244",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813751430.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:242",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813697069.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:236",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813517095.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:234",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813455495.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:232",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813438486.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:233",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813432416.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:231",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813422810.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:230",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813419349.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:229",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813419206.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:226",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813362734.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:223",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813352631.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:219",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813337576.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:215",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813284330.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:213",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813262187.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:211",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813201915.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:208",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813118919.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:207",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813112659.9999996,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:206",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 813106455.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:205",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813078321.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:203",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813048424.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:202",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813044283.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:199",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 813001803.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:194",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812929151.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:195",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812928753.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:192",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812927311.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:190",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812908672.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:187",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812876404.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:185",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812819322.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:183",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812806357.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:182",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812772080.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:181",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812750418.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:177",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812687734.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:175",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812682187.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:174",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812679288.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:171",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812615225.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:169",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812575351.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:168",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812563526.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:167",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812559947.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:166",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812502999.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:165",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812494335.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:97",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812421887.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:164",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812397003.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:163",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812394109.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:28",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812386577.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:162",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812347908.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:161",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812332109.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:160",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812307272.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:159",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812304846.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:157",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812283238.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:156",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812248535.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:155",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812225056.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:27",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812116349.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:154",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812099640.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:66",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812081807.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:153",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812071610.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:152",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812067753.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:149",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812060132.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:148",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812057094.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:62",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 812013318.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:147",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 812005310.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:146",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811976242.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:61",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811905324.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:23",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811884955.9999996,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:145",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811822119.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:60",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811764152.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:22",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811692080.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:65",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811675757.0000004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:20",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811642461.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:19",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811612389.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:21",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811606045.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:144",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811580412.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:143",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811575225.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:18",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811555569.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:135",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811547702.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:134",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811528047.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:133",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811521770.9999996,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:17",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811502983.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:132",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811495532.0000004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:131",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811494485.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:63",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811493541.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:130",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811472175.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:129",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811450912.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:128",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811440996.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:127",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811440996.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:16",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811435750.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:25",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811396040.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:126",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811376944.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:125",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811372409.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:124",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811365894.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:123",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811333650.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:15",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811330670.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:24",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811309936.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:14",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811283812.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:78",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811272837.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:8",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811127517.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:7",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 811077153.0000004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:120",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811027872.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:119",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811026006.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:118",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811024175.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:117",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811015174.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:116",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 811005820.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:6",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810977895.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:94",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810945899.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:93",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810761938.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:92",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810717143.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:5",
+      "class_row": {
+        "family": "F1",
+        "label": "GRB",
+        "t_stop_s": 864000,
+        "spec_line": 229
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810645470.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:90",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810626731.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:88",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810604951.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:87",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810595358.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:4",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810570021.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:86",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810547341.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:3",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810472164.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:83",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810407576.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:82",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810372659.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:81",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810371530.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:79",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810344458.0000004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:59",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810337068.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:58",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810288852.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:57",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810288632.0000004,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:2",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810268414.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:56",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810237883.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:53",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810171867.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:1",
+      "class_row": {
+        "family": "F2",
+        "label": "FXT",
+        "t_stop_s": 864000,
+        "spec_line": 230
+      },
+      "hold": "trigger detail pending",
+      "old_t0_met": 810127075.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:51",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810066936.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:50",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810055078.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:49",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 810041759.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:48",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809943545.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:47",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809907321.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:46",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809902055.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:43",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809839802.9999998,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:41",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809830331.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:40",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809815562.9999999,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:39",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809799246.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:38",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809755521.0000001,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:36",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809747841.0000002,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:37",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809747840.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    },
+    {
+      "orcus_id": "gcn:35",
+      "class_row": {
+        "hold": "unmapped stream"
+      },
+      "hold": "unmapped stream; trigger detail pending",
+      "old_t0_met": 809734520.0,
+      "new_t0_met": null,
+      "t0_source": "pending fresh trigger/photometry snapshot",
+      "checkpoints": 0,
+      "lane_hours": 0.0
+    }
+  ],
+  "counts_per_class": {
+    "unmapped": 261,
+    "F4": 1,
+    "F2": 27,
+    "F1": 20
+  },
+  "counts_per_hold": {
+    "unmapped class; no_bracket": 148,
+    "no_bracket": 1,
+    "unmapped class; no_bracket; missing T0": 1,
+    "unmapped class; missing T0": 2,
+    "trigger detail pending": 47,
+    "unmapped stream; trigger detail pending": 110
+  },
+  "counts_per_hold_reason": {
+    "unmapped class": 151,
+    "no_bracket": 150,
+    "missing T0": 3,
+    "trigger detail pending": 157,
+    "unmapped stream": 110
+  },
+  "hold_scenarios": {
+    "unmapped class": {
+      "count": 151,
+      "lane_hours": {
+        "hold": 0.0,
+        "10 d floor": 339.4347543837104,
+        "365 d generic ladder": 707.3167762175788
+      }
+    },
+    "no_bracket": {
+      "count": 150,
+      "lane_hours": {
+        "hold": 0.0,
+        "10 d floor": 339.62314688338034,
+        "365 d generic ladder": 702.6325591565352
+      }
+    },
+    "unmapped stream": {
+      "count": 110,
+      "lane_hours": {
+        "hold": 0.0,
+        "10 d floor": 247.27035087555083,
+        "365 d generic ladder": 515.2638767147924
+      }
+    }
+  },
+  "lane_hours": 0.0,
+  "mapped_unmerged_lane_hours": 110.33609425332536,
+  "cost_model": {
+    "SHORT": 117.99746390791937,
+    "LONG": 345.08601156250006,
+    "IMAGE": 1.4703597062105722,
+    "MEDIUM": 328.1126448300769,
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase3_costs.json",
+    "caveat": "SHORT/LONG/IMAGE use C3 means; MEDIUM uses all 13 C4 prep+fit times. All samples retained. Excludes optional deep products, transfers and future refits."
+  },
+  "note": "Read-only. Missing snapshots/clocks stay pending; hold scenario costs assume all bins exposed, before bracket merges; no network or legacy payload scheduling.",
+  "disk_projection": {
+    "checkpoints": 1309,
+    "windows": {
+      "SHORT": 2208,
+      "MEDIUM": 397,
+      "LONG": 13
+    },
+    "retained_run_bytes_mean": {
+      "SHORT": 28621.125,
+      "MEDIUM": 155647.92307692306,
+      "LONG": 159042
+    },
+    "bytes": 127055215.46153846,
+    "note": "One fit revision; retained run directories only, excluding products, PFILES, latest acquisitions and archive."
+  }
+}

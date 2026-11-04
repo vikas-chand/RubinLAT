@@ -1,0 +1,314 @@
+{
+ "sent_by_id": 1,
+ "id": 259,
+ "trigger_id": "1519536",
+ "event_users_ids": null,
+ "summary": null,
+ "modified": "2026-10-17T16:15:44.619951",
+ "summary_history": null,
+ "created_at": "2026-10-17T16:05:26.213475",
+ "aliases": [
+  "SWIFT#1519536",
+  "GRB 261017A"
+ ],
+ "tach_id": null,
+ "gracedb_log": {},
+ "dateobs": "2026-10-17T16:05:05",
+ "gracedb_labels": {},
+ "gcnevent_users": [],
+ "localizations": [
+  {
+   "dateobs": "2026-10-17T16:05:05",
+   "contour": "<removed by Claude>",
+   "modified": "2026-10-17T17:19:17.303694",
+   "id": 398,
+   "created_at": "2026-10-17T17:19:12.533184",
+   "uniq": "<removed by Claude>",
+   "localization_name": "139.90460_12.63770_0.00130",
+   "sent_by_id": 1,
+   "notice_id": 450,
+   "probdensity": "<removed by Claude>",
+   "properties": [
+    {
+     "data": {
+      "area_90": 2.4421795367954128e-05,
+      "probability_500": 1.0
+     },
+     "sent_by_id": 1,
+     "id": 398,
+     "created_at": "2026-10-17T17:19:16.061436",
+     "localization_id": 398,
+     "modified": "2026-10-17T17:19:16.061436"
+    }
+   ],
+   "tags": [
+    {
+     "localization_id": 398,
+     "modified": "2026-10-17T17:19:16.061436",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 931,
+     "created_at": "2026-10-17T17:19:16.061436"
+    },
+    {
+     "localization_id": 398,
+     "modified": "2026-10-17T17:19:16.061436",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 932,
+     "created_at": "2026-10-17T17:19:16.061436"
+    },
+    {
+     "localization_id": 398,
+     "modified": "2026-10-17T17:19:16.061436",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 933,
+     "created_at": "2026-10-17T17:19:16.061436"
+    },
+    {
+     "localization_id": 398,
+     "modified": "2026-10-17T17:19:16.061436",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 934,
+     "created_at": "2026-10-17T17:19:16.061436"
+    }
+   ],
+   "center": {
+    "ra": 139.9046,
+    "dec": 12.6377,
+    "gal_lat": 38.53119386127129,
+    "gal_lon": 218.31095706532213,
+    "ebv": 0.02643512561917305
+   }
+  },
+  {
+   "dateobs": "2026-10-17T16:05:05",
+   "contour": "<removed by Claude>",
+   "modified": "2026-10-17T16:06:56.811950",
+   "id": 397,
+   "created_at": "2026-10-17T16:06:51.320064",
+   "uniq": "<removed by Claude>",
+   "localization_name": "139.90210_12.63940_0.00130",
+   "sent_by_id": 1,
+   "notice_id": 449,
+   "probdensity": "<removed by Claude>",
+   "properties": [
+    {
+     "data": {
+      "area_90": 2.442127927924361e-05,
+      "probability_500": 1.0
+     },
+     "sent_by_id": 1,
+     "id": 397,
+     "created_at": "2026-10-17T16:06:55.008776",
+     "localization_id": 397,
+     "modified": "2026-10-17T16:06:55.008776"
+    }
+   ],
+   "tags": [
+    {
+     "localization_id": 397,
+     "modified": "2026-10-17T16:06:55.008776",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 927,
+     "created_at": "2026-10-17T16:06:55.008776"
+    },
+    {
+     "localization_id": 397,
+     "modified": "2026-10-17T16:06:55.008776",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 928,
+     "created_at": "2026-10-17T16:06:55.008776"
+    },
+    {
+     "localization_id": 397,
+     "modified": "2026-10-17T16:06:55.008776",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 929,
+     "created_at": "2026-10-17T16:06:55.008776"
+    },
+    {
+     "localization_id": 397,
+     "modified": "2026-10-17T16:06:55.008776",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 930,
+     "created_at": "2026-10-17T16:06:55.008776"
+    }
+   ],
+   "center": {
+    "ra": 139.9021,
+    "dec": 12.6394,
+    "gal_lat": 38.52969065938472,
+    "gal_lon": 218.3076776908243,
+    "ebv": 0.026409445330500603
+   }
+  },
+  {
+   "dateobs": "2026-10-17T16:05:05",
+   "contour": "<removed by Claude>",
+   "modified": "2026-10-17T16:05:35.829540",
+   "id": 396,
+   "created_at": "2026-10-17T16:05:26.422818",
+   "uniq": "<removed by Claude>",
+   "localization_name": "139.89970_12.64390_0.05000",
+   "sent_by_id": 1,
+   "notice_id": 448,
+   "probdensity": "<removed by Claude>",
+   "properties": [
+    {
+     "data": {
+      "area_90": 0.03612613028154886,
+      "probability_500": 1.0
+     },
+     "sent_by_id": 1,
+     "id": 396,
+     "created_at": "2026-10-17T16:05:33.811666",
+     "localization_id": 396,
+     "modified": "2026-10-17T16:05:33.811666"
+    }
+   ],
+   "tags": [
+    {
+     "localization_id": 396,
+     "modified": "2026-10-17T16:05:33.811666",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 923,
+     "created_at": "2026-10-17T16:05:33.811666"
+    },
+    {
+     "localization_id": 396,
+     "modified": "2026-10-17T16:05:33.811666",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 924,
+     "created_at": "2026-10-17T16:05:33.811666"
+    },
+    {
+     "localization_id": 396,
+     "modified": "2026-10-17T16:05:33.811666",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 925,
+     "created_at": "2026-10-17T16:05:33.811666"
+    },
+    {
+     "localization_id": 396,
+     "modified": "2026-10-17T16:05:33.811666",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 926,
+     "created_at": "2026-10-17T16:05:33.811666"
+    }
+   ],
+   "center": {
+    "ra": 139.8997,
+    "dec": 12.6439,
+    "gal_lat": 38.52944853583495,
+    "gal_lon": 218.30120039994918,
+    "ebv": 0.026392944157123566
+   }
+  }
+ ],
+ "gcn_notices": [
+  {
+   "id": 448,
+   "dateobs": "2026-10-17T16:05:05",
+   "ivorn": "ivo://nasa.gsfc.gcn/SWIFT#BAT_GRB_Pos_1519536-481",
+   "notice_type": "SWIFT_BAT_GRB_POS_ACK",
+   "stream": "SWIFT",
+   "date": "2026-10-17T16:05:25",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-17T16:05:26.354072",
+   "modified": "2026-10-17T16:05:33.812749",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/SWIFT#BAT_GRB_Pos_1519536-481\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>VO-GCN</shortName>\n      <contactName>Scott Barthelmy</contactName>\n      <contactPhone>+1-301-286-3106</contactPhone>\n      <contactEmail>scott.barthelmy@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-17T16:05:25</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"  value=\"61\" />\n    <Param name=\"Pkt_Ser_Num\"  value=\"9\" />\n    <Param name=\"TrigID\"       value=\"1519536\" ucd=\"meta.id\" />\n    <Param name=\"Segment_Num\"  value=\"0\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"    value=\"21330\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"    value=\"57905.47\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"  value=\"3017\" unit=\"cts\" ucd=\"phot.count;em.gamma.soft\" />\n    <Param name=\"Burst_Peak\"   value=\"200\" unit=\"cts\" ucd=\"phot.count;em.gamma.soft\" />\n    <Param name=\"Integ_Time\"   value=\"1.024\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Phi\"          value=\"-42.46\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"        value=\"17.18\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"Trig_Index\"   value=\"155\" />\n    <Param name=\"Soln_Status\"  value=\"0x20000003\" />\n    <Param name=\"Misc_flags\"   value=\"0x0\" />\n    <Param name=\"Cat_Num\"      value=\"0\" />\n    <Param name=\"Rate_Signif\"  value=\"41.82\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Image_Signif\" value=\"9.35\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Bkg_Inten\"    value=\"10693\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Bkg_Time\"     value=\"16:04:49.35\" ucd=\"time.start\" />\n    <Param name=\"Bkg_Dur\"      value=\"8.00\" unit=\"sec\" ucd=\"time.duration\" />\n    <Param name=\"SC_Long\"      value=\"184.52\" unit=\"deg\" ucd=\"pos.earth.lon\" />\n    <Param name=\"SC_Lat\"        value=\"12.25\" unit=\"deg\" ucd=\"pos.earth.lat\" />\n    <Group name=\"Merit_Values\" >\n      <Param name=\"Merit_Val0\" value=\"1\" unit=\"dn\" />\n      <Param name=\"Merit_Val1\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val2\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val3\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val4\" value=\"3\" unit=\"dn\" />\n      <Param name=\"Merit_Val5\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val6\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val7\" value=\"0\" unit=\"dn\" />\n      <Param name=\"Merit_Val8\" value=\"-40\" unit=\"dn\" />\n      <Param name=\"Merit_Val9\" value=\"0\" unit=\"dn\" />\n    </Group>\n    <Group name=\"Solution_Status\" >\n      <Param name=\"Point_Source\"             value=\"true\" />\n      <Param name=\"GRB_Identified\"           value=\"true\" />\n      <Param name=\"Target_of_Interest\"       value=\"false\" />\n      <Param name=\"Target_Imag_Trig\"         value=\"false\" />\n      <Param name=\"Target_Rate_Trig\"         value=\"true\" />\n      <Param name=\"Def_NOT_a_GRB\"            value=\"false\" />\n      <Param name=\"Hi_Bkg_Level\"             value=\"false\" />\n      <Param name=\"Neg_Bkg_Slope\"            value=\"false\" />\n      <Param name=\"Lo_Image_Signif\"          value=\"false\" />\n      <Param name=\"VERY_Lo_Image_Signif\"     value=\"false\" />\n      <Param name=\"Target_in_Flt_Catalog\"    value=\"false\" />\n      <Param name=\"Target_in_Gnd_Catalog\"    value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\"    value=\"false\" />\n      <Param name=\"StarTrack_Lost_Lock\"      value=\"false\" />\n      <Param name=\"Near_Bright_Star\"         value=\"false\" />\n      <Param name=\"Src_Removed_from_OnBoard\" value=\"false\" />\n      <Param name=\"Converted_SubThresh\"      value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"       value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"      value=\"true\" />\n      <Param name=\"Test_Submission\"          value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"        value=\"false\" />\n      <Param name=\"Already_Observing_Position\" value=\"false\" />\n      <Param name=\"Near_Bright_Star\"           value=\"false\" />\n      <Param name=\"Err_Circle_in_Galaxy\"       value=\"false\" />\n      <Param name=\"Galaxy_in_Err_Circle\"       value=\"false\" />\n      <Param name=\"ImTrig_during_ST_LoL\"       value=\"false\" />\n      <Param name=\"TOO_Generated\"              value=\"false\" />\n      <Param name=\"Trig_time_is_SecHdrTime\"    value=\"false\" />\n      <Param name=\"Delayed_Transmission\"       value=\"false\" />\n      <Param name=\"Updated_Notice\"             value=\"false\" />\n      <Param name=\"Flt_Generated\"              value=\"true\" />\n      <Param name=\"Gnd_Generated\"              value=\"false\" />\n      <Param name=\"SERS_Generated\"             value=\"false\" />\n      <Param name=\"Other_Generated\"            value=\"false\" />\n      <Param name=\"CRC_Error\"                  value=\"false\" />\n    </Group>\n    <Param name=\"Coords_Type\"   value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\" value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"202.50\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-9.42\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"65.60\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"4.15\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"285.05\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"-26.31\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"144.20\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"40.59\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"218.30\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"38.53\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"138.35\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"-2.82\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>Type=61: The Swift-BAT instrument position notice.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-17T16:05:05.47</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>139.8997</C1>\n              <C2>12.6439</C2>\n            </Value2>\n            <Error2Radius>0.0500</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Swift Satellite, BAT Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/swift.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.90\">\n    <Inference probability=\"0.90\">\n      <Name>GRB 261017</Name>\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 449,
+   "dateobs": "2026-10-17T16:05:05",
+   "ivorn": "ivo://nasa.gsfc.gcn/SWIFT#XRT_Pos_1519536-496",
+   "notice_type": "SWIFT_XRT_POSITION",
+   "stream": "SWIFT",
+   "date": "2026-10-17T16:06:50",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-17T16:06:51.175691",
+   "modified": "2026-10-17T16:06:55.007308",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/SWIFT#XRT_Pos_1519536-496\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>VO-GCN</shortName>\n      <contactName>Scott Barthelmy</contactName>\n      <contactPhone>+1-301-286-3106</contactPhone>\n      <contactEmail>scott.barthelmy@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-17T16:06:50</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"  value=\"67\" />\n    <Param name=\"Pkt_Ser_Num\"  value=\"4\" />\n    <Param name=\"TrigID\"       value=\"1519536\" ucd=\"meta.id\" />\n    <Param name=\"Segment_Num\"  value=\"0\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"    value=\"21330\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"    value=\"57986.43\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"  value=\"4.59e-09\" unit=\"erg/cm2/sec\" ucd=\"em.X-ray\" />\n    <Param name=\"Det_Signif\"   value=\"11.09\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"X_TAM_i1\"     value=\"327.68\" unit=\"pixel\" />\n    <Param name=\"Y_TAM_i1\"     value=\"237.13\" unit=\"pixel\" />\n    <Param name=\"X_TAM_i2\"     value=\"261.46\" unit=\"pixel\" />\n    <Param name=\"Y_TAM_i2\"     value=\"242.95\" unit=\"pixel\" />\n    <Param name=\"Amplifier\"    value=\"0x2\" />\n    <Param name=\"Waveform\"     value=\"0x86\" />\n    <Param name=\"Soln_Status\"  value=\"0x1\" />\n    <Param name=\"Misc_flags\"   value=\"0x800000\" />\n    <Group name=\"Solution_Status\" >\n      <Param name=\"Cosmic_Ray\"            value=\"true\" />\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Gnd_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"TOO_Generated\"         value=\"false\" />\n      <Param name=\"Delayed_until_Image\"   value=\"true\" />\n      <Param name=\"Updated_Notice\"        value=\"false\" />\n      <Param name=\"Flt_Generated\"         value=\"true\" />\n      <Param name=\"Gnd_Generated\"         value=\"false\" />\n      <Param name=\"SERS_Generated\"        value=\"false\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"Coords_Type\"   value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\" value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"202.50\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-9.42\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"65.60\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"4.15\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"285.06\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"-26.31\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"144.21\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"40.60\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"218.31\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"38.53\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"138.36\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"-2.82\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Swift-XRT location in response to a Swift-BAT transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-17T16:06:26.43</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>139.9021</C1>\n              <C2>12.6394</C2>\n            </Value2>\n            <Error2Radius>0.0013</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Swift Satellite, XRT Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/swift.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.99\">\n    <Inference probability=\"0.9\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/SWIFT#BAT_GRB_Pos_1519536-481</EventIVORN>\n    <Description>This is the XRT Position for the original BAT trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 450,
+   "dateobs": "2026-10-17T16:05:05",
+   "ivorn": "ivo://nasa.gsfc.gcn/SWIFT#XRT_Pos_1519536-042",
+   "notice_type": "SWIFT_XRT_POSITION",
+   "stream": "SWIFT",
+   "date": "2026-10-17T17:19:12",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-17T17:19:12.376704",
+   "modified": "2026-10-17T17:19:16.061907",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/SWIFT#XRT_Pos_1519536-042\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>VO-GCN</shortName>\n      <contactName>Scott Barthelmy</contactName>\n      <contactPhone>+1-301-286-3106</contactPhone>\n      <contactEmail>scott.barthelmy@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-17T17:19:12</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"  value=\"67\" />\n    <Param name=\"Pkt_Ser_Num\"  value=\"1\" />\n    <Param name=\"TrigID\"       value=\"1519536\" ucd=\"meta.id\" />\n    <Param name=\"Segment_Num\"  value=\"0\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"    value=\"21330\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"    value=\"58092.00\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"  value=\"1.00e-10\" unit=\"erg/cm2/sec\" ucd=\"em.X-ray\" />\n    <Param name=\"Det_Signif\"   value=\"10.00\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"X_TAM_i1\"     value=\"100.00\" unit=\"pixel\" />\n    <Param name=\"Y_TAM_i1\"     value=\"100.00\" unit=\"pixel\" />\n    <Param name=\"X_TAM_i2\"     value=\"100.00\" unit=\"pixel\" />\n    <Param name=\"Y_TAM_i2\"     value=\"100.00\" unit=\"pixel\" />\n    <Param name=\"Amplifier\"    value=\"0x1\" />\n    <Param name=\"Waveform\"     value=\"0x1f\" />\n    <Param name=\"Soln_Status\"  value=\"0x0\" />\n    <Param name=\"Misc_flags\"   value=\"0x42000000\" />\n    <Group name=\"Solution_Status\" >\n      <Param name=\"Cosmic_Ray\"            value=\"false\" />\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Gnd_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"TOO_Generated\"         value=\"false\" />\n      <Param name=\"Delayed_until_Image\"   value=\"false\" />\n      <Param name=\"Updated_Notice\"        value=\"true\" />\n      <Param name=\"Flt_Generated\"         value=\"false\" />\n      <Param name=\"Gnd_Generated\"         value=\"true\" />\n      <Param name=\"SERS_Generated\"        value=\"false\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"Coords_Type\"   value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\" value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"202.55\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-9.44\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"65.65\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"4.15\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"285.72\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"-26.21\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"144.80\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"41.07\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"218.31\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"38.53\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"138.36\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"-2.82\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Swift-XRT location in response to a Swift-BAT transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-17T16:08:12.00</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>139.9046</C1>\n              <C2>12.6377</C2>\n            </Value2>\n            <Error2Radius>0.0013</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Swift Satellite, XRT Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/swift.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.99\">\n    <Inference probability=\"0.9\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  }
+ ],
+ "properties": [
+  {
+   "data": {
+    "Det_Signif": 10.0,
+    "Burst_Inten": 1e-10
+   },
+   "sent_by_id": 1,
+   "id": 387,
+   "created_at": "2026-10-17T17:19:12.513113",
+   "dateobs": "2026-10-17T16:05:05",
+   "modified": "2026-10-17T17:19:12.513113"
+  },
+  {
+   "data": {
+    "Det_Signif": 11.09,
+    "Burst_Inten": 4.59e-09
+   },
+   "sent_by_id": 1,
+   "id": 386,
+   "created_at": "2026-10-17T16:06:51.301132",
+   "dateobs": "2026-10-17T16:05:05",
+   "modified": "2026-10-17T16:06:51.301132"
+  },
+  {
+   "data": {
+    "Burst_Peak": 200.0,
+    "Integ_Time": 1.024,
+    "Burst_Inten": 3017.0,
+    "Rate_Signif": 41.82,
+    "Image_Signif": 9.35
+   },
+   "sent_by_id": 1,
+   "id": 385,
+   "created_at": "2026-10-17T16:05:26.369679",
+   "dateobs": "2026-10-17T16:05:05",
+   "modified": "2026-10-17T16:05:26.369679"
+  }
+ ],
+ "detectors": [],
+ "gcn_triggers": [],
+ "tags": [
+  "GRB",
+  "SWIFT"
+ ],
+ "lightcurve": null,
+ "event_users": [],
+ "comments": [],
+ "summaries": []
+}

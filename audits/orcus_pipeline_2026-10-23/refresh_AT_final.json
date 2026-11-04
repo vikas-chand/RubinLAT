@@ -1,0 +1,56 @@
+{
+  "report": {
+    "schema_version": "1.0",
+    "revision": 5,
+    "supersedes": "AT2026nlu_FermiLAT_search_report_r4.json",
+    "generated_utc": "2026-10-24T23:05:43.885704+00:00",
+    "event": {
+      "name": "AT 2026nlu",
+      "orcus_id": "ZTF26aayhboi",
+      "source_name": "ZTF26aayhboi",
+      "ra": 351.2539581,
+      "dec": 14.9817976,
+      "t0_met": 799502436.0003147,
+      "channel": "sn",
+      "class": "",
+      "t_last_nondet_mjd": 61163.4953935002,
+      "first_det_mjd": 61163.50035879994,
+      "window": "sn"
+    },
+    "outcome": "PROVISIONAL: No significant LAT excess; TS_g2=3.51 (sn); not trial-calibrated.",
+    "product_hashes": {
+      "COINCIDENCES": "d6bc5d3b9639f560bd71c768ba7f9b9af24217fe04a7ff67183a40875b8500bc",
+      "DATA": "45047e7af7d9e04e9622be66fb4c16505445a0e82bff5a9d1de2220101a589d0",
+      "FLASH": "b9c54b85935100964bf1bceedada7a45a4d4ed2cd5abfd111bf0038b683cf88f",
+      "IMAGE": "6bde2131c88df5b4eb6291d39e186e0d4802e2c08bdf9135401c1367d2b63d56",
+      "LIGHTCURVE": "814ea41e74112b1b3bb860d1c1740dd7e3e33c8abddebf18d315fc0e3917deeb",
+      "POSITION": "fbdc77639b53bf3c15544f2c4d3e0f99d78fde013d31bb3fe133a462a7df1170",
+      "SPECTRUM": "a8c80fd33fcb0569f463ac375c03ea46862c9cca748e47d84b6d30e1c7fc2ae2",
+      "SUMMARY": "85caa5b96188cf0b178d5788d8d1097274be21b60babb4df8b9f34ee70fbfdca"
+    },
+    "product_manifest_sha256": "774b0ccac886acfa1491adcfe06a1b796348dc4b223299e15b70ca1446a60dab",
+    "result_ids": {
+      "SUMMARY": "6e6ee506c13b73deefeb3d4c89e0d98e4a73442a6c096e1523cc216b9ad1f276",
+      "IMAGE": "778654eaa518f57b7b369f51bb3a2f0dfb30c22d326514e997d8da8c47f5a4d3",
+      "POSITION": "133e40cae98c835a3e428cf9df6b8319120b577abedc7b1c29d5aaafb601ce1a",
+      "LIGHTCURVE": "c020d680ff5372346ef03e4237a71336b2a3db9481285587dc9d906bba3bfd13",
+      "SPECTRUM": "786fda767ac7ec875b3b7b89f9b1dc05315313809c0ce62b8ecc501742d52507",
+      "FLASH": "9d8add21669b13e2d665216e79cd8fa634964ac90bb9eb32cbf4c03be0279d0c",
+      "COINCIDENCES": "9d66c8defa8e03657943121eaea101cdf5f9bf26502a1915ad9ca996ab75097e",
+      "DATA": "b7c52c6d71b525757d292ef03fc9c6c7e350b0fd29f3d9b25354d63ead455d43"
+    },
+    "data_horizon": {
+      "met_start": 799502436.000315,
+      "met_stop": 814502729.975526,
+      "ft1_horizon": 814502729.975526,
+      "ft2_horizon": 814502785.6
+    },
+    "validation": "NOT_VALIDATED",
+    "trials": "No calibrated p-value supplied",
+    "pdf_filename": "AT2026nlu_FermiLAT_search_report_r5.pdf",
+    "regeneration_command": "python -m engine.rubinlat_orcus products ZTF26aayhboi",
+    "renderer_sha": "a7444ca09d037434bc325097d871996f0bd800e10e0c01e81b75556a3b12197e",
+    "pdf_sha256": "f1260977ea451de846e1ebe11531b9df3ec474c6ffa7c1750469fabe3a790e69"
+  },
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html"
+}

@@ -1,0 +1,44 @@
+{
+  "event": "SN 2017egm",
+  "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/REPORT/SN2017egm_FermiLAT_search_report_r3.pdf",
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html",
+  "costs": [
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 130.46387624999988,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 359.7103347499997,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_de5f11acb43b"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 686.5296435420005,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2653115829998569,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_1fca22e3e366"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.2272632919994066,
+      "status": "built"
+    }
+  ],
+  "retention": {
+    "status": "disabled"
+  }
+}

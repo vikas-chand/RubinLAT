@@ -1,0 +1,399 @@
+[
+  {
+    "id": "C01",
+    "title": "A trigger time resolved from the detail endpoint is merged into the fallback meta, so t0_imprecise=True survives and FLASH says 'T0 is imprecise' for precise Swift/WXT/SVOM events",
+    "summary": "Precise detail/cached clocks clear imprecision",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C01_precise_detail_and_old_cache_clear_imprecise",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C02",
+    "title": "The new autofix R5 rule protects whole files, so ledger.py and rubinlat_orcus.py (2 of the 4 plumbing modules) can no longer be autofixed once phase 3 is committed",
+    "summary": "Plumbing autofix remains possible outside hooks",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C02_unrelated_plumbing_allowed_hook_edits_rejected",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C03",
+    "title": "The T0-conflict hold is applied whatever the row's state, so a done (or running) legacy row is flipped to held_config",
+    "summary": "Existing legacy T0-conflict rows stay untouched",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_legacy_clock_hook_never_mutates_existing_row",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C04",
+    "title": "gcn_target swallows per-event exceptions silently, so the poll's 'log and continue' branch can never fire and a real eligible event can disappear unlogged",
+    "summary": "Malformed GCN events are logged",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C04_bad_event_logged_with_identifier",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C05",
+    "title": "The autofix R5 rule blocks R5 text, not R5 behaviour: allow-listed supervisor.py and product_render.py, which R5 code imports, can still change R5 behaviour or rebind R5 functions",
+    "summary": "Shared imported modules cannot change R5 through autofix",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C05_shared_imported_modules_and_rebinding_held",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C06",
+    "title": "The on-demand `build` path always gets the 'T0 is imprecise' FLASH limitation, even with an exact --t0 met: value",
+    "summary": "Exact on-demand MET precision",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C06_exact_on_demand_met_precision",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C07",
+    "title": "`status` on a data root with no ledger now crashes with KeyError 'events' (legacy returned {})",
+    "summary": "Empty status returns {}",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_status_empty_returns_empty_without_database",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C08",
+    "title": "A FINAL pass builds the full TS map + SED package at an earlier decade mark when the flag came at a later checkpoint",
+    "summary": "No deep products at marks before the trigger",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C08_FINAL_earlier_mark_does_not_build_deep",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C09",
+    "title": "QC-failed fits appear as ordinary measurements on the R5 page and light curve, and NO_CROSSING overwrites the QC_FAIL marker",
+    "summary": "QC failures are diagnostic and never plotted",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C09_real_QC_diagnostics_get_reason_and_no_LC_marker",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C10",
+    "title": "An optical bracket longer than t_stop silently ENDs the event with zero measurements and no hold",
+    "summary": "Bracket beyond horizon is held",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C10_bracket_exceeds_horizon_hold",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C11",
+    "title": "The coincidence half of the full-package compute trigger can never fire",
+    "summary": "Phase-2 coincidence product drives the trigger",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C11_coincidence_fires_once_then_only_later_marks",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C12",
+    "title": "Deep products from superseded inputs stay current after a changed-input FINAL refit removes the flag",
+    "summary": "Superseded deep products retire",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C12_removed_trigger_retires_deep_current",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C13",
+    "title": "Daemon cycle never ends once any claimed checkpoint waits: no new polling, no heartbeat, FSSC queried continuously",
+    "summary": "A waiting item cannot monopolize a cycle",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_daemon_claims_waiting_item_once_per_cycle",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C14",
+    "title": "An event-level hold rewrites every checkpoint (done/FINAL included) to held_config, and un-holding restores only two message strings: permanent stall",
+    "summary": "Event holds preserve checkpoint lifecycle",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_event_holds_preserve_and_release_all_checkpoint_states",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C15",
+    "title": "A long-running daemon stamps records with on-disk code it is not executing; restart_required misses the change, and a restart then skips the refit",
+    "summary": "Executed code identity and restart checks",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_C15_dirty_change_between_claims_stops_before_next",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C16",
+    "title": "FINAL never matures when W_end+72 h falls outside an FT1 GTI (about 15% of instants); the runner re-downloads the full window every 60 s forever",
+    "summary": "FINAL threshold in a GTI gap",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_FINAL_gap_advancing_horizon",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C17",
+    "title": "r5_snapshots grows by a full copy of every source and its photometry (stored twice) on every poll, even when nothing changed",
+    "summary": "Content-only snapshots",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_snapshots_content_only_and_fresh_receipt",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C18",
+    "title": "Changing any hold policy (or a different RUBINLAT_R5_POLICIES in another process) re-revisions every event and resets all FINAL checkpoints",
+    "summary": "Policy changes affect only changed schedules",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C18_policy_change_only_affected_events",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C19",
+    "title": "Any engine/*.py change, test files included, reopens every ENDED event and resets every FINAL checkpoint; each autofix merge triggers a full R5 refit and refetch",
+    "summary": "Explicit execution set; bounded P3 reruns",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C19_execution_set_excludes_tests_renderers_cli",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C20",
+    "title": "Shared incident registry: the legacy autofix merges or holds R5 incidents without requeuing R5 rows (parked forever), and the R5 autofix ignores legacy agents (two agents at once)",
+    "summary": "Incident ownership and shared capacity",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_incidents_owner_namespaced_and_global_capacity",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C21",
+    "title": "Legacy poll's T0-conflict hook moves legacy rows in ANY state (done, running, queued) to held_config",
+    "summary": "Legacy T0 hook changes only newly inserted rows",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_legacy_clock_hook_never_mutates_existing_row",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C22",
+    "title": "R5 rows that fail with ENV/CONFIG stay held_config with no recovery path; the only requeue command targets the legacy row with the same integer id",
+    "summary": "Explicit R5 recovery command",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C22_explicit_r5_requeue",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C23",
+    "title": "The --live guard can be bypassed with a case-variant path to the live root (case-insensitive APFS)",
+    "summary": "Live root identity on APFS",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_C23_live_guard_samefile_case_variant",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C24",
+    "title": "`status` now crashes with KeyError on a data root that has no ledger",
+    "summary": "Empty-root status contract",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_status_empty_returns_empty_without_database",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C25",
+    "title": "Heartbeat last_error is sticky for the daemon's lifetime",
+    "summary": "Heartbeat errors reset each cycle",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C25_last_error_is_per_run",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C26",
+    "title": "The daemon poll fetches each source and its photometry twice per cycle (4 serial GETs), and the snapshot target and raw come from different responses",
+    "summary": "One source and photometry fetch per cycle",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_C26_source_and_photometry_once_per_cycle",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C27",
+    "title": "After a class change shortens t_stop, the event's current SUMMARY/IMAGE pointer stays on a not_applicable checkpoint",
+    "summary": "Pointers respect applicable current plans",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_pointers_select_latest_applicable_matching_plan",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C28",
+    "title": "FINAL can never mature when end+72h falls in an SAA/FT2 gap; it re-downloads the full window forever and the event never ENDs (persists after the confirmed visibility fix)",
+    "summary": "FINAL threshold in an SAA gap",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_FINAL_gap_advancing_horizon",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C29",
+    "title": "Daemon cycle starves: a waiting item whose fetch takes >60 s is re-claimed back-to-back, so poll, reconcile and heartbeat never run again",
+    "summary": "Bounded daemon cycles",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_daemon_claims_waiting_item_once_per_cycle",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C30",
+    "title": "Data waits re-query the FSSC every 60 s with no backoff: PROVISIONAL windows ending in an SAA, and every FINAL (claimed at exactly end+72h, before FSSC latency), each re-download and re-copy data",
+    "summary": "15-minute to 6-hour data waits",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "test": "test_data_wait_backoff_15min_to_6h",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C31",
+    "title": "_invalidate_covered recomputes full-holding window digests for every earlier checkpoint on every claim that passes maturity (seconds per digest on long holdings)",
+    "summary": "Retired full-holding invalidation scan",
+    "severity": "MINOR",
+    "status": "moot under \u00a71",
+    "test": "test_C31_no_full_holding_invalidation_scan",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C32",
+    "title": "Every poll cycle inserts a new r5_snapshots row (full payload+raw JSON) per event even when nothing changed: ~71 MB/day for GCN events alone",
+    "summary": "Deduplicated snapshots retain last-seen evidence",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_snapshots_content_only_and_fresh_receipt",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C33",
+    "title": "merge_acquisitions writes corrupted FT1/FT2 unions: EVENT_CLASS/EVENT_TYPE 32X->4B, IN_SAA forced True, all TUNITs dropped",
+    "summary": "Real FITS bit/logical/unit fidelity",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_C33_fits_fidelity_real_columns_and_values",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C34",
+    "title": "FINAL is unreachable whenever W_end+72h falls in an FT1 GTI gap (~14-15% of instants); 60-s re-query loop forever, event never ENDED",
+    "summary": "Advancing FINAL query horizon",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_FINAL_gap_advancing_horizon",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C35",
+    "title": "Seam check false positive (DataConflict 'FT2 gap across acquisition seam') when an overlay cut or a T0-prefix seam falls in an SAA/GTI gap; permanent failed_infra loop",
+    "summary": "Removed seams and overlays",
+    "severity": "BLOCKER",
+    "status": "moot under \u00a71",
+    "test": "test_C35_seam_and_overlay_removed",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C36",
+    "title": "Each 60-s WAITING_DATA retry of a FINAL claim re-queries FSSC for the full window and rewrites unions: ~600 re-downloads and ~2 GB per small checkpoint",
+    "summary": "No pre-latency FINAL retry storm",
+    "severity": "BLOCKER",
+    "status": "fixed",
+    "test": "test_data_wait_backoff_15min_to_6h",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "C37",
+    "title": "window_digest hashes the bundle-wide, sticky proc_ver, so a later increment's PROC_VER change revises earlier windows and holdings/fresh digests never agree (dormant)",
+    "summary": "Window-scoped processing versions",
+    "severity": "MINOR",
+    "status": "fixed",
+    "test": "test_window_PROC_VER_only_contributing_files",
+    "source": "claude_phase3_build_verify.json"
+  },
+  {
+    "id": "R1",
+    "title": "FINAL queries can remain permanently short of their required horizon.",
+    "summary": "FINAL queries can remain permanently short of their required horizon.",
+    "status": "fixed",
+    "test": "test_FINAL_gap_advancing_horizon",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R2",
+    "title": "FINAL overlays corrupt processing-version provenance and cause repeated invalidation.",
+    "summary": "FINAL overlays corrupt processing-version provenance and cause repeated invalidation.",
+    "status": "fixed",
+    "test": "test_window_PROC_VER_only_contributing_files",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R3",
+    "title": "Restarting an interrupted update can promote stale IMAGE/POSITION/SPECTRUM products to FINAL.",
+    "summary": "Restarting an interrupted update can promote stale IMAGE/POSITION/SPECTRUM products to FINAL.",
+    "status": "fixed",
+    "test": "test_R3_interrupted_update_rebuilds_stale_dependent_product",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R4",
+    "title": "Resolved scheduling holds leave checkpoints permanently held.",
+    "summary": "Resolved scheduling holds leave checkpoints permanently held.",
+    "status": "fixed",
+    "test": "test_event_holds_preserve_and_release_all_checkpoint_states",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R5",
+    "title": "Shortening the class horizon leaves withdrawn results selected as current.",
+    "summary": "Shortening the class horizon leaves withdrawn results selected as current.",
+    "status": "fixed",
+    "test": "test_pointers_select_latest_applicable_matching_plan",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R6",
+    "title": "Incident ownership allows legacy/R5 cross-talk.",
+    "summary": "Incident ownership allows legacy/R5 cross-talk.",
+    "status": "fixed",
+    "test": "test_incidents_owner_namespaced_and_global_capacity",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R7",
+    "title": "Failed-QC fits appear as successful measurements on the event page and light curve.",
+    "summary": "Failed-QC fits appear as successful measurements on the event page and light curve.",
+    "status": "fixed",
+    "test": "test_qc_fail_diagnostics_no_crossing_not_override",
+    "source": "codex_phase3_build_review.md"
+  },
+  {
+    "id": "R8",
+    "title": "Multiple valid classification records can make a supported source unschedulable.",
+    "summary": "Multiple valid classification records can make a supported source unschedulable.",
+    "status": "fixed",
+    "test": "test_R8_classifications_individual_deduplicated_conflicts",
+    "source": "codex_phase3_build_review.md"
+  }
+]

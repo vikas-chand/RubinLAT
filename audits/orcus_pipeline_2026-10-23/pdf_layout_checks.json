@@ -1,0 +1,16 @@
+[
+  {
+    "event": "SN2017egm",
+    "pdf": "RubinLAT_data/products/SN2017egm/REPORT/SN2017egm_FermiLAT_search_report_r5.pdf",
+    "pages": 9,
+    "out_of_page_text": [],
+    "contact_sheet": "audits/orcus_pipeline_2026-10-23/preview/sn_final_contact.png"
+  },
+  {
+    "event": "AT2026nlu",
+    "pdf": "RubinLAT_data/products/AT2026nlu/REPORT/AT2026nlu_FermiLAT_search_report_r5.pdf",
+    "pages": 9,
+    "out_of_page_text": [],
+    "contact_sheet": "audits/orcus_pipeline_2026-10-23/preview/at_final_contact.png"
+  }
+]

@@ -1,0 +1,325 @@
+{
+  "utc": "2026-10-24T22:56:44.499272+00:00",
+  "initial": {
+    "TS_raw": -0.0005292589187320118,
+    "TS_g2": 0.0,
+    "ts_dof": 1,
+    "TS_free": null,
+    "photon_flux": 1.7283656879788258e-14,
+    "photon_flux_err": 1.5463682862867294e-12,
+    "energy_flux": 4.662462662646977e-16,
+    "energy_flux_err": 4.171550560228341e-14,
+    "npred": 0.00025359799363021933,
+    "gamma": 2.0,
+    "gamma_err": 0.0,
+    "gamma_fixed": true,
+    "fit_status": 0,
+    "fit_qc": {
+      "ret_code": 0,
+      "free_params": [
+        {
+          "source": "4FGL J1008.1+4706",
+          "param": "Prefactor",
+          "value": 0.0015389830005776465,
+          "error": 0.16883268942382215,
+          "min": 0.0001,
+          "max": 10000.0,
+          "at_bound": false,
+          "error_ok": false
+        },
+        {
+          "source": "GalDiffuse",
+          "param": "Prefactor",
+          "value": 0.10001601210729848,
+          "error": 0.017863747138837538,
+          "min": 0.1,
+          "max": 10.0,
+          "at_bound": true,
+          "error_ok": true
+        },
+        {
+          "source": "IsoDiffuse",
+          "param": "Normalization",
+          "value": 1.0656900843631776,
+          "error": 0.34524763534639197,
+          "min": 0.01,
+          "max": 100.0,
+          "at_bound": false,
+          "error_ok": true
+        },
+        {
+          "source": "SN2017egm",
+          "param": "Prefactor",
+          "value": 0.00025276636339555125,
+          "error": 0.02261525166254008,
+          "min": 0.0,
+          "max": 1000000.0,
+          "at_bound": false,
+          "error_ok": true
+        }
+      ],
+      "nuisance_at_bound": [
+        "GalDiffuse:Prefactor"
+      ],
+      "bad_errors": [
+        "4FGL J1008.1+4706:Prefactor"
+      ],
+      "covariance_available": true,
+      "bound_tol_rel": 0.001,
+      "minuit": {
+        "user_valid": true,
+        "has_covariance": true,
+        "covariance_status": 3,
+        "minimum_valid": true,
+        "covariance_accurate": true,
+        "edm": 0.000408398249458499
+      },
+      "status": "FAIL"
+    },
+    "fit_qc_status": "FAIL",
+    "normalization_fit_starts": [
+      {
+        "target_norm_start": 4.622635608e-05,
+        "nuisance_factor": 1.0,
+        "status": 156
+      },
+      {
+        "target_norm_start": 0.001,
+        "nuisance_factor": 1.0,
+        "status": 156
+      },
+      {
+        "target_norm_start": 0.01,
+        "nuisance_factor": 1.0,
+        "status": 156
+      },
+      {
+        "target_norm_start": 0.1,
+        "nuisance_factor": 0.5,
+        "status": 0
+      }
+    ],
+    "emin_mev": 10000.0,
+    "emax_mev": 31622.776601683792,
+    "ul95_profile": null,
+    "ul95_bayesian": null,
+    "ul_reference_gamma": 2.0,
+    "ul_cl": 0.95,
+    "display": "QC_FAIL"
+  },
+  "peak_loglike": -166.786326855749,
+  "results": [
+    {
+      "grid_index": 0,
+      "flux": 1e-11,
+      "attempts": [
+        {
+          "factor": 1.0,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -166.93062113966747,
+          "delta": -0.14429428391846955
+        },
+        {
+          "factor": 0.5,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -166.93065990929819,
+          "delta": -0.14433305354918957
+        },
+        {
+          "factor": 2.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -166.93057663398943,
+          "delta": -0.14424977824043594
+        },
+        {
+          "factor": 1.0,
+          "covar": true,
+          "status": 0,
+          "error": null,
+          "loglike": -166.93062113966747,
+          "delta": -0.14429428391846955
+        }
+      ]
+    },
+    {
+      "grid_index": 4,
+      "flux": 2.5413430367026392e-11,
+      "attempts": [
+        {
+          "factor": 1.0,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -167.15344264515235,
+          "delta": -0.367115789403357
+        },
+        {
+          "factor": 0.5,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -167.15347924663308,
+          "delta": -0.3671523908840868
+        },
+        {
+          "factor": 2.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -167.15339844124213,
+          "delta": -0.3670715854931359
+        },
+        {
+          "factor": 1.0,
+          "covar": true,
+          "status": 0,
+          "error": null,
+          "loglike": -167.15344264515235,
+          "delta": -0.367115789403357
+        }
+      ]
+    },
+    {
+      "grid_index": 8,
+      "flux": 6.458424430196991e-11,
+      "attempts": [
+        {
+          "factor": 1.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -167.7197438229463,
+          "delta": -0.9334169671973029
+        },
+        {
+          "factor": 0.5,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -167.71977589101573,
+          "delta": -0.9334490352667331
+        },
+        {
+          "factor": 2.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -167.71970108508154,
+          "delta": -0.9333742293325429
+        },
+        {
+          "factor": 1.0,
+          "covar": true,
+          "status": 156,
+          "error": null,
+          "loglike": -167.7197438229463,
+          "delta": -0.9334169671973029
+        }
+      ]
+    },
+    {
+      "grid_index": 10,
+      "flux": 1.0295755673125127e-10,
+      "attempts": [
+        {
+          "factor": 1.0,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -168.2745662768166,
+          "delta": -1.4882394210676182
+        },
+        {
+          "factor": 0.5,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -168.27459294833716,
+          "delta": -1.4882660925881623
+        },
+        {
+          "factor": 2.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -168.27452365840222,
+          "delta": -1.4881968026532206
+        },
+        {
+          "factor": 1.0,
+          "covar": true,
+          "status": 0,
+          "error": null,
+          "loglike": -168.2745662768166,
+          "delta": -1.4882394210676182
+        }
+      ]
+    },
+    {
+      "grid_index": 12,
+      "flux": 1.6413071953751268e-10,
+      "attempts": [
+        {
+          "factor": 1.0,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -169.1591410447594,
+          "delta": -2.3728141890103984
+        },
+        {
+          "factor": 0.5,
+          "covar": false,
+          "status": 0,
+          "error": null,
+          "loglike": -169.1591603433858,
+          "delta": -2.3728334876367967
+        },
+        {
+          "factor": 2.0,
+          "covar": false,
+          "status": 156,
+          "error": null,
+          "loglike": -169.1590991759812,
+          "delta": -2.372772320232201
+        },
+        {
+          "factor": 1.0,
+          "covar": true,
+          "status": 0,
+          "error": null,
+          "loglike": -169.1591410447594,
+          "delta": -2.3728141890103984
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "role": "SPECTRUM.json",
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/SPECTRUM/SPECTRUM.json",
+      "sha256": "98794babdeef7aa437e9600976ea2c4528f55b2258171e4f5e86cb259caeaa31",
+      "bytes": 69355
+    },
+    {
+      "role": "9_model_g2.xml",
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/SPECTRUM/revisions/r3/9_model_g2.xml",
+      "sha256": "96eee406875126c4908c79130eeab7de1d3329459788270250f5cc3895d53221",
+      "bytes": 80363
+    },
+    {
+      "role": "probe_SN_profile_retry.py",
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/probe_SN_profile_retry.py",
+      "sha256": "72eaf5f019b60dec1ebd8b45a1e2f2ab5ce8ae74918d16f636906e27d6222511",
+      "bytes": 3375
+    }
+  ],
+  "wall_seconds": 11.258888917,
+  "no_publication": true
+}

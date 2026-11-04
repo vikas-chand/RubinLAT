@@ -1,0 +1,17 @@
+{
+  "test_count": 320,
+  "original_test_count": 211,
+  "new_test_count": 109,
+  "replay_checkpoints": 11,
+  "scientific_fits": 0,
+  "live_ledger_sha256": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "copied_ledger_sha256": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "report_links": "PASS",
+  "html_semantics": "PASS",
+  "replay_and_outage_legacy_rows": 0,
+  "replay_and_outage_incidents": 0,
+  "ask_pi_receipt": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/replay_27e0b0caf1/askpi/ASKPI_phase3.md",
+  "memo_words": 1085,
+  "replay_source_matches_delivered_code": true,
+  "dep_set_sha": "bafe10ff1938308ab6708882877b302393e09c96be5b31f16ff28fbd25ca9b75"
+}

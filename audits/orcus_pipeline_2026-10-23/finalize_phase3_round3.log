@@ -1,0 +1,7 @@
+waiting for serial C3 replay {}
+applying separately tested final guards {'files': ['r5_autofix.py', 'r5_data.py', 'r5_runner.py', 'r5_safety.py', 'r5_state.py', 'r5_policy.py', 'tests/test_r5_round2.py', 'tests/test_r5_round3.py']}
+verifying disk resume, terminal rows, retention, measured costs {}
+running combined final test suite {}
+recording final copied-root CLI footprints {}
+refreshing final report {}
+complete {}

@@ -1,0 +1,26 @@
+{"stage": "FINAL_REFIT_START", "event": "SN2017egm", "utc": "2026-10-24T22:19:40.861101+00:00", "prepared_lc": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee"}
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+{"event": "SN 2017egm", "product": "SUMMARY", "wall_seconds": 130.46387624999988, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c"}
+{"event": "SN 2017egm", "product": "LIGHTCURVE", "wall_seconds": 359.7103347499997, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_de5f11acb43b"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 1, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 2, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 3, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 4, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 5, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "SN 2017egm", "band": 6, "total": 6, "status": "built"}
+{"event": "SN 2017egm", "product": "SPECTRUM", "wall_seconds": 686.5296435420005, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c"}
+{"event": "SN 2017egm", "product": "DATA", "wall_seconds": 0.2653115829998569, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_1fca22e3e366"}
+{"stage": "FINAL_REFIT_END", "event": "SN2017egm", "statuses": {"SUMMARY": "built", "IMAGE": "built", "POSITION": "built", "LIGHTCURVE": "built", "SPECTRUM": "built", "FLASH": "not_applicable", "COINCIDENCES": "pending", "DATA": "built"}}
+{"stage": "FINAL_REFIT_START", "event": "AT2026nlu", "utc": "2026-10-24T22:39:22.997779+00:00", "prepared_lc": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11"}
+{"event": "AT 2026nlu", "product": "SUMMARY", "wall_seconds": 97.65821845799837, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445"}
+{"event": "AT 2026nlu", "product": "LIGHTCURVE", "wall_seconds": 277.90181949999896, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_84d236104a9e"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 1, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 2, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 3, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 4, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 5, "total": 6, "status": "built"}
+{"stage": "SPECTRUM", "event": "AT 2026nlu", "band": 6, "total": 6, "status": "built"}
+{"event": "AT 2026nlu", "product": "SPECTRUM", "wall_seconds": 570.6389912499999, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b"}
+{"event": "AT 2026nlu", "product": "DATA", "wall_seconds": 0.36716866700044193, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_49103f578f4a"}
+{"stage": "FINAL_REFIT_END", "event": "AT2026nlu", "statuses": {"SUMMARY": "built", "IMAGE": "built", "POSITION": "built", "LIGHTCURVE": "built", "SPECTRUM": "built", "FLASH": "not_applicable", "COINCIDENCES": "pending", "DATA": "built"}}

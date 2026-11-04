@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "tests_passed": 482,
+  "C3_fits": 64,
+  "FINAL_requested_checkpoints": 38,
+  "report": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+  "long_recipe": "unchanged; two LONG cumulative fits remain QC-failed diagnostics",
+  "live_ledger_sha_unchanged": true
+}

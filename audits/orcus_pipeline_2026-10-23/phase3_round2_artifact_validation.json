@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "current_records_verified": 75,
+  "measurement_preparations": {
+    "SHORT": 65,
+    "LONG": 8
+  },
+  "successful_tool_runs": {
+    "gtselect": 73,
+    "gtmktime": 73,
+    "gtltcube": 73,
+    "gtdiffrsp": 65,
+    "gtexpmap": 65,
+    "gtbin": 8,
+    "gtexpcube2": 8,
+    "gtsrcmaps": 8
+  },
+  "execution_dep_set_sha": "6bef77456d7f31489a6bf139ea2c57b65c434e2ef3617eeebd92052522f7c370",
+  "linked_artifacts_and_hashes_valid": true,
+  "original_archives_unchanged": true,
+  "current_QC_failures_labelled_as_diagnostics": 8,
+  "retention_manifests_verified": 2,
+  "final_promotions": 3,
+  "modified_ft2_real_refits": 2,
+  "native_FINAL_coverage_proven": false,
+  "handoff_receipt": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/askpi/ASKPI_phase3_round2.md"
+}

@@ -1,0 +1,20 @@
+{
+  "protected": {
+    "engine/profiles.py": true,
+    "engine/prep.py": true,
+    "engine/product_likelihood.py": true,
+    "engine/product_science.py": true,
+    "engine/rubinlat_search.py": true,
+    "engine/pipeline_stages.py": true,
+    "engine/regress_emptyfield.py": true,
+    "engine/regress_grb090902b.py": true,
+    "engine/regress_sn2017egm.py": true
+  },
+  "round3_evidence_files": 5053,
+  "round3_changed": [],
+  "live_ledger_sha256": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "live_ledger_unchanged": true,
+  "same_execution_before_after": true,
+  "all_fit_execution_matches": true,
+  "harness_sources_unchanged": true
+}

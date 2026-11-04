@@ -62,6 +62,12 @@ class AlertTarget:
     classification: str
     epoch_scale: str = "utc"   # "tai" for LSST midpointMjdTai epochs
     meta: dict = field(default_factory=dict)
+    origin: str | None = None
+    t_last_nondet_mjd: float | None = None
+    redshift: float | None = None
+    classifications: list = field(default_factory=list)
+    group_ids: list[int] = field(default_factory=list)
+    orcus_id: str | None = None
 
     @property
     def t0_met(self) -> float:
