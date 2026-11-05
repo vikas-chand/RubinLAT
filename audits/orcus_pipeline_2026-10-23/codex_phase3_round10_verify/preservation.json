@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-10-27T05:20:36.501267+00:00",
+  "initial_hashed_files": 232,
+  "hash_changes": [],
+  "earlier_evidence_count_in_builder_baseline": 346620,
+  "prior_metadata_files_checked": 346696,
+  "metadata_changes": [],
+  "head_unchanged": true,
+  "ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "ledger_unchanged": true,
+  "earlier_report_body_preserved": true,
+  "report_sha256": "b92728f8f603af13352ff140529cac1057860bd22098af17510ff0903f61e548"
+}

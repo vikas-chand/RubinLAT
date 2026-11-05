@@ -1,0 +1,2 @@
+WARNING: VerifyWarning: Invalid keyword for column 11: Column start option (TBCOLn) is not allowed for binary table columns (got 20).  The invalid keyword will be ignored for the purpose of formatting the data in this column. [astropy.io.fits.column]
+{"cases": 7, "failures": []}

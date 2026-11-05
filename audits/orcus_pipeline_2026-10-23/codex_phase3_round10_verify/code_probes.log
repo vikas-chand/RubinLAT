@@ -1,0 +1,401 @@
+{
+  "ft2_cases": [
+    {
+      "case": "different_extension_equinox",
+      "primary_a": {},
+      "extension_a": {
+        "EQUINOX": 2000.0
+      },
+      "primary_b": {},
+      "extension_b": {
+        "EQUINOX": 1950.0
+      },
+      "expected_reject": true,
+      "actual_reject": true,
+      "error": "DataConflict('FT2 chunk effective geometry/time metadata differ: equinox in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/code_probes_completed/different_extension_equinox/b.fits')",
+      "output_exists": false,
+      "decoded_geometry": [
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.0007428703684126958,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        },
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.0007428703684126958,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 1950.0,
+          "radecsys": "FK5"
+        }
+      ]
+    },
+    {
+      "case": "different_extension_mjdref",
+      "primary_a": {},
+      "extension_a": {
+        "MJDREFI": 51910.0,
+        "MJDREFF": 0.25
+      },
+      "primary_b": {},
+      "extension_b": {
+        "MJDREFI": 51911.0,
+        "MJDREFF": 0.25
+      },
+      "expected_reject": true,
+      "actual_reject": true,
+      "error": "DataConflict('FT2 chunk effective geometry/time metadata differ: mjdrefi in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/code_probes_completed/different_extension_mjdref/b.fits')",
+      "output_exists": false,
+      "decoded_geometry": [
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        },
+        {
+          "mjdrefi": 51911.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        }
+      ]
+    },
+    {
+      "case": "primary_scalar_masks_extension_split",
+      "primary_a": {
+        "MJDREF": 51910.25
+      },
+      "extension_a": {
+        "MJDREFI": 51910.0,
+        "MJDREFF": 0.25
+      },
+      "primary_b": {
+        "MJDREF": 51910.25
+      },
+      "extension_b": {
+        "MJDREFI": 51911.0,
+        "MJDREFF": 0.25
+      },
+      "expected_reject": true,
+      "actual_reject": false,
+      "error": null,
+      "output_exists": true,
+      "decoded_geometry": [
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        },
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        }
+      ]
+    },
+    {
+      "case": "same_extension_split_different_primary_scalar",
+      "primary_a": {
+        "MJDREF": 51000.25
+      },
+      "extension_a": {
+        "MJDREFI": 51910.0,
+        "MJDREFF": 0.25
+      },
+      "primary_b": {
+        "MJDREF": 52000.25
+      },
+      "extension_b": {
+        "MJDREFI": 51910.0,
+        "MJDREFF": 0.25
+      },
+      "expected_reject": false,
+      "actual_reject": true,
+      "error": "DataConflict('FT2 chunk effective geometry/time metadata differ: mjdrefi in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/code_probes_completed/same_extension_split_different_primary_scalar/b.fits')",
+      "output_exists": false,
+      "decoded_geometry": [
+        {
+          "mjdrefi": 51000.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        },
+        {
+          "mjdrefi": 52000.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        }
+      ]
+    },
+    {
+      "case": "equivalent_scalar_split",
+      "primary_a": {},
+      "extension_a": {
+        "MJDREF": 51910.25
+      },
+      "primary_b": {},
+      "extension_b": {
+        "MJDREFI": 51910.0,
+        "MJDREFF": 0.25
+      },
+      "expected_reject": false,
+      "actual_reject": false,
+      "error": null,
+      "output_exists": true,
+      "decoded_geometry": [
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        },
+        {
+          "mjdrefi": 51910.0,
+          "mjdreff": 0.25,
+          "timesys": "tt",
+          "timeref": "LOCAL",
+          "timezero": 0.0,
+          "timeunit": "s",
+          "position_unit": "m",
+          "equinox": 2000.0,
+          "radecsys": "FK5"
+        }
+      ]
+    },
+    {
+      "case": "alias_primary_masks_extension",
+      "primary_a": {
+        "RADESYS": "FK4"
+      },
+      "extension_a": {
+        "RADECSYS": "FK5",
+        "EQUINOX": 2000.0
+      },
+      "primary_b": {
+        "RADESYS": "FK4"
+      },
+      "extension_b": {
+        "RADECSYS": "FK5",
+        "EQUINOX": 2000.0
+      },
+      "expected_reject": false,
+      "actual_reject": true,
+      "error": "ConfigError('Conflicting FT2 RADESYS/RADECSYS')",
+      "output_exists": false,
+      "decoded_geometry": [
+        {
+          "error": "Conflicting FT2 RADESYS/RADECSYS"
+        },
+        {
+          "error": "Conflicting FT2 RADESYS/RADECSYS"
+        }
+      ]
+    }
+  ],
+  "native_join": {
+    "rows": 496125,
+    "all_columns_equal": true
+  },
+  "valid_zero_target_qc": {
+    "status": "PASS",
+    "free_params": [
+      {
+        "source": "target",
+        "param": "Prefactor",
+        "value": 0.0,
+        "error": 0.2,
+        "min": 0.0,
+        "max": 1000000.0,
+        "at_bound": true,
+        "at_bound_rules": [
+          "lower_relative",
+          "lower_1sigma"
+        ],
+        "bound_exempt": true
+      }
+    ],
+    "nuisance_at_bound": [],
+    "bound_tol_rel": 0.001,
+    "bound_sigma": 1.0,
+    "bound_error_policy": "fail closed for missing, nonfinite or nonpositive error; cannot establish distance from limits"
+  },
+  "protected_unchanged_vs_round9": {
+    "engine/pipeline_stages.py": true,
+    "engine/product_likelihood.py": true,
+    "engine/regress_emptyfield.py": true,
+    "engine/regress_grb090902b.py": true,
+    "engine/product_science.py": true,
+    "engine/prep.py": true,
+    "engine/rubinlat_search.py": true,
+    "engine/regress_sn2017egm.py": true,
+    "engine/profiles.py": true
+  },
+  "execution_closure_includes_new_modules": true,
+  "settings": {
+    "1000": {
+      "release": "GRB-r3",
+      "channel": "grb",
+      "tstart_rel_s": -300.0,
+      "tstop_rel_s": 1000.0,
+      "select_radius_deg": 12.0,
+      "emin_mev": 100.0,
+      "emax_mev": 100000.0,
+      "zmax_deg": 105.0,
+      "evclass": 128,
+      "evtype": 3,
+      "irf": "P8R3_SOURCE_V3",
+      "mktime_filter": "(DATA_QUAL>0)&&(LAT_CONFIG==1)",
+      "roicut": "yes",
+      "field_sources": false,
+      "gal_norm": 1.0,
+      "iso_norm": 1.0,
+      "target_index_free": true,
+      "detection_ts": 25.0,
+      "tsmap_half_deg": 0.5,
+      "tsmap_binsz_deg": 0.02,
+      "bound_tol_frac": 0.001,
+      "ul_method": "bayesian_calc_int_95",
+      "srcprob_min": 0.9,
+      "sun_flag_deg": 25.0,
+      "moon_flag_deg": 15.0,
+      "sun_cut_deg": null,
+      "qc_bound_sigma": 1.0,
+      "qc_bound_tol_rel": 0.001,
+      "neighbour_check": null
+    },
+    "864000": {
+      "release": "SN-r3-frozen",
+      "channel": "sn",
+      "select_radius_deg": 15.0,
+      "emin_mev": 100.0,
+      "emax_mev": 100000.0,
+      "zmax_deg": 100.0,
+      "evclass": 128,
+      "evtype": 3,
+      "irf": "P8R3_SOURCE_V3",
+      "mktime_filter": "(DATA_QUAL>0)&&(LAT_CONFIG==1)",
+      "roicut": "no",
+      "npix": 200,
+      "binsz_deg": 0.05,
+      "enumbins": 24,
+      "proj": "STG",
+      "edisp_bins": -2,
+      "fgl_radius_deg": 15.0,
+      "fgl_exact_shapes": true,
+      "fgl_exclude_radius_deg": 0.1,
+      "gal_norm": 1.0,
+      "free_radius_deg": 0.0,
+      "free_sources": [],
+      "detection_ts": 25.0,
+      "free_index_refit_ts": 10.0,
+      "bound_tol_frac": 0.001,
+      "ul_method": "bayesian_calc_int_95",
+      "monitor_days": 365.0,
+      "sun_flag_deg": 25.0,
+      "moon_flag_deg": 15.0,
+      "sun_cut_deg": 25.0,
+      "qc_bound_sigma": 1.0,
+      "qc_bound_tol_rel": 0.001,
+      "neighbour_check": {
+        "radius_deg": 5.0,
+        "aperture_deg": 1.0,
+        "emin_mev": 1000.0,
+        "sigma": 3.0,
+        "subpixels": 9,
+        "method": "poisson_exact_v1"
+      },
+      "iso_norm": 1.0
+    },
+    "3000000": {
+      "release": "SN-r3",
+      "channel": "sn",
+      "select_radius_deg": 15.0,
+      "emin_mev": 100.0,
+      "emax_mev": 100000.0,
+      "zmax_deg": 100.0,
+      "evclass": 128,
+      "evtype": 3,
+      "irf": "P8R3_SOURCE_V3",
+      "mktime_filter": "(DATA_QUAL>0)&&(LAT_CONFIG==1)",
+      "roicut": "no",
+      "npix": 200,
+      "binsz_deg": 0.05,
+      "enumbins": 24,
+      "proj": "STG",
+      "edisp_bins": -2,
+      "fgl_radius_deg": 15.0,
+      "fgl_exact_shapes": true,
+      "fgl_exclude_radius_deg": 0.1,
+      "gal_norm": null,
+      "free_radius_deg": 3.0,
+      "free_sources": [],
+      "detection_ts": 25.0,
+      "free_index_refit_ts": 10.0,
+      "bound_tol_frac": 0.001,
+      "ul_method": "bayesian_calc_int_95",
+      "monitor_days": 365.0,
+      "sun_flag_deg": 25.0,
+      "moon_flag_deg": 15.0,
+      "sun_cut_deg": 25.0,
+      "qc_bound_sigma": 1.0,
+      "qc_bound_tol_rel": 0.001,
+      "neighbour_check": {
+        "radius_deg": 5.0,
+        "aperture_deg": 1.0,
+        "emin_mev": 1000.0,
+        "sigma": 3.0,
+        "subpixels": 9,
+        "method": "poisson_exact_v1"
+      }
+    }
+  },
+  "diagnostic_names_not_heavy": true
+}

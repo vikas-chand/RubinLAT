@@ -1,0 +1,27 @@
+{
+  "verified_by": "Claude (independent re-runs)",
+  "date": "2026-10-26",
+  "snapshot": {
+    "path": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/phase3_round8_worktree.tar.gz",
+    "sha256": "eb659119f31df0349e3a8cfc39166465e5ba3ed209efc576e4cecaced9396bdd"
+  },
+  "codex_verdict": "VERDICT: BUILT; tests 618 passed / 0 failed; P3 done: yes; real fits 2; live ledger sha unchanged: yes",
+  "confirmed": [
+    "Full suite 618 passed / 0 failed (Claude run, RUBINLAT_FGL unset).",
+    "Round-8 tests on the round-7 snapshot: 6 LONG cases fail, 5 SHORT/MEDIUM controls pass.",
+    "Diff read in full: four MEDIUM-only gates widened to MEDIUM/LONG (r5_policy recipe + checkpoint_plan, r5_data visibility, r5_recipes gtmktime filter).",
+    "LONG native control, astropy separation over 93258 FT2 rows (FT2 data identical to round 6): removed in-view livetime 71846.78550155176 s = record; fraction 0.122384532; 2627 cut rows with in-view livetime.",
+    "Photons by (RUN_ID,EVENT_ID): round-6 9920 -> round-8 8598, removed 1322, added 0, all 1322 inside cut rows, 0 kept inside cut rows.",
+    "Live ledger sha d6e62531... unchanged."
+  ],
+  "findings": [],
+  "notes": [
+    "Robustness nit: prepare() formats sun_cut_deg with :.15g; a LONG plan still carrying sun_cut_deg=null would raise there while visibility() would apply no cut. Unreachable in practice because R5Runner._one replans every item before measuring; codex exercised all 1292 scheduled live checkpoints through real claim/replan on a clone (11 LONG cum plans changed, 0 P3 reruns).",
+    "Science: removing 12.2% of near-Sun in-view time lowered TS_g2 442.3 -> 352.7 (more than the exposure drop alone suggests), lowered the fixed flux 8%, and moved Gal 2.03 -> 1.74 and Iso 0.08 -> 0.50 toward 1. The fixed fit now passes QC; the free fit still fails on 4FGL J1245.8+0232 (error ~113x value), consistent with the 20.6% of the ROI outside the archive. The control remains NOT_VALIDATED."
+  ],
+  "open_pi": [
+    "SUN_TEMPLATE (solar_profile_v2r0.fits from FSSC)",
+    "trigger_clocks growth: ~2.15 MiB per notice-set change, no eviction"
+  ],
+  "next_step": "daemon --once --live after the FSSC returns and with explicit user confirmation"
+}

@@ -1,0 +1,283 @@
+{
+  "image_shape": [
+    1499,
+    4502,
+    3
+  ],
+  "spines_y": [
+    94.0,
+    1138.0
+  ],
+  "spines_x": [
+    259.0,
+    1435.0,
+    1764.0,
+    2939.0,
+    3269.0,
+    4444.0
+  ],
+  "filled_markers": 25,
+  "points": [
+    {
+      "window": "short",
+      "bin": 0,
+      "limit": false,
+      "expected_pixel": [
+        308.0,
+        657.1057780872948
+      ],
+      "nearest_pixel_error": 0.10577808729476601
+    },
+    {
+      "window": "short",
+      "bin": 1,
+      "limit": false,
+      "expected_pixel": [
+        406.0,
+        573.5997711585303
+      ],
+      "nearest_pixel_error": 0.4002288414696977
+    },
+    {
+      "window": "short",
+      "bin": 2,
+      "limit": false,
+      "expected_pixel": [
+        504.0,
+        516.3482558950395
+      ],
+      "nearest_pixel_error": 0.6517441049604713
+    },
+    {
+      "window": "short",
+      "bin": 3,
+      "limit": false,
+      "expected_pixel": [
+        602.0,
+        626.5384749286902
+      ],
+      "nearest_pixel_error": 0.4615250713097794
+    },
+    {
+      "window": "short",
+      "bin": 4,
+      "limit": false,
+      "expected_pixel": [
+        700.0,
+        555.027160932329
+      ],
+      "nearest_pixel_error": 0.027160932329024945
+    },
+    {
+      "window": "short",
+      "bin": 5,
+      "limit": false,
+      "expected_pixel": [
+        798.0,
+        488.03520721678456
+      ],
+      "nearest_pixel_error": 0.035207216784556294
+    },
+    {
+      "window": "short",
+      "bin": 6,
+      "limit": false,
+      "expected_pixel": [
+        896.0,
+        518.482214145981
+      ],
+      "nearest_pixel_error": 0.5177858540190527
+    },
+    {
+      "window": "short",
+      "bin": 7,
+      "limit": false,
+      "expected_pixel": [
+        994.0,
+        692.3794203885898
+      ],
+      "nearest_pixel_error": 0.6205796114102213
+    },
+    {
+      "window": "short",
+      "bin": 8,
+      "limit": false,
+      "expected_pixel": [
+        1092.0,
+        452.6711421601823
+      ],
+      "nearest_pixel_error": 0.3288578398177151
+    },
+    {
+      "window": "short",
+      "bin": 9,
+      "limit": false,
+      "expected_pixel": [
+        1288.0,
+        545.6446355524785
+      ],
+      "nearest_pixel_error": 0.35536444752153784
+    },
+    {
+      "window": "medium",
+      "bin": 0,
+      "limit": false,
+      "expected_pixel": [
+        1812.9583316575354,
+        279.3353626150981
+      ],
+      "nearest_pixel_error": 0.66594226789787
+    },
+    {
+      "window": "medium",
+      "bin": 1,
+      "limit": false,
+      "expected_pixel": [
+        1910.875002421155,
+        297.6740596382066
+      ],
+      "nearest_pixel_error": 0.34908668574317
+    },
+    {
+      "window": "medium",
+      "bin": 2,
+      "limit": false,
+      "expected_pixel": [
+        2008.7916688443124,
+        342.55279065596596
+      ],
+      "nearest_pixel_error": 0.49335389713822364
+    },
+    {
+      "window": "medium",
+      "bin": 3,
+      "limit": false,
+      "expected_pixel": [
+        2106.708331414026,
+        374.46818601609675
+      ],
+      "nearest_pixel_error": 0.6065448685127686
+    },
+    {
+      "window": "medium",
+      "bin": 4,
+      "limit": false,
+      "expected_pixel": [
+        2204.624998324202,
+        465.302573572101
+      ],
+      "nearest_pixel_error": 0.7918521826599767
+    },
+    {
+      "window": "medium",
+      "bin": 5,
+      "limit": false,
+      "expected_pixel": [
+        2302.5416674068865,
+        516.502452941149
+      ],
+      "nearest_pixel_error": 0.6764775248900474
+    },
+    {
+      "window": "medium",
+      "bin": 6,
+      "limit": false,
+      "expected_pixel": [
+        2400.4583395015998,
+        613.2177260878129
+      ],
+      "nearest_pixel_error": 0.5837814187189542
+    },
+    {
+      "window": "medium",
+      "bin": 7,
+      "limit": false,
+      "expected_pixel": [
+        2694.2083370855817,
+        777.8468569743839
+      ],
+      "nearest_pixel_error": 0.25856745256030933
+    },
+    {
+      "window": "catalog",
+      "bin": 0,
+      "limit": false,
+      "expected_pixel": [
+        3317.9583316575354,
+        281.27334812578215
+      ],
+      "nearest_pixel_error": 0.9965534424721669
+    },
+    {
+      "window": "catalog",
+      "bin": 1,
+      "limit": false,
+      "expected_pixel": [
+        3415.875002421155,
+        324.1896557338555
+      ],
+      "nearest_pixel_error": 0.8953203529526491
+    },
+    {
+      "window": "catalog",
+      "bin": 2,
+      "limit": false,
+      "expected_pixel": [
+        3513.7916688443124,
+        377.37012439739226
+      ],
+      "nearest_pixel_error": 1.0116732841265679
+    },
+    {
+      "window": "catalog",
+      "bin": 3,
+      "limit": false,
+      "expected_pixel": [
+        3611.708331414026,
+        439.3339629253669
+      ],
+      "nearest_pixel_error": 0.9722853371730705
+    },
+    {
+      "window": "catalog",
+      "bin": 4,
+      "limit": false,
+      "expected_pixel": [
+        3709.624998324202,
+        479.28153816674535
+      ],
+      "nearest_pixel_error": 0.6854827821247678
+    },
+    {
+      "window": "catalog",
+      "bin": 5,
+      "limit": false,
+      "expected_pixel": [
+        3807.5416674068865,
+        510.8405254395351
+      ],
+      "nearest_pixel_error": 0.5646553950141958
+    },
+    {
+      "window": "catalog",
+      "bin": 6,
+      "limit": false,
+      "expected_pixel": [
+        3905.4583395015998,
+        783.2352360117018
+      ],
+      "nearest_pixel_error": 0.5151806284480026
+    },
+    {
+      "window": "catalog",
+      "bin": 7,
+      "limit": true,
+      "expected_pixel": [
+        4199.208337085582,
+        883.3925919915962
+      ],
+      "nearest_pixel_error": 0.0
+    }
+  ],
+  "maximum_pixel_error": 1.0116732841265679
+}

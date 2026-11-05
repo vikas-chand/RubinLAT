@@ -28,3 +28,19 @@ __pycache__/
 
 # Docs gallery is generated locally from stored outputs (docs/_ext copy step); never committed (2026-11-05).
 /docs/_static/gallery/
+# Secrets (Orcus API token etc.) never enter git.
+
+# Bulky audit evidence stays on local disk (2026-11-04): snapshots, arrays and files over 5 MB.
+/audits/orcus_pipeline_2026-10-23/codex_phase1.log
+/audits/orcus_pipeline_2026-10-23/codex_phase2.log
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round10_verify/claimed_plans.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round11_verify/baseline.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/identity_round11_exploratory.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/identity_round11.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/identity_round12_exploratory.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round12_verify/identity_round12.json
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round2.log
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round4.log
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round5.log
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify.log
+/audits/orcus_pipeline_2026-10-23/codex_phase3_round9_verify/outputs/baseline_evidence_stat.json

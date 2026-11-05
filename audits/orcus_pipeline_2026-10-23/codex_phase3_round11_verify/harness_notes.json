@@ -1,0 +1,34 @@
+{
+  "authoritative_outputs": [
+    "ft2_results_v2.json",
+    "edge_results_v3.json",
+    "native_results_v2.json",
+    "warning_results.json",
+    "unset_v2.xml",
+    "set_v2.xml",
+    "negative_v2.xml"
+  ],
+  "superseded_attempts": [
+    {
+      "artifact": "tests_unset.log",
+      "reason": "Independent guard treated SQLite file: URIs as filesystem paths and ignored dir_fd for unlink/rmdir. The guarded test run completed 675 passed/42 failed. Four selected smoke tests passed after guard corrections; no source or tests were modified."
+    },
+    {
+      "artifact": "test_launcher.log",
+      "reason": "The launcher expected a catalog under the worktree data directory. The existing local catalog is in the parent project data directory. Corrected clean-shell set run uses that path."
+    },
+    {
+      "artifact": "ft2_results.json",
+      "reason": "Four intended non-position schema changes did not survive Astropy writes because only header cards were changed on an in-memory table. Corrected version changes Column attributes before writing; 48 cases pass."
+    },
+    {
+      "artifact": "edge.log",
+      "reason": "Supplementary invocation omitted TMPDIR; guard blocked Astropy default temporary-file creation. Corrected invocation sets TMPDIR under verifier root."
+    },
+    {
+      "artifact": "edge_results.json",
+      "reason": "Invalid TBCOL on a binary table is ignored by Astropy. Initial control mixed missing/explicit SC_POSITION units, so old string representations differed for the intentional unit-normalization reason. Corrected control uses identical explicit units and confirms the invalid card is ignored by both schema comparisons."
+    }
+  ],
+  "reproduction": "Use scripts/run_tests.py for clean-shell suites. Run probe scripts with python -B, PYTHONDONTWRITEBYTECODE=1, R11_VERIFY_ROOT set to this absolute output directory, PYTHONPATH set to scripts plus the worktree, and TMPDIR/XDG_CACHE_HOME/MPLCONFIGDIR/RUBINLAT_DATA under this output directory. Probe fixture directories intentionally require fresh destinations. Source/tests/report/evidence remain read-only."
+}

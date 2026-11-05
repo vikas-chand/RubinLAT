@@ -1,0 +1,15 @@
+{
+  "item_id": 1,
+  "plan_fingerprint": "scratch",
+  "regenerate": "R5 prepare from acquisition and recorded plan",
+  "status": "completed",
+  "files": [
+    {
+      "role": "gtmktime.fits",
+      "path": "r5_runs/1/attempt/cum/gtmktime.fits",
+      "sha256": "cff09a3b1db35286220d57bb2f39f72545232036b7c49a6e99739e14389ee099",
+      "bytes": 28
+    }
+  ],
+  "completed_utc": "2026-10-27T05:13:37.832643+00:00"
+}

@@ -1,0 +1,134 @@
+{
+  "medium_partial": {
+    "changed_columns": [
+      "RA_SUN",
+      "DEC_SUN"
+    ],
+    "changed_rows": 3105,
+    "edited_inview_rows": 3105,
+    "edited_met_range": [
+      808338782.6,
+      808827922.6
+    ],
+    "edited_sun_sep_range": [
+      10.00000357868393,
+      10.00000357868393
+    ],
+    "pre_cut_inview_livetime_s": 392718.88641287346,
+    "removed_livetime_s": 84885.59166487237,
+    "surviving_livetime_s": 307833.29474800115,
+    "removed_fraction": 0.21614848330882258,
+    "pre_cut_sun_min_deg": 10.00000357868393,
+    "gtmktime_gti_count": 381,
+    "gtmktime_gti_total_s": 1616248.9970772266,
+    "gtmktime_gtis_violating_cut": 0
+  },
+  "medium_all": {
+    "changed_columns": [
+      "RA_SUN",
+      "DEC_SUN"
+    ],
+    "changed_rows": 14318,
+    "edited_inview_rows": 14318,
+    "edited_met_range": [
+      807835593.6,
+      809835638.6
+    ],
+    "edited_sun_sep_range": [
+      10.00000357868393,
+      10.00000357868393
+    ],
+    "pre_cut_inview_livetime_s": 392718.88641287346,
+    "removed_livetime_s": 392718.8864128734,
+    "surviving_livetime_s": 0.0,
+    "removed_fraction": 0.9999999999999999,
+    "pre_cut_sun_min_deg": 10.00000357868393,
+    "gtmktime_gti_count": 487,
+    "gtmktime_gti_total_s": 1281152.335862875,
+    "gtmktime_gtis_violating_cut": 0
+  },
+  "photons": {
+    "native": 6988,
+    "partial": 5711,
+    "all": 950,
+    "removed": 1277,
+    "added": 0,
+    "removed_inside_cut_rows": 1277,
+    "kept_inside_cut_rows": 0,
+    "native_events_inside_cut_rows": 1277
+  },
+  "records": {
+    "a23d796e1e83c4be911b3490": {
+      "outcome": "ok",
+      "livetime": 307833.2947480011,
+      "TS_g2": 491.0694813742084,
+      "TS_free": 532.044270900089,
+      "gamma": 2.4494867068715473,
+      "gamma_err": 0.07505946477660316,
+      "photon_flux": 3.188760577966854e-07,
+      "ul95_profile": 3.60706528744111e-07,
+      "sun_min_deg": 10.000003578684275,
+      "sun_mean_deg": 39.86654334309531,
+      "sun_warning": "Sun within 10.0\u00b0 of the target during this window; the background model omits solar emission.",
+      "sun_cut_deg": 25.0,
+      "sun_cut_livetime_s": 84885.59166487237,
+      "sun_cut_fraction": 0.21614848330882258,
+      "pre_sun_livetime_s": 392718.88641287346,
+      "recipe": "MEDIUM"
+    },
+    "01cb3d46c76211fa5f25c710": {
+      "outcome": "excluded_sun",
+      "livetime": 0.0,
+      "TS_g2": null,
+      "TS_free": null,
+      "gamma": null,
+      "gamma_err": null,
+      "photon_flux": null,
+      "ul95_profile": null,
+      "sun_min_deg": 10.000003578684275,
+      "sun_mean_deg": 33.62572515081798,
+      "sun_warning": "Sun within 10.0\u00b0 of the target during this window; the background model omits solar emission.",
+      "sun_cut_deg": 25.0,
+      "sun_cut_livetime_s": 392718.88641287346,
+      "sun_cut_fraction": 1.0,
+      "pre_sun_livetime_s": 392718.88641287346,
+      "recipe": "MEDIUM"
+    },
+    "69acc12b7048d4ae3c2a5043": {
+      "outcome": "fit_failed",
+      "livetime": 587057.7273298713,
+      "TS_g2": 442.33131140597106,
+      "TS_free": 478.0830102445252,
+      "gamma": 2.3804201182037854,
+      "gamma_err": 0.06414723489916552,
+      "photon_flux": 2.3777748454044933e-07,
+      "ul95_profile": 2.4965364345289994e-07,
+      "sun_min_deg": 20.324290372606335,
+      "sun_mean_deg": 36.33009031030671,
+      "sun_warning": "Sun within 20.3\u00b0 of the target during this window; the background model omits solar emission.",
+      "sun_cut_deg": null,
+      "sun_cut_livetime_s": 0.0,
+      "sun_cut_fraction": 0.0,
+      "pre_sun_livetime_s": 587057.7273298713,
+      "recipe": "LONG"
+    },
+    "079779b27352f05aa08a1ce2": {
+      "outcome": "ok",
+      "livetime": 392718.88641287346,
+      "TS_g2": 568.9620629405072,
+      "TS_free": 615.6262342464142,
+      "gamma": 2.441617488759227,
+      "gamma_err": 0.06809039187420303,
+      "photon_flux": 3.035788950556243e-07,
+      "ul95_profile": 3.107814028568899e-07,
+      "sun_min_deg": 30.878802455701123,
+      "sun_mean_deg": 41.73673085888475,
+      "sun_warning": null,
+      "sun_cut_deg": 25.0,
+      "sun_cut_livetime_s": 0.0,
+      "sun_cut_fraction": 0.0,
+      "pre_sun_livetime_s": 392718.88641287346,
+      "recipe": "MEDIUM"
+    }
+  }
+}

@@ -1,0 +1,652 @@
+RECIPE {'name': 'MEDIUM', 'release': 'SN-r3-frozen', 'settings': {'release': 'SN-r3-frozen', 'channel': 'sn', 'select_radius_deg': 15.0, 'emin_mev': 100.0, 'emax_mev': 100000.0, 'zmax_deg': 100.0, 'evclass': 128, 'evtype': 3, 'irf': 'P8R3_SOURCE_V3', 'mktime_filter': '(DATA_QUAL>0)&&(LAT_CONFIG==1)', 'roicut': 'no', 'npix': 200, 'binsz_deg': 0.05, 'enumbins': 24, 'proj': 'STG', 'edisp_bins': -2, 'fgl_radius_deg': 15.0, 'fgl_exact_shapes': True, 'fgl_exclude_radius_deg': 0.1, 'gal_norm': 1.0, 'free_radius_deg': 0.0, 'free_sources': [], 'detection_ts': 25.0, 'free_index_refit_ts': 10.0, 'bound_tol_frac': 0.001, 'ul_method': 'bayesian_calc_int_95', 'monitor_days': 365.0, 'sun_flag_deg': 25.0, 'moon_flag_deg': 10.0, 'sun_cut_deg': 0, 'iso_norm': 1.0}, 'validation': 'NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction'}
+QC {'logL_frozen': -3251.5675742062826, 'logL_free': -3246.5510031090635, 'two_dlogL': 10.03314219443837, 'norms': {'GalDiffuse': {'value': 2.1050175442347925, 'error': 0.1295278598335818, 'scale': 1.0}, 'IsoDiffuse': {'value': 0.010004922832465365, 'error': 0.0030939970574562687, 'scale': 1.0}}, 'fit_status': 0, 'fit_qc': {'ret_code': 0, 'free_params': [{'source': 'GalDiffuse', 'param': 'Prefactor', 'value': 2.1050175442347925, 'error': 0.1295278598335818, 'min': 0.1, 'max': 10.0, 'at_bound': False, 'error_ok': True}, {'source': 'IsoDiffuse', 'param': 'Normalization', 'value': 0.010004922832465365, 'error': 0.0030939970574562687, 'min': 0.01, 'max': 100.0, 'at_bound': True, 'error_ok': True}, {'source': 'Round9_blank', 'param': 'Prefactor', 'value': 8.086087355252403e-05, 'error': 0.021323702674967564, 'min': 0.0, 'max': 1000000.0, 'at_bound': False, 'error_ok': True}], 'nuisance_at_bound': ['IsoDiffuse:Normalization'], 'bad_errors': [], 'covariance_available': True, 'bound_tol_rel': 0.001, 'minuit': {'user_valid': True, 'has_covariance': True, 'covariance_status': 3, 'minimum_valid': True, 'covariance_accurate': True, 'edm': 4.49658946031143e-05}, 'status': 'FAIL'}, 'frozen_diffuse': {'GalDiffuse': {'Prefactor': {'value': 1.0, 'free': False}, 'Index': {'value': 0.0, 'free': False}, 'Scale': {'value': 100.0, 'free': False}}, 'IsoDiffuse': {'Normalization': {'value': 1.0, 'free': False}}}, 'recipe_square_predicted': 351.8672308429044, 'recipe_square_observed': 413.0, 'recipe_square_pred_over_obs': 0.8519787671741027, 'wall_seconds': 7.422972542000025}
+
+FILE /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/archive/ph_0000.fits
+PRIMARY None
+SIMPLE  =                    T / file does conform to FITS standard             
+BITPIX  =                    8 / number of bits per data pixel                  
+NAXIS   =                    0 / number of data axes                            
+EXTEND  =                    T / FITS dataset may contain extensions            
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+DATASUM = '0       '           / datasum for entire HDU                         
+TELESCOP= 'GLAST   '           / name of telescope generating data              
+INSTRUME= 'LAT     '           / name of instrument generating data             
+EQUINOX =                2000. / equinox for ra and dec                         
+RADECSYS= 'FK5     '           / world coord. system for this file (FK5 or FK4) 
+DATE    = '2026-10-24T10:58:15' / file creation date (YYYY-MM-DDThh:mm:ss U     
+DATE-OBS= '2026-04-06T03:32:36.8993' / start date and time of the observation (U
+DATE-END= '2026-10-24T02:56:09.2487' / end date and time of the observation (UTC
+TSTART  =     797139160.899349 / mission time of the start of the observation   
+TSTOP   =     814503373.248736 / mission time of the end of the observation     
+TIMEUNIT= 's       '           / units for the time related keywords            
+TIMEZERO=                   0. / clock correction                               
+TIMESYS = 'TT      '           / type of time system that is used               
+TIMEREF = 'LOCAL   '           / reference frame used for times                 
+CLOCKAPP=                    F / whether a clock drift correction has been appli
+GPS_OUT =                    F / whether GPS time was unavailable at any time du
+MJDREFI =               51910. / Integer part of MJD corresponding to SC clock s
+MJDREFF =  0.00074287037037037 / Fractional part of MJD corresponding to SC cloc
+OBSERVER= 'Peter Michelson'    / GLAST/LAT PI                                   
+FILENAME= 'L261024105610F357373F93_PH00.fits' / name                            
+ORIGIN  = 'FSSC    '           / name of organization making file               
+CREATOR = 'photonDatabase v7.3.0' / software and version creating file          
+VERSION = '0       '           / release version of the file                    
+PROC_VER=                  305 / processing version of this file                
+CHECKSUM= '5f9NAZ7M5f7MAZ7M'   / HDU checksum updated 2026-10-24T14:58:16       
+EVENTS (122430,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / array data type                                
+NAXIS   =                    2 / number of array dimensions                     
+NAXIS1  =                   98 / length of dimension 1                          
+NAXIS2  =               122430 / length of dimension 2                          
+PCOUNT  =                    0 / number of group parameters                     
+GCOUNT  =                    1 / number of groups                               
+TFIELDS =                   23 / number of table fields                         
+TELESCOP= 'GLAST   '           / name of telescope generating data              
+INSTRUME= 'LAT     '           / name of instrument generating data             
+EQUINOX =                2000. / equinox for ra and dec                         
+RADECSYS= 'FK5     '           / world coord. system for this file (FK5 or FK4) 
+DATE    = '2026-10-24T10:58:15' / file creation date (YYYY-MM-DDThh:mm:ss U     
+DATE-OBS= '2026-04-06T03:32:36.8993' / start date and time of the observation (U
+DATE-END= '2026-10-24T02:56:09.2487' / end date and time of the observation (UTC
+OBSERVER= 'Peter Michelson'    / GLAST/LAT PI                                   
+ORIGIN  = 'FSSC    '           / name of organization making file               
+EXTNAME = 'EVENTS  '           / name of this binary table extension            
+HDUCLASS= 'OGIP    '           / format conforms to OGIP standard               
+HDUCLAS1= 'EVENTS  '           / extension contains events                      
+HDUCLAS2= 'ALL     '           / extension contains all events detected         
+TSTART  =     797139160.899349 / mission time of the start of the observation   
+TSTOP   =     814503373.248736 / mission time of the end of the observation     
+MJDREFI =               51910. / Integer part of MJD corresponding to SC clock s
+MJDREFF =  0.00074287037037037 / Fractional part of MJD corresponding to SC cloc
+TIMEUNIT= 's       '           / units for the time related keywords            
+TIMEZERO=                   0. / clock correction                               
+TIMESYS = 'TT      '           / type of time system that is used               
+TIMEREF = 'LOCAL   '           / reference frame used for times                 
+CLOCKAPP=                    F / whether a clock drift correction has been appli
+GPS_OUT =                    F / whether GPS time was unavailable at any time du
+PASS_VER= 'P8R3    '           / IRF pass version corresponding to a specific se
+NDIFRSP =                    5 / Number of diffuse response labels              
+DIFRSP0 = 'NONE    '           / Diffuse response label for component 0         
+DIFRSP1 = 'NONE    '           / Diffuse response label for component 1         
+DIFRSP2 = 'NONE    '           / Diffuse response label for component 2         
+DIFRSP3 = 'NONE    '           / Diffuse response label for component 3         
+DIFRSP4 = 'NONE    '           / Diffuse response label for component 4         
+TLMIN1  =                   0. / minimum value                                  
+TLMAX1  =            10000000. / maximum value                                  
+TLMIN2  =                   0. / minimum value                                  
+TLMAX2  =                 360. / maximum value                                  
+TLMIN3  =                 -90. / minimum value                                  
+TLMAX3  =                  90. / maximum value                                  
+TLMIN4  =                   0. / minimum value                                  
+TLMAX4  =                 360. / maximum value                                  
+TLMIN5  =                 -90. / minimum value                                  
+TLMAX5  =                  90. / maximum value                                  
+TLMIN6  =                   0. / minimum value                                  
+TLMAX6  =                 180. / maximum value                                  
+TLMIN7  =                   0. / minimum value                                  
+TLMAX7  =                 360. / maximum value                                  
+TLMIN8  =                   0. / minimum value                                  
+TLMAX8  =                 180. / maximum value                                  
+TLMIN9  =                   0. / minimum value                                  
+TLMAX9  =                 360. / maximum value                                  
+TLMIN10 =                   0. / minimum value                                  
+TLMAX10 =         10000000000. / maximum value                                  
+TLMIN11 =                    0 / minimum value                                  
+TLMAX11 =           2147483647 / maximum value                                  
+TLMIN12 =                    0 / minimum value                                  
+TLMAX12 =           2147483647 / maximum value                                  
+TLMIN13 =                    0 / minimum value                                  
+TLMAX13 =                32767 / maximum value                                  
+TLMIN15 =                    0 / minimum value                                  
+TLMAX15 =                32767 / maximum value                                  
+TLMIN16 =                    0 / minimum value                                  
+TLMAX16 =                32767 / maximum value                                  
+TLMIN17 =                    0 / minimum value                                  
+TLMAX17 =                32767 / maximum value                                  
+TLMIN18 =                   0. / minimum value                                  
+TLMAX18 =         10000000000. / maximum value                                  
+TLMIN19 =                   0. / minimum value                                  
+TLMAX19 =              1.0E+38 / maximum value                                  
+TLMIN20 =                   0. / minimum value                                  
+TLMAX20 =              1.0E+38 / maximum value                                  
+TLMIN21 =                   0. / minimum value                                  
+TLMAX21 =              1.0E+38 / maximum value                                  
+TLMIN22 =                   0. / minimum value                                  
+TLMAX22 =              1.0E+38 / maximum value                                  
+TLMIN23 =                   0. / minimum value                                  
+TLMAX23 =              1.0E+38 / maximum value                                  
+EXTVER  =                    1 / auto assigned by template parser               
+HISTORY Input merit file: /scratch/47427/r0794975819_e00000000000000057966_v4285
+HISTORY 40474_merit.root                                                        
+HISTORY Filter string: (((FswGamState==0)&&((GltGemSummary&0x60)==0)&&(TkrNumTra
+HISTORY cks > 0))&&((-log10(1.0-WP8CTAllProb)) >= (0.010000)*(EvtJointLogEnergy 
+HISTORY < 1.250000) + ((EvtJointLogEnergy <= 1.750000)*((0.010000)*(1.0)+(0.0000
+HISTORY 00)*(pow((EvtJointLogEnergy-1.250000)/0.500000,1))+(0.018669)*(pow((EvtJ
+HISTORY ointLogEnergy-1.250000)/0.500000,2)))+((EvtJointLogEnergy > 1.750000)*(E
+HISTORY vtJointLogEnergy <= 2.250000))*((0.028669)*(1.0)+(0.037338)*(pow((EvtJoi
+HISTORY ntLogEnergy-1.750000)/0.500000,1))+(-0.017111)*(pow((EvtJointLogEnergy-1
+HISTORY .750000)/0.500000,2)))+((EvtJointLogEnergy > 2.250000)*(EvtJointLogEnerg
+HISTORY y <= 2.750000))*((0.048897)*(1.0)+(0.003117)*(pow((EvtJointLogEnergy-2.2
+HISTORY 50000)/0.500000,1))+(0.001967)*(pow((EvtJointLogEnergy-2.250000)/0.50000
+HISTORY 0,2)))+((EvtJointLogEnergy > 2.750000)*(EvtJointLogEnergy <= 3.250000))*
+HISTORY ((0.053980)*(1.0)+(0.007050)*(pow((EvtJointLogEnergy-2.750000)/0.500000,
+HISTORY 1))+(-0.003525)*(pow((EvtJointLogEnergy-2.750000)/0.500000,2)))+((EvtJoi
+HISTORY ntLogEnergy > 3.250000)*(EvtJointLogEnergy <= 3.750000))*((0.057505)*(1.
+HISTORY 0)+(0.000000)*(pow((EvtJointLogEnergy-3.250000)/0.500000,1))+(0.121963)*
+HISTORY (pow((EvtJointLogEnergy-3.250000)/0.500000,2)))+((EvtJointLogEnergy > 3.
+HISTORY 750000)*(EvtJointLogEnergy <= 4.250000))*((0.179468)*(1.0)+(0.243925)*(p
+HISTORY ow((EvtJointLogEnergy-3.750000)/0.500000,1))+(0.493075)*(pow((EvtJointLo
+HISTORY gEnergy-3.750000)/0.500000,2)))+((EvtJointLogEnergy > 4.250000)*(EvtJoin
+HISTORY tLogEnergy <= 4.750000))*((0.916468)*(1.0)+(1.230076)*(pow((EvtJointLogE
+HISTORY nergy-4.250000)/0.500000,1))+(-0.501532)*(pow((EvtJointLogEnergy-4.25000
+HISTORY 0)/0.500000,2)))+(EvtJointLogEnergy > 4.750000)*((1.645012)*(1.0)+(0.227
+HISTORY 011)*(pow((EvtJointLogEnergy-4.750000)/0.500000,1))+(0.029483)*(pow((Evt
+HISTORY JointLogEnergy-4.750000)/0.500000,2))))*(EvtJointLogEnergy >= 1.250000 &
+HISTORY & EvtJointLogEnergy <= 5.750000) + (2.216967)*(EvtJointLogEnergy > 5.750
+HISTORY 000))) || (((-log10(1.0-WP8CTCalTkrProb)) >=  -0.035931+ (   0.27029)*po
+HISTORY w(EvtJointLogEnergy,1)+(  -0.23349)*pow(EvtJointLogEnergy,2)+ (   0.0786
+HISTORY 7)*pow(EvtJointLogEnergy,3)+ (-0.005295)*pow(EvtJointLogEnergy,4))&&((Fs
+HISTORY wGamState==0)&&((GltGemSummary&0x60)==0)&&(TkrNumTracks > 0)&&EvtCalCsIR
+HISTORY Ln>4 && ((log10(max(CalTrackAngle,1E-4))) <= (0.529795)*(EvtJointLogEner
+HISTORY gy < 3.000000)+ ((1.0)*((0.529795)*(1.0)+(-1.379791)*(pow((EvtJointLogEn
+HISTORY ergy-3.000000)/0.916667,1))+(0.583401)*(pow((EvtJointLogEnergy-3.000000)
+HISTORY /0.916667,2))+(-0.075555)*(pow((EvtJointLogEnergy-3.000000)/0.916667,3))
+HISTORY ))*(EvtJointLogEnergy>= 3.000000 && EvtJointLogEnergy <= 5.750000) + (-0
+HISTORY .398962)*(EvtJointLogEnergy > 5.750000)))&&(WP8CTPSFTail > 0.05 && WP8CT
+HISTORY BestEnergyProb > 0.1)) && (EvtElapsedTime >= 794975822)  && (EvtElapsedT
+HISTORY ime <= 794976141)                                                       
+TTYPE1  = 'ENERGY  '                                                            
+TFORM1  = 'E       '                                                            
+TUNIT1  = 'MeV     '                                                            
+TTYPE2  = 'RA      '                                                            
+TFORM2  = 'E       '                                                            
+TUNIT2  = 'deg     '                                                            
+TTYPE3  = 'DEC     '                                                            
+TFORM3  = 'E       '                                                            
+TUNIT3  = 'deg     '                                                            
+TTYPE4  = 'L       '                                                            
+TFORM4  = 'E       '                                                            
+TUNIT4  = 'deg     '                                                            
+TTYPE5  = 'B       '                                                            
+TFORM5  = 'E       '                                                            
+TUNIT5  = 'deg     '                                                            
+TTYPE6  = 'THETA   '                                                            
+TFORM6  = 'E       '                                                            
+TUNIT6  = 'deg     '                                                            
+TTYPE7  = 'PHI     '                                                            
+TFORM7  = 'E       '                                                            
+TUNIT7  = 'deg     '                                                            
+TTYPE8  = 'ZENITH_ANGLE'                                                        
+TFORM8  = 'E       '                                                            
+TUNIT8  = 'deg     '                                                            
+TTYPE9  = 'EARTH_AZIMUTH_ANGLE'                                                 
+TFORM9  = 'E       '                                                            
+TUNIT9  = 'deg     '                                                            
+TTYPE10 = 'TIME    '                                                            
+TFORM10 = 'D       '                                                            
+TUNIT10 = 's       '                                                            
+TTYPE11 = 'EVENT_ID'                                                            
+TFORM11 = 'J       '                                                            
+TTYPE12 = 'RUN_ID  '                                                            
+TFORM12 = 'J       '                                                            
+TTYPE13 = 'RECON_VERSION'                                                       
+TFORM13 = 'I       '                                                            
+TTYPE14 = 'CALIB_VERSION'                                                       
+TFORM14 = '3I      '                                                            
+TTYPE15 = 'EVENT_CLASS'                                                         
+TFORM15 = '32X     '                                                            
+TTYPE16 = 'EVENT_TYPE'                                                          
+TFORM16 = '32X     '                                                            
+TTYPE17 = 'CONVERSION_TYPE'                                                     
+TFORM17 = 'I       '                                                            
+TTYPE18 = 'LIVETIME'                                                            
+TFORM18 = 'D       '                                                            
+TUNIT18 = 's       '                                                            
+TTYPE19 = 'DIFRSP0 '                                                            
+TFORM19 = 'E       '                                                            
+TTYPE20 = 'DIFRSP1 '                                                            
+TFORM20 = 'E       '                                                            
+TTYPE21 = 'DIFRSP2 '                                                            
+TFORM21 = 'E       '                                                            
+TTYPE22 = 'DIFRSP3 '                                                            
+TFORM22 = 'E       '                                                            
+TTYPE23 = 'DIFRSP4 '                                                            
+TFORM23 = 'E       '                                                            
+HISTORY CFITSIO used the following filtering expression to create this table:   
+HISTORY /scratch/13412/r0794975819_v000_ft1BadGti.fit[EVENTS][gtifilter("/scratc
+HISTORY h/13412/gll_xp_p305_r0794975819_v000.fit_tempgti")]                     
+CHECKSUM= 'PWo7QWo5PWo5PWo5'   / HDU checksum updated 2026-10-24T14:58:16       
+DATASUM = '1569347274'         / data unit checksum updated 2026-10-24T14:58:16 
+HISTORY CFITSIO used the following filtering expression to create this table:   
+HISTORY /scratch/32609/gll_xp_p305_r0794975819_v000.fit[EVENTS][((EVENT_CLASS&o2
+HISTORY 00) != o0) && gtifilter()]                                              
+DSTYP1  = 'TIME    '                                                            
+DSUNI1  = 's       '                                                            
+DSVAL1  = 'TABLE   '                                                            
+DSREF1  = ':GTI    '                                                            
+DSTYP2  = 'BIT_MASK(EVENT_CLASS,128,P8R3)'                                      
+DSUNI2  = 'DIMENSIONLESS'                                                       
+DSVAL2  = '1:1     '                                                            
+NDSKEYS =                    5 / Number of data subspace keywords in header     
+HISTORY Filter string: ((EVENT_CLASS&o200) != o0) && gtifilter()                
+HISTORY CFITSIO used the following filtering expression to create this table:   
+HISTORY FT1_tmp.fit[EVENTS][gtifilter("/scratch/32609/gll_ph_p305_r0794975819_v0
+HISTORY 00.fit_tempgti")]                                                       
+DSTYP3  = 'POS(RA,DEC)'                                                         
+DSUNI3  = 'deg     '                                                            
+DSVAL3  = 'circle(186.60894000,8.39365000,15.00000000)'                         
+DSTYP4  = 'TIME    '                                                            
+DSUNI4  = 's       '                                                            
+DSVAL4  = '797139160.899349:814503373.248736'                                   
+DSTYP5  = 'ENERGY  '                                                            
+DSUNI5  = 'MeV     '                                                            
+DSVAL5  = '100.000000:100000.000000'                                            
+ColDefs(
+    name = 'ENERGY'; format = 'E'; unit = 'MeV'
+    name = 'RA'; format = 'E'; unit = 'deg'
+    name = 'DEC'; format = 'E'; unit = 'deg'
+    name = 'L'; format = 'E'; unit = 'deg'
+    name = 'B'; format = 'E'; unit = 'deg'
+    name = 'THETA'; format = 'E'; unit = 'deg'
+    name = 'PHI'; format = 'E'; unit = 'deg'
+    name = 'ZENITH_ANGLE'; format = 'E'; unit = 'deg'
+    name = 'EARTH_AZIMUTH_ANGLE'; format = 'E'; unit = 'deg'
+    name = 'TIME'; format = 'D'; unit = 's'
+    name = 'EVENT_ID'; format = 'J'
+    name = 'RUN_ID'; format = 'J'
+    name = 'RECON_VERSION'; format = 'I'
+    name = 'CALIB_VERSION'; format = '3I'
+    name = 'EVENT_CLASS'; format = '32X'
+    name = 'EVENT_TYPE'; format = '32X'
+    name = 'CONVERSION_TYPE'; format = 'I'
+    name = 'LIVETIME'; format = 'D'; unit = 's'
+    name = 'DIFRSP0'; format = 'E'
+    name = 'DIFRSP1'; format = 'E'
+    name = 'DIFRSP2'; format = 'E'
+    name = 'DIFRSP3'; format = 'E'
+    name = 'DIFRSP4'; format = 'E'
+)
+GTI (3046,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / array data type                                
+NAXIS   =                    2 / number of array dimensions                     
+NAXIS1  =                   16 / length of dimension 1                          
+NAXIS2  =                 3046 / length of dimension 2                          
+PCOUNT  =                    0 / number of group parameters                     
+GCOUNT  =                    1 / number of groups                               
+TFIELDS =                    2 / number of table fields                         
+TELESCOP= 'GLAST   '           / name of telescope generating data              
+INSTRUME= 'LAT     '           / name of instrument generating data             
+EQUINOX =                2000. / equinox for ra and dec                         
+RADECSYS= 'FK5     '           / world coord. system for this file (FK5 or FK4) 
+DATE    = '2026-10-24T10:58:15' / file creation date (YYYY-MM-DDThh:mm:ss U     
+DATE-OBS= '2026-04-06T03:32:36.8993' / start date and time of the observation (U
+DATE-END= '2026-10-24T02:56:09.2487' / end date and time of the observation (UTC
+OBSERVER= 'Peter Michelson'    / GLAST/LAT PI                                   
+ORIGIN  = 'FSSC    '           / name of organization making file               
+EXTNAME = 'GTI     '           / name of this binary table extension            
+HDUCLASS= 'OGIP    '           / format conforms to OGIP standard               
+HDUCLAS1= 'GTI     '           / extension contains good time intervals         
+HDUCLAS2= 'ALL     '           / extension contains all science time            
+TSTART  =     797139160.899349 / mission time of the start of the observation   
+TSTOP   =     814503373.248736 / mission time of the end of the observation     
+MJDREFI =               51910. / Integer part of MJD corresponding to SC clock s
+MJDREFF =  0.00074287037037037 / Fractional part of MJD corresponding to SC cloc
+TIMEUNIT= 's       '           / units for the time related keywords            
+TIMEZERO=                   0. / clock correction                               
+TIMESYS = 'TT      '           / type of time system that is used               
+TIMEREF = 'LOCAL   '           / reference frame used for times                 
+CLOCKAPP=                    F / whether a clock drift correction has been appli
+GPS_OUT =                    F / whether GPS time was unavailable at any time du
+ONTIME  =     14707470.7150385 / sum of GTI lengths                             
+TELAPSE =     17364130.1990043 / TSTOP - TSTART                                 
+TLMIN1  =                   0. / minimum value                                  
+TLMAX1  =         10000000000. / maximum value                                  
+TLMIN2  =                   0. / minimum value                                  
+TLMAX2  =         10000000000. / maximum value                                  
+EXTVER  =                    1 / auto assigned by template parser               
+TTYPE1  = 'START   '                                                            
+TFORM1  = 'D       '                                                            
+TUNIT1  = 's       '                                                            
+TTYPE2  = 'STOP    '                                                            
+TFORM2  = 'D       '                                                            
+TUNIT2  = 's       '                                                            
+CHECKSUM= '4iJR7iHR4iHR4iHR'   / HDU checksum updated 2026-10-24T14:58:16       
+DATASUM = '978801990'          / data unit checksum updated 2026-10-24T14:58:16 
+ColDefs(
+    name = 'START'; format = 'D'; unit = 's'
+    name = 'STOP'; format = 'D'; unit = 's'
+)
+
+FILE /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/archive/ft2.fits
+PRIMARY None
+SIMPLE  =                    T / file does conform to FITS standard             
+BITPIX  =                    8 / number of bits per data pixel                  
+NAXIS   =                    0 / number of data axes                            
+EXTEND  =                    T / FITS dataset may contain extensions            
+COMMENT   FITS (Flexible Image Transport System) format is defined in 'Astronomy
+COMMENT   and Astrophysics', volume 376, page 359; bibcode: 2001A&A...376..359H 
+CHECKSUM= 'L5mOO3jNL3jNL3jN'   / HDU checksum updated 2026-10-24T14:56:12       
+DATASUM = '0       '           / checksum for image data                        
+TELESCOP= 'GLAST   '           / name of telescope generating data              
+INSTRUME= 'LAT     '           / name of instrument generating data             
+EQUINOX =                2000. / equinox for ra and dec                         
+RADECSYS= 'FK5     '           / world coord. system for this file (FK5 or FK4) 
+DATE    = '2026-10-24T10:56:12' / file creation date (YYYY-MM-DDThh:mm:ss U     
+DATE-OBS= '2026-04-06T03:32:36.8993' / START date and time of the observation (U
+DATE-END= '2026-10-24T02:56:09.2487' / end date and time of the observation (UTC
+TSTART  =     797139160.899349 / mission time of the START of the observation   
+TSTOP   =     814503373.248736 / mission time of the end of the observation     
+TIMESYS = 'TT      '           / type of time system that is used               
+TIMEUNIT= 's       '           / units for TSTART and TSTOP keywords            
+GPS_OUT =                    F / whether GPS time was unavailable at any time du
+MJDREFI =               51910. / Integer part of MJD corresponding to SC clock S
+MJDREFF =  0.00074287037037037 / Fractional part of MJD corresponding to SC cloc
+OBSERVER= 'Peter Michelson'    / GLAST/LAT PI                                   
+FILENAME= 'L261024105610F357373F93_SC00.fits' / name of this file               
+ORIGIN  = 'FSSC    '           / name of organization making file               
+CREATOR = 'spacecraftDatabase v7.3.0' / software and version creating file      
+VERSION = '0       '           / release version of the file                    
+PROC_VER=                  310 / processing version of this file                
+SC_DATA (496125,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / 8-bit bytes                                    
+NAXIS   =                    2 / 2-dimensional binary table                     
+NAXIS1  =                  164 / width of table in bytes                        
+NAXIS2  =               496125 / number of rows in table                        
+PCOUNT  =                    0 / size of special data area                      
+GCOUNT  =                    1 / one data group (required keyword)              
+TFIELDS =                   31 / number of fields in each row                   
+TTYPE1  = 'START   '           / STARTing time of interval (Mission Elapsed Time
+TFORM1  = 'D       '           / data format of field: 8-byte DOUBLE            
+TTYPE2  = 'STOP    '           / ending time of interval (Mission Elapsed Time) 
+TFORM2  = 'D       '           / data format of field: 8-byte DOUBLE            
+TTYPE3  = 'SC_POSITION'        / S/C position at START of interval (x,y,z inerti
+TFORM3  = '3E      '           / data format of field: 4-byte REAL              
+TTYPE4  = 'LAT_GEO '           / ground point latitude                          
+TFORM4  = 'E       '           / data format of field: 4-byte REAL              
+TTYPE5  = 'LON_GEO '           / ground point longitude                         
+TFORM5  = 'E       '           / data format of field: 4-byte REAL              
+TTYPE6  = 'RAD_GEO '           / S/C altitude                                   
+TFORM6  = 'D       '           / data format of field: 8-byte DOUBLE            
+TTYPE7  = 'RA_ZENITH'          / RA of zenith direction at START                
+TFORM7  = 'E       '           / data format of field: 8-byte DOUBLE            
+TTYPE8  = 'DEC_ZENITH'         / Dec of zenith direction at START               
+TFORM8  = 'E       '           / data format of field: 4-byte REAL              
+TTYPE9  = 'B_MCILWAIN'         / McIlwain B parameter, magnetic field           
+TFORM9  = 'E       '           / data format of field: 4-byte REAL              
+TTYPE10 = 'L_MCILWAIN'         / McIlwain L parameter, distance                 
+TFORM10 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE11 = 'GEOMAG_LAT'         / invariant geomagnetic latitude                 
+TFORM11 = 'E       '           / 4-byte real                                    
+TTYPE12 = 'LAMBDA  '           / effective geomagnetic latitude (signed to indic
+TFORM12 = 'E       '           / 4-byte real                                    
+TTYPE13 = 'IN_SAA  '           / whether spacecraft was in SAA                  
+TFORM13 = 'L       '           / data format of field: logical                  
+TTYPE14 = 'RA_SCZ  '           / viewing direction at START (RA of S/C +z axis) 
+TFORM14 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE15 = 'DEC_SCZ '           / viewing direction at START (Dec of S/C +z axis)
+TFORM15 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE16 = 'RA_SCX  '           / viewing direction at START (RA of S/C +x axis) 
+TFORM16 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE17 = 'DEC_SCX '           / viewing direction at START (Dec of S/C +x axis)
+TFORM17 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE18 = 'RA_NPOLE'           / RA of north orbital pole at START              
+TFORM18 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE19 = 'DEC_NPOLE'          / Dec of north orbital pole at START             
+TFORM19 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE20 = 'ROCK_ANGLE'         / angle z axis from zenith (+=north) at START    
+TFORM20 = 'E       '           / data format of field: 4-byte REAL              
+TTYPE21 = 'LAT_MODE'           / attitude mode of LAT                           
+TFORM21 = 'J       '           / data format of field: 4-byte signed INTEGER    
+TTYPE22 = 'LAT_CONFIG'         / flag for config. of LAT (1=nominal sci. config)
+TFORM22 = 'B       '           / data format of field: byte                     
+TTYPE23 = 'DATA_QUAL'          / flag for quality of data (1=nominal)           
+TFORM23 = 'I       '           / data format of field: 2-byte signed INTEGER    
+TTYPE24 = 'LIVETIME'           / livetime                                       
+TFORM24 = 'D       '           / data format of field: 8-byte DOUBLE            
+TTYPE25 = 'QSJ_1   '           / First component of SC attitude quaternion      
+TFORM25 = 'D       '           / 8-byte DOUBLE                                  
+TTYPE26 = 'QSJ_2   '           / Second component of SC attitude quaternion     
+TFORM26 = 'D       '           / 8-byte DOUBLE                                  
+TTYPE27 = 'QSJ_3   '           / Third component of SC attitude quaternion      
+TFORM27 = 'D       '           / 8-byte DOUBLE                                  
+TTYPE28 = 'QSJ_4   '           / Fourth component of SC attitude quaternion     
+TFORM28 = 'D       '           / 8-byte DOUBLE                                  
+TTYPE29 = 'RA_SUN  '           / RA of Sun                                      
+TFORM29 = 'E       '           / 4-byte REAL                                    
+TTYPE30 = 'DEC_SUN '           / DEC of Sun                                     
+TFORM30 = 'E       '           / 4-byte REAL                                    
+TTYPE31 = 'SC_VELOCITY'        / S/C velocity at START of interval              
+TFORM31 = '3E      '           / data format of field: 4-byte REAL              
+CHECKSUM= 'QDU4Q9R4QAR4Q9R4'   / HDU checksum updated 2026-10-24T14:56:12       
+DATASUM = '3052166347'         / data unit checksum updated 2026-10-24T14:56:12 
+TELESCOP= 'GLAST   '           / name of telescope generating data              
+INSTRUME= 'LAT     '           / name of instrument generating data             
+EQUINOX =                2000. / equinox for ra and dec                         
+RADECSYS= 'FK5     '           / world coord. system for this file (FK5 or FK4) 
+DATE    = '2026-10-24T10:56:12' / file creation date (YYYY-MM-DDThh:mm:ss U     
+DATE-OBS= '2026-04-06T03:32:36.8993' / START date and time of the observation (U
+DATE-END= '2026-10-24T02:56:09.2487' / end date and time of the observation (UTC
+OBSERVER= 'Peter Michelson'    / GLAST/LAT PI                                   
+ORIGIN  = 'FSSC    '           / name of organization making file               
+EXTNAME = 'SC_DATA '           / name of this binary table extension            
+TSTART  =     797139160.899349 / mission time of the START of the observation   
+TSTOP   =     814503373.248736 / mission time of the end of the observation     
+MJDREFI =               51910. / Integer part of MJD corresponding to SC clock S
+MJDREFF =  0.00074287037037037 / Fractional part of MJD corresponding to SC cloc
+TIMEUNIT= 's       '           / units for the time related keywords            
+TIMEZERO=                   0. / clock correction                               
+TIMESYS = 'TT      '           / type of time system that is used               
+TIMEREF = 'LOCAL   '           / reference frame used for times                 
+TASSIGN = 'SATELLITE'          / location where time assignment performed       
+CLOCKAPP=                    F / whether a clock drift correction has been appli
+GPS_OUT =                    F / whether GPS time was unavailable at any time du
+TUNIT1  = 's       '           / physical unit of field                         
+TLMIN1  =                   0. / minimum value                                  
+TLMAX1  =         10000000000. / maximum value                                  
+TUNIT2  = 's       '           / physical unit of field                         
+TLMIN2  =                   0. / minimum value                                  
+TLMAX2  =         10000000000. / maximum value                                  
+TUNIT3  = 'm       '           / physical unit of field                         
+TUNIT4  = 'deg     '           / physical unit of field                         
+TLMIN4  =                 -90. / minimum value                                  
+TLMAX4  =                  90. / maximum value                                  
+TUNIT5  = 'deg     '           / physical unit of field                         
+TLMIN5  =                   0. / minimum value                                  
+TLMAX5  =                 360. / maximum value                                  
+TUNIT6  = 'm       '           / physical unit of field                         
+TLMIN6  =                   0. / minimum value                                  
+TLMAX6  =               10000. / maximum value                                  
+TUNIT7  = 'deg     '           / physical unit of field: dimensionless          
+TLMIN7  =                   0. / minimum value                                  
+TLMAX7  =                 360. / maximum value                                  
+TUNIT8  = 'deg     '           / physical unit of field: dimensionless          
+TLMIN8  =                 -90. / minimum value                                  
+TLMAX8  =                  90. / maximum value                                  
+TUNIT9  = 'Gauss   '           / physical unit of field                         
+TLMIN9  =                   0. / minimum value                                  
+TLMAX9  =                 100. / maximum value                                  
+TUNIT10 = 'Earth_Radii'        / physical unit of field                         
+TLMIN10 =                   0. / minimum value                                  
+TLMAX10 =                 100. / maximum value                                  
+TLMIN11 =                   0. / minimum value                                  
+TLMAX11 =                  90. / maximum value                                  
+TUNIT11 = 'deg     '           / physical unit                                  
+TLMIN12 =                 -90. / minimum value                                  
+TLMAX12 =                  90. / maximum value                                  
+TUNIT12 = 'deg     '           / physical unit                                  
+TUNIT14 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN14 =                   0. / minimum value                                  
+TLMAX14 =                 360. / maximum value                                  
+TUNIT15 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN15 =                 -90. / minimum value                                  
+TLMAX15 =                  90. / maximum value                                  
+TUNIT16 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN16 =                   0. / minimum value                                  
+TLMAX16 =                 360. / maximum value                                  
+TUNIT17 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN17 =                 -90. / minimum value                                  
+TLMAX17 =                  90. / maximum value                                  
+TUNIT18 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN18 =                   0. / minimum value                                  
+TLMAX18 =                 360. / maximum value                                  
+TUNIT19 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN19 =                 -90. / minimum value                                  
+TLMAX19 =                  90. / maximum value                                  
+TUNIT20 = 'deg     '           / physical unit of field: dimensionless          
+TLMIN20 =                -180. / minimum value                                  
+TLMAX20 =                 180. / maximum value                                  
+TUNIT24 = 's       '           / physical unit of field                         
+TUNIT29 = 'deg     '           / physical unit of field: degrees                
+TLMIN29 =                   0. / minimum value                                  
+TLMAX29 =                 360. / maximum value                                  
+TUNIT30 = 'deg     '           / physical unit of field: degrees                
+TLMIN30 =                 -90. / minimum value                                  
+TLMAX30 =                  90. / maximum value                                  
+TUNIT31 = 'm/s     '           / physical unit of field                         
+EXTVER  =                    1 / auto assigned by template parser               
+ColDefs(
+    name = 'START'; format = 'D'; unit = 's'
+    name = 'STOP'; format = 'D'; unit = 's'
+    name = 'SC_POSITION'; format = '3E'; unit = 'm'
+    name = 'LAT_GEO'; format = 'E'; unit = 'deg'
+    name = 'LON_GEO'; format = 'E'; unit = 'deg'
+    name = 'RAD_GEO'; format = 'D'; unit = 'm'
+    name = 'RA_ZENITH'; format = 'E'; unit = 'deg'
+    name = 'DEC_ZENITH'; format = 'E'; unit = 'deg'
+    name = 'B_MCILWAIN'; format = 'E'; unit = 'Gauss'
+    name = 'L_MCILWAIN'; format = 'E'; unit = 'Earth_Radii'
+    name = 'GEOMAG_LAT'; format = 'E'; unit = 'deg'
+    name = 'LAMBDA'; format = 'E'; unit = 'deg'
+    name = 'IN_SAA'; format = 'L'
+    name = 'RA_SCZ'; format = 'E'; unit = 'deg'
+    name = 'DEC_SCZ'; format = 'E'; unit = 'deg'
+    name = 'RA_SCX'; format = 'E'; unit = 'deg'
+    name = 'DEC_SCX'; format = 'E'; unit = 'deg'
+    name = 'RA_NPOLE'; format = 'E'; unit = 'deg'
+    name = 'DEC_NPOLE'; format = 'E'; unit = 'deg'
+    name = 'ROCK_ANGLE'; format = 'E'; unit = 'deg'
+    name = 'LAT_MODE'; format = 'J'
+    name = 'LAT_CONFIG'; format = 'B'
+    name = 'DATA_QUAL'; format = 'I'
+    name = 'LIVETIME'; format = 'D'; unit = 's'
+    name = 'QSJ_1'; format = 'D'
+    name = 'QSJ_2'; format = 'D'
+    name = 'QSJ_3'; format = 'D'
+    name = 'QSJ_4'; format = 'D'
+    name = 'RA_SUN'; format = 'E'; unit = 'deg'
+    name = 'DEC_SUN'; format = 'E'; unit = 'deg'
+    name = 'SC_VELOCITY'; format = '3E'; unit = 'm/s'
+)
+
+FILE /Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/jplephem/JPLEPH.405
+PRIMARY None
+SIMPLE  =                    T / file does conform to FITS standard             
+BITPIX  =                    8 / number of bits per data pixel                  
+NAXIS   =                    0 / number of data axes                            
+EXTEND  =                    T / FITS dataset may contain extensions            
+COMMENT   FITS (Flexible Image Transport System) format defined in Astronomy and
+COMMENT   Astrophysics Supplement Series v44/p363, v44/p371, v73/p359, v73/p365.
+COMMENT   Contact the NASA Science Office of Standards and Technology for the   
+COMMENT   FITS Definition document #100 and other FITS information.             
+DATE    = '25/08/98'           / FITS file creation date (dd/mm/yy)             
+COMMENT   JPL Planetary Ephemeris DE405/LE405                                   
+COMMENT   Start Epoch: JED=  2433264.5 1949 DEC 14 00:00:00                     
+COMMENT   Final Epoch: JED=  2469808.5 2050 JAN 02 00:00:00                     
+CREATOR = 'bineph2fits'        / File created by bineph2fits                    
+CHECKSUM= 'VkhQWjfNVjfNVjfN'   / encoded HDU checksum updated on 25/08/98       
+DATASUM = '         0'         / data unit checksum updated on 25/08/98         
+DE1 (156,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / 8-bit bytes                                    
+NAXIS   =                    2 / 2-dimensional binary table                     
+NAXIS1  =                   14 / width of table in bytes                        
+NAXIS2  =                  156 / number of rows in table                        
+PCOUNT  =                    0 / size of special data area                      
+GCOUNT  =                    1 / one data group (required keyword)              
+TFIELDS =                    2 / number of fields in each row                   
+TTYPE1  = 'Cname   '           / Names of constants                             
+TFORM1  = '6A      '           / data format of field: ASCII Character          
+TTYPE2  = 'Cvalue  '           / Values of constants                            
+TFORM2  = 'D       '           / data format of field: 8-byte DOUBLE            
+EXTNAME = 'DE1     '           / Table of JPL Ephemeris constants               
+DATE    = '25/08/98'           / FITS file creation date (dd/mm/yy)             
+COMMENT   JPL Planetary Ephemeris DE405/LE405                                   
+COMMENT   Start Epoch: JED=  2433264.5 1949 DEC 14 00:00:00                     
+COMMENT   Final Epoch: JED=  2469808.5 2050 JAN 02 00:00:00                     
+CREATOR = 'bineph2fits'        / File created by bineph2fits                    
+CHECKSUM= 'UVnSaSkQWSkQaSkQ'   / encoded HDU checksum updated on 25/08/98       
+DATASUM = '3867934903'         / data unit checksum updated on 25/08/98         
+ColDefs(
+    name = 'Cname'; format = '6A'
+    name = 'Cvalue'; format = 'D'
+)
+[('DENUM', 405.)]
+DE2 (13,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / 8-bit bytes                                    
+NAXIS   =                    2 / 2-dimensional binary table                     
+NAXIS1  =                   28 / width of table in bytes                        
+NAXIS2  =                   13 / number of rows in table                        
+PCOUNT  =                    0 / size of special data area                      
+GCOUNT  =                    1 / one data group (required keyword)              
+TFIELDS =                    4 / number of fields in each row                   
+TTYPE1  = 'Object  '           / Solar system object                            
+TFORM1  = '22A     '           / data format of field: ASCII Character          
+TTYPE2  = 'Pointer '           / Pointer for object's coefficients in record    
+TFORM2  = 'I       '           / data format of field: 2-byte INTEGER           
+TTYPE3  = 'NumCoeff'           / Number of Chebyshev coefficients for object    
+TFORM3  = 'I       '           / data format of field: 2-byte INTEGER           
+TTYPE4  = 'NumSubIntv'         / Number of time sub-intervals for object        
+TFORM4  = 'I       '           / data format of field: 2-byte INTEGER           
+EXTNAME = 'DE2     '           / Description of Chebyshev coefficients records  
+DATE    = '25/08/98'           / FITS file creation date (dd/mm/yy)             
+COMMENT   This table describes the structure of the Chebyshev coefficients      
+COMMENT   records in the JPL Ephemeris; one row for each solar system object    
+COMMENT   JPL Planetary Ephemeris DE405/LE405                                   
+COMMENT   Start Epoch: JED=  2433264.5 1949 DEC 14 00:00:00                     
+COMMENT   Final Epoch: JED=  2469808.5 2050 JAN 02 00:00:00                     
+CREATOR = 'bineph2fits'        / File created by bineph2fits                    
+CHECKSUM= 'Eme7Fmd5Emd5Emd5'   / encoded HDU checksum updated on 25/08/98       
+DATASUM = '3374414878'         / data unit checksum updated on 25/08/98         
+ColDefs(
+    name = 'Object'; format = '22A'
+    name = 'Pointer'; format = 'I'
+    name = 'NumCoeff'; format = 'I'
+    name = 'NumSubIntv'; format = 'I'
+)
+[('Mercury', 3, 14, 4)]
+DE3 (1142,)
+XTENSION= 'BINTABLE'           / binary table extension                         
+BITPIX  =                    8 / 8-bit bytes                                    
+NAXIS   =                    2 / 2-dimensional binary table                     
+NAXIS1  =                 8144 / width of table in bytes                        
+NAXIS2  =                 1142 / Number of rows                                 
+PCOUNT  =                    0 / size of special data area                      
+GCOUNT  =                    1 / one data group (required keyword)              
+TFIELDS =                    1 / number of fields in each row                   
+TTYPE1  = 'ChebCoeffs'         / Record of Chebyshev coefficients               
+TFORM1  = '1018D   '           / data format of field: 8-byte DOUBLE            
+EXTNAME = 'DE3     '           / Table of Chebyshev coefficients records        
+COMMENT   Table of Chebyshev coefficients; the first two elements               
+COMMENT    of each record are start and stop time (day) for that record         
+DATE    = '25/08/98'           / FITS file creation date (dd/mm/yy)             
+COMMENT   JPL Planetary Ephemeris DE405/LE405                                   
+COMMENT   Start Epoch: JED=  2433264.5 1949 DEC 14 00:00:00                     
+COMMENT   Final Epoch: JED=  2469808.5 2050 JAN 02 00:00:00                     
+CREATOR = 'bineph2fits'        / File created by bineph2fits                    
+TSTART  = 2.43326450000000E+06 / Start time of ephemeris                        
+TSTOP   = 2.46980850000000E+06 / Stop time of ephemeris                         
+TIMEDEL = 3.20000000000000E+01 / Ephemeris interval                             
+TIMESYS = 'TT      '           / Time system of ephemeris                       
+TIMEUNIT= 'd       '           / Time is in days                                
+JDREF   = 0.00000000000000E+00 / Time is in JD                                  
+CHECKSUM= 'Ff52If22Ff22Ff22'   / encoded HDU checksum updated on 25/08/98       
+DATASUM = '3394129036'         / data unit checksum updated on 25/08/98         
+ColDefs(
+    name = 'ChebCoeffs'; format = '1018D'
+)
+[([ 2.43326450e+06,  2.43329650e+06,  4.41695151e+07, ...,  4.05022126e-08, -6.99262782e-10, -5.94143312e-10],)]

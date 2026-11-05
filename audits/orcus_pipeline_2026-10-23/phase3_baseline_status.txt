@@ -1,0 +1,27 @@
+ M engine/connector.py
+ M engine/prep.py
+ M engine/rubinlat_search.py
+?? audits/orcus_pipeline_2026-10-23/
+?? engine/askpi.py
+?? engine/autofix.py
+?? engine/autofix_worker.py
+?? engine/coincidences.py
+?? engine/ledger.py
+?? engine/orcus.py
+?? engine/pipeline_common.py
+?? engine/pipeline_config.py
+?? engine/pipeline_stages.py
+?? engine/product.schema.json
+?? engine/product_config.py
+?? engine/product_likelihood.py
+?? engine/product_policy.py
+?? engine/product_render.py
+?? engine/product_science.py
+?? engine/product_store.py
+?? engine/product_validate.py
+?? engine/products.py
+?? engine/results.py
+?? engine/rubinlat_orcus.py
+?? engine/supervisor.py
+?? engine/tests/
+?? skills/

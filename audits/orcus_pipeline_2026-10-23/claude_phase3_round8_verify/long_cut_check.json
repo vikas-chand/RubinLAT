@@ -1,0 +1,36 @@
+{
+  "ft2_rows": 93258,
+  "ft2_data_identical_r6_r8": true,
+  "photon_files": [
+    "ph_0000.fits"
+  ],
+  "pre_cut_inview_s": 587057.7273298713,
+  "removed_inview_s": 71846.78550155176,
+  "surviving_inview_s": 515210.94182831945,
+  "removed_fraction": 0.12238453248598602,
+  "cut_rows_with_inview_livetime": 2627,
+  "sun_min_inview_deg": 20.412093334012653,
+  "photons_r6": 9920,
+  "photons_r8": 8598,
+  "removed": 1322,
+  "added": 0,
+  "removed_inside_cut_rows": 1322,
+  "r8_kept_inside_cut_rows": 0,
+  "r6_events_inside_cut_rows": 1322,
+  "record": {
+    "outcome": "ok",
+    "livetime": 515210.94182831945,
+    "TS_g2": 352.72518779807797,
+    "TS_free": 385.1210217594635,
+    "gamma": 2.409387728093201,
+    "gamma_err": 0.07223542244047178,
+    "photon_flux": 2.1851595798081156e-07,
+    "sun_min_deg": 20.324290372606335,
+    "sun_cut_deg": 25.0,
+    "sun_cut_livetime_s": 71846.78550155176,
+    "sun_cut_fraction": 0.12238453248598602,
+    "pre_sun_livetime_s": 587057.7273298713,
+    "fit_qc": "PASS",
+    "free_fit_qc": "FAIL"
+  }
+}

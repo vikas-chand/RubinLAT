@@ -1,0 +1,266 @@
+FFFFFFFFFFFFFFFFFFFFFFEEEF                                               [100%]
+==================================== ERRORS ====================================
+____ ERROR at setup of test_M1_final_recomputes_records_history_page[1000] _____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_M1_final_recomputes_records_history_page[200000] ____
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+___ ERROR at setup of test_M1_final_recomputes_records_history_page[3000000] ___
+engine/tests/conftest.py:51: in toy_repo
+    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True)
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+/Users/salim/anaconda3/lib/python3.12/subprocess.py:1821: in _execute_child
+    sys.audit("subprocess.Popen", executable, args, cwd, env)
+../../scripts/sitecustomize.py:20: in audit
+    if isinstance(argv,(list,tuple)) and os.path.basename(str(argv[0]))=='git' and any(x in argv for x in ['commit','commit-tree']):raise RuntimeError('Verification hard rule: git commits forbidden')
+E   RuntimeError: Verification hard rule: git commits forbidden
+=================================== FAILURES ===================================
+_______________________ test_M1_policy_all_recipes[1000] _______________________
+engine/tests/test_r5_round9.py:43: in test_M1_policy_all_recipes
+    assert r['settings']['moon_flag_deg']==10.
+E   KeyError: 'moon_flag_deg'
+______________________ test_M1_policy_all_recipes[100000] ______________________
+engine/tests/test_r5_round9.py:43: in test_M1_policy_all_recipes
+    assert r['settings']['moon_flag_deg']==10.
+E   KeyError: 'moon_flag_deg'
+______________________ test_M1_policy_all_recipes[100001] ______________________
+engine/tests/test_r5_round9.py:43: in test_M1_policy_all_recipes
+    assert r['settings']['moon_flag_deg']==10.
+E   KeyError: 'moon_flag_deg'
+______________________ test_M1_policy_all_recipes[864000] ______________________
+engine/tests/test_r5_round9.py:43: in test_M1_policy_all_recipes
+    assert r['settings']['moon_flag_deg']==10.
+E   KeyError: 'moon_flag_deg'
+_____________________ test_M1_policy_all_recipes[3000000] ______________________
+engine/tests/test_r5_round9.py:43: in test_M1_policy_all_recipes
+    assert r['settings']['moon_flag_deg']==10.
+E   KeyError: 'moon_flag_deg'
+_______________________ test_M1_policy_validation[True] ________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+_______________________ test_M1_policy_validation[False] _______________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+________________________ test_M1_policy_validation[-1] _________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+________________________ test_M1_policy_validation[181] ________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+________________________ test_M1_policy_validation[nan] ________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+________________________ test_M1_policy_validation[inf] ________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+________________________ test_M1_policy_validation[10] _________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+_______________________ test_M1_policy_validation[None] ________________________
+engine/tests/test_r5_round9.py:50: in test_M1_policy_validation
+    assert r5_policy.valid_policies({'moon_flag_deg':10})
+E   AssertionError: assert False
+E    +  where False = <function valid_policies at 0x10f5705e0>({'moon_flag_deg': 10})
+E    +    where <function valid_policies at 0x10f5705e0> = r5_policy.valid_policies
+_________________________ test_M1_identity_and_digest __________________________
+engine/tests/test_r5_round9.py:57: in test_M1_identity_and_digest
+    assert 'engine/r5_moon.py' in import_closure(Path(__file__).resolve().parents[2])
+E   AssertionError: assert 'engine/r5_moon.py' in ('engine/askpi.py', 'engine/autofix.py', 'engine/coincidences.py', 'engine/connector.py', 'engine/fetch.py', 'engine/fgl_xml.py', ...)
+E    +  where ('engine/askpi.py', 'engine/autofix.py', 'engine/coincidences.py', 'engine/connector.py', 'engine/fetch.py', 'engine/fgl_xml.py', ...) = <function import_closure at 0x10f724860>(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/round8'))
+______________ test_M1_same_good_time_weights_and_no_cut[100000] _______________
+engine/tests/test_r5_round9.py:77: in test_M1_same_good_time_weights_and_no_cut
+    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+4000);p=b['sc_files'][0]
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+______________ test_M1_same_good_time_weights_and_no_cut[864000] _______________
+engine/tests/test_r5_round9.py:77: in test_M1_same_good_time_weights_and_no_cut
+    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+4000);p=b['sc_files'][0]
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+______________ test_M1_same_good_time_weights_and_no_cut[3000000] ______________
+engine/tests/test_r5_round9.py:77: in test_M1_same_good_time_weights_and_no_cut
+    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+4000);p=b['sc_files'][0]
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+_______ test_M1_hand_checked_epochs_and_parallax[2448724.5-116.6520045] ________
+engine/tests/test_r5_round9.py:98: in test_M1_hand_checked_epochs_and_parallax
+    m=moon_module();xyz=np.array([[0.,7000000.,0.]])
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+_______ test_M1_hand_checked_epochs_and_parallax[2451545.0-146.77335637] _______
+engine/tests/test_r5_round9.py:98: in test_M1_hand_checked_epochs_and_parallax
+    m=moon_module();xyz=np.array([[0.,7000000.,0.]])
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+_______ test_M1_hand_checked_epochs_and_parallax[2461330.5-102.67967648] _______
+engine/tests/test_r5_round9.py:98: in test_M1_hand_checked_epochs_and_parallax
+    m=moon_module();xyz=np.array([[0.,7000000.,0.]])
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+__________________ test_M1_ephemeris_reference_worked_example __________________
+engine/tests/test_r5_round9.py:113: in test_M1_ephemeris_reference_worked_example
+    moon_module()
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+____________ test_M1_missing_position_no_good_time_invalid_position ____________
+engine/tests/test_r5_round9.py:122: in test_M1_missing_position_no_good_time_invalid_position
+    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+1000);p=b['sc_files'][0]
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+_____________________ test_M1_short_filter_has_no_moon_cut _____________________
+engine/tests/test_r5_round9.py:158: in test_M1_short_filter_has_no_moon_cut
+    moon_module();b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+1000));add_position(b['ft2'])
+engine/tests/test_r5_round9.py:27: in moon_module
+    return importlib.import_module('engine.r5_moon')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1387: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1360: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1324: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'engine.r5_moon'
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_all_recipes[1000] - Key...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_all_recipes[100000] - K...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_all_recipes[100001] - K...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_all_recipes[864000] - K...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_all_recipes[3000000] - ...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[True] - Asse...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[False] - Ass...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[-1] - Assert...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[181] - Asser...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[nan] - Asser...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[inf] - Asser...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[10] - Assert...
+FAILED engine/tests/test_r5_round9.py::test_M1_policy_validation[None] - Asse...
+FAILED engine/tests/test_r5_round9.py::test_M1_identity_and_digest - Assertio...
+FAILED engine/tests/test_r5_round9.py::test_M1_same_good_time_weights_and_no_cut[100000]
+FAILED engine/tests/test_r5_round9.py::test_M1_same_good_time_weights_and_no_cut[864000]
+FAILED engine/tests/test_r5_round9.py::test_M1_same_good_time_weights_and_no_cut[3000000]
+FAILED engine/tests/test_r5_round9.py::test_M1_hand_checked_epochs_and_parallax[2448724.5-116.6520045]
+FAILED engine/tests/test_r5_round9.py::test_M1_hand_checked_epochs_and_parallax[2451545.0-146.77335637]
+FAILED engine/tests/test_r5_round9.py::test_M1_hand_checked_epochs_and_parallax[2461330.5-102.67967648]
+FAILED engine/tests/test_r5_round9.py::test_M1_ephemeris_reference_worked_example
+FAILED engine/tests/test_r5_round9.py::test_M1_missing_position_no_good_time_invalid_position
+FAILED engine/tests/test_r5_round9.py::test_M1_short_filter_has_no_moon_cut
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[1000]
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[200000]
+ERROR engine/tests/test_r5_round9.py::test_M1_final_recomputes_records_history_page[3000000]
+23 failed, 3 errors in 1.05s

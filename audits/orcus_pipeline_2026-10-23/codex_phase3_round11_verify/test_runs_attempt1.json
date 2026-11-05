@@ -1,0 +1,39 @@
+[
+  {
+    "label": "unset",
+    "root": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline",
+    "command": [
+      "/Users/salim/anaconda3/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "engine/tests",
+      "code/tests",
+      "-q",
+      "--basetemp=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset",
+      "-o",
+      "cache_dir=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/cache/unset",
+      "--junitxml=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/unset.xml"
+    ],
+    "environment": {
+      "PATH": "/Users/salim/anaconda3/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "HOME": "/Users/salim",
+      "USER": "salim",
+      "LOGNAME": "salim",
+      "LANG": "en_US.UTF-8",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "R11_VERIFY_ROOT": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify",
+      "TMPDIR": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/tmp",
+      "XDG_CACHE_HOME": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/cache",
+      "MPLCONFIGDIR": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/cache/matplotlib",
+      "ASTROPY_CACHE_DIR": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/cache/astropy",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "RUBINLAT_FSSC_RATE_STATE": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/test_rate.json",
+      "PYTHONPATH": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/scripts:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline",
+      "RUBINLAT_DATA": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/data_unset"
+    },
+    "started_utc": "2026-10-27T05:42:51.390287+00:00",
+    "exit_code": 1
+  }
+]

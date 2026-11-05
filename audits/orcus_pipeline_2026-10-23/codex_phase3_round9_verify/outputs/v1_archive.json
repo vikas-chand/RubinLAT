@@ -1,0 +1,11 @@
+{
+  "rows": 496125,
+  "moon_min": 11.942891137760478,
+  "center_min": 11.69084666530374,
+  "disk_lower_bound": 9.69084666530374,
+  "minimum_met": 799071141.6,
+  "geocentric_at_min": 12.764528274086672,
+  "wrong_parallax_at_min": 13.60856885797107,
+  "sun_vs_ft2_max_deg": 0.008922290413455158,
+  "sun_vector_vs_ft2_max_deg": 0.0100165739484962
+}

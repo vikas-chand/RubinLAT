@@ -1,0 +1,10 @@
+recipe sample {'name': 'SHORT', 'release': 'GRB-r3', 'settings': {'release': 'GRB-r3', 'channel': 'grb', 'tstart_rel_s': -300.0, 'tstop_rel_s': 1000.0, 'select_radius_deg': 12.0, 'emin_mev': 100.0, 'emax_mev': 100000.0, 'zmax_deg': 105.0, 'evclass': 128, 'evtype': 3, 'irf': 'P8R3_SOURCE_V3', 'mktime_filter': '(DATA_QUAL>0)&&(LAT_CONFIG==1)', 'roicut': 'yes', 'field_sources': False, 'gal_norm': 1.0, 'iso_norm': 1.0, 'target_index_free': True, 'detection_ts': 25.0, 'tsmap_half_deg': 0.5, 'tsmap_binsz_deg': 0.02, 'bound_tol_frac': 0.001, 'ul_method': 'bayesian_calc_int_95', 'srcprob_min': 0.9, 'sun_flag_deg': 25.0, 'sun_cut_deg': None}, 'validation': 'GRB-r3 reference duration domain'}
+/Users/salim/anaconda3/lib/python3.12/site-packages/erfa/core.py:133: ErfaWarning: ERFA function "utctai" yielded 1 of "dubious year (Note 3)"
+  warn(f'ERFA function "{func_name}" yielded {wmsg}', ErfaWarning)
+round11 claimed 200
+round11 claimed 400
+round11 claimed 600
+round11 claimed 800
+round11 claimed 1000
+round11 claimed 1200
+Complete round11 1309

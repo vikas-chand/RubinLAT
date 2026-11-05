@@ -1,0 +1,105 @@
+{
+ "round": 4,
+ "verified_at": "2026-10-26",
+ "snapshot": {
+  "file": "phase3_round4_worktree.tar.gz",
+  "sha256_prefix": "2f68129a90b2dc35"
+ },
+ "confirmed": {
+  "tests": "497 passed / 0 failed (Claude rerun, scratch RUBINLAT_DATA)",
+  "live_ledger_sha": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562 before and after",
+  "code_scope": "only engine/r5_policy.py and engine/r5_recipes.py differ from round 3; 9 protected files byte-identical",
+  "provenance": "execution snapshot 7b30b804 (40 engine files) byte-identical to current worktree",
+  "frozen_nuisances": "13/13 MEDIUM model.xml and model_g2.xml have exactly one free parameter (target Prefactor)",
+  "counts_livetime": "22/22 fits match independent NumPy re-derivation from archive copies",
+  "tables": "MEDIUM table matches phase3_round4_progress.json; old-LONG column matches phase3_round2_progress.json",
+  "boundaries": "recipe(): <=1e5 SHORT, <=2592000 MEDIUM; tested at 100000/100001/2592000/2592001"
+ },
+ "findings": [
+  {
+   "id": "R4-1",
+   "severity": "major (untested path)",
+   "file": "engine/r5_recipes.py:100-114",
+   "summary": "MEDIUM free-index refit (TS_g2>=10) has never run on real data (max C4 TS_g2 1.11); it re-runs fit_g2 with out=wd, rewriting model_g2.xml (product_likelihood.py:156) after the Gamma=2 pass."
+  },
+  {
+   "id": "R4-2",
+   "severity": "major (science, PI decision)",
+   "file": "engine/r5_policy.py:recipe (MEDIUM), all recipes",
+   "summary": "Frozen background omits solar emission. Deficit tracks Sun-target distance: pred/obs 1.03 and 1.07 with Sun >=105 deg, 0.93 at 14.5-22.5 deg, 0.74 at 10.3-12.0 deg; 2dlnL from freeing Gal+Iso 0.6, 2.9, 5.4, 33.9. Moon never within 10 deg in the archive. Every C4 MEDIUM window (Oct 2026) has the Sun within 22.5 deg.",
+   "background_checks": [
+    {
+     "window": "SN_field_C4 864000 cum",
+     "n_events": 2270,
+     "obs_cube": 335.0,
+     "frozen_pred_over_obs": 0.9333,
+     "two_dlnL_free_diffuse": 5.36,
+     "gal": [
+      1.936,
+      0.131
+     ],
+     "iso": [
+      0.01,
+      0.003
+     ]
+    },
+    {
+     "window": "SN_boundary_C4 2678400 bin",
+     "n_events": 2562,
+     "obs_cube": 446.0,
+     "frozen_pred_over_obs": 0.7421,
+     "two_dlnL_free_diffuse": 33.91,
+     "gal": [
+      2.496,
+      0.147
+     ],
+     "iso": [
+      0.01,
+      0.004
+     ]
+    },
+    {
+     "window": "quiet MET 797299200+864000",
+     "n_events": 2803,
+     "obs_cube": 424.0,
+     "frozen_pred_over_obs": 1.0343,
+     "two_dlnL_free_diffuse": 0.61,
+     "gal": [
+      0.713,
+      0.545
+     ],
+     "iso": [
+      1.261,
+      0.663
+     ]
+    },
+    {
+     "window": "quiet MET 801705600+864000",
+     "n_events": 2954,
+     "obs_cube": 410.0,
+     "frozen_pred_over_obs": 1.0658,
+     "two_dlnL_free_diffuse": 2.88,
+     "gal": [
+      0.169,
+      0.43
+     ],
+     "iso": [
+      1.905,
+      0.537
+     ]
+    }
+   ],
+   "inconclusive_tests": [
+    "daily soft rate per in-view livetime (exposure-dominated)",
+    "Sun-side vs mirror-side count split (21 deg exposure gradient dominates)"
+   ],
+   "caveat": "one field, four windows; a flaring source near the field in Sep-Oct is not excluded by this test"
+  },
+  {
+   "id": "R4-3",
+   "severity": "note (PI)",
+   "file": "engine/r5_recipes.py:100",
+   "summary": "MEDIUM refines the index at TS>=10; LONG in R5 does not (adapter disables it). Codex inferred this from the brief; recipes now differ."
+  }
+ ]
+}

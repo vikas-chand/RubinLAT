@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-10-27T04:00:18.687622+00:00",
+  "checks": {
+    "first_line": true,
+    "findings_consistent": true,
+    "all_report_and_index_links_exist": true,
+    "finding_artifacts_exist": true,
+    "observed_counts_exact": true,
+    "all_required_rows_present": true,
+    "fermitools_under_three_hours": true,
+    "pytest_m1_current.log": true,
+    "pytest_m1_round8.log": true,
+    "pytest_fixture_reuse_set.log": true,
+    "pytest_fixture_reuse_unset.log": true,
+    "preservation": true,
+    "final_live_ledger_sha": true
+  },
+  "all_passed": true,
+  "rows": {
+    "daily_lightcurve.csv": 201,
+    "within_window_splits.csv": 14,
+    "v4_table.csv": 14,
+    "source_apertures.csv": 154
+  },
+  "missing_links": [],
+  "ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8"
+}

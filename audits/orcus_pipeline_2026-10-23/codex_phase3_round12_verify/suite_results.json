@@ -1,0 +1,62 @@
+[
+  {
+    "label": "unset",
+    "exit": 0,
+    "seconds": 316.2070316669997,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "734",
+      "time": "315.712",
+      "timestamp": "2026-10-27T11:06:45.876201-05:00",
+      "hostname": "6e-28-3b-95-e9-b7.wlan.lsu.edu"
+    }
+  },
+  {
+    "label": "set1",
+    "exit": 0,
+    "seconds": 319.6962989590829,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "734",
+      "time": "319.225",
+      "timestamp": "2026-10-27T11:06:45.876201-05:00",
+      "hostname": "6e-28-3b-95-e9-b7.wlan.lsu.edu"
+    }
+  },
+  {
+    "label": "set2",
+    "exit": 0,
+    "seconds": 317.6929009590531,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "734",
+      "time": "317.234",
+      "timestamp": "2026-10-27T11:06:45.876219-05:00",
+      "hostname": "6e-28-3b-95-e9-b7.wlan.lsu.edu"
+    }
+  },
+  {
+    "label": "set3",
+    "exit": 0,
+    "seconds": 319.776794290985,
+    "junit": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "734",
+      "time": "319.340",
+      "timestamp": "2026-10-27T11:06:45.876217-05:00",
+      "hostname": "6e-28-3b-95-e9-b7.wlan.lsu.edu"
+    }
+  }
+]

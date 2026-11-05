@@ -1,0 +1,15 @@
+COMPLETE — independent Round-12 verification.
+Verdict REFUTED; 3 findings, 2 blocking.
+R12V-1: Requests consumes redirect response bodies despite stream=True/allow_redirects=False.
+R12V-2: Default proposed commit set omits the plist required by two selected tests.
+R12V-3: Core retains undocumented machine-specific runtime defaults (nonblocking).
+V1 forced interleaving complete; fixed test 200/200 passes; scheduler/store unchanged.
+V2 own OpenSSL TLS stubs: 24 cases across base Python and threeML; endpoint parity and timer controls complete.
+V2 fresh-root replay: 1292 pending checkpoints, zero R12-specific reruns/invalidations/plan changes; recipe counts in identity_summary.json.
+V3 all 314 status paths classified exactly; independent secret scan complete; ignore patch checked only in scratch.
+V4 four final suites 734/0 each; R11 new-probe negative control fails collection as expected.
+V5 quantitative trace complete; earlier protected deltas disclosed in phases 0 and 2.
+No source/report/prior evidence/project git writes, no external network, no Fermitools or shared-lock access.
+Preservation: ledger SHA unchanged; no worktree changes outside allowed output (EBL subtree and fermitools.lock names excluded).
+Harness corrections retained: initial suites misparsed file: SQLite URIs (24 failures each); corrected guard yields four passes. Initial identity exploration artificially queued all 1309 rows; final fresh-copy replay claims only 1292 waiting rows and leaves 17 other rows unchanged.
+Deliverables: VERIFY_round12.md, findings.json, NUMBER_TRACE.md, OUTPUT_INDEX.md, scripts/, JSON/log/XML evidence.

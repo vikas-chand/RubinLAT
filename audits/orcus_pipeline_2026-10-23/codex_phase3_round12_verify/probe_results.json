@@ -1,0 +1,1289 @@
+[
+  {
+    "case": "reachable",
+    "exit": 0,
+    "record": {
+      "time": "2026-10-27T16:04:01.050429+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64363/query",
+      "outcome": "reachable",
+      "detail": "HTTP 200; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.005591957946307957,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64363/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64363)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.994405,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.994406042053692,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "wrong_subject",
+    "exit": 10,
+    "record": {
+      "time": "2026-10-27T16:04:01.781428+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64366/query",
+      "outcome": "tls_error",
+      "detail": "TLS certificate hostname/IP mismatch"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.004916000063531101,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64366/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64366)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.995081,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.995082999936469,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "dns",
+    "exit": 11,
+    "record": {
+      "time": "2026-10-27T16:04:02.512684+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64369/query",
+      "outcome": "dns_failure",
+      "detail": "DNS resolution failed"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.0029251660453155637,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64369/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.997074,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.997073833954684,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "timeout",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:03.211226+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64371/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.3047166250180453,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64371/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64371)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.695283,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.6952823749819546,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "503",
+    "exit": 13,
+    "record": {
+      "time": "2026-10-27T16:04:04.455479+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64374/query",
+      "outcome": "http_error",
+      "detail": "HTTP 503; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.005620916956104338,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64374/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64374)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.994377,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.994377083043895,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "redirect",
+    "exit": 13,
+    "record": {
+      "time": "2026-10-27T16:04:05.178528+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64377/query",
+      "outcome": "http_error",
+      "detail": "HTTP 302; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.005679999943822622,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64377/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [
+      {
+        "args": "()",
+        "kwargs": "{'amt': 10240, 'decode_content': True}",
+        "returned_bytes": 374
+      }
+    ],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64377)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.994317,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.994319000056177,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "redirect_stalled",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:05.809006+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64380/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.3050303339259699,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64380/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [
+      {
+        "args": "()",
+        "kwargs": "{'amt': 10240, 'decode_content': True}",
+        "exception": "ReadTimeoutError"
+      }
+    ],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64380)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.694969,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.69496866607403,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "missing_ca",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:07.033381+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64383/query",
+      "outcome": "other",
+      "detail": "OSError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.002654167008586228,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64383/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/missing.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.997344,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.997344832991414,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "resolver_timeout",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:07.748460+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64385/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.3060279580531642,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64385/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.693971,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.693971041946836,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "trickle",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:08.760332+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64387/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.3041897079674527,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64387/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64387)"
+      ]
+    ],
+    "observed_file_events": 1645,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.695809,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.695809292032547,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "plain_http",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:09.732656+00:00",
+      "endpoint": null,
+      "outcome": "other",
+      "detail": "InfraError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.002178916009142995,
+    "request_sends": [],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 1644,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.997819,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.997820083990857,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "other_host",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:10.438214+00:00",
+      "endpoint": null,
+      "outcome": "other",
+      "detail": "InfraError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.0022046249359846115,
+    "request_sends": [],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 1644,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.997794,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.997794375064015,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "reachable",
+    "exit": 0,
+    "record": {
+      "time": "2026-10-27T16:04:11.447389+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64394/query",
+      "outcome": "reachable",
+      "detail": "HTTP 200; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.013370541999999985,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64394/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64394)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.986626,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.986627458,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "wrong_subject",
+    "exit": 10,
+    "record": {
+      "time": "2026-10-27T16:04:12.145846+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64404/query",
+      "outcome": "tls_error",
+      "detail": "TLS certificate hostname/IP mismatch"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.006783957999999979,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64404/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64404)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.993212,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.993214042,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "dns",
+    "exit": 11,
+    "record": {
+      "time": "2026-10-27T16:04:12.839069+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64412/query",
+      "outcome": "dns_failure",
+      "detail": "DNS resolution failed"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.0036757089999999715,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64412/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.996321,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.9963232909999995,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "timeout",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:13.528948+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64418/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.30725829200000004,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64418/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64418)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.692738,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.6927397079999995,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "503",
+    "exit": 13,
+    "record": {
+      "time": "2026-10-27T16:04:14.827160+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64421/query",
+      "outcome": "http_error",
+      "detail": "HTTP 503; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.007833917000000024,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64421/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64421)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.992161,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.992164083,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "redirect",
+    "exit": 13,
+    "record": {
+      "time": "2026-10-27T16:04:15.524521+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64424/query",
+      "outcome": "http_error",
+      "detail": "HTTP 302; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.04976958399999998,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64424/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [
+      {
+        "args": "()",
+        "kwargs": "{'amt': 10240, 'decode_content': True}",
+        "returned_bytes": 374
+      }
+    ],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64424)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999999,
+        0.75
+      ],
+      "after": [
+        4.950227,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.950229416,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "redirect_stalled",
+    "exit": 13,
+    "record": {
+      "time": "2026-10-27T16:04:16.264305+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64428/query",
+      "outcome": "http_error",
+      "detail": "HTTP 302; response body not read"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.310171541,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64428/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [
+      {
+        "args": "()",
+        "kwargs": "{'amt': 10240, 'decode_content': True}",
+        "exception": "ProtocolError"
+      },
+      {
+        "args": "()",
+        "kwargs": "{'decode_content': False}",
+        "returned_bytes": 0
+      }
+    ],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64428)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.689823,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.689826459,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "missing_ca",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:17.598097+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64431/query",
+      "outcome": "other",
+      "detail": "OSError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.003412874999999982,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64431/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/missing.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.996583,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.996585124999999,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "resolver_timeout",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:18.307199+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64435/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.308430042,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64435/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.691567,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.691567957999999,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "trickle",
+    "exit": 12,
+    "record": {
+      "time": "2026-10-27T16:04:19.287260+00:00",
+      "endpoint": "https://fermi.gsfc.nasa.gov:64437/query",
+      "outcome": "timeout",
+      "detail": "Connection, headers or whole-call deadline exceeded"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.30782825,
+    "request_sends": [
+      {
+        "method": "GET",
+        "url": "https://fermi.gsfc.nasa.gov:64437/query",
+        "verify": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round12_verify/certs/ca.pem",
+        "stream": true,
+        "allow_redirects": false
+      }
+    ],
+    "body_reads": [],
+    "tls": [
+      {
+        "check_hostname": true,
+        "verify_mode": 2,
+        "server_hostname": "fermi.gsfc.nasa.gov"
+      }
+    ],
+    "network": [
+      [
+        "socket.getaddrinfo",
+        "127.0.0.1"
+      ],
+      [
+        "socket.connect",
+        "('127.0.0.1', 64437)"
+      ]
+    ],
+    "observed_file_events": 813,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.692169,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.69216975,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [
+      "GET /query HTTP/1.1"
+    ],
+    "stderr": ""
+  },
+  {
+    "case": "plain_http",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:20.231035+00:00",
+      "endpoint": null,
+      "outcome": "other",
+      "detail": "InfraError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.0027105000000000046,
+    "request_sends": [],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 812,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.997287,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.9972875,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  },
+  {
+    "case": "other_host",
+    "exit": 14,
+    "record": {
+      "time": "2026-10-27T16:04:20.935793+00:00",
+      "endpoint": null,
+      "outcome": "other",
+      "detail": "InfraError"
+    },
+    "stdout_lines": 1,
+    "elapsed": 0.0028459579999999818,
+    "request_sends": [],
+    "body_reads": [],
+    "tls": [],
+    "network": [],
+    "observed_file_events": 812,
+    "forbidden_access": [],
+    "sqlite_access": [],
+    "timer": {
+      "before": [
+        4.999998,
+        0.75
+      ],
+      "after": [
+        4.997151,
+        0.75
+      ],
+      "restored_handler": true,
+      "expected_remaining": 4.997152042,
+      "previous_handler_calls": 0
+    },
+    "original_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+    "interpreter": "/Users/salim/anaconda3/envs/threeML/bin/python",
+    "stub_requests": [],
+    "stderr": ""
+  }
+]

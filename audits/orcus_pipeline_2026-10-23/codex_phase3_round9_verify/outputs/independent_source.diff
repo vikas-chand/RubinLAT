@@ -1,0 +1,493 @@
+--- round8/engine/r5_data.py
++++ current/engine/r5_data.py
+@@ -22,7 +22,7 @@
+ TRANSPORT = (requests.RequestException, urllib.error.URLError, ssl.SSLError,
+              socket.gaierror, socket.timeout, ConnectionError, TimeoutError, http.client.HTTPException)
+ SC_COLUMNS = ('START','STOP','LIVETIME','RA_SCZ','DEC_SCZ','RA_SCX','DEC_SCX',
+-              'RA_ZENITH','DEC_ZENITH','DATA_QUAL','LAT_CONFIG','RA_SUN','DEC_SUN')
++              'RA_ZENITH','DEC_ZENITH','DATA_QUAL','LAT_CONFIG','RA_SUN','DEC_SUN','SC_POSITION')
+ PENDING_MAX_AGE = 21600
+ POLL_MAX_SECONDS = 120
+ 
+@@ -271,7 +271,7 @@
+ def window_inputs(bundle, window):
+     """Read decoded columns, never concatenate the FITS raw storage dtype."""
+     a,b = window['met_start'],window['met_stop']; events = []; sc = []; gt = []
+-    versions = {'FT1':set(), 'FT2':set()}
++    versions = {'FT1':set(), 'FT2':set()}; moon_geometry = set()
+     for role,paths,ext in (('FT1',bundle['ph_files'],'EVENTS'),('FT2',bundle['sc_files'],'SC_DATA')):
+         for path in paths:
+             with fits.open(path,memmap=False) as h:
+@@ -285,6 +285,9 @@
+                     gt.extend(clipped)
+                 if np.any(mask) or clipped:
+                     versions[role].add(str(h[ext].header.get('PROC_VER',h[0].header.get('PROC_VER','UNKNOWN'))))
++                    if role=='FT2' and 'SC_POSITION' in rows.names:
++                        from engine.r5_moon import geometry_metadata
++                        moon_geometry.add(json.dumps(geometry_metadata(h[ext]),sort_keys=True))
+                 cols = rows.names if role=='FT1' else [n for n in SC_COLUMNS if n in rows.names]
+                 (events if role=='FT1' else sc).append({n:np.array(rows.field(n)[mask]) for n in cols})
+     def canonical(parts, keys):
+@@ -299,7 +302,8 @@
+             order=order[keep]
+         return {n:clean(v[order].tolist()) for n,v in fields.items()}
+     return dict(events=canonical(events,('RUN_ID','EVENT_ID')),gti=union_gti(gt),
+-                ft2=canonical(sc,('START',)),proc_ver={k:sorted(v) for k,v in versions.items()})
++                ft2=canonical(sc,('START',)),proc_ver={k:sorted(v) for k,v in versions.items()},
++                moon_geometry=[json.loads(v) for v in sorted(moon_geometry)])
+ 
+ 
+ def window_digest(bundle, window, anchor, dep_set_sha):
+@@ -355,16 +359,14 @@
+                 data_qual_2_fraction=float(np.sum(length*(rows['DATA_QUAL']==2))/max(b-a,1e-30)))
+ 
+ 
+-def sun_separation(ft2,window,ra,dec,ph_files=(),flag_deg=25.):
+-    """FT2 Sun positions over photon GTIs, quality/config and the recipe ROI cut.
+-
+-    Weight each good FT2 row by its LIVETIME prorated to the GTI overlap.
+-    Diagnostics deliberately use good time before the MEDIUM/LONG Sun cut.
+-    """
++def diagnostic_rows(ft2,window,ra,dec,ph_files=()):
++    """Shared Sun/Moon good time, before the Sun cut (no in-view restriction)."""
+     a,b=window['met_start'],window['met_stop']
+-    with fits.open(ft2,memmap=False) as h: rows=h['SC_DATA'].data.copy()
+-    if not {'RA_SUN','DEC_SUN'}.issubset(rows.names):
+-        return dict(sun_min_deg=None,sun_mean_deg=None,sun_status='FT2 Sun columns unavailable')
++    with fits.open(ft2,memmap=False) as h:
++        table=h['SC_DATA']
++        rows=table.data[(table.data['STOP']>a)&(table.data['START']<b)].copy()
++        from engine.r5_moon import geometry_metadata
++        geometry=geometry_metadata(table)
+     intervals=[]
+     for p in ph_files:
+         with fits.open(p,memmap=False) as h:
+@@ -380,6 +382,18 @@
+     p=window['recipe']['settings']
+     if str(p['roicut']).lower()=='yes': good &= angle(rows['RA_ZENITH'],rows['DEC_ZENITH'])<=p['zmax_deg']-p['select_radius_deg']
+     weight=rows['LIVETIME']*length/(rows['STOP']-rows['START'])*good
++    return rows,weight,geometry
++
++
++def sun_separation(ft2,window,ra,dec,ph_files=(),flag_deg=25.):
++    """FT2 Sun positions weighted by good-time LIVETIME before the Sun cut."""
++    rows,weight,_=diagnostic_rows(ft2,window,ra,dec,ph_files)
++    if not {'RA_SUN','DEC_SUN'}.issubset(rows.names):
++        return dict(sun_min_deg=None,sun_mean_deg=None,sun_status='FT2 Sun columns unavailable')
++    def angle(r,d):
++        r,d=np.asarray(r,dtype=float),np.asarray(d,dtype=float)
++        return np.degrees(np.arccos(np.clip(np.sin(np.radians(dec))*np.sin(np.radians(d))+
++            np.cos(np.radians(dec))*np.cos(np.radians(d))*np.cos(np.radians(r-ra)),-1,1)))
+     angles=angle(rows['RA_SUN'],rows['DEC_SUN']); use=(weight>0)&np.isfinite(angles)
+     minimum=float(angles[use].min()) if use.any() else None
+     mean=float(np.average(angles[use],weights=weight[use])) if use.any() else None
+--- round8/engine/r5_moon.py
++++ current/engine/r5_moon.py
+@@ -0,0 +1,61 @@
++"""Spacecraft lunar angles; offline builtin ephemeris, diagnostic only, no cut."""
++import numpy as np
++from astropy import units as u
++from astropy.coordinates import GCRS, SkyCoord, get_body
++from astropy.time import Time
++from engine.pipeline_common import ConfigError
++
++
++def geometry_metadata(table):
++    """Effective FT2 geometry conventions, also included in the science digest."""
++    h=table.header
++    return dict(mjdrefi=float(h.get('MJDREFI',h.get('MJDREF',51910.))),
++                mjdreff=float(h.get('MJDREFF',64.184/86400 if 'MJDREF' not in h else 0.)),
++                timesys=str(h.get('TIMESYS','TT')).strip().lower(),
++                timezero=float(h.get('TIMEZERO',0.)),timeunit=str(h.get('TIMEUNIT','s')),
++                position_unit=(table.columns['SC_POSITION'].unit or 'm') if 'SC_POSITION' in table.columns.names else None,
++                equinox=float(h.get('EQUINOX',2000.)),radecsys=str(h.get('RADECSYS','FK5')).strip())
++
++
++def spacecraft_moon_angles(start,position,ra,dec,geometry):
++    """FT2 START, geocentric J2000 spacecraft metres; vector subtraction in GCRS.
++
++    The target at infinity is transformed into the Moon's geocentric frame.
++    Never transform the finite-distance Moon to the target's ICRS frame.
++    Explicit 'builtin' uses ERFA moon98, with no JPL/network ephemeris access.
++    """
++    if geometry['equinox']!=2000. or geometry['radecsys'].upper() not in ('FK5','ICRS'):
++        raise ConfigError('Moon diagnostics require J2000 FT2 spacecraft positions')
++    xyz=np.asarray(position,dtype=float)
++    if xyz.shape!=(len(start),3) or not np.isfinite(xyz).all():
++        raise ConfigError('Nonfinite or malformed FT2 SC_POSITION')
++    try:
++        seconds=(np.asarray(start,dtype=float)+geometry['timezero'])*u.Unit(geometry['timeunit']).to(u.s)
++        xyz=xyz*u.Unit(geometry['position_unit']).to(u.km)
++        t=Time(geometry['mjdrefi'],geometry['mjdreff']+seconds/86400,format='mjd',scale=geometry['timesys'])
++    except (ValueError,TypeError) as exc:
++        raise ConfigError('Invalid FT2 Moon time/position units') from exc
++    moon=get_body('moon',t,ephemeris='builtin').cartesian.xyz.to_value(u.km).T
++    source=SkyCoord(ra*u.deg,dec*u.deg,frame='icrs').transform_to(GCRS(obstime=t)).cartesian.xyz.value.T
++    relative=moon-xyz
++    relative/=np.linalg.norm(relative,axis=1)[:,None]
++    # atan2 remains accurate for both conjunction and opposition.
++    return np.degrees(np.arctan2(np.linalg.norm(np.cross(relative,source),axis=1),np.sum(relative*source,axis=1)))
++
++
++def moon_separation(ft2,window,ra,dec,ph_files=(),flag_deg=10.):
++    from engine.r5_data import diagnostic_rows
++    rows,weight,geometry=diagnostic_rows(ft2,window,ra,dec,ph_files)
++    result=dict(moon_min_deg=None,moon_mean_deg=None,moon_flag_deg=flag_deg,
++                moon_warning=None,moon_ephemeris='builtin (ERFA moon98)',moon_status='no_good_time')
++    if 'SC_POSITION' not in rows.names:
++        result['moon_status']='FT2 SC_POSITION unavailable'
++        return result
++    use=weight>0
++    if not use.any(): return result
++    angles=spacecraft_moon_angles(rows['START'][use],rows['SC_POSITION'][use],ra,dec,geometry)
++    minimum=float(angles.min())
++    result.update(moon_min_deg=minimum,moon_mean_deg=float(np.average(angles,weights=weight[use])),moon_status='ok')
++    if minimum<flag_deg:
++        result['moon_warning']=f'Moon within {minimum:.1f}° of the target during this window; the background model omits lunar emission.'
++    return result
+--- round8/engine/r5_policy.py
++++ current/engine/r5_policy.py
+@@ -12,7 +12,7 @@
+ DAY = 86400
+ DECADE_MARKS = (10000, 100000, 864000, 10000000, 100000000)  # DESIGN, B3
+ POLICIES = {'unmapped stream': 'hold', 'unmapped class': 'hold', 'no_bracket': 'hold',
+-            'sun_flag_deg':25., 'sun_cut_deg':25.}
++            'sun_flag_deg':25., 'sun_cut_deg':25., 'moon_flag_deg':10.}
+ POLICY_OPTIONS = ('hold', '10 d floor', '365 d generic ladder')
+ CLASS_TABLE = {
+     'F1': dict(label='GRB', t_stop_s=864000, spec_line=229),
+@@ -104,7 +104,7 @@
+     p = json.loads(json.dumps(PROFILE_GRB_R3 if short else PROFILE_SN_R3))
+     effective = {**POLICIES, **(policies or {})}
+     if not valid_policies(effective): raise ValueError('Unknown R5 policy')
+-    p.update(sun_flag_deg=effective['sun_flag_deg'],
++    p.update(sun_flag_deg=effective['sun_flag_deg'],moon_flag_deg=effective['moon_flag_deg'],
+              sun_cut_deg=effective['sun_cut_deg'] if not short else None)
+     if medium:
+         p.update(release='SN-r3-frozen', gal_norm=1.0, iso_norm=1.0,
+@@ -120,7 +120,7 @@
+ def valid_policies(values):
+     return isinstance(values,dict) and not set(values)-set(POLICIES) and all(
+         (isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and 0<=v<=180)
+-        if k in ('sun_flag_deg','sun_cut_deg') else v in POLICY_OPTIONS for k,v in values.items())
++        if k in ('sun_flag_deg','sun_cut_deg','moon_flag_deg') else v in POLICY_OPTIONS for k,v in values.items())
+ 
+ 
+ def anchor_for(target, snapshot_sha, policies=None):
+@@ -162,7 +162,7 @@
+         if policies is not None:
+             effective={**POLICIES,**policies}
+             if not valid_policies(effective): raise ValueError('Unknown R5 policy')
+-            r['settings'].update(sun_flag_deg=effective['sun_flag_deg'],
++            r['settings'].update(sun_flag_deg=effective['sun_flag_deg'],moon_flag_deg=effective['moon_flag_deg'],
+                                  sun_cut_deg=effective['sun_cut_deg'] if r['name'] in ('MEDIUM','LONG') else None)
+         plans[role] = dict(met_start=anchor['t0_met']+left, met_stop=anchor['t0_met']+tk,
+                            duration_s=tk-left, recipe=r, radius_deg=r['settings']['select_radius_deg'])
+--- round8/engine/r5_render.py
++++ current/engine/r5_render.py
+@@ -48,6 +48,7 @@
+                     carried_revision=r['revision'] if carried else None,carried_record=r['record_path'] if carried else None,
+                     TS_free=numbers.get('TS_free'),gamma=numbers.get('gamma'),gamma_err=numbers.get('gamma_err'),
+                     sun_min_deg=numbers.get('sun_min_deg'),sun_mean_deg=numbers.get('sun_mean_deg'),sun_warning=numbers.get('sun_warning'),
++                    moon_min_deg=numbers.get('moon_min_deg'),moon_mean_deg=numbers.get('moon_mean_deg'),moon_warning=numbers.get('moon_warning'),
+                     sun_cut_deg=numbers.get('sun_cut_deg'),sun_cut_livetime_s=numbers.get('sun_cut_livetime_s'),
+                     sun_cut_fraction=numbers.get('sun_cut_fraction'),sun_cut_note=(
+                         f"Times with the Sun within {numbers['sun_cut_deg']:g}° of the target were removed ({100*numbers['sun_cut_fraction']:.2f}% of the window's good time)."
+@@ -64,6 +65,7 @@
+                 livetime=n.get('livetime'),qc=n.get('fit_qc',{}).get('status'),qc_reason=qc_reason(n.get('fit_qc',{})),display=n.get('display'),recipe=old['interval']['recipe']['name'],
+                 TS_free=n.get('TS_free'),gamma=n.get('gamma'),gamma_err=n.get('gamma_err'),
+                 free_qc=n.get('free_fit_qc',{}).get('status'),free_qc_reason=qc_reason(n.get('free_fit_qc',{})),
++                moon_min_deg=n.get('moon_min_deg'),moon_mean_deg=n.get('moon_mean_deg'),moon_warning=n.get('moon_warning'),
+                 validation=old['interval']['recipe']['validation'],revision=old['revision'],generated_utc=old['generated_utc'],record_path=str(path)))
+     return sorted(rows,key=lambda r:(r['t_k'],r['role'],not r['current'],r.get('revision') or 0)),len(exposed)
+ 
+@@ -95,7 +97,7 @@
+         for ext in ('png','pdf'): fig.savefig(base/('lightcurve.'+ext),bbox_inches='tight',dpi=300)
+         plt.close(fig)
+     def cell(value): return escape('—' if value is None else str(value))
+-    headers = ('t_k','role','finality','outcome','qc','qc_reason','free_qc','free_qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','recipe','validation','revision','generated_utc')
++    headers = ('t_k','role','finality','outcome','qc','qc_reason','free_qc','free_qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','moon_min_deg','moon_mean_deg','moon_warning','recipe','validation','revision','generated_utc')
+     lines = ['<!doctype html><meta charset="utf-8"><title>R5 '+escape(oid)+'</title>',
+              '<style>body{font:16px serif;margin:2em}table{border-collapse:collapse}td,th{padding:.4em;border:1px solid #aaa}img{max-width:800px}</style>',
+              '<h1>R5 '+escape(oid)+'</h1>',f'<p>not trial-calibrated; K = {k}</p>',
+--- round8/engine/r5_runner.py
++++ current/engine/r5_runner.py
+@@ -230,6 +230,9 @@
+             from engine.r5_data import sun_separation
+             sun=sun_separation(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],
+                                ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('sun_flag_deg',25.))
++            from engine.r5_moon import moon_separation
++            sun.update(moon_separation(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],
++                       ctx['bundle'].get('ph_files',()),window['recipe']['settings'].get('moon_flag_deg',10.)))
+             live = visibility(ctx['bundle']['ft2'],window,ctx['anchor']['ra'],ctx['anchor']['dec'],ctx['bundle'].get('ph_files',()))
+             sun.update({k:v for k,v in live.items() if k.startswith('sun_cut_') or k=='pre_sun_livetime_s'})
+             if prior and prior['science_digest']==key and prior['plan']['fingerprint']==item['plan']['fingerprint']:
+--- round8/engine/tests/moon_reference.py
++++ current/engine/tests/moon_reference.py
+@@ -0,0 +1,80 @@
++"""Independent, astropy/ERFA-free Meeus ch.47 main lunar periodic terms.
++
++Twenty longitude/distance and twenty latitude terms, mean obliquity and
++IAU-1976 precession (Meeus ch.21). No nutation, aberration or light time.
++Conservative expected angular accuracy 0.05 deg in 1992--2026, sufficient for
++a degree-scale flag; not a navigation/occultation ephemeris.
++Coefficients are the leading entries of Tables 47.A and 47.B, in 1e-6 deg
++and 1e-3 km. The 1992-04-12 worked example provides an absolute sanity gate.
++"""
++import numpy as np
++
++LR=np.array([
++ [0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],
++ [2,0,0,0,658314,-2955968],[0,0,2,0,213618,-569925],
++ [0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],
++ [2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],
++ [2,0,1,0,53322,-170733],[2,-1,0,0,45758,-204586],
++ [0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],
++ [0,1,1,0,-30383,104755],[2,0,0,-2,15327,10321],
++ [0,0,1,2,-12528,0],[0,0,1,-2,10980,79661],
++ [4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],
++ [4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208]],float)
++B=np.array([
++ [0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],
++ [2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],
++ [2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],
++ [0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],
++ [2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],
++ [2,-1,0,1,2211],[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],
++ [4,0,-1,-1,1828],[0,1,0,1,-1794]],float)
++
++
++def lunar_ecliptic(jd_tt):
++    t=(np.asarray(jd_tt)-2451545.)/36525
++    lp=218.3164477+481267.88123421*t-.0015786*t*t+t**3/538841-t**4/65194000
++    d=297.8501921+445267.1114034*t-.0018819*t*t+t**3/545868-t**4/113065000
++    m=357.5291092+35999.0502909*t-.0001536*t*t+t**3/24490000
++    mp=134.9633964+477198.8675055*t+.0087414*t*t+t**3/69699-t**4/14712000
++    f=93.2720950+483202.0175233*t-.0036539*t*t-t**3/3526000+t**4/863310000
++    args=np.radians(np.stack([d,m,mp,f],axis=-1)%360)
++    e=1-.002516*t-.0000074*t*t
++    al=args@LR[:,:4].T;ab=args@B[:,:4].T
++    fac=e[...,None]**np.abs(LR[:,1]);fb=e[...,None]**np.abs(B[:,1])
++    a1=np.radians(119.75+131.849*t);a2=np.radians(53.09+479264.290*t);a3=np.radians(313.45+481266.484*t)
++    lpr=np.radians(lp);fr=np.radians(f);mpr=np.radians(mp)
++    sl=np.sum(LR[:,4]*fac*np.sin(al),axis=-1)+3958*np.sin(a1)+1962*np.sin(lpr-fr)+318*np.sin(a2)
++    sb=np.sum(B[:,4]*fb*np.sin(ab),axis=-1)-2235*np.sin(lpr)+382*np.sin(a3)+175*np.sin(a1-fr)+175*np.sin(a1+fr)+127*np.sin(lpr-mpr)-115*np.sin(lpr+mpr)
++    radius=385000.56+np.sum(LR[:,5]*fac*np.cos(al),axis=-1)/1000
++    return (lp+sl/1e6)%360,sb/1e6,radius
++
++
++def precess_j2000(vectors,jd_tt):
++    t=(np.asarray(jd_tt)-2451545.)/36525
++    zeta=np.radians((2306.2181*t+.30188*t*t+.017998*t**3)/3600)
++    z=np.radians((2306.2181*t+1.09468*t*t+.018203*t**3)/3600)
++    theta=np.radians((2004.3109*t-.42665*t*t-.041833*t**3)/3600)
++    x,y,zz=np.moveaxis(np.asarray(vectors),-1,0)
++    a=np.sin(zeta)*x+np.cos(zeta)*y
++    q=np.cos(zeta)*x-np.sin(zeta)*y
++    b=np.cos(theta)*q-np.sin(theta)*zz
++    c=np.sin(theta)*q+np.cos(theta)*zz
++    return np.stack([np.cos(z)*b-np.sin(z)*a,np.sin(z)*b+np.cos(z)*a,c],axis=-1)
++
++
++def moon_angles(jd_tt,position_m,ra,dec):
++    jd_tt=np.asarray(jd_tt)
++    lon,lat,radius=lunar_ecliptic(jd_tt);lon=np.radians(lon);lat=np.radians(lat)
++    t=(jd_tt-2451545.)/36525
++    eps=np.radians(23+(26+(21.448-46.8150*t-.00059*t*t+.001813*t**3)/60)/60)
++    x=radius*np.cos(lat)*np.cos(lon);y=radius*np.cos(lat)*np.sin(lon);z=radius*np.sin(lat)
++    moon=np.stack([x,y*np.cos(eps)-z*np.sin(eps),y*np.sin(eps)+z*np.cos(eps)],axis=-1)
++    relative=moon-precess_j2000(np.asarray(position_m)/1000,jd_tt)
++    relative/=np.linalg.norm(relative,axis=-1)[...,None]
++    ra,dec=np.radians([ra,dec]);src=np.array([np.cos(dec)*np.cos(ra),np.cos(dec)*np.sin(ra),np.sin(dec)])
++    src=precess_j2000(np.broadcast_to(src,relative.shape),jd_tt)
++    # Haversine/atan2 on independently computed RA,Dec; production uses vectors.
++    mr=np.arctan2(relative[...,1],relative[...,0]);md=np.arcsin(relative[...,2])
++    sr=np.arctan2(src[...,1],src[...,0]);sd=np.arcsin(src[...,2])
++    h=np.clip(np.sin((md-sd)/2)**2+np.cos(md)*np.cos(sd)*np.sin((mr-sr)/2)**2,0,1)
++    return np.degrees(2*np.arctan2(np.sqrt(h),np.sqrt(1-h)))
+--- round8/engine/tests/test_r5_round4.py
++++ current/engine/tests/test_r5_round4.py
+@@ -32,11 +32,11 @@
+     before=copy.deepcopy(PROFILE_SN_R3)
+     r=r5_policy.recipe(200000)
+     expected=json.loads(json.dumps(PROFILE_SN_R3))
+-    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[],sun_cut_deg=25.,sun_flag_deg=25.)
++    expected.update(release='SN-r3-frozen',gal_norm=1.,iso_norm=1.,free_radius_deg=0.,free_sources=[],sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=10.)
+     assert r['settings']==expected and r['release']=='SN-r3-frozen'
+     assert r['validation']=='NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction'
+-    assert r5_policy.recipe(2592001)['settings']==dict(json.loads(json.dumps(PROFILE_SN_R3)),sun_cut_deg=25.,sun_flag_deg=25.)
+-    assert r5_policy.recipe(100000)['settings']==dict(json.loads(json.dumps(PROFILE_GRB_R3)),sun_cut_deg=None,sun_flag_deg=25.)
++    assert r5_policy.recipe(2592001)['settings']==dict(json.loads(json.dumps(PROFILE_SN_R3)),sun_cut_deg=25.,sun_flag_deg=25.,moon_flag_deg=10.)
++    assert r5_policy.recipe(100000)['settings']==dict(json.loads(json.dumps(PROFILE_GRB_R3)),sun_cut_deg=None,sun_flag_deg=25.,moon_flag_deg=10.)
+     r['settings']['gal_norm']=7
+     assert PROFILE_SN_R3==before and r5_policy.recipe(200000)['settings']['gal_norm']==1.
+ 
+--- round8/engine/tests/test_r5_round9.py
++++ current/engine/tests/test_r5_round9.py
+@@ -0,0 +1,166 @@
++"""M1 Moon flag, spacecraft parallax and independent lunar ephemeris gates."""
++import importlib
++import json
++import shutil
++import warnings
++from pathlib import Path
++import numpy as np
++import pytest
++from astropy.io import fits
++from astropy.utils.exceptions import AstropyWarning
++from engine import r5_data, r5_policy, r5_products as products
++from engine.r5_runner import R5Runner
++from engine.tests.test_r5 import T0, target, state_target, bundle, prepared, MockStages, NoAgent
++from engine.tests.test_r5_round6 import with_sun
++from engine.tests.moon_reference import lunar_ecliptic, moon_angles
++
++
++@pytest.fixture(autouse=True)
++def coordinate_warnings_are_errors():
++    with warnings.catch_warnings():
++        warnings.simplefilter('error',AstropyWarning)
++        yield
++
++
++def moon_module():
++    # Runtime import: the Round-8 negative control must fail as a test, not collection.
++    return importlib.import_module('engine.r5_moon')
++
++
++def add_position(path,xyz=(0,7000000,0)):
++    with fits.open(path) as h:
++        table=h['SC_DATA'];data=table.data
++        new=fits.BinTableHDU.from_columns(table.columns+fits.ColDefs([
++            fits.Column(name='SC_POSITION',format='3D',unit='m',array=np.tile(xyz,(len(data),1)))]),header=table.header,name='SC_DATA')
++        for name in data.names:new.data[name]=data[name]
++        result=fits.HDUList([h[0].copy(),new])
++    result.writeto(path,overwrite=True)
++
++
++@pytest.mark.parametrize('duration',[1000,100000,100001,864000,3000000])
++def test_M1_policy_all_recipes(duration):
++    r=r5_policy.recipe(duration)
++    assert r['settings']['moon_flag_deg']==10.
++    assert r5_policy.recipe(duration,{'moon_flag_deg':7})['settings']['moon_flag_deg']==7
++    assert r['settings']['sun_cut_deg']==(None if duration<=100000 else 25.)
++
++
++@pytest.mark.parametrize('value',[True,False,-1,181,float('nan'),float('inf'),'10',None])
++def test_M1_policy_validation(value):
++    assert r5_policy.valid_policies({'moon_flag_deg':10})
++    assert not r5_policy.valid_policies({'moon_flag_deg':value})
++    with pytest.raises(ValueError):r5_policy.recipe(1000,{'moon_flag_deg':value})
++
++
++def test_M1_identity_and_digest(tmp_path):
++    from engine.r5_identity import import_closure
++    assert 'engine/r5_moon.py' in import_closure(Path(__file__).resolve().parents[2])
++    a=r5_policy.anchor_for(target(),'s');b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+3000));add_position(b['ft2'])
++    p=r5_policy.checkpoint_plan(a,1000,0,1)
++    q=r5_policy.checkpoint_plan(a,1000,0,1,{'moon_flag_deg':7})
++    assert p['fingerprint']!=q['fingerprint']
++    w=p['windows']['cum'];d=lambda:r5_data.window_digest(b,w,a,'same')
++    before=d()
++    assert before!=r5_data.window_digest(b,q['windows']['cum'],a,'same')
++    with fits.open(b['ft2'],mode='update') as h:h['SC_DATA'].data['SC_POSITION'][0,0]+=1000
++    assert d()!=before;before=d()
++    with fits.open(b['ft2'],mode='update') as h:h['SC_DATA'].header['TIMEZERO']=1
++    assert d()!=before;before=d()
++    # Position column units, rather than arbitrary metadata, enter the digest.
++    with fits.open(b['ft2'],mode='update') as h:
++        i=h['SC_DATA'].columns.names.index('SC_POSITION')+1;h['SC_DATA'].header[f'TUNIT{i}']='km'
++    assert d()!=before
++
++
++@pytest.mark.parametrize('duration',[100000,864000,3000000])
++def test_M1_same_good_time_weights_and_no_cut(tmp_path,monkeypatch,duration):
++    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+4000);p=b['sc_files'][0]
++    add_position(p);with_sun(p,[5,15,25,35],0)
++    with fits.open(p,mode='update') as h:
++        h['SC_DATA'].data['DATA_QUAL'][2]=0
++        h['SC_DATA'].data['LIVETIME'][1]=500
++    with fits.open(b['ph_files'][0],mode='update') as h:h['GTI'].data['START'][0]=T0+500
++    w=dict(met_start=T0,met_stop=T0+4000,recipe=r5_policy.recipe(duration))
++    monkeypatch.setattr(m,'spacecraft_moon_angles',lambda start,*a:np.array([5.,15.,35.]))
++    before=r5_data.visibility(p,w,0,0,b['ph_files'])
++    result=m.moon_separation(p,w,0,0,b['ph_files'])
++    assert result['moon_min_deg']==5
++    assert result['moon_mean_deg']==pytest.approx((500*5+500*15+1000*35)/2000)
++    sun=r5_data.sun_separation(p,w,0,0,b['ph_files'])
++    assert result['moon_mean_deg']==pytest.approx(sun['sun_mean_deg'])
++    assert result['moon_warning']=='Moon within 5.0° of the target during this window; the background model omits lunar emission.'
++    assert r5_data.visibility(p,w,0,0,b['ph_files'])==before
++    assert not m.moon_separation(p,w,0,0,b['ph_files'],flag_deg=5)['moon_warning']
++
++
++@pytest.mark.parametrize('jd,expected',[(2448724.5,116.65200450),(2451545.,146.77335637),(2461330.5,102.67967648)])
++def test_M1_hand_checked_epochs_and_parallax(jd,expected):
++    m=moon_module();xyz=np.array([[0.,7000000.,0.]])
++    g=dict(mjdrefi=51910.,mjdreff=64.184/86400,timezero=0.,timesys='tt',timeunit='s',position_unit='m',equinox=2000.,radecsys='FK5')
++    met=np.array([(jd-2400000.5-51910.-g['mjdreff'])*86400])
++    reference=moon_angles(np.array([jd]),xyz,10,20)[0]
++    assert reference==pytest.approx(expected,abs=1e-7)
++    actual=m.spacecraft_moon_angles(met,xyz,10,20,g)[0]
++    assert actual==pytest.approx(expected,abs=.05)
++    geocentric=m.spacecraft_moon_angles(met,xyz*0,10,20,g)[0]
++    independent_shift=reference-moon_angles(np.array([jd]),xyz*0,10,20)[0]
++    assert actual-geocentric==pytest.approx(independent_shift,abs=.001)
++    assert abs(actual-geocentric)>.01
++    assert m.spacecraft_moon_angles(met,xyz/1000,10,20,dict(g,position_unit='km'))[0]==pytest.approx(actual,abs=1e-10)
++
++
++def test_M1_ephemeris_reference_worked_example():
++    moon_module()
++    # Meeus ch.47, 1992-04-12 TT: full series 133.162655, -3.229126, 368409.7 km.
++    lon,lat,r=lunar_ecliptic(2448724.5)
++    assert lon==pytest.approx(133.162655,abs=.02)
++    assert lat==pytest.approx(-3.229126,abs=.02)
++    assert r==pytest.approx(368409.7,abs=100)
++
++
++def test_M1_missing_position_no_good_time_invalid_position(tmp_path):
++    m=moon_module();b=bundle(tmp_path/'raw',stop=T0+1000);p=b['sc_files'][0]
++    w=dict(met_start=T0,met_stop=T0+1000,recipe=r5_policy.recipe(1000))
++    assert m.moon_separation(p,w,10,20)['moon_status']=='FT2 SC_POSITION unavailable'
++    add_position(p,(np.nan,0,0))
++    from engine.pipeline_common import ConfigError
++    with pytest.raises(ConfigError,match='SC_POSITION'):m.moon_separation(p,w,10,20)
++    with fits.open(p,mode='update') as h:h['SC_DATA'].data['LIVETIME']=0
++    assert m.moon_separation(p,w,10,20)['moon_status']=='no_good_time'
++
++
++@pytest.mark.parametrize('duration',[1000,200000,3000000])
++def test_M1_final_recomputes_records_history_page(tmp_path,toy_repo,monkeypatch,duration):
++    m=moon_module();t=target(kind='source',classification='SLSN-I')
++    t.meta['photometry']=[dict(mjd=t.t0_mjd-500/86400,mag=None,limiting_mag=20,filter='g'),dict(mjd=t.t0_mjd,mag=18,filter='g')]
++    state=state_target(tmp_path,t);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+3400000));add_position(b['ft2']);with_sun(b['ft2'],100,20)
++    minimum=[40.]
++    def angles(start,*args):return np.full(len(start),minimum[0])
++    monkeypatch.setattr(m,'spacecraft_moon_angles',angles)
++    runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),clock=lambda:r5_policy.wall_from_met(T0+4000000),lock_path=tmp_path/'fermi.lock')
++    item=next(i for i in state.items() if i['t_k']==duration);runner.one(item)
++    prior=products.current(state.data,item['orcus_id'],duration,'cum')
++    assert prior['numbers']['moon_min_deg']==40
++    minimum[0]=2.
++    b['evidence'].update(snapshot_met=T0+3400000,ft2_refetched_met=T0+3400000,full_window_refetch=True,provisional_query_url='old')
++    runner.one(state.get(item['id']))
++    current=products.current(state.data,item['orcus_id'],duration,'cum')
++    assert current['finality']=='FINAL' and current['numbers']['moon_min_deg']==2
++    assert current['science_digest']==prior['science_digest'] # same input promotion must recompute
++    page=Path(products.render(state.data,state,item['orcus_id'],plot=False))
++    assert 'Moon within 2.0°' in page.read_text() and 'omits lunar emission' in page.read_text()
++    history=json.loads((page.parent/'history.json').read_text())
++    assert any(r.get('moon_min_deg')==2 for r in history['rows'])
++    assert json.loads(Path(prior['record_path']).read_text())['numbers']['moon_min_deg']==40
++
++
++def test_M1_short_filter_has_no_moon_cut(tmp_path):
++    moon_module();b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+1000));add_position(b['ft2'])
++    p=r5_policy.checkpoint_plan(r5_policy.anchor_for(target(),'s'),1000,0,1)
++    seen=[]
++    class Stop(Exception):pass
++    def execute(name,**kw):
++        if name=='gtmktime':seen.append(kw['filter']);raise Stop
++    from engine.r5_recipes import prepare
++    with pytest.raises(Stop):prepare(tmp_path/'run','blank',p,p['windows']['cum'],b,lock_held=True,execute=execute)
++    assert seen==['(DATA_QUAL>0)&&(LAT_CONFIG==1)']

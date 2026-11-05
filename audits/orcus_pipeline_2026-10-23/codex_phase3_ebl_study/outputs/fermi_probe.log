@@ -1,0 +1,15 @@
+['AbsEdge', 'BPLExpCutoff', 'BandFunction', 'BrokenPowerLaw', 'BrokenPowerLaw2', 'BrokenPowerLaw3', 'ConstantValue', 'DMFitFunction', 'EblAtten::BPLExpCutoff', 'EblAtten::BandFunction', 'EblAtten::BrokenPowerLaw2', 'EblAtten::BrokenPowerLaw3', 'EblAtten::ExpCutoff', 'EblAtten::ExpCutoffSEDPeak', 'EblAtten::FileFunction', 'EblAtten::LogParabola', 'EblAtten::PLSuperExpCutoff', 'EblAtten::PLSuperExpCutoff2', 'EblAtten::PLSuperExpCutoff3', 'EblAtten::PLSuperExpCutoff4', 'EblAtten::PowerLaw2', 'EblAtten::SmoothBrokenPowerLaw', 'EnergyBand::BPLExpCutoff', 'EnergyBand::BandFunction', 'EnergyBand::BrokenPowerLaw2', 'EnergyBand::BrokenPowerLaw3', 'EnergyBand::ExpCutoff', 'EnergyBand::ExpCutoffSEDPeak', 'EnergyBand::FileFunction', 'EnergyBand::LogParabola', 'EnergyBand::PLSuperExpCutoff', 'EnergyBand::PLSuperExpCutoff2', 'EnergyBand::PLSuperExpCutoff3', 'EnergyBand::PLSuperExpCutoff4', 'EnergyBand::PowerLaw2', 'EnergyBand::SmoothBrokenPowerLaw', 'ExpCutoff', 'ExpCutoffSEDPeak', 'FileFunction', 'Gaussian', 'GaussianError', 'LogGaussian', 'LogNormal', 'LogNormalLog', 'LogParabola', 'MapCubeFunction', 'MultipleBrokenPowerLaw', 'PLSuperExpCutoff', 'PLSuperExpCutoff2', 'PLSuperExpCutoff3', 'PLSuperExpCutoff4', 'PiecewisePowerLaw', 'PowerLaw', 'PowerLaw2', 'RadialDisk', 'RadialGaussian', 'RadialProfile', 'ScaleFactor::BPLExpCutoff', 'ScaleFactor::BandFunction', 'ScaleFactor::BrokenPowerLaw2', 'ScaleFactor::BrokenPowerLaw3', 'ScaleFactor::ExpCutoff', 'ScaleFactor::ExpCutoffSEDPeak', 'ScaleFactor::FileFunction', 'ScaleFactor::Gaussian', 'ScaleFactor::LogParabola', 'ScaleFactor::PLSuperExpCutoff', 'ScaleFactor::PLSuperExpCutoff2', 'ScaleFactor::PLSuperExpCutoff3', 'ScaleFactor::PLSuperExpCutoff4', 'ScaleFactor::PowerLaw2', 'ScaleFactor::SmoothBrokenPowerLaw', 'SkyDirFunction', 'SmoothBrokenPowerLaw', 'SmoothDoubleBrokenPowerLaw', 'SpatialMap']
+EBL parameters ['Integral', 'Index', 'LowerLimit', 'UpperLimit', 'tau_norm', 'redshift', 'ebl_model']
+Integral 1.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+Index -2.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+LowerLimit 100.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+UpperLimit 200000.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+tau_norm 1.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+redshift 0.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+ebl_model 0.0 (-3.4028234663852886e+38, 3.4028234663852886e+38)
+function 100GeV 4.874833797343018e-09
+opened 5.0536715 ('GRB090902B', 'GalDiffuse', 'IsoDiffuse') -2089.871823883453
+exposure methods ['Npred', 'NpredDeriv', 'computeExposure', 'computeExposureWithHyperCube', 'energyFlux', 'energyFluxDeriv', 'exposure', 'set_exposure_flag', 'use_exposure']
+energies no
+exposure [2977520.247377947, 3196582.183072572, 3406788.7870606966, 3619031.019561596, 3834356.5265790983]
+SHORT 6.174932265801666e-05 335.79713202525596

@@ -1,0 +1,71 @@
+{
+  "VARMIN": 27.68824961053616,
+  "Flux1000_median": 2.7707397487475305e-10,
+  "errors": [],
+  "real": {
+    "rows": 51,
+    "usable": 35,
+    "max_relative_prediction_difference": 0.00015125328309717467,
+    "warnings": [
+      {
+        "group": "real",
+        "window": "target_june",
+        "source": "4FGL J1229.0+0202",
+        "association": "3C 273",
+        "status": "ok",
+        "skip_class": null,
+        "boundary_pixel_extrema": [
+          131.8445460834728,
+          171.8883241612381,
+          25.874914262762708,
+          65.91869234052803
+        ],
+        "claimed_status": "ok",
+        "claimed_skip": null,
+        "observed": 51,
+        "predicted": 7.327272339130333,
+        "sigma": 10.463076991554647,
+        "one_sided_p": 6.382096025087631e-26,
+        "warning": true,
+        "claimed_observed": 51,
+        "claimed_predicted": 7.327316973041183,
+        "claimed_sigma": 10.463051698064808,
+        "sigma_at_claimed_prediction": 10.463051698064811,
+        "relative_prediction_difference": -6.091439883726402e-06
+      }
+    ]
+  },
+  "historical": {
+    "rows": 112,
+    "usable": 98,
+    "max_relative_prediction_difference": 0.00028735365904308807,
+    "warnings": [
+      {
+        "group": "historical",
+        "window": "A_30_40_2",
+        "source": "4FGL J1239.5+0443",
+        "association": "MG1 J123931+0443",
+        "status": "ok",
+        "skip_class": null,
+        "boundary_pixel_extrema": [
+          10.188155857679888,
+          30.223317751389985,
+          1.8364183046567888,
+          21.871580198366885
+        ],
+        "claimed_status": "ok",
+        "claimed_skip": null,
+        "observed": 15,
+        "predicted": 5.885826203355365,
+        "sigma": 3.0446982124217237,
+        "one_sided_p": 0.0011645694782823075,
+        "warning": true,
+        "claimed_observed": 15,
+        "claimed_predicted": 5.885742032810939,
+        "claimed_sigma": 3.0447397041728093,
+        "sigma_at_claimed_prediction": 3.0447397041728097,
+        "relative_prediction_difference": 1.4300753236717867e-05
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+r6 refresh_code scheduled 0 ; A reset items rerun_pending [0, 0, 0] retry_at-now [-1955800, -1954800, -1953800]
+r6 claim order: [('gcn:test', 1000), ('gcn:test', 2000), ('gcn:test', 3000), ('gcn:test', 4000), ('gcn:test', 5000), ('gcn:test', 6000)]

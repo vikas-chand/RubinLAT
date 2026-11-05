@@ -1,0 +1,285 @@
+{
+ "sent_by_id": 1,
+ "id": 287,
+ "trigger_id": "814551785",
+ "event_users_ids": null,
+ "summary": null,
+ "modified": "2026-10-24T16:33:44.551828",
+ "summary_history": null,
+ "created_at": "2026-10-24T16:23:05.458505",
+ "aliases": [
+  "FERMI#bn261024683",
+  "GRB 261024A"
+ ],
+ "tach_id": null,
+ "dateobs": "2026-10-24T16:23:01",
+ "localizations": [
+  {
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:24:37.402047",
+   "id": 431,
+   "created_at": "2026-10-24T16:24:28.084408",
+   "localization_name": "320.33000_61.81000_1.41000",
+   "sent_by_id": 1,
+   "notice_id": 485,
+   "tags": [
+    {
+     "localization_id": 431,
+     "modified": "2026-10-24T16:24:32.333724",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 1012,
+     "created_at": "2026-10-24T16:24:32.333724"
+    },
+    {
+     "localization_id": 431,
+     "modified": "2026-10-24T16:24:32.333724",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 1013,
+     "created_at": "2026-10-24T16:24:32.333724"
+    },
+    {
+     "localization_id": 431,
+     "modified": "2026-10-24T16:24:32.333724",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 1014,
+     "created_at": "2026-10-24T16:24:32.333724"
+    },
+    {
+     "localization_id": 431,
+     "modified": "2026-10-24T16:24:32.333724",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 1015,
+     "created_at": "2026-10-24T16:24:32.333724"
+    }
+   ]
+  },
+  {
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:24:06.064288",
+   "id": 430,
+   "created_at": "2026-10-24T16:24:02.917828",
+   "localization_name": "320.53000_61.89000_1.85000",
+   "sent_by_id": 1,
+   "notice_id": 484,
+   "tags": [
+    {
+     "localization_id": 430,
+     "modified": "2026-10-24T16:24:03.872198",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 1008,
+     "created_at": "2026-10-24T16:24:03.872198"
+    },
+    {
+     "localization_id": 430,
+     "modified": "2026-10-24T16:24:03.872198",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 1009,
+     "created_at": "2026-10-24T16:24:03.872198"
+    },
+    {
+     "localization_id": 430,
+     "modified": "2026-10-24T16:24:03.872198",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 1010,
+     "created_at": "2026-10-24T16:24:03.872198"
+    },
+    {
+     "localization_id": 430,
+     "modified": "2026-10-24T16:24:03.872198",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 1011,
+     "created_at": "2026-10-24T16:24:03.872198"
+    }
+   ]
+  },
+  {
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:31.239591",
+   "id": 429,
+   "created_at": "2026-10-24T16:23:22.740284",
+   "localization_name": "322.02000_61.19000_2.58000",
+   "sent_by_id": 1,
+   "notice_id": 483,
+   "tags": [
+    {
+     "localization_id": 429,
+     "modified": "2026-10-24T16:23:26.134452",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 1004,
+     "created_at": "2026-10-24T16:23:26.134452"
+    },
+    {
+     "localization_id": 429,
+     "modified": "2026-10-24T16:23:26.134452",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 1005,
+     "created_at": "2026-10-24T16:23:26.134452"
+    },
+    {
+     "localization_id": 429,
+     "modified": "2026-10-24T16:23:26.134452",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 1006,
+     "created_at": "2026-10-24T16:23:26.134452"
+    },
+    {
+     "localization_id": 429,
+     "modified": "2026-10-24T16:23:26.134452",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 1007,
+     "created_at": "2026-10-24T16:23:26.134452"
+    }
+   ]
+  },
+  {
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:20.706705",
+   "id": 428,
+   "created_at": "2026-10-24T16:23:13.366247",
+   "localization_name": "299.25000_57.71670_5.20000",
+   "sent_by_id": 1,
+   "notice_id": 482,
+   "tags": [
+    {
+     "localization_id": 428,
+     "modified": "2026-10-24T16:23:16.282011",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 1001,
+     "created_at": "2026-10-24T16:23:16.282011"
+    },
+    {
+     "localization_id": 428,
+     "modified": "2026-10-24T16:23:16.282011",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 1002,
+     "created_at": "2026-10-24T16:23:16.282011"
+    },
+    {
+     "localization_id": 428,
+     "modified": "2026-10-24T16:23:16.282011",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 1003,
+     "created_at": "2026-10-24T16:23:16.282011"
+    }
+   ]
+  },
+  {
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:08.780912",
+   "id": 427,
+   "created_at": "2026-10-24T16:23:05.781656",
+   "localization_name": "332.66670_61.81670_14.76670",
+   "sent_by_id": 1,
+   "notice_id": 481,
+   "tags": []
+  }
+ ],
+ "gcn_notices": [
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Fin_Pos2026-10-24T16:23:00.79_814551785_0-219",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_FIN_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:32:21",
+   "localization_ingested": false,
+   "modified": "2026-10-24T16:32:21.373293",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 486,
+   "created_at": "2026-10-24T16:32:21.373293"
+  },
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_3-194",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_GND_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:24:27",
+   "localization_ingested": true,
+   "modified": "2026-10-24T16:24:32.332989",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 485,
+   "created_at": "2026-10-24T16:24:27.954530"
+  },
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_2-193",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_GND_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:24:02",
+   "localization_ingested": true,
+   "modified": "2026-10-24T16:24:03.874834",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 484,
+   "created_at": "2026-10-24T16:24:02.740517"
+  },
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_58-189",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_GND_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:23:19",
+   "localization_ingested": true,
+   "modified": "2026-10-24T16:23:26.134052",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 483,
+   "created_at": "2026-10-24T16:23:22.563118"
+  },
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_59-188",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_FLT_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:23:12",
+   "localization_ingested": true,
+   "modified": "2026-10-24T16:23:16.282981",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 482,
+   "created_at": "2026-10-24T16:23:13.232763"
+  },
+  {
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_47-187",
+   "sent_by_id": 1,
+   "notice_type": "FERMI_GBM_FLT_POS",
+   "notice_format": "voevent",
+   "date": "2026-10-24T16:23:04",
+   "localization_ingested": true,
+   "modified": "2026-10-24T16:23:06.712984",
+   "stream": "Fermi",
+   "dateobs": "2026-10-24T16:23:01",
+   "has_localization": true,
+   "id": 481,
+   "created_at": "2026-10-24T16:23:05.714050"
+  }
+ ],
+ "gcn_triggers": [],
+ "tags": [
+  "Fermi",
+  "long",
+  "GRB"
+ ],
+ "observationplan_requests": []
+}

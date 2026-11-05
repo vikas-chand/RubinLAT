@@ -1,0 +1,55 @@
+[
+  {
+    "case": "scale",
+    "old_schema_comparison_rejects": true,
+    "metadata_equal": true,
+    "error": "DataConflict('FT2 chunk column definitions differ')",
+    "no_output": true,
+    "passed": true
+  },
+  {
+    "case": "zero",
+    "old_schema_comparison_rejects": true,
+    "metadata_equal": true,
+    "error": "DataConflict('FT2 chunk column definitions differ')",
+    "no_output": true,
+    "passed": true
+  },
+  {
+    "case": "name",
+    "old_schema_comparison_rejects": true,
+    "metadata_equal": true,
+    "error": "DataConflict('FT2 chunk column definitions differ')",
+    "no_output": true,
+    "passed": true
+  },
+  {
+    "case": "start",
+    "old_schema_comparison_rejects": true,
+    "metadata_equal": true,
+    "error": null,
+    "no_output": false,
+    "passed": false
+  },
+  {
+    "case": "epoch_ulp_0",
+    "expected_join": true,
+    "joined": true,
+    "error": null,
+    "passed": true
+  },
+  {
+    "case": "epoch_ulp_1",
+    "expected_join": true,
+    "joined": true,
+    "error": null,
+    "passed": true
+  },
+  {
+    "case": "epoch_ulp_2",
+    "expected_join": false,
+    "joined": false,
+    "error": "ConfigError('Conflicting FT2 MJDREF and MJDREFI/MJDREFF')",
+    "passed": true
+  }
+]

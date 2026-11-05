@@ -1,0 +1,504 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+____________ test_daemon_1_policy_reread_saved_environment_explicit ____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_1_policy_reread_sa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x122923a70>
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_1_policy_reread_sa0/repo')
+
+    def test_daemon_1_policy_reread_saved_environment_explicit(tmp_path,monkeypatch,toy_repo):
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        state=d.initialize(tmp_path/'data');clock=[0.];cycles=[]
+        original=d.reconcile
+        def reconcile(state,policies,*a,**kw):
+            out=original(state,policies,*a,**kw)
+            cycles.append(d.policy_config(state.data,policies,persist=False))
+            if len(cycles)==1:
+                p=state.data/'state/r5_policies.json';saved=json.loads(p.read_text());saved['unmapped stream']='10 d floor';write_json(p,saved)
+                monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"no_bracket":"10 d floor"}')
+            if len(cycles)==2:monkeypatch.delenv('RUBINLAT_R5_POLICIES')
+            return out
+        monkeypatch.setattr(d,'reconcile',reconcile)
+        runner=SimpleNamespace(repo=toy_repo,startup_stamp=code_stamp(toy_repo),run=lambda **kw:{'claimed':0})
+        assert d.daemon(state.data,interval=1,client=MockOrcus(),runner_factory=lambda *a:runner,
+            clock=lambda:clock[0],monotonic=lambda:clock[0],sleep=lambda s:clock.__setitem__(0,clock[0]+s),
+            stop=lambda:len(cycles)==3,policies={'unmapped class':'365 d generic ladder'})==0
+>       assert [v['unmapped stream'] for v in cycles]==['hold','10 d floor','10 d floor']
+E       AssertionError: assert ['hold', 'hold', 'hold'] == ['hold', '10 ... '10 d floor']
+E         
+E         At index 1 diff: 'hold' != '10 d floor'
+E         Use -v to get more diff
+
+engine/tests/test_r5_round5_daemon.py:32: AssertionError
+____________ test_daemon_3_environment_identity_bounded_P3[catalog] ____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x122c6c860>
+component = 'catalog'
+
+    @pytest.mark.parametrize('component',['catalog','diffuse','caldb','fermitools'])
+    def test_daemon_3_environment_identity_bounded_P3(tmp_path,toy_repo,monkeypatch,component):
+        prefix=tmp_path/'env';meta=prefix/'conda-meta';meta.mkdir(parents=True)
+        version=meta/'fermitools-1.json';write_json(version,dict(name='fermitools',version='1',build='a'))
+        cat=tmp_path/'catalog.fits';cat.write_bytes(b'catalog1')
+        diffuse=prefix/'share/fermitools/refdata/fermi/galdiffuse/gll_iem_v07.fits';diffuse.parent.mkdir(parents=True);diffuse.write_bytes(b'gal1')
+        caldb=prefix/'share/fermitools/data/caldb/caldb.indx';caldb.parent.mkdir(parents=True);caldb.write_bytes(b'cal1')
+        monkeypatch.setenv('RUBINLAT_CONDA_PREFIX',str(prefix));monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+        old=code_stamp(toy_repo);state=state_target(tmp_path)
+        for item in state.items():
+            products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
+                evidence={},inputs=[],science_digest='s',stamp=old,finality='FINAL')
+            state.update(item['id'],'done',finality='FINAL',phase='FINAL')
+        if component=='fermitools':write_json(version,dict(name='fermitools',version='2',build='b'))
+        else:{'catalog':cat,'diffuse':diffuse,'caldb':caldb}[component].write_bytes(b'changed')
+        new=code_stamp(toy_repo)
+>       assert new['dep_set_sha']!=old['dep_set_sha'] and new['runtime_sha']!=old['runtime_sha']
+E       AssertionError: assert ('c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064' != 'c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064')
+
+engine/tests/test_r5_round5_daemon.py:71: AssertionError
+____________ test_daemon_3_environment_identity_bounded_P3[diffuse] ____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden1')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden1/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1226bef90>
+component = 'diffuse'
+
+    @pytest.mark.parametrize('component',['catalog','diffuse','caldb','fermitools'])
+    def test_daemon_3_environment_identity_bounded_P3(tmp_path,toy_repo,monkeypatch,component):
+        prefix=tmp_path/'env';meta=prefix/'conda-meta';meta.mkdir(parents=True)
+        version=meta/'fermitools-1.json';write_json(version,dict(name='fermitools',version='1',build='a'))
+        cat=tmp_path/'catalog.fits';cat.write_bytes(b'catalog1')
+        diffuse=prefix/'share/fermitools/refdata/fermi/galdiffuse/gll_iem_v07.fits';diffuse.parent.mkdir(parents=True);diffuse.write_bytes(b'gal1')
+        caldb=prefix/'share/fermitools/data/caldb/caldb.indx';caldb.parent.mkdir(parents=True);caldb.write_bytes(b'cal1')
+        monkeypatch.setenv('RUBINLAT_CONDA_PREFIX',str(prefix));monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+        old=code_stamp(toy_repo);state=state_target(tmp_path)
+        for item in state.items():
+            products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
+                evidence={},inputs=[],science_digest='s',stamp=old,finality='FINAL')
+            state.update(item['id'],'done',finality='FINAL',phase='FINAL')
+        if component=='fermitools':write_json(version,dict(name='fermitools',version='2',build='b'))
+        else:{'catalog':cat,'diffuse':diffuse,'caldb':caldb}[component].write_bytes(b'changed')
+        new=code_stamp(toy_repo)
+>       assert new['dep_set_sha']!=old['dep_set_sha'] and new['runtime_sha']!=old['runtime_sha']
+E       AssertionError: assert ('c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064' != 'c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064')
+
+engine/tests/test_r5_round5_daemon.py:71: AssertionError
+_____________ test_daemon_3_environment_identity_bounded_P3[caldb] _____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden2')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden2/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x122994650>
+component = 'caldb'
+
+    @pytest.mark.parametrize('component',['catalog','diffuse','caldb','fermitools'])
+    def test_daemon_3_environment_identity_bounded_P3(tmp_path,toy_repo,monkeypatch,component):
+        prefix=tmp_path/'env';meta=prefix/'conda-meta';meta.mkdir(parents=True)
+        version=meta/'fermitools-1.json';write_json(version,dict(name='fermitools',version='1',build='a'))
+        cat=tmp_path/'catalog.fits';cat.write_bytes(b'catalog1')
+        diffuse=prefix/'share/fermitools/refdata/fermi/galdiffuse/gll_iem_v07.fits';diffuse.parent.mkdir(parents=True);diffuse.write_bytes(b'gal1')
+        caldb=prefix/'share/fermitools/data/caldb/caldb.indx';caldb.parent.mkdir(parents=True);caldb.write_bytes(b'cal1')
+        monkeypatch.setenv('RUBINLAT_CONDA_PREFIX',str(prefix));monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+        old=code_stamp(toy_repo);state=state_target(tmp_path)
+        for item in state.items():
+            products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
+                evidence={},inputs=[],science_digest='s',stamp=old,finality='FINAL')
+            state.update(item['id'],'done',finality='FINAL',phase='FINAL')
+        if component=='fermitools':write_json(version,dict(name='fermitools',version='2',build='b'))
+        else:{'catalog':cat,'diffuse':diffuse,'caldb':caldb}[component].write_bytes(b'changed')
+        new=code_stamp(toy_repo)
+>       assert new['dep_set_sha']!=old['dep_set_sha'] and new['runtime_sha']!=old['runtime_sha']
+E       AssertionError: assert ('c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064' != 'c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064')
+
+engine/tests/test_r5_round5_daemon.py:71: AssertionError
+__________ test_daemon_3_environment_identity_bounded_P3[fermitools] ___________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden3')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_daemon_3_environment_iden3/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1229eddc0>
+component = 'fermitools'
+
+    @pytest.mark.parametrize('component',['catalog','diffuse','caldb','fermitools'])
+    def test_daemon_3_environment_identity_bounded_P3(tmp_path,toy_repo,monkeypatch,component):
+        prefix=tmp_path/'env';meta=prefix/'conda-meta';meta.mkdir(parents=True)
+        version=meta/'fermitools-1.json';write_json(version,dict(name='fermitools',version='1',build='a'))
+        cat=tmp_path/'catalog.fits';cat.write_bytes(b'catalog1')
+        diffuse=prefix/'share/fermitools/refdata/fermi/galdiffuse/gll_iem_v07.fits';diffuse.parent.mkdir(parents=True);diffuse.write_bytes(b'gal1')
+        caldb=prefix/'share/fermitools/data/caldb/caldb.indx';caldb.parent.mkdir(parents=True);caldb.write_bytes(b'cal1')
+        monkeypatch.setenv('RUBINLAT_CONDA_PREFIX',str(prefix));monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+        old=code_stamp(toy_repo);state=state_target(tmp_path)
+        for item in state.items():
+            products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
+                evidence={},inputs=[],science_digest='s',stamp=old,finality='FINAL')
+            state.update(item['id'],'done',finality='FINAL',phase='FINAL')
+        if component=='fermitools':write_json(version,dict(name='fermitools',version='2',build='b'))
+        else:{'catalog':cat,'diffuse':diffuse,'caldb':caldb}[component].write_bytes(b'changed')
+        new=code_stamp(toy_repo)
+>       assert new['dep_set_sha']!=old['dep_set_sha'] and new['runtime_sha']!=old['runtime_sha']
+E       AssertionError: assert ('c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064' != 'c1d84e621d0554b63c86dd42aedcbc8702b9da113bee55544fd40cde220da064')
+
+engine/tests/test_r5_round5_daemon.py:71: AssertionError
+_______________ test_state_offgrid_extension_reverted_next_poll ________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_offgrid_extension_r0')
+
+    def test_state_offgrid_extension_reverted_next_poll(tmp_path):
+        state=initialize(tmp_path/'data');t=target('opt','source','SN II')
+        t.meta['photometry']=[dict(mjd=t.t0_mjd,mag=18,filter='g'),dict(mjd=t.t0_mjd-.001,mag=None,limiting_mag=20,filter='g')]
+        state.reconcile(state.snapshot(t,{'photometry':t.meta['photometry']},T0+1e6))
+        for r in state.items(): state.update(r['id'],'done',finality='FINAL',phase='FINAL')   # pretend all fitted
+        def show(tag):
+            rows={r['t_k']:r for r in state.items()}
+            a=state.anchor('opt')
+            print(tag,'rev',a['revision'],'t_stop',a['t_stop_s'],'2678400 in ladder',2678400 in a['ladder'],
+                  '| 2678400:',rows[2678400]['state'],rows[2678400]['outcome'],
+                  '| 3000000:',rows.get(3000000,{}).get('state'),
+                  None if 3000000 not in rows else rows[3000000]['plan']['windows']['bin']['met_start']-T0)
+        show('SN II      ')
+        t.classification='SN IIn'
+        snap=state.snapshot(t,{'photometry':t.meta['photometry']},T0+2e6)
+        state.reconcile(snap);show('->SN IIn   ')
+        extended_revision=state.anchor('opt')['revision']
+        rows={r['t_k']:r for r in state.items()}
+        state.update(rows[3000000]['id'],'done',finality='FINAL',phase='FINAL')  # 3e6 fitted on [2678400,3e6]
+        # next poll: identical Orcus payload
+        state.reconcile(state.snapshot(t,{'photometry':t.meta['photometry']},T0+2e6+600));show('next poll  ')
+        state.reconcile(state.snapshot(t,{'photometry':t.meta['photometry']},T0+2e6+1200));show('next poll 2')
+        rows={r['t_k']:r for r in state.items()}
+>       assert rows[2678400]['outcome']!='not_applicable','unchanged payload retired the preserved endpoint'
+E       AssertionError: unchanged payload retired the preserved endpoint
+E       assert 'not_applicable' != 'not_applicable'
+
+engine/tests/test_r5_round5_state.py:35: AssertionError
+----------------------------- Captured stdout call -----------------------------
+SN II       rev 1 t_stop 2678400 2678400 in ladder True | 2678400: done None | 3000000: None None
+->SN IIn    rev 2 t_stop 31536000 2678400 in ladder True | 2678400: done None | 3000000: waiting_data 2678400.0
+next poll   rev 3 t_stop 31536000 2678400 in ladder False | 2678400: done not_applicable | 3000000: waiting_data 2000000.0
+next poll 2 rev 3 t_stop 31536000 2678400 in ladder False | 2678400: done not_applicable | 3000000: waiting_data 2000000.0
+__________________ test_state_coincidence_trigger_moves_later __________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coincidence_trigger0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coincidence_trigger0/repo')
+
+    def test_state_coincidence_trigger_moves_later(tmp_path,toy_repo):
+        state=state_target(tmp_path);oid='gcn:test';items={i['t_k']:i for i in state.items()}
+        p=state.data/'products/GRBx/COINCIDENCES/COINCIDENCES.json';p.parent.mkdir(parents=True)
+        m1={'dateobs':'2026-10-10T00:00:00','localization':'glg_healpix_all_bn261010000_v00.fit'}
+        write_json(p,dict(event={'orcus_id':oid},numbers={'status':'complete','bracket':['a','b'],'matches':[m1]}))
+        r=make_runner(tmp_path,toy_repo,state,prepared(tmp_path/'p',bundle(tmp_path/'raw')))
+        r.one(items[2000])
+        with state.connect() as db: print('after 2000:',dict(db.execute('SELECT coincidence_trigger_tk,first_trigger_tk FROM r5_events').fetchone()))
+        print('  2000 POSITION:',products.current(state.data,oid,2000,'cum','POSITION') is not None)
+        m2=dict(m1,localization='glg_healpix_all_bn261010000_v01.fit')       # same GCN event, refined map
+        write_json(p,dict(event={'orcus_id':oid},numbers={'status':'complete','bracket':['a','b'],'matches':[m1,m2]}))
+        r.one(items[5000])
+        with state.connect() as db: print('after 5000:',dict(db.execute('SELECT coincidence_trigger_tk,first_trigger_tk FROM r5_events').fetchone()))
+        print('  2000 POSITION:',products.current(state.data,oid,2000,'cum','POSITION') is not None,
+              '| 5000 POSITION:',products.current(state.data,oid,5000,'cum','POSITION') is not None)
+        with state.connect() as db: tk=db.execute('SELECT coincidence_trigger_tk FROM r5_events').fetchone()[0]
+>       assert tk==2000,'coincidence re-fired for the same GCN event'
+E       AssertionError: coincidence re-fired for the same GCN event
+E       assert 5000 == 2000
+
+engine/tests/test_r5_round5_state.py:66: AssertionError
+----------------------------- Captured stdout call -----------------------------
+after 2000: {'coincidence_trigger_tk': 2000, 'first_trigger_tk': 2000}
+  2000 POSITION: True
+after 5000: {'coincidence_trigger_tk': 5000, 'first_trigger_tk': 5000}
+  2000 POSITION: False | 5000 POSITION: True
+___________________ test_state_coinc_deep_withdrawn_at_final ___________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coinc_deep_withdraw0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coinc_deep_withdraw0/repo')
+
+    def test_state_coinc_deep_withdrawn_at_final(tmp_path,toy_repo):
+        state=state_target(tmp_path)
+        oid='gcn:test'
+        p=state.data/'products/GRBx/COINCIDENCES/COINCIDENCES.json';p.parent.mkdir(parents=True)
+        write_json(p,dict(event={'orcus_id':oid},numbers={'status':'complete','bracket':['a','b'],
+            'matches':[{'dateobs':'2026-10-10T00:00:00','localization':'bayestar.fits'}]}))
+        item=next(i for i in state.items() if i['t_k']==2000)
+        # Row 1 ([T0+1000,T0+2000]) points away -> the 2000-s bin is unexposed; cum [T0,T0+2000] is exposed.
+        prov=prepared(tmp_path/'prov',bundle(tmp_path/'prov_raw',zero=1))
+        r=make_runner(tmp_path,toy_repo,state,prov)
+        r.one(item);row=state.get(item['id'])
+        with state.connect() as db: ev=dict(db.execute('SELECT * FROM r5_events').fetchone())
+        print('PROVISIONAL:',row['state'],row['phase'],row['finality'],row['outcome'],'coinc_tk=',ev['coincidence_trigger_tk'],'first=',ev['first_trigger_tk'])
+        print('  required_products',row['result']['required_products'])
+        for prod in ('SUMMARY','IMAGE','POSITION','SPECTRUM'):
+            rec=products.current(state.data,oid,2000,'cum',prod)
+            print('  2000 cum',prod,None if rec is None else (rec['finality'],rec['revision']))
+        root=products.event_root(state.data,oid)
+        print('  pointers',sorted(x.name for x in (root/'current').glob('*.json')))
+        # FINAL rerun: same photons/FT2, now with FINAL evidence
+        fin=final_bundle(tmp_path/'fin',zero=1)
+        r.stages=MockStages(fin)
+        r.one(state.get(item['id']));row=state.get(item['id'])
+        with state.connect() as db: ev=dict(db.execute('SELECT * FROM r5_events').fetchone())
+        print('FINAL:',row['state'],row['phase'],row['finality'],row['outcome'],'coinc_tk=',ev['coincidence_trigger_tk'],'first=',ev['first_trigger_tk'])
+        print('  required_products',row['result']['required_products'],'carried_from',row['result'].get('carried_from'))
+        for prod in ('SUMMARY','IMAGE','POSITION','SPECTRUM'):
+            rec=products.current(state.data,oid,2000,'cum',prod)
+            print('  2000 cum',prod,None if rec is None else (rec['finality'],rec['revision']))
+        print('  pointers',sorted(x.name for x in (root/'current').glob('*.json')))
+        assert ev['first_trigger_tk']==2000
+>       assert products.current(state.data,oid,2000,'cum','POSITION') is not None, 'deep package of the first (coincidence) trigger withdrawn at FINAL'
+E       AssertionError: deep package of the first (coincidence) trigger withdrawn at FINAL
+E       assert None is not None
+E        +  where None = <function current at 0x107a9ee80>(PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coinc_deep_withdraw0/data'), 'gcn:test', 2000, 'cum', 'POSITION')
+E        +    where <function current at 0x107a9ee80> = products.current
+E        +    and   PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_coinc_deep_withdraw0/data') = <engine.r5_state.R5State object at 0x122c95dc0>.data
+
+engine/tests/test_r5_round5_state.py:113: AssertionError
+----------------------------- Captured stdout call -----------------------------
+PROVISIONAL: waiting_data FINAL PROVISIONAL no_exposure coinc_tk= 2000 first= 2000
+  required_products ['IMAGE', 'POSITION', 'SPECTRUM']
+  2000 cum SUMMARY ('PROVISIONAL', 1)
+  2000 cum IMAGE ('PROVISIONAL', 1)
+  2000 cum POSITION ('PROVISIONAL', 1)
+  2000 cum SPECTRUM ('PROVISIONAL', 1)
+  pointers ['IMAGE.json', 'POSITION.json', 'SPECTRUM.json', 'SUMMARY.json']
+FINAL: done FINAL FINAL no_exposure coinc_tk= 2000 first= 2000
+  required_products [] carried_from None
+  2000 cum SUMMARY None
+  2000 cum IMAGE None
+  2000 cum POSITION None
+  2000 cum SPECTRUM None
+  pointers []
+_________________ test_state_render_failure_reclassifies_final _________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl0/repo')
+
+    def test_state_render_failure_reclassifies_final(tmp_path,toy_repo):
+        state=state_target(tmp_path);b=final_bundle(tmp_path/'b')
+        mk=lambda st,bb:R5Runner(toy_repo,st,stages=MockStages(bb),autofix=NoAgent(),clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        items={i['t_k']:i for i in state.items()}
+        mk(state,b).one(items[1000]);mk(state,b).one(items[2000])
+        print('before move:',[(tk,state.get(items[tk]['id'])['state'],state.get(items[tk]['id'])['finality']) for tk in (1000,2000)])
+        moved=tmp_path/'moved';shutil.move(str(state.data),str(moved))
+        st=R5State(moved)
+        # (b) a FINAL pass of 1000 that was queued for a P3/delivery rerun
+        st.update(items[1000]['id'],'queued',rerun_pending=1)
+        mk(st,b).one(st.get(items[1000]['id']));row=st.get(items[1000]['id'])
+        print('after move, 1000 FINAL rerun ->',{k:row[k] for k in ('state','finality','rerun_pending','config_message')})
+        # (a) a PROVISIONAL first pass of the next checkpoint
+        prov=prepared(tmp_path/'p',bundle(tmp_path/'praw'))
+        mk(st,prov).one(st.get(items[3000]['id']));row=st.get(items[3000]['id'])
+        print('after move, 3000 PROVISIONAL pass ->',{k:row[k] for k in ('state','phase','finality','retry_at','config_message')})
+        print('3000 bin record on disk:',products.current(moved,'gcn:test',3000,'bin')['finality'])
+        st.ready(wall_from_met(T0+3e6))
+        print('readied states:',{i['t_k']:i['state'] for i in st.items() if i['t_k'] in (1000,3000)})
+>       row=st.get(items[1000]['id']);assert row['state']=='done', 'FINAL checkpoint reclassified by render failure'
+E       AssertionError: FINAL checkpoint reclassified by render failure
+E       assert 'held_config' == 'done'
+E         
+E         - done
+E         + held_config
+
+engine/tests/test_r5_round5_state.py:152: AssertionError
+----------------------------- Captured stdout call -----------------------------
+before move: [(1000, 'done', 'FINAL'), (2000, 'done', 'FINAL')]
+after move, 1000 FINAL rerun -> {'state': 'held_config', 'finality': 'FINAL', 'rerun_pending': 0, 'config_message': "[Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl0/data/r5_products/d3ea6707a6997fb16d31d365/2000_cum/IMAGE/r1/record.json'"}
+after move, 3000 PROVISIONAL pass -> {'state': 'waiting_data', 'phase': 'FINAL', 'finality': 'PROVISIONAL', 'retry_at': 1780308095.0000002, 'config_message': None}
+3000 bin record on disk: PROVISIONAL
+readied states: {1000: 'held_config', 3000: 'queued'}
+____________ test_state_render_failure_reclassifies_final_reconcile ____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl1')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl1/repo')
+
+    def test_state_render_failure_reclassifies_final_reconcile(tmp_path,toy_repo):
+        from engine.tests.test_r5 import target
+        from engine.r5_daemon import reconcile as daemon_reconcile
+        state=state_target(tmp_path);b=final_bundle(tmp_path/'b')
+        items={i['t_k']:i for i in state.items()}
+        R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'l').one(items[1000])
+        moved=tmp_path/'moved';shutil.move(str(state.data),str(moved));st=R5State(moved)
+        t=target();t.meta['trigger_streams']=['WXT']   # stream relabel: class F1->F2, windows unchanged
+        st.snapshot(t,{},T0+3e6)
+        error=None
+        try:
+            daemon_reconcile(st,None,wall_from_met(T0+3e6)); print('reconcile ok')
+        except Exception as exc:
+            error=exc
+            print('daemon reconcile raised:',type(exc).__name__,str(exc)[:120])
+        print('anchor revision committed:',st.anchor('gcn:test')['revision'])
+>       assert error is None
+E       AssertionError: assert FileNotFoundError(2, 'No such file or directory') is None
+
+engine/tests/test_r5_round5_state.py:171: AssertionError
+----------------------------- Captured stdout call -----------------------------
+daemon reconcile raised: FileNotFoundError [Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics
+anchor revision committed: 2
+____________ test_state_render_failure_reclassifies_final_isolated _____________
+
+a = (PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990...r5verify/neg_bt_r3/test_state_render_failure_recl2/data'), <engine.r5_state.R5State object at 0x137475940>, 'gcn:test')
+kw = {}
+
+>   def fail(*a,**kw):raise RuntimeError('injected presentation failure')
+E   RuntimeError: injected presentation failure
+
+engine/tests/test_r5_round5_state.py:281: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl2')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_state_render_failure_recl2/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x132128a10>
+
+    def test_state_render_failure_reclassifies_final_isolated(tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);r=__import__('engine.tests.test_r5_round3',fromlist=['make_runner']).make_runner(tmp_path,toy_repo,state,final_bundle(tmp_path/'fin'))
+        def fail(*a,**kw):raise RuntimeError('injected presentation failure')
+        monkeypatch.setattr(products,'render',fail)
+>       item=state.items()[0];r.one(item)
+
+engine/tests/test_r5_round5_state.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_runner.py:73: in one
+    self.stage(item,'r5_checkpoint',lambda:self._one(item),dict(input_paths=[]))
+engine/supervisor.py:64: in stage
+    self.failure(item, stage, exc, ctx.get('input_paths', ()))
+engine/r5_runner.py:70: in failure
+    return super().failure(item,stage,exc,paths)
+engine/supervisor.py:55: in failure
+    self.autofix.open(item, stage, exc, paths)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <engine.tests.test_r5.NoAgent object at 0x137093c80>
+a = ({'attempts': 1, 'channel': 'grb', 'config_message': None, 'created_at': 1793010948.2134058, ...}, 'r5_checkpoint', RuntimeError('injected presentation failure'), [])
+kw = {}
+
+>   def open(self,*a,**kw):self.launches+=1;raise AssertionError('unexpected agent')
+E   AssertionError: unexpected agent
+
+engine/tests/test_r5.py:308: AssertionError
+__________________ test_deletion_1_partial_cleanup_reprepares __________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_deletion_1_partial_cleanu0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_deletion_1_partial_cleanu0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x122c0c200>
+
+    def test_deletion_1_partial_cleanup_reprepares(tmp_path, toy_repo, monkeypatch):
+        seen, prepares, branch = scenario(tmp_path, toy_repo, monkeypatch, crash=True)
+>       assert len(prepares)==1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+engine/tests/test_r5_round5_deletion.py:117: AssertionError
+----------------------------- Captured stdout call -----------------------------
+first claim: process died inside cleanup_runs -> simulated SIGKILL/power loss during cleanup
+after first claim: item waiting_data PROVISIONAL | manifest pending | manifest order ['ccube.fits', 'gtmktime.fits', 'selected.fits', 'ltcube.fits', 'ft2.fits', 'bexpmap.fits', 'srcmaps.fits']
+heavy files still present in published cum run: ['bexpmap.fits', 'ft2.fits', 'gtmktime.fits', 'ltcube.fits', 'selected.fits', 'srcmaps.fits']
+second claim (FINAL): item done FINAL | re-prepares: []
+deep products built from (product, run dir, ccube present, gtmktime present): [('POSITION', 'cum', False, True), ('SPECTRUM', 'cum', False, True)]
+science.position branch taken: ['refine_position(UNBINNED)']
+after second claim: original run manifest completed
+_________ test_acquisition_dead_pending_forever_starves_final_fairness _________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_acquisition_dead_pending_0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_acquisition_dead_pending_0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1375187a0>
+
+    def test_acquisition_dead_pending_forever_starves_final_fairness(tmp_path, toy_repo, monkeypatch):
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); items = {x['t_k']: x for x in state.items()}
+        A, B = items[1000]['id'], items[2000]['id']
+        for tk, x in items.items():
+            if tk not in (1000, 2000): state.update(x['id'], 'done', finality='FINAL', outcome='merged')
+        # B already measured PROVISIONAL and is now due for its FINAL pass.
+        state.update(B, 'waiting_data', phase='FINAL', finality='PROVISIONAL', retry_at=0,
+                     result={'provisional_query_url': 'https://fermi.gsfc.nasa.gov/q/old'})
+        clk = Clock(wall_from_met(T0+2e6))
+        f, submits = fake_fssc(monkeypatch, clk, lambda url: (200, 'The state of your query is 1 (Query in progress)', b''))
+        r = runner(tmp_path, toy_repo, state, f, clk.time)
+        for cycle in range(12):                    # two hours of 10-minute daemon cycles
+            r.run(maximum=None, seen=set(), deadline=clk.mono + 600, monotonic=clk.monotonic)
+            clk.wall += 1; clk.mono += 1
+        claims = {}
+        for line in (state.data/'logs/pipeline_events.jsonl').read_text().splitlines():
+            e = json.loads(line)
+            if e['stage'] == 'r5_checkpoint' and e['status'] == 'start': claims[e['item']] = claims.get(e['item'], 0) + 1
+        print('claims over 12 cycles: A (PROVISIONAL, dead pending) =', claims.get(A, 0), '| B (FINAL due) =', claims.get(B, 0),
+              '| B state', state.get(B)['state'], '| submits', len(submits))
+>       assert claims.get(B, 0) > 0, 'FINAL checkpoint never claimed while a dead pending query exists'
+E       AssertionError: FINAL checkpoint never claimed while a dead pending query exists
+E       assert 0 > 0
+E        +  where 0 = <built-in method get of dict object at 0x16a973a40>(2, 0)
+E        +    where <built-in method get of dict object at 0x16a973a40> = {1: 12}.get
+
+engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py:31: AssertionError
+----------------------------- Captured stdout call -----------------------------
+claims over 12 cycles: A (PROVISIONAL, dead pending) = 12 | B (FINAL due) = 0 | B state queued | submits 1
+______ test_acquisition_final_uses_older_delivery_than_provisional_runner ______
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_acquisition_final_uses_ol0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r5verify/neg_bt_r3/test_acquisition_final_uses_ol0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126fd6180>
+
+    def test_acquisition_final_uses_older_delivery_than_provisional_runner(tmp_path, toy_repo, monkeypatch):
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); items = {x['t_k']: x for x in state.items()}
+        for tk, x in items.items():
+            if tk not in (1000, 2000, 3000): state.update(x['id'], 'done', finality='FINAL', outcome='merged')
+        f = Fetch(); stages = Stages(Acquisitions(state.data, f))
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0+400000),
+                     lock_path=tmp_path/'fermi.lock')
+        A, B, C = (items[k]['id'] for k in (1000, 2000, 3000))
+        w = items[2000]['plan']['windows']['bin']; f.row = int((w['met_start'] - (T0-1000)) // 1000)
+        def go(i): r.one(state.get(i))
+        def rec(i, role='bin'):
+            x = state.get(i); c = products.current(state.data, x['orcus_id'], x['t_k'], role)
+            return (x['state'], x['finality'], c['finality'], c['evidence']['query_url'][-3:], x.get('rerun_pending'),
+                    (x['result'] or {}).get('rerun_reason'))
+        go(A)                      # A PROVISIONAL -> creates Y (q/0, uncorrected)
+        go(C)                      # C PROVISIONAL reuses Y
+        f.corrected = True
+        go(C)                      # C FINAL excludes Y -> creates X (q/1, corrected)
+        go(B)                      # B PROVISIONAL takes newest, X
+        print('B after PROVISIONAL (state, finality, rec finality, delivery, rerun, reason):', rec(B))
+        go(B)                      # B FINAL excludes X -> Y (older, uncorrected)
+        print('B after FINAL       :', rec(B))
+        go(A)                      # A FINAL excludes Y -> X; propagate_delivery sees B's digest != X
+        print('B after sibling uses X:', rec(B))
+        go(B)                      # B FINAL rerun
+        print('B after its rerun   :', rec(B))
+        go(C)                      # any later use of X requeues B again
+        print('B after next X use  :', rec(B))
+        print('fetch submits:', len(f.calls))
+>       assert products.current(state.data,items[2000]['orcus_id'],2000,'bin')['outcome']=='no_exposure'
+E       AssertionError: assert 'ok' == 'no_exposure'
+E         
+E         - no_exposure
+E         + ok
+
+engine/tests/round5_acquisition/test_repro_final_older_runner.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+B after PROVISIONAL (state, finality, rec finality, delivery, rerun, reason): ('waiting_data', 'PROVISIONAL', 'PROVISIONAL', 'q/1', 0, None)
+B after FINAL       : ('done', 'FINAL', 'FINAL', 'q/0', 0, None)
+B after sibling uses X: ('waiting_data', 'FINAL', 'FINAL', 'q/0', 1, 'delivery_changed')
+B after its rerun   : ('done', 'FINAL', 'FINAL', 'q/0', 0, 'delivery_changed')
+B after next X use  : ('waiting_data', 'FINAL', 'FINAL', 'q/0', 1, 'delivery_changed')
+fetch submits: 2
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py::test_acquisition_dead_pending_forever_starves_final_fairness
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_1_policy_reread_saved_environment_explicit
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[catalog]
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[diffuse]
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[caldb]
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_3_environment_identity_bounded_P3[fermitools]
+FAILED engine/tests/test_r5_round5_state.py::test_state_offgrid_extension_reverted_next_poll
+FAILED engine/tests/test_r5_round5_state.py::test_state_coincidence_trigger_moves_later
+FAILED engine/tests/test_r5_round5_state.py::test_state_coinc_deep_withdrawn_at_final
+FAILED engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final
+FAILED engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final_reconcile
+FAILED engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final_isolated
+FAILED engine/tests/test_r5_round5_deletion.py::test_deletion_1_partial_cleanup_reprepares
+FAILED engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py::test_acquisition_dead_pending_forever_starves_final_fairness
+FAILED engine/tests/round5_acquisition/test_repro_final_older_runner.py::test_acquisition_final_uses_older_delivery_than_provisional_runner
+14 failed, 41 deselected, 1 warning in 13.52s

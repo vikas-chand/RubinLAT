@@ -1,0 +1,232 @@
+{
+ "sent_by_id": 1,
+ "id": 287,
+ "trigger_id": "814551785",
+ "event_users_ids": null,
+ "summary": null,
+ "modified": "2026-10-24T16:33:44.551828",
+ "summary_history": "<removed by Claude for the fixture; 4 bytes in the full file>",
+ "created_at": "2026-10-24T16:23:05.458505",
+ "aliases": [
+  "FERMI#bn261024683",
+  "GRB 261024A"
+ ],
+ "tach_id": null,
+ "gracedb_log": "<removed by Claude for the fixture; 2 bytes in the full file>",
+ "dateobs": "2026-10-24T16:23:01",
+ "gracedb_labels": {},
+ "gcnevent_users": "<removed by Claude for the fixture; 2 bytes in the full file>",
+ "localizations": [
+  {
+   "id": 431,
+   "localization_name": "320.33000_61.81000_1.41000",
+   "dateobs": "2026-10-24T16:23:01",
+   "notice_id": 485
+  },
+  {
+   "id": 430,
+   "localization_name": "320.53000_61.89000_1.85000",
+   "dateobs": "2026-10-24T16:23:01",
+   "notice_id": 484
+  },
+  {
+   "id": 429,
+   "localization_name": "322.02000_61.19000_2.58000",
+   "dateobs": "2026-10-24T16:23:01",
+   "notice_id": 483
+  },
+  {
+   "id": 428,
+   "localization_name": "299.25000_57.71670_5.20000",
+   "dateobs": "2026-10-24T16:23:01",
+   "notice_id": 482
+  },
+  {
+   "id": 427,
+   "localization_name": "332.66670_61.81670_14.76670",
+   "dateobs": "2026-10-24T16:23:01",
+   "notice_id": 481
+  }
+ ],
+ "gcn_notices": [
+  {
+   "id": 481,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_47-187",
+   "notice_type": "FERMI_GBM_FLT_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:23:04",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-24T16:23:05.714050",
+   "modified": "2026-10-24T16:23:06.712984",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_47-187\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:23:04</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"    value=\"111\" />\n    <Param name=\"Pkt_Ser_Num\"    value=\"9\" />\n    <Param name=\"TrigID\"         value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"   value=\"47\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"      value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"      value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"    value=\"205\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Trig_Timescale\" value=\"1.024\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Data_Timescale\" value=\"1.024\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Data_Signif\"    value=\"9.80\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"            value=\"155.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"          value=\"55.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"SC_Long\"        value=\"264.05\" unit=\"deg\" ucd=\"pos.earth.lon\" />\n    <Param name=\"SC_Lat\"         value=\"10.17\" unit=\"deg\" ucd=\"pos.earth.lat\" />\n    <Param name=\"Algorithm\"             value=\"3\" unit=\"dn\" />\n    <Param name=\"Most_Likely_Index\"     value=\"4\" unit=\"dn\" />\n    <Param name=\"Most_Likely_Prob\"      value=\"95\" />\n    <Param name=\"Sec_Most_Likely_Index\" value=\"7\" unit=\"dn\" />\n    <Param name=\"Sec_Most_Likely_Prob\"  value=\"2\" />\n    <Param name=\"Hardness_Ratio\"        value=\"1.45\" ucd=\"arith.ratio\" />\n    <Param name=\"Trigger_ID\"            value=\"0x00000000\" />\n    <Param name=\"Misc_flags\"            value=\"0x01000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Delayed_Transmission\"  value=\"true\" />\n      <Param name=\"Flt_Generated\"         value=\"true\" />\n      <Param name=\"Gnd_Generated\"         value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" />\n    <Param name=\"Coords_Type\"   value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\" value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.91\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"115.97\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-8.25\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.28\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.76\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"60.38\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.11\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"105.13\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"4.64\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"19.87\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"63.50\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>332.6667</C1>\n              <C2>61.8167</C2>\n            </Value2>\n            <Error2Radius>14.7667</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.5\">\n    <Inference probability=\"0.5\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 482,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_59-188",
+   "notice_type": "FERMI_GBM_FLT_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:23:12",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-24T16:23:13.232763",
+   "modified": "2026-10-24T16:23:16.282981",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Flt_Pos_2026-10-24T16:23:00.79_814551785_59-188\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:23:12</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"    value=\"111\" />\n    <Param name=\"Pkt_Ser_Num\"    value=\"10\" />\n    <Param name=\"TrigID\"         value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"   value=\"59\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"      value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"      value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"    value=\"763\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Trig_Timescale\" value=\"2.048\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Data_Timescale\" value=\"2.048\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Data_Signif\"    value=\"47.50\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"            value=\"137.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"          value=\"45.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"SC_Long\"        value=\"264.05\" unit=\"deg\" ucd=\"pos.earth.lon\" />\n    <Param name=\"SC_Lat\"         value=\"10.17\" unit=\"deg\" ucd=\"pos.earth.lat\" />\n    <Param name=\"Algorithm\"             value=\"3\" unit=\"dn\" />\n    <Param name=\"Most_Likely_Index\"     value=\"4\" unit=\"dn\" />\n    <Param name=\"Most_Likely_Prob\"      value=\"95\" />\n    <Param name=\"Sec_Most_Likely_Index\" value=\"7\" unit=\"dn\" />\n    <Param name=\"Sec_Most_Likely_Prob\"  value=\"3\" />\n    <Param name=\"Hardness_Ratio\"        value=\"1.00\" ucd=\"arith.ratio\" />\n    <Param name=\"Trigger_ID\"            value=\"0x00000000\" />\n    <Param name=\"Misc_flags\"            value=\"0x01000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Delayed_Transmission\"  value=\"true\" />\n      <Param name=\"Flt_Generated\"         value=\"true\" />\n      <Param name=\"Gnd_Generated\"         value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" />\n    <Param name=\"Coords_Type\"   value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\" value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.91\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"100.20\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-6.02\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.28\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.76\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"72.79\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.11\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"90.97\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"14.56\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"340.73\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"73.95\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>299.2500</C1>\n              <C2>57.7167</C2>\n            </Value2>\n            <Error2Radius>5.2000</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.5\">\n    <Inference probability=\"0.5\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 483,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_58-189",
+   "notice_type": "FERMI_GBM_GND_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:23:19",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-24T16:23:22.563118",
+   "modified": "2026-10-24T16:23:26.134052",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_58-189\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:23:19</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"           value=\"112\" />\n    <Param name=\"Pkt_Ser_Num\"           value=\"6\" />\n    <Param name=\"TrigID\"                value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"          value=\"58\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"             value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"             value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"           value=\"0\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Data_Integ\"            value=\"2.048\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Burst_Signif\"          value=\"53.50\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"                   value=\"150.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"                 value=\"52.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"Algorithm\"             value=\"4173\" unit=\"dn\" />\n    <Param name=\"Lo_Energy\"             value=\"44032\" unit=\"keV\"  />\n    <Param name=\"Hi_Energy\"             value=\"279965\" unit=\"keV\"  />\n    <Param name=\"SC_Geo_X\"              value=\"-108024\"   />\n    <Param name=\"SC_Geo_Y\"              value=\"-5928\"   />\n    <Param name=\"SC_Geo_Z\"              value=\"19208\"   />\n    <Param name=\"Trigger_ID\"            value=\"0x00000001\" />\n    <Param name=\"Misc_flags\"            value=\"0x40000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Long_short\"            value=\"unknown\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Flt_Generated\"         value=\"false\" />\n      <Param name=\"Gnd_Generated\"         value=\"true\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" >\n      <Description> The LC_URL file will not be created/available until ~15 min after the trigger.</Description>\n    </Param>\n    <Param name=\"LocationMap_URL\" value=\"http://gcn.gsfc.nasa.gov/notices_f/gbm_gnd_loc_map_814551785.fits\" ucd=\"meta.ref.url\" >\n      <Description>The LocationMap_URL file will not be created/available until ~4 min after the notice.</Description>\n    </Param>\n    <Param name=\"Coords_Type\"           value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\"         value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.91\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"111.42\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-7.54\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.29\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.76\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"63.74\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.11\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"100.80\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"7.39\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"11.38\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"67.20\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>322.0200</C1>\n              <C2>61.1900</C2>\n            </Value2>\n            <Error2Radius>2.5800</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.95\">\n    <Inference probability=\"0.5\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 484,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_2-193",
+   "notice_type": "FERMI_GBM_GND_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:24:02",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-24T16:24:02.740517",
+   "modified": "2026-10-24T16:24:03.874834",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_2-193\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:24:02</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"           value=\"112\" />\n    <Param name=\"Pkt_Ser_Num\"           value=\"7\" />\n    <Param name=\"TrigID\"                value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"          value=\"2\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"             value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"             value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"           value=\"0\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Data_Integ\"            value=\"6.144\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Burst_Signif\"          value=\"70.60\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"                   value=\"150.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"                 value=\"51.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"Algorithm\"             value=\"41731\" unit=\"dn\" />\n    <Param name=\"Lo_Energy\"             value=\"44032\" unit=\"keV\"  />\n    <Param name=\"Hi_Energy\"             value=\"279965\" unit=\"keV\"  />\n    <Param name=\"SC_Geo_X\"              value=\"-27006\"   />\n    <Param name=\"SC_Geo_Y\"              value=\"-1468\"   />\n    <Param name=\"SC_Geo_Z\"              value=\"4808\"   />\n    <Param name=\"Trigger_ID\"            value=\"0x08000001\" />\n    <Param name=\"Misc_flags\"            value=\"0x40000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Long_short\"            value=\"Long\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Flt_Generated\"         value=\"false\" />\n      <Param name=\"Gnd_Generated\"         value=\"true\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" >\n      <Description> The LC_URL file will not be created/available until ~15 min after the trigger.</Description>\n    </Param>\n    <Param name=\"LocationMap_URL\" value=\"http://gcn.gsfc.nasa.gov/notices_f/gbm_gnd_loc_map_814551785.fits\" ucd=\"meta.ref.url\" >\n      <Description>The LocationMap_URL file will not be created/available until ~4 min after the notice.</Description>\n    </Param>\n    <Param name=\"Coords_Type\"           value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\"         value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.91\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"110.56\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-7.44\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.29\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.77\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"64.73\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.11\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"100.79\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"8.39\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"11.81\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"68.19\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>320.5300</C1>\n              <C2>61.8900</C2>\n            </Value2>\n            <Error2Radius>1.8500</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.95\">\n    <Inference probability=\"0.5\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 485,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_3-194",
+   "notice_type": "FERMI_GBM_GND_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:24:27",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-24T16:24:27.954530",
+   "modified": "2026-10-24T16:24:32.332989",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Gnd_Pos_2026-10-24T16:23:00.79_814551785_3-194\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:24:27</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"           value=\"112\" />\n    <Param name=\"Pkt_Ser_Num\"           value=\"8\" />\n    <Param name=\"TrigID\"                value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"          value=\"3\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"             value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"             value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"           value=\"0\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Data_Integ\"            value=\"12.288\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Burst_Signif\"          value=\"73.40\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"                   value=\"150.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"                 value=\"51.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"Algorithm\"             value=\"41731\" unit=\"dn\" />\n    <Param name=\"Lo_Energy\"             value=\"44032\" unit=\"keV\"  />\n    <Param name=\"Hi_Energy\"             value=\"279965\" unit=\"keV\"  />\n    <Param name=\"SC_Geo_X\"              value=\"-27008\"   />\n    <Param name=\"SC_Geo_Y\"              value=\"-1552\"   />\n    <Param name=\"SC_Geo_Z\"              value=\"4772\"   />\n    <Param name=\"Trigger_ID\"            value=\"0x08000001\" />\n    <Param name=\"Misc_flags\"            value=\"0x40000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Long_short\"            value=\"Long\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Flt_Generated\"         value=\"false\" />\n      <Param name=\"Gnd_Generated\"         value=\"true\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" >\n      <Description> The LC_URL file will not be created/available until ~15 min after the trigger.</Description>\n    </Param>\n    <Param name=\"LocationMap_URL\" value=\"http://gcn.gsfc.nasa.gov/notices_f/gbm_gnd_loc_map_814551785.fits\" ucd=\"meta.ref.url\" >\n      <Description>The LocationMap_URL file will not be created/available until ~4 min after the notice.</Description>\n    </Param>\n    <Param name=\"Coords_Type\"           value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\"         value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.91\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"110.48\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-7.42\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.30\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.77\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"64.76\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.11\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"100.66\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"8.40\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"11.49\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"68.22\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>320.3300</C1>\n              <C2>61.8100</C2>\n            </Value2>\n            <Error2Radius>1.4100</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.95\">\n    <Inference probability=\"0.5\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  },
+  {
+   "id": 486,
+   "dateobs": "2026-10-24T16:23:01",
+   "ivorn": "ivo://nasa.gsfc.gcn/Fermi#GBM_Fin_Pos2026-10-24T16:23:00.79_814551785_0-219",
+   "notice_type": "FERMI_GBM_FIN_POS",
+   "stream": "Fermi",
+   "date": "2026-10-24T16:32:21",
+   "notice_format": "voevent",
+   "has_localization": true,
+   "localization_ingested": false,
+   "created_at": "2026-10-24T16:32:21.373293",
+   "modified": "2026-10-24T16:32:21.373293",
+   "sent_by_id": 1,
+   "content": "<?xml version = '1.0' encoding = 'UTF-8'?>\n<voe:VOEvent\n      ivorn=\"ivo://nasa.gsfc.gcn/Fermi#GBM_Fin_Pos2026-10-24T16:23:00.79_814551785_0-219\"\n      role=\"observation\" version=\"2.0\"\n      xmlns:voe=\"http://www.ivoa.net/xml/VOEvent/v2.0\"\n      xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n      xsi:schemaLocation=\"http://www.ivoa.net/xml/VOEvent/v2.0  http://www.ivoa.net/xml/VOEvent/VOEvent-v2.0.xsd\" >\n  <Who>\n    <AuthorIVORN>ivo://nasa.gsfc.tan/gcn</AuthorIVORN>\n    <Author>\n      <shortName>Fermi (via VO-GCN)</shortName>\n      <contactName>Julie McEnery</contactName>\n      <contactPhone>+1-301-286-1632</contactPhone>\n      <contactEmail>Julie.E.McEnery@nasa.gov</contactEmail>\n    </Author>\n    <Date>2026-10-24T16:32:21</Date>\n    <Description>This VOEvent message was created with GCN VOE version: 15.08 17jun22</Description>\n  </Who>\n  <What>\n    <Param name=\"Packet_Type\"    value=\"115\" />\n    <Param name=\"Pkt_Ser_Num\"    value=\"3\" />\n    <Param name=\"TrigID\"         value=\"814551785\" ucd=\"meta.id\" />\n    <Param name=\"Sequence_Num\"   value=\"0\" ucd=\"meta.id.part\" />\n    <Param name=\"Burst_TJD\"      value=\"21337\" unit=\"days\" ucd=\"time\" />\n    <Param name=\"Burst_SOD\"      value=\"58980.79\" unit=\"sec\" ucd=\"time\" />\n    <Param name=\"Burst_Inten\"    value=\"0\" unit=\"cts\" ucd=\"phot.count\" />\n    <Param name=\"Data_Integ\"     value=\"0.000\" unit=\"sec\" ucd=\"time.interval\" />\n    <Param name=\"Burst_Signif\"   value=\"0.00\" unit=\"sigma\" ucd=\"stat.snr\" />\n    <Param name=\"Phi\"            value=\"150.00\" unit=\"deg\" ucd=\"pos.az.azi\" />\n    <Param name=\"Theta\"          value=\"49.00\" unit=\"deg\" ucd=\"pos.az.zd\" />\n    <Param name=\"Algorithm\"      value=\"41731\" unit=\"dn\" />\n    <Param name=\"Lo_Energy\"      value=\"44032\" unit=\"keV\"  />\n    <Param name=\"Hi_Energy\"      value=\"279965\" unit=\"keV\"  />\n    <Param name=\"Trigger_ID\"     value=\"0x08000001\" />\n    <Param name=\"Misc_flags\"     value=\"0x40000000\" />\n    <Group name=\"Trigger_ID\" >\n      <Param name=\"Def_NOT_a_GRB\"         value=\"false\" />\n      <Param name=\"Target_in_Blk_Catalog\" value=\"false\" />\n      <Param name=\"Human_generated\"       value=\"true\" />\n      <Param name=\"Robo_generated\"        value=\"false\" />\n      <Param name=\"LAT_FoV\"               value=\"true\" />\n      <Param name=\"Long_short\"            value=\"Long\" />\n      <Param name=\"Spatial_Prox_Match\"    value=\"false\" />\n      <Param name=\"Temporal_Prox_Match\"   value=\"false\" />\n      <Param name=\"Test_Submission\"       value=\"false\" />\n    </Group>\n    <Group name=\"Misc_Flags\" >\n      <Param name=\"Values_Out_of_Range\"   value=\"false\" />\n      <Param name=\"Flt_Generated\"         value=\"false\" />\n      <Param name=\"Gnd_Generated\"         value=\"true\" />\n      <Param name=\"CRC_Error\"             value=\"false\" />\n    </Group>\n    <Param name=\"LightCurve_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_lc_medres34_bn261024683.gif\" ucd=\"meta.ref.url\" />\n    <Param name=\"LocationMap_URL\" value=\"http://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/triggers/2026/bn261024683/quicklook/glg_locplot_all_bn261024683.png\" ucd=\"meta.ref.url\" />\n    <Param name=\"Coords_Type\"    value=\"1\" unit=\"dn\" />\n    <Param name=\"Coords_String\"  value=\"source_object\" />\n    <Group name=\"Obs_Support_Info\" >\n      <Description>The Sun and Moon values are valid at the time the VOEvent XML message was created.</Description>\n      <Param name=\"Sun_RA\"        value=\"209.13\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Sun_Dec\"       value=\"-11.92\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"Sun_Distance\"  value=\"108.71\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Sun_Hr_Angle\"  value=\"-7.20\" unit=\"hr\" />\n      <Param name=\"Moon_RA\"       value=\"9.36\" unit=\"deg\" ucd=\"pos.eq.ra\" />\n      <Param name=\"Moon_Dec\"      value=\"7.80\" unit=\"deg\" ucd=\"pos.eq.dec\" />\n      <Param name=\"MOON_Distance\" value=\"66.74\" unit=\"deg\" ucd=\"pos.angDistance\" />\n      <Param name=\"Moon_Illum\"    value=\"97.13\" unit=\"%\" ucd=\"arith.ratio\" />\n      <Param name=\"Galactic_Long\" value=\"100.56\" unit=\"deg\" ucd=\"pos.galactic.lon\" />\n      <Param name=\"Galactic_Lat\"  value=\"10.40\" unit=\"deg\" ucd=\"pos.galactic.lat\" />\n      <Param name=\"Ecliptic_Long\" value=\"12.23\" unit=\"deg\" ucd=\"pos.ecliptic.lon\" />\n      <Param name=\"Ecliptic_Lat\"  value=\"70.20\" unit=\"deg\" ucd=\"pos.ecliptic.lat\" />\n    </Group>\n    <Description>The Fermi-GBM location of a transient.</Description>\n  </What>\n  <WhereWhen>\n    <ObsDataLocation>\n      <ObservatoryLocation id=\"GEOLUN\" />\n      <ObservationLocation>\n        <AstroCoordSystem id=\"UTC-FK5-GEO\" />\n        <AstroCoords coord_system_id=\"UTC-FK5-GEO\">\n          <Time unit=\"s\">\n            <TimeInstant>\n              <ISOTime>2026-10-24T16:23:00.79</ISOTime>\n            </TimeInstant>\n          </Time>\n          <Position2D unit=\"deg\">\n            <Name1>RA</Name1>\n            <Name2>Dec</Name2>\n            <Value2>\n              <C1>317.0200</C1>\n              <C2>63.1000</C2>\n            </Value2>\n            <Error2Radius>1.5700</Error2Radius>\n          </Position2D>\n        </AstroCoords>\n      </ObservationLocation>\n    </ObsDataLocation>\n  <Description>The RA,Dec coordinates are of the type: source_object.</Description>\n  </WhereWhen>\n  <How>\n    <Description>Fermi Satellite, GBM Instrument</Description>\n    <Reference uri=\"http://gcn.gsfc.nasa.gov/fermi.html\" type=\"url\" />\n  </How>\n  <Why importance=\"0.95\">\n    <Inference probability=\"1.0\">\n      <Concept>process.variation.burst;em.gamma</Concept>\n    </Inference>\n  </Why>\n  <Citations>\n    <EventIVORN cite=\"followup\">ivo://nasa.gsfc.gcn/Fermi#GBM_Alert_2026-10-24T16:23:00.79_814551785_1-186</EventIVORN>\n    <Description>This is an updated position to the original trigger.</Description>\n  </Citations>\n  <Description>\n  </Description>\n</voe:VOEvent>\n"
+  }
+ ],
+ "properties": [
+  {
+   "data": {
+    "Data_Integ": 0.0,
+    "Burst_Inten": 0.0,
+    "Burst_Signif": 0.0
+   },
+   "sent_by_id": 1,
+   "id": 421,
+   "created_at": "2026-10-24T16:32:23.549059",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:32:23.549059"
+  },
+  {
+   "data": {
+    "Data_Integ": 12.288,
+    "Burst_Inten": 0.0,
+    "Burst_Signif": 73.4
+   },
+   "sent_by_id": 1,
+   "id": 420,
+   "created_at": "2026-10-24T16:24:28.064200",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:24:28.064200"
+  },
+  {
+   "data": {
+    "Data_Integ": 6.144,
+    "Burst_Inten": 0.0,
+    "Burst_Signif": 70.6
+   },
+   "sent_by_id": 1,
+   "id": 419,
+   "created_at": "2026-10-24T16:24:02.883688",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:24:02.883688"
+  },
+  {
+   "data": {
+    "Data_Integ": 2.048,
+    "Burst_Inten": 0.0,
+    "Burst_Signif": 53.5
+   },
+   "sent_by_id": 1,
+   "id": 418,
+   "created_at": "2026-10-24T16:23:22.692114",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:22.692114"
+  },
+  {
+   "data": {
+    "Burst_Inten": 763.0,
+    "Data_Signif": 47.5,
+    "Data_Timescale": 2.048,
+    "Hardness_Ratio": 1.0,
+    "Trig_Timescale": 2.048
+   },
+   "sent_by_id": 1,
+   "id": 417,
+   "created_at": "2026-10-24T16:23:13.345410",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:13.345410"
+  },
+  {
+   "data": {
+    "Burst_Inten": 205.0,
+    "Data_Signif": 9.8,
+    "Data_Timescale": 1.024,
+    "Hardness_Ratio": 1.45,
+    "Trig_Timescale": 1.024
+   },
+   "sent_by_id": 1,
+   "id": 416,
+   "created_at": "2026-10-24T16:23:05.728495",
+   "dateobs": "2026-10-24T16:23:01",
+   "modified": "2026-10-24T16:23:05.728495"
+  }
+ ],
+ "detectors": [],
+ "gcn_triggers": [],
+ "tags": [
+  "GRB",
+  "long",
+  "Fermi"
+ ],
+ "lightcurve": "<removed by Claude for the fixture; 118 bytes in the full file>",
+ "event_users": "<removed by Claude for the fixture; 2 bytes in the full file>",
+ "comments": "<removed by Claude for the fixture; 2 bytes in the full file>",
+ "summaries": []
+}

@@ -1,0 +1,22 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 31%]
+........................................................................ [ 42%]
+........................................................................ [ 52%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 84%]
+........................................................................ [ 94%]
+....................................                                     [100%]
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_unfinal_set.xml -
+684 passed, 2 warnings in 257.86s (0:04:17)

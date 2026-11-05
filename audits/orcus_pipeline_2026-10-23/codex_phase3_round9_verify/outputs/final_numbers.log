@@ -1,0 +1,469 @@
+{
+  "inner": {
+    "split_bin": 70,
+    "met": 803187160.0,
+    "date": "2026-06-15T03:32:35+00:00",
+    "rate_before": 6.016847579996785e-07,
+    "rate_after": 7.483910944278386e-07,
+    "rate_before_error": 1.2623065812114622e-08,
+    "rate_after_error": 1.0082142037360216e-08,
+    "rate_ratio": 1.2438259146133106,
+    "ratio_error": 0.031011676946784836,
+    "two_delta_logL": 78.82160516144359,
+    "break_profile_1sigma_dates": [
+      "2026-06-15T03:32:35+00:00",
+      "2026-06-16T03:32:35+00:00"
+    ],
+    "break_profile_1sigma_indices": [
+      70,
+      71
+    ],
+    "sun_at_break": 98.6376450024727,
+    "constant_rate_scan_bootstrap_p": 0.0003332222592469177,
+    "bootstrap_draws": 3000,
+    "shape_models": {
+      "linear_time": {
+        "logL": 21064.242081709024,
+        "AIC": -42124.48416341805,
+        "slope": 0.08666768110086179,
+        "success": true
+      },
+      "linear_sun": {
+        "logL": 21070.28242272164,
+        "AIC": -42136.56484544328,
+        "slope": -0.09685545862354755,
+        "success": true
+      },
+      "inverse_sun": {
+        "logL": 21052.82166202422,
+        "AIC": -42101.64332404844,
+        "slope": 0.0658336346724084,
+        "success": true
+      },
+      "step_time": {
+        "logL": 21077.346745201285,
+        "AIC": -42148.69349040257,
+        "parameter_count": 3
+      }
+    }
+  },
+  "annulus": {
+    "split_bin": 43,
+    "met": 800854360.0,
+    "date": "2026-05-19T03:32:35+00:00",
+    "rate_before": 4.320463201086925e-06,
+    "rate_after": 4.966414767987254e-06,
+    "rate_before_error": 4.445824565747642e-08,
+    "rate_after_error": 2.3365737110513925e-08,
+    "rate_ratio": 1.1495097948613062,
+    "ratio_error": 0.013006336485827136,
+    "two_delta_logL": 156.28580149984919,
+    "break_profile_1sigma_dates": [
+      "2026-05-19T03:32:35+00:00",
+      "2026-05-19T03:32:35+00:00"
+    ],
+    "break_profile_1sigma_indices": [
+      43
+    ],
+    "sun_at_break": 123.99720141588922,
+    "constant_rate_scan_bootstrap_p": 0.0003332222592469177,
+    "bootstrap_draws": 3000,
+    "shape_models": {
+      "linear_time": {
+        "logL": 253750.24844630514,
+        "AIC": -507496.4968926103,
+        "slope": 0.03519638763455827,
+        "success": true
+      },
+      "linear_sun": {
+        "logL": 253764.1064537287,
+        "AIC": -507524.2129074574,
+        "slope": -0.042569891536306984,
+        "success": true
+      },
+      "inverse_sun": {
+        "logL": 253738.61110987168,
+        "AIC": -507473.22221974336,
+        "slope": 0.028411813100576444,
+        "success": true
+      },
+      "step_time": {
+        "logL": 253797.7781708084,
+        "AIC": -507589.5563416168,
+        "parameter_count": 3
+      }
+    }
+  },
+  "annulus_center_sensitivity": {
+    "split_bin": 70,
+    "met": 803187160.0,
+    "date": "2026-06-15T03:32:35+00:00",
+    "rate_before": 4.534086594063598e-06,
+    "rate_after": 5.093541639226566e-06,
+    "rate_before_error": 3.465175591486817e-08,
+    "rate_after_error": 2.6302585223786344e-08,
+    "rate_ratio": 1.1233886988165274,
+    "ratio_error": 0.0103616247843171,
+    "two_delta_logL": 161.3691797326319,
+    "break_profile_1sigma_dates": [
+      "2026-06-15T03:32:35+00:00",
+      "2026-06-15T03:32:35+00:00"
+    ],
+    "break_profile_1sigma_indices": [
+      70
+    ],
+    "sun_at_break": 98.6376450024727,
+    "shape_models": {
+      "linear_time": {
+        "logL": 253681.56329765057,
+        "AIC": -507359.12659530115,
+        "slope": 0.04373159801777481,
+        "success": true
+      },
+      "linear_sun": {
+        "logL": 253697.01494258398,
+        "AIC": -507390.02988516795,
+        "slope": -0.05059584142090626,
+        "success": true
+      },
+      "inverse_sun": {
+        "logL": 253671.32604484598,
+        "AIC": -507338.65208969195,
+        "slope": 0.03955990669610837,
+        "success": true
+      },
+      "step_time": {
+        "logL": 253715.2994438688,
+        "AIC": -507424.5988877376,
+        "parameter_count": 3
+      }
+    }
+  },
+  "masked_inner": {
+    "counts_before": 1721,
+    "counts_after": 3683,
+    "ratio": 1.0975833507961064,
+    "ratio_error": 0.03204821800436204,
+    "exposure_note": "Same centre exposure; diagnostic mask, not an absolute diffuse flux."
+  },
+  "sources": [
+    {
+      "assoc": "4C +13.46",
+      "name": "4FGL J1213.6+1306",
+      "ratio": 1.230561244908737,
+      "error": 0.445233810645264,
+      "p": 0.6060464978700666,
+      "N": [
+        11,
+        25
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "1ES 1212+078",
+      "name": "4FGL J1215.1+0731",
+      "ratio": 1.6194059265667413,
+      "error": 0.7583563070068583,
+      "p": 0.3987995641439302,
+      "N": [
+        6,
+        19
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "TXS 1213+097",
+      "name": "4FGL J1216.1+0930",
+      "ratio": 0.6515192447371452,
+      "error": 0.3090427129203074,
+      "p": 0.4564578079053514,
+      "N": [
+        8,
+        10
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "4C +04.42",
+      "name": "4FGL J1222.5+0414",
+      "ratio": 1.7054916940189975,
+      "error": 0.6837177423222626,
+      "p": 0.21511456293773207,
+      "N": [
+        8,
+        28
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "4C +03.23",
+      "name": "4FGL J1225.0+0330",
+      "ratio": 0.9225578809828223,
+      "error": 0.32852854050528507,
+      "p": 0.8572985678702987,
+      "N": [
+        12,
+        23
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "3C 273",
+      "name": "4FGL J1229.0+0202",
+      "ratio": 2.3381434924981637,
+      "error": 0.4212670812550217,
+      "p": 3.51701880000875e-07,
+      "N": [
+        37,
+        184
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "M 87",
+      "name": "4FGL J1230.8+1223",
+      "ratio": 0.9808555794526076,
+      "error": 0.2533838255784512,
+      "p": 1.0,
+      "N": [
+        23,
+        43
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "",
+      "name": "4FGL J1233.0+1333",
+      "ratio": 1.1896729480991532,
+      "error": 0.4127502877571074,
+      "p": 0.7370251981608718,
+      "N": [
+        12,
+        27
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "PKS 1236+077",
+      "name": "4FGL J1239.4+0728",
+      "ratio": 0.6826703847027712,
+      "error": 0.24847573338201714,
+      "p": 0.339553308156408,
+      "N": [
+        13,
+        18
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "MG1 J123931+0443",
+      "name": "4FGL J1239.5+0443",
+      "ratio": 3.9418685168506236,
+      "error": 1.2049122038860394,
+      "p": 2.1186231583774076e-07,
+      "N": [
+        12,
+        99
+      ],
+      "complete": true
+    },
+    {
+      "assoc": "3C 279",
+      "name": "4FGL J1256.1-0547",
+      "ratio": null,
+      "error": null,
+      "p": null,
+      "N": [
+        0,
+        0
+      ],
+      "complete": false
+    }
+  ],
+  "largest_sun_splits": [
+    {
+      "label": "A_100_181_1",
+      "halves": [
+        {
+          "start": 800388000.0,
+          "stop": 800820000.0,
+          "counts5": 143,
+          "counts_annulus": 1097,
+          "exposure": 244340496.0,
+          "rate": 5.85248873359085e-07,
+          "error": 4.894096942121865e-08,
+          "sun_deg": 127.18629727501701
+        },
+        {
+          "start": 800820000.0,
+          "stop": 801252000.0,
+          "counts5": 176,
+          "counts_annulus": 1319,
+          "exposure": 273628512.0,
+          "rate": 6.432078247752193e-07,
+          "error": 4.848361402272874e-08,
+          "sun_deg": 122.4925576195078
+        }
+      ],
+      "sun_difference": 4.693739655509205,
+      "near_far_ratio": 1.09903299955705,
+      "error": 0.12373191131721237,
+      "full_sun_span_deg": 9.386856681075173
+    },
+    {
+      "label": "A_70_100_1",
+      "halves": [
+        {
+          "start": 803628000.0,
+          "stop": 804060000.0,
+          "counts5": 274,
+          "counts_annulus": 2101,
+          "exposure": 408377696.0,
+          "rate": 6.709475142344698e-07,
+          "error": 4.053342168140066e-08,
+          "sun_deg": 91.97409036196667
+        },
+        {
+          "start": 804060000.0,
+          "stop": 804492000.0,
+          "counts5": 350,
+          "counts_annulus": 2468,
+          "exposure": 452033248.0,
+          "rate": 7.742793291169591e-07,
+          "error": 4.138697101738346e-08,
+          "sun_deg": 87.28574561492675
+        }
+      ],
+      "sun_difference": 4.68834474703992,
+      "near_far_ratio": 1.1540087900920053,
+      "error": 0.09308765888330947,
+      "full_sun_span_deg": 9.376709254626974
+    },
+    {
+      "label": "A_50_70_1",
+      "halves": [
+        {
+          "start": 805939200.0,
+          "stop": 806371200.0,
+          "counts5": 195,
+          "counts_annulus": 1291,
+          "exposure": 268113744.0,
+          "rate": 7.273032597687346e-07,
+          "error": 5.208326822577563e-08,
+          "sun_deg": 66.91968485605622
+        },
+        {
+          "start": 806371200.0,
+          "stop": 806803200.0,
+          "counts5": 191,
+          "counts_annulus": 1242,
+          "exposure": 268602080.0,
+          "rate": 7.110890578360376e-07,
+          "error": 5.145259843514709e-08,
+          "sun_deg": 62.24604606285185
+        }
+      ],
+      "sun_difference": 4.673638793204368,
+      "near_far_ratio": 0.9777064082761671,
+      "error": 0.09953323618094201,
+      "full_sun_span_deg": 9.336201349441673
+    },
+    {
+      "label": "A_40_50_2",
+      "halves": [
+        {
+          "start": 807170400.0,
+          "stop": 807602400.0,
+          "counts5": 229,
+          "counts_annulus": 1518,
+          "exposure": 323257984.0,
+          "rate": 7.084125105476127e-07,
+          "error": 4.6813216376494994e-08,
+          "sun_deg": 53.614202484438245
+        },
+        {
+          "start": 807602400.0,
+          "stop": 808034400.0,
+          "counts5": 234,
+          "counts_annulus": 1563,
+          "exposure": 329615584.0,
+          "rate": 7.099178902900416e-07,
+          "error": 4.640878430304544e-08,
+          "sun_deg": 48.960542089630025
+        }
+      ],
+      "sun_difference": 4.65366039480822,
+      "near_far_ratio": 1.0021250044571703,
+      "error": 0.09315082897817692,
+      "full_sun_span_deg": 9.306222177811613
+    },
+    {
+      "label": "A_40_50_1",
+      "halves": [
+        {
+          "start": 807472800.0,
+          "stop": 807904800.0,
+          "counts5": 219,
+          "counts_annulus": 1556,
+          "exposure": 324227552.0,
+          "rate": 6.754515421317433e-07,
+          "error": 4.564278543159941e-08,
+          "sun_deg": 50.35542793413627
+        },
+        {
+          "start": 807904800.0,
+          "stop": 808336800.0,
+          "counts5": 277,
+          "counts_annulus": 1670,
+          "exposure": 350157888.0,
+          "rate": 7.910717121985839e-07,
+          "error": 4.753089262719462e-08,
+          "sun_deg": 45.710862327203905
+        }
+      ],
+      "sun_difference": 4.6445656069323675,
+      "near_far_ratio": 1.1711746333451847,
+      "error": 0.10590112011426536,
+      "full_sun_span_deg": 9.278620535217954
+    }
+  ],
+  "june_sectors": [
+    {
+      "label": "A_70_100_1",
+      "radius": 5,
+      "side": "opposite",
+      "observed": 375,
+      "predicted": 299.97036055235253,
+      "ratio": 0.7999209614729401,
+      "residual": 75.02963944764747
+    },
+    {
+      "label": "A_70_100_1",
+      "radius": 5,
+      "side": "sunward",
+      "observed": 249,
+      "predicted": 240.59500632098002,
+      "ratio": 0.9662450053051407,
+      "residual": 8.40499367901998
+    },
+    {
+      "label": "A_70_100_1",
+      "radius": 15,
+      "side": "opposite",
+      "observed": 3095,
+      "predicted": 2363.527026287823,
+      "ratio": 0.7636597823223984,
+      "residual": 731.472973712177
+    },
+    {
+      "label": "A_70_100_1",
+      "radius": 15,
+      "side": "sunward",
+      "observed": 2098,
+      "predicted": 2131.889950282827,
+      "ratio": 1.0161534558068765,
+      "residual": -33.88995028282716
+    }
+  ],
+  "fermitools_seconds": 1287.3928347500002
+}

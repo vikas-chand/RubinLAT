@@ -1,0 +1,13 @@
+{
+  "round11_probe_tests_exit": 2,
+  "candidate_tests_exit": 1,
+  "candidate_files": 270,
+  "external_fixture_files": [
+    "engine/tests/fixtures/phase3/real/SN_gap_ft2.fits",
+    "engine/tests/fixtures/phase3/real/SN_gap_ph_0000.fits",
+    "engine/tests/fixtures/phase3/real/ft2.fits",
+    "engine/tests/fixtures/phase3/real/ph_0000.fits"
+  ],
+  "omitted_plist": "ops/org.rubinlat.daemon.plist",
+  "plist_present": false
+}

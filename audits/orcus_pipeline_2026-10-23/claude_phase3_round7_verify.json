@@ -1,0 +1,22 @@
+{
+  "verified_by": "Claude (independent re-runs)",
+  "date": "2026-10-26",
+  "snapshot": {
+    "path": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/phase3_round7_worktree.tar.gz",
+    "sha256": "a2f45bc28d229f935f8e114fe4305e07d029c375136f9a6aed4981f12f749c49"
+  },
+  "codex_verdict": "VERDICT: BUILT; tests 607 passed / 0 failed (RUBINLAT_FGL unset) and 607 / 0 (set); round-7 items done 5 of 5; live ledger sha unchanged: yes",
+  "confirmed": [
+    "Full suite 607 passed / 0 failed with RUBINLAT_FGL unset and 607 / 0 with it set (Claude runs).",
+    "Round-7 tests on the round-6 snapshot: 17 fail on assertions specific to each defect, 1 positive control passes; no collection errors.",
+    "Round-6 review repros re-pointed at the round-7 snapshot by Claude: excluded_sun item closed and verified, provisional receipt reclaimed, no srcmaps left; re-anchored item not requeued (retry_at kept, rerun_pending 0); early checkpoints claimed first after a 0.2 deg move; T0 revision fetches once at due (0 premature); 19-checkpoint migration requeues 0 via propagate_delivery.",
+    "Diff read in full (r5_daemon refresh_code, r5_render masks, r5_runner propagate_delivery, r5_safety products_verified, tests/conftest catalog pin). No new defect found.",
+    "Live ledger sha 4dc64a0c... unchanged."
+  ],
+  "findings": [],
+  "open_pi": [
+    "Extend the Sun cut to SHORT/LONG? (GRB/FXT: all 27 bins SHORT and uncut)",
+    "SUN_TEMPLATE (solar_profile_v2r0.fits from FSSC)"
+  ],
+  "next_step": "schedule --live on the live root, after explicit user confirmation, with RUBINLAT_FGL exported and a pre-run copy of the live ledger"
+}

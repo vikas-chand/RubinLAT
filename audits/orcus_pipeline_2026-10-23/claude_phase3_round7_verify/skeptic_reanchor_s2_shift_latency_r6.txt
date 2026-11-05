@@ -1,0 +1,1 @@
+r6 reconcile->due 85740 s; fetches 1 (premature 0); measured at due+0 s; data_waits=0; rerun_pending=0 phase=FINAL

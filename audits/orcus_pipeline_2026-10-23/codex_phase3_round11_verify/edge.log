@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/scripts/edge_checks.py", line 17, in <module>
+    fits.HDUList([x.copy() for x in h]).writeto(p)
+  File "/Users/salim/anaconda3/lib/python3.12/site-packages/astropy/io/fits/hdu/hdulist.py", line 1048, in writeto
+    fileobj = _File(fileobj, mode=mode, overwrite=overwrite)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/site-packages/astropy/io/fits/file.py", line 294, in __init__
+    elif not self.readonly and not self._mmap_available:
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/site-packages/astropy/utils/decorators.py", line 859, in __get__
+    val = self.fget.__wrapped__(objtype)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/site-packages/astropy/io/fits/file.py", line 722, in _mmap_available
+    tmpfd, tmpname = tempfile.mkstemp()
+                     ^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/tempfile.py", line 350, in mkstemp
+    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/tempfile.py", line 126, in _sanitize_params
+    dir = gettempdir()
+          ^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/tempfile.py", line 315, in gettempdir
+    return _os.fsdecode(_gettempdir())
+                        ^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/tempfile.py", line 308, in _gettempdir
+    tempdir = _get_default_tempdir()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/salim/anaconda3/lib/python3.12/tempfile.py", line 223, in _get_default_tempdir
+    raise FileNotFoundError(_errno.ENOENT,
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/st/ng23bqyd59ndbk5_qmpyq8rr0000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline']

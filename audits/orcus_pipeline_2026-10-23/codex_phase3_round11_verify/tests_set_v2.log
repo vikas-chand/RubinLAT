@@ -1,0 +1,51 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 90%]
+.....................................................F...............    [100%]
+=================================== FAILURES ===================================
+__________________________ test_two_process_cap_race ___________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_set_v2/test_two_process_cap_race0')
+
+    def test_two_process_cap_race(tmp_path):
+        """M1a #7: transactional capacity — two processes, cap=1, exactly one wins."""
+        path = str(tmp_path / "race.db")
+        s = Store(path, queue_depth_cap=1)
+        key = identity.kafka_key("lasair", "t", 0, 1)
+        r = s.ingest_raw(key, "a" * 64, "2026-07-18T00:00:00.000Z", "f", "2026.07.a", None)
+        s.promote(r.key_str, _event_doc(key=key), "2026-07-18T00:00:05.000Z")
+        lid = s.ensure_job("31004", 0, "SN", "PROFILE_SN-r1", "SN_W1")
+        fp, _ = s.add_revision(lid, dict(EXEC_INPUT))
+        s.close()
+        barrier = tmp_path / "barrier.txt"; barrier.write_text("")
+        ctx = mp.get_context("spawn")
+        ps = [ctx.Process(target=_racer, args=(path, lid, fp, str(barrier))) for _ in range(2)]
+        for p in ps: p.start()
+        for p in ps: p.join(timeout=30)
+        result = barrier.read_text()
+>       assert result.count("OK") == 1 and result.count("BP") == 1
+E       AssertionError: assert (0 == 1)
+E        +  where 0 = <built-in method count of str object at 0x14c5a6670>('OK')
+E        +    where <built-in method count of str object at 0x14c5a6670> = 'BP\n'.count
+
+code/tests/test_store_scheduler.py:244: AssertionError
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/set_v2.xml -
+=========================== short test summary info ============================
+FAILED code/tests/test_store_scheduler.py::test_two_process_cap_race - Assert...
+1 failed, 716 passed, 2 warnings in 250.34s (0:04:10)

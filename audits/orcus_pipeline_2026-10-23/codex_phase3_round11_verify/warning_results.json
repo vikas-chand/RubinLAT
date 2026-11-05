@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "radius_deg": 5.0,
+    "aperture_deg": 1.0,
+    "emin_mev": 1000.0,
+    "sigma": 3.0,
+    "subpixels": 9,
+    "method": "poisson_exact_v1"
+  },
+  "signs": [
+    {
+      "sign": "above",
+      "checks": {
+        "nonwording_equal": true,
+        "exact_warning": true,
+        "observed_correct": true,
+        "sign_correct": true,
+        "recomputed_exact": true,
+        "record_exact": true,
+        "record_source_exact": true,
+        "page_exact": true,
+        "history_exact": true,
+        "final_digest_preserved": true,
+        "final_fit_reference_preserved": true,
+        "original_record_immutable": true,
+        "finality": true
+      },
+      "expected": "Counts around catalog source Verifier <A&B> (0.24\u00b0 from the target) are 21.05 \u03c3 above the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it.",
+      "source": {
+        "name": "core",
+        "display_name": "Verifier <A&B>",
+        "ra": 47.25,
+        "dec": -12.0,
+        "distance_deg": 0.24453689179799576,
+        "flux1000": 100.0,
+        "variability_index": 10.0,
+        "above_median": true,
+        "variable": false,
+        "status": "ok",
+        "observed": 137,
+        "predicted": 10.769781728395083,
+        "sigma": 21.048682714551333,
+        "one_sided_p": 1.1756204984348418e-98,
+        "warning": "Counts around catalog source Verifier <A&B> (0.24\u00b0 from the target) are 21.05 \u03c3 above the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it."
+      },
+      "record": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/warning_cases/pipeline/r5_products/5d151d614ef342d787166b54/200000_cum/SUMMARY/r1/record.json",
+      "final_record": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/warning_cases/pipeline/r5_products/5d151d614ef342d787166b54/200000_cum/SUMMARY/r2/record.json"
+    },
+    {
+      "sign": "below",
+      "checks": {
+        "nonwording_equal": true,
+        "exact_warning": true,
+        "observed_correct": true,
+        "sign_correct": true,
+        "recomputed_exact": true,
+        "record_exact": true,
+        "record_source_exact": true,
+        "page_exact": true,
+        "history_exact": true,
+        "final_digest_preserved": true,
+        "final_fit_reference_preserved": true,
+        "original_record_immutable": true,
+        "finality": true
+      },
+      "expected": "Counts around catalog source Verifier <A&B> (0.24\u00b0 from the target) are 20.56 \u03c3 below the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it.",
+      "source": {
+        "name": "core",
+        "display_name": "Verifier <A&B>",
+        "ra": 47.25,
+        "dec": -12.0,
+        "distance_deg": 0.24453689179799576,
+        "flux1000": 100.0,
+        "variability_index": 10.0,
+        "above_median": true,
+        "variable": false,
+        "status": "ok",
+        "observed": 0,
+        "predicted": 215.39563456790168,
+        "sigma": -20.564570286308026,
+        "one_sided_p": 2.85012876379416e-94,
+        "warning": "Counts around catalog source Verifier <A&B> (0.24\u00b0 from the target) are 20.56 \u03c3 below the frozen-model prediction in this window; variability of that source is a likely cause, and the frozen background model does not follow it."
+      },
+      "record": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/warning_cases/pipeline/r5_products/5d151d614ef342d787166b54/200000_cum/SUMMARY/r3/record.json",
+      "final_record": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/warning_cases/pipeline/r5_products/5d151d614ef342d787166b54/200000_cum/SUMMARY/r4/record.json"
+    }
+  ],
+  "boundaries": [
+    {
+      "sign": "above",
+      "sigma": -3.0,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "above",
+      "sigma": 3.0,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "above",
+      "sigma": -3.0000000000000004,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "above",
+      "sigma": 3.0000000000000004,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "below",
+      "sigma": -3.0,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "below",
+      "sigma": 3.0,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "below",
+      "sigma": -3.0000000000000004,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    },
+    {
+      "sign": "below",
+      "sigma": 3.0000000000000004,
+      "nonwording_equal": true,
+      "strict_threshold": true
+    }
+  ],
+  "identity": {
+    "new_dep_set_sha": "c313bafda992cc3301a74421456854da811b5c3573a9e257c3d2ada5e485942f",
+    "old_dep_set_sha": "2e67f14aaaeae68a1f1f8cd22bc9ce99b0843aaef7eb44e4dab7561c21bb09a9",
+    "changes_in_execution_set": true,
+    "changed_code_changes_dependency_digest": true,
+    "science_digest": "b6b87030a421975aa896fc0bedeb5828d389ddef36939854af039edf3ced4c87",
+    "equivalent_effective_headers_same_digest": true,
+    "changed_timezero_changes_digest": true,
+    "warning_code_changes_digest": true,
+    "warning_settings_change_digest": true
+  },
+  "passed": true
+}

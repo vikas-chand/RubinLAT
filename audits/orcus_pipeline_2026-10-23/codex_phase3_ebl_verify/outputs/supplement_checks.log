@@ -1,0 +1,3 @@
+max raw/cached count-loss difference pp 0.00827188260374978
+max shifts {'short': 0.047295392990047924, 'medium': 0.05323225894129702}
+maxima [{'window': 'short', 'model': 'gilmore', 'gamma': 1.8988692643, 'flux_bias': 0.01509449921840611, 'UL_bias': 0.015139228939355376}, {'window': 'medium', 'model': 'gilmore', 'gamma': 1.8988692643, 'flux_bias': 0.03832129480816138, 'UL_bias': 0.036953458726049715}]

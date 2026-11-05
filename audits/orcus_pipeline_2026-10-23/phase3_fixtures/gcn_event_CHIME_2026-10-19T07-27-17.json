@@ -1,0 +1,129 @@
+{
+ "sent_by_id": 1,
+ "id": 274,
+ "trigger_id": "1182498194",
+ "event_users_ids": null,
+ "summary": null,
+ "modified": "2026-10-19T07:27:30.970583",
+ "summary_history": null,
+ "created_at": "2026-10-19T07:27:30.970583",
+ "aliases": [
+  "CHIME#1182498194"
+ ],
+ "tach_id": null,
+ "gracedb_log": {},
+ "dateobs": "2026-10-19T07:27:17",
+ "gracedb_labels": {},
+ "gcnevent_users": [],
+ "localizations": [
+  {
+   "dateobs": "2026-10-19T07:27:17",
+   "contour": "<removed by Claude>",
+   "modified": "2026-10-19T07:27:36.842119",
+   "id": 407,
+   "created_at": "2026-10-19T07:27:31.105419",
+   "uniq": "<removed by Claude>",
+   "localization_name": "20.35938_60.09877_0.68917",
+   "sent_by_id": 1,
+   "notice_id": 459,
+   "probdensity": "<removed by Claude>",
+   "properties": [
+    {
+     "data": {
+      "area_90": 6.862643648958106,
+      "probability_500": 1.0
+     },
+     "sent_by_id": 1,
+     "id": 407,
+     "created_at": "2026-10-19T07:27:35.473475",
+     "localization_id": 407,
+     "modified": "2026-10-19T07:27:35.473475"
+    }
+   ],
+   "tags": [
+    {
+     "localization_id": 407,
+     "modified": "2026-10-19T07:27:35.473475",
+     "sent_by_id": 1,
+     "text": "< 200 sq. deg.",
+     "id": 967,
+     "created_at": "2026-10-19T07:27:35.473475"
+    },
+    {
+     "localization_id": 407,
+     "modified": "2026-10-19T07:27:35.473475",
+     "sent_by_id": 1,
+     "text": "< 500 sq. deg.",
+     "id": 968,
+     "created_at": "2026-10-19T07:27:35.473475"
+    },
+    {
+     "localization_id": 407,
+     "modified": "2026-10-19T07:27:35.473475",
+     "sent_by_id": 1,
+     "text": "< 1000 sq. deg.",
+     "id": 969,
+     "created_at": "2026-10-19T07:27:35.473475"
+    },
+    {
+     "localization_id": 407,
+     "modified": "2026-10-19T07:27:35.473475",
+     "sent_by_id": 1,
+     "text": "> 0.9 in 500 sq. deg.",
+     "id": 970,
+     "created_at": "2026-10-19T07:27:35.473475"
+    }
+   ],
+   "center": {
+    "ra": 20.35938,
+    "dec": 60.09877,
+    "gal_lat": -2.555275216820421,
+    "gal_lon": 126.6663605773325,
+    "ebv": 0.7812800407409668
+   }
+  }
+ ],
+ "gcn_notices": [
+  {
+   "id": 459,
+   "dateobs": "2026-10-19T07:27:17",
+   "ivorn": "CHIME-2026-10-19T07:27:17",
+   "notice_type": "chime.frb",
+   "stream": "CHIME",
+   "date": "2026-10-19T07:27:17",
+   "notice_format": "json",
+   "has_localization": true,
+   "localization_ingested": true,
+   "created_at": "2026-10-19T07:27:31.089428",
+   "modified": "2026-10-19T07:27:35.474539",
+   "sent_by_id": 1,
+   "content": "{\"$schema\": \"https://gcn.nasa.gov/schema/main/gcn/notices/chime/frb.schema.json\", \"trigger_time\": \"2026-10-19T07:27:17.398034\", \"id\": \"1182498194\", \"snr\": 36.9753571, \"ra\": 20.3593803, \"dec\": 60.0987681, \"ra_dec_error\": [0.6891694, 0.6891694, 0], \"dm\": 1241.4289551, \"dm_error\": 0.8087485, \"dm_gal_ne_2001_max\": 195.2471379, \"trigger_time_inf_freq\": \"2026-10-19 07:26:45.203300+00:00\", \"trigger_time_inf_freq_error\": 0.026216199118392004, \"importance\": 0.9998867519711571, \"sampling_time\": 0.983, \"spectral_band\": [400.0, 800.0], \"spectral_band_units\": \"MHz\", \"npol\": 2, \"tsys\": 50.0, \"alert_type\": \"initial\", \"description\": \"This alert was generated automatically by the CHIME/FRB Real-time Search Pipeline.\", \"notice_type\": \"chime.frb\"}"
+  }
+ ],
+ "properties": [
+  {
+   "data": {
+    "dm": 1241.4289551,
+    "snr": 36.9753571,
+    "dm_error": 0.8087485,
+    "importance": 0.9998867519711571
+   },
+   "sent_by_id": 1,
+   "id": 396,
+   "created_at": "2026-10-19T07:27:31.037155",
+   "dateobs": "2026-10-19T07:27:17",
+   "modified": "2026-10-19T07:27:31.037155"
+  }
+ ],
+ "detectors": [],
+ "gcn_triggers": [],
+ "tags": [
+  "FRB",
+  "Radio",
+  "CHIME"
+ ],
+ "lightcurve": null,
+ "event_users": [],
+ "comments": [],
+ "summaries": []
+}

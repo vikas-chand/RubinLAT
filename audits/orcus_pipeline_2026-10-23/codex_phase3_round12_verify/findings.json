@@ -1,0 +1,65 @@
+{
+  "verdict": "REFUTED",
+  "findings_count": 3,
+  "blocking_count": 2,
+  "live_ledger_sha_unchanged": true,
+  "live_ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "completed_utc": "2026-10-27T16:24:02.439959+00:00",
+  "findings": [
+    {
+      "id": "R12V-1",
+      "severity": "high",
+      "blocking": true,
+      "claim": "The probe closes after headers without reading the body, including redirects.",
+      "evidence": "In both base Python and threeML, a local HTTP 302 made urllib3 HTTPResponse.read return 374 response-body bytes, while CLI detail said response body not read. A stalled 302 body delayed the call to its deadline; base Python returned timeout (12), not HTTP error (13). Requests builds Response.next even with allow_redirects=False and consumes the body in resolve_redirects.",
+      "locations": [
+        "engine/fssc_probe.py:66",
+        "engine/fssc_probe.py:70",
+        "engine/tests/test_fssc_probe.py:114",
+        "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1711"
+      ],
+      "artifacts": [
+        "probe_results.json",
+        "probe.log"
+      ],
+      "remedy": "Prevent implicit redirect-body consumption while preserving the existing TLS/CA/proxy configuration. Add finite-body and delayed-body redirect regression tests. Correct the report until these pass."
+    },
+    {
+      "id": "R12V-2",
+      "severity": "medium",
+      "blocking": true,
+      "claim": "The default 92-path commit snapshot is ready, given the documented four external FITS fixtures; the plist is optional.",
+      "evidence": "Reconstructed the tracked tree plus exactly the 92 proposed paths and all four documented FITS fixtures. Both test_plist_guard and test_R5_1_plist_catalog_explicit fail with FileNotFoundError for ops/org.rubinlat.daemon.plist, which is omitted as an optional ask-PI path. This prerequisite is missing from the plan; the passing full worktree is not the proposed commit tree.",
+      "locations": [
+        "RubinLAT_data/test_tmp_phase3/round12_replay/COMMIT_PLAN.md:12",
+        "RubinLAT_data/test_tmp_phase3/round12_replay/COMMIT_PLAN.md:18",
+        "engine/tests/test_r5.py:391",
+        "engine/tests/test_r5_round6.py:52",
+        "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md:1680"
+      ],
+      "artifacts": [
+        "negative_candidate_results.json",
+        "candidate_tests/tests.log",
+        "candidate_tests/junit.xml"
+      ],
+      "remedy": "Resolve the plist/test dependency explicitly: use portable generated test configuration, or obtain approval for a reviewed configuration/prerequisite. Validate the exact proposed snapshot and revise Done accordingly."
+    },
+    {
+      "id": "R12V-3",
+      "severity": "low",
+      "blocking": false,
+      "claim": "Commit classification sufficiently identifies machine-specific material for review.",
+      "evidence": "The 92-path core contains 18 absolute machine-path locations: two executable defaults, three test locations and thirteen documentation locations. The executable defaults in askpi.py and pipeline_config.py bind to this user\u2019s private memory and credential-file locations; the plan discusses holding the plist/narratives but does not identify these core portability constraints. No credential value was found.",
+      "locations": [
+        "engine/askpi.py:7",
+        "engine/pipeline_config.py:7",
+        "RubinLAT_data/test_tmp_phase3/round12_replay/COMMIT_PLAN.md:17"
+      ],
+      "artifacts": [
+        "machine_paths.json",
+        "plan_results.json"
+      ],
+      "remedy": "Parameterize or explicitly document/review the machine-bound executable defaults. Distinguish intentional test sentinels and historical citations from operational defaults."
+    }
+  ]
+}

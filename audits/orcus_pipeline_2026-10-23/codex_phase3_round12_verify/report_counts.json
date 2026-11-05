@@ -1,0 +1,101 @@
+{
+  "original_junit": {
+    "unset": {
+      "tests": "734",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "set1": {
+      "tests": "734",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "set2": {
+      "tests": "734",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "set3": {
+      "tests": "734",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "unset_initial": {
+      "tests": "732",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "focused": {
+      "tests": "38",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    "focused_initial": {
+      "tests": "38",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    }
+  },
+  "original_race_repetitions": 200,
+  "original_race_failed": 0,
+  "original_race_run_entries": 200,
+  "original_runtime_cases": 4,
+  "path_counts": {
+    "commit": 90,
+    "ask PI": 9,
+    "exclude": 215
+  },
+  "path_total": 314,
+  "core_count": 92,
+  "optional_candidate_count": 99,
+  "protected_count": 9,
+  "protected_unchanged": true,
+  "live_receipt_count": 67,
+  "live_checked_excluding_lock": 66,
+  "live_unchanged": true,
+  "metadata_entries": 524798,
+  "ignored_entries": 309010,
+  "source_changed": [
+    "engine/rubinlat_orcus.py",
+    "code/tests/test_store_scheduler.py",
+    "engine/r5_data.py"
+  ],
+  "source_new": [
+    "engine/fssc_probe.py",
+    "engine/tests/test_fssc_probe.py"
+  ],
+  "earlier_report_body_preserved": true,
+  "large_nonignored": [
+    "audits/orcus_pipeline_2026-10-23/phase3_costs.json",
+    "audits/orcus_pipeline_2026-10-23/phase3_round2_progress.json",
+    "audits/orcus_pipeline_2026-10-23/phase3_round3_progress.json"
+  ],
+  "original_secret_scan": {
+    "scanned_files": 99,
+    "findings": [
+      {
+        "file": "engine/pipeline_common.py",
+        "line": 25,
+        "pattern_class": "secret-assignment"
+      },
+      {
+        "file": "engine/tests/test_cli.py",
+        "line": 9,
+        "pattern_class": "secret-assignment"
+      },
+      {
+        "file": "engine/tests/test_orcus.py",
+        "line": 139,
+        "pattern_class": "secret-assignment"
+      }
+    ]
+  },
+  "original_fixture_count": 4
+}

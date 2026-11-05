@@ -1,0 +1,467 @@
+FFFFFFFFFFFFFFFFFFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+______ test_R5_1_live_catalog_error_exit_and_heartbeat[missing-schedule] _______
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119af4a10>
+command = 'schedule', catalog = 'missing'
+
+    @pytest.mark.parametrize('command',['schedule','daemon'])
+    @pytest.mark.parametrize('catalog',['missing','invalid'])
+    def test_R5_1_live_catalog_error_exit_and_heartbeat(tmp_path,monkeypatch,command,catalog):
+        root=tmp_path/'data';cat=tmp_path/'catalog.fits'
+        if catalog=='invalid':cat.write_text('not FITS')
+        monkeypatch.setenv('RUBINLAT_FGL',str(cat));monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setenv('RUBINLAT_ENV_FILE',str(tmp_path/'absent.env'))
+        out=subprocess.run([sys.executable,'-m','engine.rubinlat_orcus',command,'--live']+
+                           (['--once'] if command=='daemon' else []),cwd=ROOT,capture_output=True,text=True)
+        assert out.returncode==78,(out.stdout,out.stderr)
+        heartbeat=root/'state/daemon_heartbeat.json'
+>       assert heartbeat.exists(),'missing configuration_error heartbeat'
+E       AssertionError: missing configuration_error heartbeat
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e0/data/state/daemon_heartbeat.json').exists
+
+engine/tests/test_r5_round6.py:45: AssertionError
+_______ test_R5_1_live_catalog_error_exit_and_heartbeat[missing-daemon] ________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119af4290>
+command = 'daemon', catalog = 'missing'
+
+    @pytest.mark.parametrize('command',['schedule','daemon'])
+    @pytest.mark.parametrize('catalog',['missing','invalid'])
+    def test_R5_1_live_catalog_error_exit_and_heartbeat(tmp_path,monkeypatch,command,catalog):
+        root=tmp_path/'data';cat=tmp_path/'catalog.fits'
+        if catalog=='invalid':cat.write_text('not FITS')
+        monkeypatch.setenv('RUBINLAT_FGL',str(cat));monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setenv('RUBINLAT_ENV_FILE',str(tmp_path/'absent.env'))
+        out=subprocess.run([sys.executable,'-m','engine.rubinlat_orcus',command,'--live']+
+                           (['--once'] if command=='daemon' else []),cwd=ROOT,capture_output=True,text=True)
+        assert out.returncode==78,(out.stdout,out.stderr)
+        heartbeat=root/'state/daemon_heartbeat.json'
+        assert heartbeat.exists(),'missing configuration_error heartbeat'
+        assert json.loads(heartbeat.read_text())['configuration_error']
+>       assert 'catalog' in json.loads(heartbeat.read_text())['last_error'].lower()
+E       AssertionError: assert 'catalog' in 'orcus credential file unavailable'
+E        +  where 'orcus credential file unavailable' = <built-in method lower of str object at 0x11ef974b0>()
+E        +    where <built-in method lower of str object at 0x11ef974b0> = 'Orcus credential file unavailable'.lower
+
+engine/tests/test_r5_round6.py:47: AssertionError
+______ test_R5_1_live_catalog_error_exit_and_heartbeat[invalid-schedule] _______
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119ae6390>
+command = 'schedule', catalog = 'invalid'
+
+    @pytest.mark.parametrize('command',['schedule','daemon'])
+    @pytest.mark.parametrize('catalog',['missing','invalid'])
+    def test_R5_1_live_catalog_error_exit_and_heartbeat(tmp_path,monkeypatch,command,catalog):
+        root=tmp_path/'data';cat=tmp_path/'catalog.fits'
+        if catalog=='invalid':cat.write_text('not FITS')
+        monkeypatch.setenv('RUBINLAT_FGL',str(cat));monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setenv('RUBINLAT_ENV_FILE',str(tmp_path/'absent.env'))
+        out=subprocess.run([sys.executable,'-m','engine.rubinlat_orcus',command,'--live']+
+                           (['--once'] if command=='daemon' else []),cwd=ROOT,capture_output=True,text=True)
+        assert out.returncode==78,(out.stdout,out.stderr)
+        heartbeat=root/'state/daemon_heartbeat.json'
+>       assert heartbeat.exists(),'missing configuration_error heartbeat'
+E       AssertionError: missing configuration_error heartbeat
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e2/data/state/daemon_heartbeat.json').exists
+
+engine/tests/test_r5_round6.py:45: AssertionError
+_______ test_R5_1_live_catalog_error_exit_and_heartbeat[invalid-daemon] ________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_1_live_catalog_error_e3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102042a20>
+command = 'daemon', catalog = 'invalid'
+
+    @pytest.mark.parametrize('command',['schedule','daemon'])
+    @pytest.mark.parametrize('catalog',['missing','invalid'])
+    def test_R5_1_live_catalog_error_exit_and_heartbeat(tmp_path,monkeypatch,command,catalog):
+        root=tmp_path/'data';cat=tmp_path/'catalog.fits'
+        if catalog=='invalid':cat.write_text('not FITS')
+        monkeypatch.setenv('RUBINLAT_FGL',str(cat));monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setenv('RUBINLAT_ENV_FILE',str(tmp_path/'absent.env'))
+        out=subprocess.run([sys.executable,'-m','engine.rubinlat_orcus',command,'--live']+
+                           (['--once'] if command=='daemon' else []),cwd=ROOT,capture_output=True,text=True)
+        assert out.returncode==78,(out.stdout,out.stderr)
+        heartbeat=root/'state/daemon_heartbeat.json'
+        assert heartbeat.exists(),'missing configuration_error heartbeat'
+        assert json.loads(heartbeat.read_text())['configuration_error']
+>       assert 'catalog' in json.loads(heartbeat.read_text())['last_error'].lower()
+E       AssertionError: assert 'catalog' in 'orcus credential file unavailable'
+E        +  where 'orcus credential file unavailable' = <built-in method lower of str object at 0x11ef96010>()
+E        +    where <built-in method lower of str object at 0x11ef96010> = 'Orcus credential file unavailable'.lower
+
+engine/tests/test_r5_round6.py:47: AssertionError
+_______________________ test_R5_1_plist_catalog_explicit _______________________
+
+    def test_R5_1_plist_catalog_explicit():
+        env=plistlib.loads((ROOT/'ops/org.rubinlat.daemon.plist').read_bytes())['EnvironmentVariables']
+>       assert env.get('RUBINLAT_FGL')=='/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit'
+E       assert None == '/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit'
+E        +  where None = <built-in method get of dict object at 0x11eefc240>('RUBINLAT_FGL')
+E        +    where <built-in method get of dict object at 0x11eefc240> = {'RUBINLAT_AUTOFIX_COMMAND': '["/usr/bin/true"]', 'RUBINLAT_DATA': '/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data'}.get
+
+engine/tests/test_r5_round6.py:53: AssertionError
+_____ test_R5_2_only_explicit_saved_default_evolves_and_legacy_is_explicit _____
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_2_only_explicit_saved_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119ae5d30>
+
+    def test_R5_2_only_explicit_saved_default_evolves_and_legacy_is_explicit(tmp_path,monkeypatch):
+        path=tmp_path/'state/r5_policies.json'
+        assert d.policy_config(tmp_path)['sun_flag_deg']==25
+>       assert json.loads(path.read_text())=={}
+E       AssertionError: assert {'no_bracket'...ream': 'hold'} == {}
+E         
+E         Left contains 4 more items:
+E         {'no_bracket': 'hold',
+E          'sun_flag_deg': 25.0,
+E          'unmapped class': 'hold',
+E          'unmapped stream': 'hold'}
+E         Use -v to get more diff
+
+engine/tests/test_r5_round6.py:59: AssertionError
+__________________ test_R5_3_cli_policy_reaches_runner_record __________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_3_cli_policy_reaches_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x119ae4230>
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_3_cli_policy_reaches_r0/repo')
+
+    def test_R5_3_cli_policy_reaches_runner_record(tmp_path,monkeypatch,toy_repo):
+        from engine.rubinlat_orcus import main
+        state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
+        with_sun(b['ft2'],30.,20.)
+        write_json(state.data/'state/r5_policies.json',{'sun_flag_deg':5.})
+        monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_flag_deg":10}')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
+                        clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        original=d.daemon
+        def daemon(data,**kw):
+            return original(data,**kw,client=MockOrcus(),runner_factory=lambda *a:runner,clock=runner.clock)
+        monkeypatch.setattr(d,'daemon',daemon)
+        # Test the actual daemon API as well as CLI forwarding; the former exposes
+        # the round-5 runner's environment-over-CLI precedence defect.
+        assert original(state.data,once=True,max_per_cycle=1,client=MockOrcus(),
+            runner_factory=lambda *a:runner,clock=runner.clock,policies={'sun_flag_deg':40.})==0
+        record=products.current(state.data,'gcn:test',1000,'bin')
+>       assert record and record['numbers']['sun_flag_deg']==40
+E       AssertionError: assert ({'code': {'dep_set_sha': 'bc1fa2b42275b1485fac43df960b20d29d7d82ca40d1a64a8a6196f797807bed', 'diff_sha256': 'a4832dc6c...zon': 800400000.0, 'ft2_horizon': 800400000.0, 'query': {'met_start': 800000000.0, 'met_stop': 800400000.0}, ...}, ...} and 10 == 40)
+
+engine/tests/test_r5_round6.py:89: AssertionError
+______________________ test_P1_sun_policy_validation[-1] _______________________
+
+value = -1
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+______________________ test_P1_sun_policy_validation[181] ______________________
+
+value = 181
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+______________________ test_P1_sun_policy_validation[nan] ______________________
+
+value = nan
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+______________________ test_P1_sun_policy_validation[inf] ______________________
+
+value = inf
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+_____________________ test_P1_sun_policy_validation[True] ______________________
+
+value = True
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+______________________ test_P1_sun_policy_validation[25] _______________________
+
+value = '25'
+
+    @pytest.mark.parametrize('value',[-1,181,float('nan'),float('inf'),True,'25'])
+    def test_P1_sun_policy_validation(value):
+>       assert 'sun_cut_deg' in POLICIES
+E       AssertionError: assert 'sun_cut_deg' in {'no_bracket': 'hold', 'sun_flag_deg': 25.0, 'unmapped class': 'hold', 'unmapped stream': 'hold'}
+
+engine/tests/test_r5_round6.py:101: AssertionError
+_______________ test_P1_medium_cut_weights_and_short_long_uncut ________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_medium_cut_weights_and0')
+
+    def test_P1_medium_cut_weights_and_short_long_uncut(tmp_path):
+        b=bundle(tmp_path/'raw',stop=T0+3000)
+        with_sun(b['sc_files'][0],[10,90,180])
+        # Source at (0,0); SCZ within 65 degrees throughout. A partial first GTI.
+        with fits.open(b['ph_files'][0],mode='update') as h:h['GTI'].data['START'][0]=T0+500
+        w=dict(met_start=T0,met_stop=T0+3000,recipe=recipe(200000))
+        r=visibility(b['sc_files'][0],w,0,0,b['ph_files'])
+>       assert r['livetime']==pytest.approx(2000)
+E       assert 2500.0 == 2000 ± 2.0e-03
+E         
+E         comparison failed
+E         Obtained: 2500.0
+E         Expected: 2000 ± 2.0e-03
+
+engine/tests/test_r5_round6.py:112: AssertionError
+____________ test_P1_real_adapter_filter_and_excluded_short_circuit ____________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_real_adapter_filter_an0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11eb13800>
+
+    def test_P1_real_adapter_filter_and_excluded_short_circuit(tmp_path,monkeypatch):
+        b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
+        with_sun(b['ft2'],10.,20.)
+        plan=checkpoint_plan(anchor_for(target(),'s'),200000,0,1)
+        calls=[]
+        def execute(name,**kw):
+            calls.append((name,kw))
+            assert name in ('gtselect','gtmktime'),'excluded Sun must stop before exposure/fit'
+            shutil.copyfile(b['ph_files'][0],kw['outfile'])
+        run=tmp_path/'run'
+>       meta=prepare(run,'target',plan,plan['windows']['cum'],b,lock_held=True,execute=execute)
+
+engine/tests/test_r5_round6.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_recipes.py:47: in prepare
+    tool('gtltcube',evfile=wd/'gtmktime.fits',scfile=wd/'ft2.fits',outfile=wd/'ltcube.fits',
+engine/r5_recipes.py:40: in tool
+    def tool(name, **params): return run(name,**{k:str(v) if isinstance(v,Path) else v for k,v in params.items()})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'gtltcube'
+kw = {'binsz': 1.0, 'dcostheta': 0.025, 'evfile': '/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-S...db76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_real_adapter_filter_an0/run/ltcube.fits', ...}
+@py_assert2 = ('gtselect', 'gtmktime'), @py_assert1 = False
+@py_format4 = "'gtltcube' in ('gtselect', 'gtmktime')"
+@py_format6 = "excluded Sun must stop before exposure/fit\n>assert 'gtltcube' in ('gtselect', 'gtmktime')"
+
+    def execute(name,**kw):
+        calls.append((name,kw))
+>       assert name in ('gtselect','gtmktime'),'excluded Sun must stop before exposure/fit'
+E       AssertionError: excluded Sun must stop before exposure/fit
+E       assert 'gtltcube' in ('gtselect', 'gtmktime')
+
+engine/tests/test_r5_round6.py:130: AssertionError
+______________ test_P1_runner_final_recomputes_exclusion_and_page ______________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_runner_final_recompute0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_runner_final_recompute0/repo')
+
+    def test_P1_runner_final_recomputes_exclusion_and_page(tmp_path,toy_repo):
+        state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+600000))
+        with_sun(b['ft2'],100.,20.)
+        stages=MockStages(b);runner=R5Runner(toy_repo,state,stages=stages,autofix=NoAgent(),
+            clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        item=next(i for i in state.items() if i['t_k']==200000)
+        runner.one(item)
+        prior=products.current(state.data,item['orcus_id'],200000,'cum');assert prior['outcome']=='ok'
+        with fits.open(b['ft2'],mode='update') as h:h['SC_DATA'].data['RA_SUN']=10
+        b['evidence'].update(ft2_refetched_met=T0+600000,full_window_refetch=True,provisional_query_url='old')
+        runner.one(state.get(item['id']))
+        r=products.current(state.data,item['orcus_id'],200000,'cum')
+>       assert r['finality']=='FINAL' and r['outcome']=='excluded_sun'
+E       AssertionError: assert ('FINAL' == 'FINAL'
+E         
+E           FINAL and 'ok' == 'excluded_sun'
+E         
+E         - excluded_sun
+E         + ok)
+
+engine/tests/test_r5_round6.py:152: AssertionError
+_______________ test_P1_recipe_change_bounded_P3_preserves_FINAL _______________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_recipe_change_bounded_0')
+
+    def test_P1_recipe_change_bounded_P3_preserves_FINAL(tmp_path):
+        state=state_target(tmp_path)
+        for item in state.items():
+            products.publish(state.data,{'orcus_id':item['orcus_id']},item['plan'],'bin','SUMMARY',{'outcome':'ok'},
+                evidence={},inputs=[],science_digest='s',stamp={'dep_set_sha':'same'},finality='FINAL')
+            state.update(item['id'],'done',finality='FINAL',phase='FINAL')
+>       assert d.refresh_code(state,now=0,stamp={'dep_set_sha':'same'},policies={'sun_cut_deg':30,'sun_flag_deg':30})==8
+E       TypeError: refresh_code() got an unexpected keyword argument 'policies'
+
+engine/tests/test_r5_round6.py:167: TypeError
+_________ test_P2_LONG_real_adapter_threshold_and_isolated_XML[9.999] __________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P2_LONG_real_adapter_thre0')
+ts = 9.999
+
+    @pytest.mark.parametrize('ts',[9.999,10.,15.])
+    def test_P2_LONG_real_adapter_threshold_and_isolated_XML(tmp_path,ts):
+        b=bundle(tmp_path/'run',count=1);run=tmp_path/'run';shutil.copyfile(b['ph_files'][0],run/'gtmktime.fits')
+        calls=[]
+        def fit(wd,name,*,out,free_index,**kw):
+            calls.append((Path(out),free_index));(Path(out)/'model_g2.xml').write_text('refit' if free_index else 'original')
+            if free_index:(Path(out)/'model_free.xml').write_text('free')
+            return dict(TS_g2=ts,TS_free=20. if free_index else None,gamma=2.3 if free_index else 2.,
+                        gamma_err=.2 if free_index else None,gamma_fixed=not free_index,fit_qc={'status':'PASS'})
+        r=measurement(run,{'source_name':'target'},{'recipe':recipe(3000000)},100,fit=fit,exposure=200)
+>       assert r.get('free_index_refit_requested')==(ts>=10)
+E       AssertionError: assert None == (9.999 >= 10)
+E        +  where None = <built-in method get of dict object at 0x128a91fc0>('free_index_refit_requested')
+E        +    where <built-in method get of dict object at 0x128a91fc0> = {'TS_free': None, 'TS_g2': 9.999, 'exposure': 200, 'fit_qc': {'status': 'PASS'}, ...}.get
+
+engine/tests/test_r5_round6.py:182: AssertionError
+__________ test_P2_LONG_real_adapter_threshold_and_isolated_XML[10.0] __________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P2_LONG_real_adapter_thre1')
+ts = 10.0
+
+    @pytest.mark.parametrize('ts',[9.999,10.,15.])
+    def test_P2_LONG_real_adapter_threshold_and_isolated_XML(tmp_path,ts):
+        b=bundle(tmp_path/'run',count=1);run=tmp_path/'run';shutil.copyfile(b['ph_files'][0],run/'gtmktime.fits')
+        calls=[]
+        def fit(wd,name,*,out,free_index,**kw):
+            calls.append((Path(out),free_index));(Path(out)/'model_g2.xml').write_text('refit' if free_index else 'original')
+            if free_index:(Path(out)/'model_free.xml').write_text('free')
+            return dict(TS_g2=ts,TS_free=20. if free_index else None,gamma=2.3 if free_index else 2.,
+                        gamma_err=.2 if free_index else None,gamma_fixed=not free_index,fit_qc={'status':'PASS'})
+        r=measurement(run,{'source_name':'target'},{'recipe':recipe(3000000)},100,fit=fit,exposure=200)
+>       assert r.get('free_index_refit_requested')==(ts>=10)
+E       AssertionError: assert None == (10.0 >= 10)
+E        +  where None = <built-in method get of dict object at 0x128a7c540>('free_index_refit_requested')
+E        +    where <built-in method get of dict object at 0x128a7c540> = {'TS_free': None, 'TS_g2': 10.0, 'exposure': 200, 'fit_qc': {'status': 'PASS'}, ...}.get
+
+engine/tests/test_r5_round6.py:182: AssertionError
+__________ test_P2_LONG_real_adapter_threshold_and_isolated_XML[15.0] __________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P2_LONG_real_adapter_thre2')
+ts = 15.0
+
+    @pytest.mark.parametrize('ts',[9.999,10.,15.])
+    def test_P2_LONG_real_adapter_threshold_and_isolated_XML(tmp_path,ts):
+        b=bundle(tmp_path/'run',count=1);run=tmp_path/'run';shutil.copyfile(b['ph_files'][0],run/'gtmktime.fits')
+        calls=[]
+        def fit(wd,name,*,out,free_index,**kw):
+            calls.append((Path(out),free_index));(Path(out)/'model_g2.xml').write_text('refit' if free_index else 'original')
+            if free_index:(Path(out)/'model_free.xml').write_text('free')
+            return dict(TS_g2=ts,TS_free=20. if free_index else None,gamma=2.3 if free_index else 2.,
+                        gamma_err=.2 if free_index else None,gamma_fixed=not free_index,fit_qc={'status':'PASS'})
+        r=measurement(run,{'source_name':'target'},{'recipe':recipe(3000000)},100,fit=fit,exposure=200)
+>       assert r.get('free_index_refit_requested')==(ts>=10)
+E       AssertionError: assert None == (15.0 >= 10)
+E        +  where None = <built-in method get of dict object at 0x128aa7d80>('free_index_refit_requested')
+E        +    where <built-in method get of dict object at 0x128aa7d80> = {'TS_free': None, 'TS_g2': 15.0, 'exposure': 200, 'fit_qc': {'status': 'PASS'}, ...}.get
+
+engine/tests/test_r5_round6.py:182: AssertionError
+___________________ test_R5_3_medium_CLI_cut_reaches_record ____________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_3_medium_CLI_cut_reach0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x129a97110>
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_R5_3_medium_CLI_cut_reach0/repo')
+
+    def test_R5_3_medium_CLI_cut_reaches_record(tmp_path,monkeypatch,toy_repo):
+        from engine.rubinlat_orcus import main
+        state=state_target(tmp_path)
+        for i in state.items():
+            if i['t_k']!=200000:state.update(i['id'],'done',finality='FINAL')
+        b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+600000))
+        with_sun(b['ft2'],30.,20.)  # 18.78 deg from target: cut at 25, kept at 15.
+        write_json(state.data/'state/r5_policies.json',{'sun_cut_deg':30.})
+        monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_cut_deg":25}')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
+            clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        original=d.daemon
+        monkeypatch.setattr(d,'daemon',lambda data,**kw:original(data,**kw,client=MockOrcus(),
+            runner_factory=lambda *a:runner,clock=runner.clock))
+>       assert main(['daemon','--once','--max-per-cycle','1','--sun-cut-deg','15','--sun-flag-deg','40'])==0
+
+engine/tests/test_r5_round6.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/rubinlat_orcus.py:62: in main
+    args = parser.parse_args(argv)
+/Users/salim/anaconda3/lib/python3.12/argparse.py:1894: in parse_args
+    self.error(msg % ' '.join(argv))
+/Users/salim/anaconda3/lib/python3.12/argparse.py:2655: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='__main__.py', usage=None, description='Orcus CLI: python engine/rubinlat_orcus.py --help (or python -m engine.rubinlat_orcus).', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: unrecognized arguments: --sun-cut-deg 15 --sun-flag-deg 40\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/Users/salim/anaconda3/lib/python3.12/argparse.py:2642: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h]
+                   {poll,run,status,schedule,daemon,incidents,approve,reject,site,requeue,products,build}
+                   ...
+__main__.py: error: unrecognized arguments: --sun-cut-deg 15 --sun-flag-deg 40
+_____________ test_P1_all_cut_fractional_livetime_is_exactly_zero ______________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r6verify/bt_neg/test_P1_all_cut_fractional_liv0')
+
+    def test_P1_all_cut_fractional_livetime_is_exactly_zero(tmp_path):
+        b=bundle(tmp_path/'raw',zero=slice(None,None,3));with_sun(b['sc_files'][0],10.,20.)
+        with fits.open(b['sc_files'][0],mode='update') as h:
+            h['SC_DATA'].data['LIVETIME']=np.random.default_rng(42).uniform(0,1000,len(h['SC_DATA'].data))
+        w=dict(met_start=T0,met_stop=T0+400000,recipe=recipe(400000))
+        r=visibility(b['sc_files'][0],w,10,20,b['ph_files'])
+>       assert r['status']=='excluded_sun' and r['livetime']==0 and r['sun_cut_fraction']==1
+E       AssertionError: assert ('ok' == 'excluded_sun'
+E         
+E         - excluded_sun
+E         + ok)
+
+engine/tests/test_r5_round6.py:220: AssertionError
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round6.py::test_R5_1_live_catalog_error_exit_and_heartbeat[missing-schedule]
+FAILED engine/tests/test_r5_round6.py::test_R5_1_live_catalog_error_exit_and_heartbeat[missing-daemon]
+FAILED engine/tests/test_r5_round6.py::test_R5_1_live_catalog_error_exit_and_heartbeat[invalid-schedule]
+FAILED engine/tests/test_r5_round6.py::test_R5_1_live_catalog_error_exit_and_heartbeat[invalid-daemon]
+FAILED engine/tests/test_r5_round6.py::test_R5_1_plist_catalog_explicit - ass...
+FAILED engine/tests/test_r5_round6.py::test_R5_2_only_explicit_saved_default_evolves_and_legacy_is_explicit
+FAILED engine/tests/test_r5_round6.py::test_R5_3_cli_policy_reaches_runner_record
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[-1] - As...
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[181] - A...
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[nan] - A...
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[inf] - A...
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[True] - ...
+FAILED engine/tests/test_r5_round6.py::test_P1_sun_policy_validation[25] - As...
+FAILED engine/tests/test_r5_round6.py::test_P1_medium_cut_weights_and_short_long_uncut
+FAILED engine/tests/test_r5_round6.py::test_P1_real_adapter_filter_and_excluded_short_circuit
+FAILED engine/tests/test_r5_round6.py::test_P1_runner_final_recomputes_exclusion_and_page
+FAILED engine/tests/test_r5_round6.py::test_P1_recipe_change_bounded_P3_preserves_FINAL
+FAILED engine/tests/test_r5_round6.py::test_P2_LONG_real_adapter_threshold_and_isolated_XML[9.999]
+FAILED engine/tests/test_r5_round6.py::test_P2_LONG_real_adapter_threshold_and_isolated_XML[10.0]
+FAILED engine/tests/test_r5_round6.py::test_P2_LONG_real_adapter_threshold_and_isolated_XML[15.0]
+FAILED engine/tests/test_r5_round6.py::test_R5_3_medium_CLI_cut_reaches_record
+FAILED engine/tests/test_r5_round6.py::test_P1_all_cut_fractional_livetime_is_exactly_zero
+22 failed in 4.99s

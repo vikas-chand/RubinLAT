@@ -1,0 +1,47 @@
+{
+  "command": "python -m engine.rubinlat_orcus schedule --live (RUBINLAT_DATA=live root, RUBINLAT_FGL=catalogs/gll_psc_v35.fit, autofix /usr/bin/true)",
+  "approved_by": "user, 2026-10-26 (AskUserQuestion: \"Run it now\")",
+  "started": "2026-10-26T22:47:13Z",
+  "finished": "2026-10-26T22:50:51Z",
+  "exit": 0,
+  "ledger_sha_before": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "ledger_sha_after": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "backup": "../live_backup_pre_schedule_2026-10-26/",
+  "created": [
+    "state/r5_policies.json ({})",
+    "state/r5_poll_cursor.json",
+    "state/r5_products.lock",
+    "state/trigger_clocks/*.json (47 files, 101 MB: full Orcus GCN event responses kept for T0 provenance)"
+  ],
+  "deleted": [
+    "state/ledger.sqlite3-shm",
+    "state/ledger.sqlite3-wal (SQLite checkpoint)"
+  ],
+  "modified": [
+    "state/ledger.sqlite3 274432 -> 27295744 bytes"
+  ],
+  "footprint_vs_rehearsal": "copied-root rehearsals (network blocked) predicted logs/r5_poll.jsonl+lock and no trigger_clocks; live run created no logs/r5_poll.* and 47 trigger_clocks files",
+  "ledger": {
+    "events_active": 48,
+    "events_held": 264,
+    "active_by_class": {
+      "F2 FXT": 28,
+      "F1 GRB": 19,
+      "F4 SLSN": 1
+    },
+    "held": {
+      "unmapped stream": 110,
+      "unmapped class (incl. no_bracket)": 150,
+      "t0_conflict": 3,
+      "missing T0": 1
+    },
+    "r5_items": {
+      "done/merged": 17,
+      "waiting_data": 1292,
+      "due_now": 1230,
+      "due_next_24h": 21,
+      "later": 41
+    },
+    "backlog_lane_hours": 109.2
+  }
+}

@@ -1,0 +1,138 @@
+...FF.F.FFF                                                              [100%]
+=================================== FAILURES ===================================
+________________ test_P3_recipe_boundary_and_flag[2592001-25.0] ________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_recipe_boundary_and_fl3')
+duration = 2592001, cut = 25.0
+
+    @pytest.mark.parametrize('duration,cut',[(100000,None),(100001,25.),(2592000,25.),(2592001,25.),(3000000,25.)])
+    def test_P3_recipe_boundary_and_flag(tmp_path,duration,cut):
+        b=bundle(tmp_path/'raw',stop=T0+3000);with_sun(b['sc_files'][0],[10,90,180])
+        with fits.open(b['ph_files'][0],mode='update') as h:h['GTI'].data['START'][0]=T0+500
+        w=dict(met_start=T0,met_stop=T0+3000,recipe=recipe(duration))
+>       assert w['recipe']['settings']['sun_cut_deg']==cut
+E       assert None == 25.0
+
+engine/tests/test_r5_round8.py:23: AssertionError
+________________ test_P3_recipe_boundary_and_flag[3000000-25.0] ________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_recipe_boundary_and_fl4')
+duration = 3000000, cut = 25.0
+
+    @pytest.mark.parametrize('duration,cut',[(100000,None),(100001,25.),(2592000,25.),(2592001,25.),(3000000,25.)])
+    def test_P3_recipe_boundary_and_flag(tmp_path,duration,cut):
+        b=bundle(tmp_path/'raw',stop=T0+3000);with_sun(b['sc_files'][0],[10,90,180])
+        with fits.open(b['ph_files'][0],mode='update') as h:h['GTI'].data['START'][0]=T0+500
+        w=dict(met_start=T0,met_stop=T0+3000,recipe=recipe(duration))
+>       assert w['recipe']['settings']['sun_cut_deg']==cut
+E       assert None == 25.0
+
+engine/tests/test_r5_round8.py:23: AssertionError
+___________________ test_P3_filter_and_excluded_sun[3000000] ___________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_filter_and_excluded_su1')
+duration = 3000000
+
+    @pytest.mark.parametrize('duration',[200000,3000000])
+    def test_P3_filter_and_excluded_sun(tmp_path,duration):
+        b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+duration))
+        with_sun(b['ft2'],10.,20.)
+        plan=checkpoint_plan(anchor_for(target(),'s'),duration,0,1,{'sun_cut_deg':30})
+        calls=[]
+        def execute(name,**kw):
+            calls.append((name,kw))
+            assert name in ('gtselect','gtmktime'),'excluded Sun reached exposure preparation'
+            shutil.copyfile(b['ph_files'][0],kw['outfile'])
+        run=tmp_path/'run';w=plan['windows']['cum']
+>       meta=prepare(run,'target',plan,w,b,lock_held=True,execute=execute)
+
+engine/tests/test_r5_round8.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_recipes.py:57: in prepare
+    tool('gtltcube',evfile=wd/'gtmktime.fits',scfile=wd/'ft2.fits',outfile=wd/'ltcube.fits',
+engine/r5_recipes.py:42: in tool
+    def tool(name, **params): return run(name,**{k:str(v) if isinstance(v,Path) else v for k,v in params.items()})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'gtltcube'
+kw = {'binsz': 1.0, 'dcostheta': 0.025, 'evfile': '/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-S...db76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_filter_and_excluded_su1/run/ltcube.fits', ...}
+@py_assert2 = ('gtselect', 'gtmktime'), @py_assert1 = False
+@py_format4 = "'gtltcube' in ('gtselect', 'gtmktime')"
+@py_format6 = "excluded Sun reached exposure preparation\n>assert 'gtltcube' in ('gtselect', 'gtmktime')"
+
+    def execute(name,**kw):
+        calls.append((name,kw))
+>       assert name in ('gtselect','gtmktime'),'excluded Sun reached exposure preparation'
+E       AssertionError: excluded Sun reached exposure preparation
+E       assert 'gtltcube' in ('gtselect', 'gtmktime')
+
+engine/tests/test_r5_round8.py:41: AssertionError
+___________________ test_P3_long_settings_fingerprint_digest ___________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_long_settings_fingerpr0')
+
+    def test_P3_long_settings_fingerprint_digest(tmp_path):
+        a=anchor_for(target(),'s');b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
+        p=checkpoint_plan(a,3000000,2000000,1)
+        q=checkpoint_plan(a,3000000,2000000,1,{'sun_cut_deg':35})
+>       assert p['windows']['cum']['recipe']['settings']['sun_cut_deg']==25
+E       assert None == 25
+
+engine/tests/test_r5_round8.py:69: AssertionError
+____________________ test_P3_long_final_recomputes_and_page ____________________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_long_final_recomputes_0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_long_final_recomputes_0/repo')
+
+    def test_P3_long_final_recomputes_and_page(tmp_path,toy_repo):
+        state=long_state(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+3400000))
+        with_sun(b['ft2'],100.,20.)
+        b['evidence']['snapshot_met']=T0+3400000
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),clock=lambda:wall_from_met(T0+4000000),lock_path=tmp_path/'fermi.lock')
+        item=next(i for i in state.items() if i['t_k']==3000000)
+        runner.one(item)
+        prior=products.current(state.data,item['orcus_id'],3000000,'cum');assert prior['outcome']=='ok'
+        with fits.open(b['ft2'],mode='update') as h:h['SC_DATA'].data['RA_SUN']=10
+        b['evidence'].update(ft2_refetched_met=T0+3400000,full_window_refetch=True,provisional_query_url='old')
+        runner.one(state.get(item['id']))
+        r=products.current(state.data,item['orcus_id'],3000000,'cum')
+>       assert r['finality']=='FINAL' and r['outcome']=='excluded_sun'
+E       AssertionError: assert ('FINAL' == 'FINAL'
+E         
+E           FINAL and 'ok' == 'excluded_sun'
+E         
+E         - excluded_sun
+E         + ok)
+
+engine/tests/test_r5_round8.py:93: AssertionError
+______________ test_P3_scheduled_without_record_replans_at_fetch _______________
+
+tmp_path = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_scheduled_without_reco0')
+toy_repo = PosixPath('/private/tmp/claude-501/-Users-salim-Desktop-Projects-LAT-Localization-Systematics/fdb76f9f-e493-4145-9990-d64af5923dad/scratchpad/p3r8verify/bt_neg/test_P3_scheduled_without_reco0/repo')
+
+    def test_P3_scheduled_without_record_replans_at_fetch(tmp_path,toy_repo):
+        state=long_state(tmp_path)
+        item=next(i for i in state.items() if i['t_k']==3000000)
+        old=copy.deepcopy(item['plan']);old['windows']['cum']['recipe']['settings']['sun_cut_deg']=None
+        old.pop('fingerprint');old['fingerprint']=digest(old)
+        with state.connect() as db:db.execute('UPDATE r5_items SET plan=? WHERE id=?',(json.dumps(old),item['id']))
+        before=state.items()
+        assert d.refresh_code(state,now=0,stamp={'dep_set_sha':'new'})==0
+        assert state.items()==before
+        seen=[]
+        class FetchOnly:
+            def fetch(self,item,*args):seen.append(item);return None
+        runner=R5Runner(toy_repo,state,stages=FetchOnly(),autofix=NoAgent(),clock=lambda:wall_from_met(T0+4000000),lock_path=tmp_path/'fermi.lock')
+        runner.one(state.get(item['id']))
+>       assert seen[0]['plan']['windows']['cum']['recipe']['settings']['sun_cut_deg']==25
+E       assert None == 25
+
+engine/tests/test_r5_round8.py:116: AssertionError
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5_round8.py::test_P3_recipe_boundary_and_flag[2592001-25.0]
+FAILED engine/tests/test_r5_round8.py::test_P3_recipe_boundary_and_flag[3000000-25.0]
+FAILED engine/tests/test_r5_round8.py::test_P3_filter_and_excluded_sun[3000000]
+FAILED engine/tests/test_r5_round8.py::test_P3_long_settings_fingerprint_digest
+FAILED engine/tests/test_r5_round8.py::test_P3_long_final_recomputes_and_page
+FAILED engine/tests/test_r5_round8.py::test_P3_scheduled_without_record_replans_at_fetch
+6 failed, 5 passed in 2.33s

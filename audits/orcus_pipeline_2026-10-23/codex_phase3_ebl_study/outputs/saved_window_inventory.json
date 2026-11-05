@@ -1,0 +1,1247 @@
+[
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/14/364fb9ce4dad4aee85b97339fd538c06/bin",
+    "name": "R5_14",
+    "params": {
+      "Prefactor": 1.391392984e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/14/364fb9ce4dad4aee85b97339fd538c06/cum",
+    "name": "R5_14",
+    "params": {
+      "Prefactor": 4.437142553e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/f56cd388da7d41df8e75809410fa37fc/bin",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 2.279452183e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/f56cd388da7d41df8e75809410fa37fc/cum",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 4.336193393e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/6243ccf25be14577a4ee7cb26cf1c032/bin",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 2.279452183e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/6243ccf25be14577a4ee7cb26cf1c032/cum",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 4.336193393e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/11ae24f06ff145dea6a21a86baba766c/bin",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 2.279452183e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/5/11ae24f06ff145dea6a21a86baba766c/cum",
+    "name": "R5_5",
+    "params": {
+      "Prefactor": 4.336193393e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/13/c504b625dffc4002bed5a53d258a49cb/bin",
+    "name": "R5_13",
+    "params": {
+      "Prefactor": 2.049215835e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/13/c504b625dffc4002bed5a53d258a49cb/cum",
+    "name": "R5_13",
+    "params": {
+      "Prefactor": 5.167856984e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/47/fd7198f6b102421684a9f5734d1864f3/bin",
+    "name": "R5_47",
+    "params": {
+      "Prefactor": 3.860558817e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/47/fd7198f6b102421684a9f5734d1864f3/cum",
+    "name": "R5_47",
+    "params": {
+      "Prefactor": 7.205014363e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/40/404de0eddcb5439ab084bea5c3d9d997/bin",
+    "name": "R5_40",
+    "params": {
+      "Prefactor": 9.303668945999999e-20,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/40/404de0eddcb5439ab084bea5c3d9d997/cum",
+    "name": "R5_40",
+    "params": {
+      "Prefactor": 1.164368821e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/49/2e6d8f8aec164cf78c068ccf3e840bd3/bin",
+    "name": "R5_49",
+    "params": {
+      "Prefactor": 4.970611687e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/49/2e6d8f8aec164cf78c068ccf3e840bd3/cum",
+    "name": "R5_49",
+    "params": {
+      "Prefactor": 2.04836148e-20,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/12/580511f35006440d9053b8c9c3657c26/bin",
+    "name": "R5_12",
+    "params": {
+      "Prefactor": 6.7738809009999995e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/12/580511f35006440d9053b8c9c3657c26/cum",
+    "name": "R5_12",
+    "params": {
+      "Prefactor": 3.325607395e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/15/fffb6929ce274f53aa7465a1c295c147/bin",
+    "name": "R5_15",
+    "params": {
+      "Prefactor": 1.3733018219999999e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/15/fffb6929ce274f53aa7465a1c295c147/cum",
+    "name": "R5_15",
+    "params": {
+      "Prefactor": 5.858372315000001e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/48/d43f1caec57e47a9a8ee41931ea20368/bin",
+    "name": "R5_48",
+    "params": {
+      "Prefactor": 3.995454273e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/48/d43f1caec57e47a9a8ee41931ea20368/cum",
+    "name": "R5_48",
+    "params": {
+      "Prefactor": 1.204367051e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/41/9bc5ee9bb9ed4ec5b35dcfe85153db67/bin",
+    "name": "R5_41",
+    "params": {
+      "Prefactor": 2.822075906e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/41/9bc5ee9bb9ed4ec5b35dcfe85153db67/cum",
+    "name": "R5_41",
+    "params": {
+      "Prefactor": 9.475473532000001e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/46/08a6b65373db4d2c84cb9128adfe261a/bin",
+    "name": "R5_46",
+    "params": {
+      "Prefactor": 9.166230505999999e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/46/08a6b65373db4d2c84cb9128adfe261a/cum",
+    "name": "R5_46",
+    "params": {
+      "Prefactor": 6.858536575e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/52/2a72406189eb4012a5fbbc264db1a3a3/bin",
+    "name": "R5_52",
+    "params": {
+      "Prefactor": 1.586253573e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/52/2a72406189eb4012a5fbbc264db1a3a3/cum",
+    "name": "R5_52",
+    "params": {
+      "Prefactor": 2.872457827e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/39/6e6e893243c045c4bb1989c5c70f0810/bin",
+    "name": "R5_39",
+    "params": {
+      "Prefactor": 1.6819878819999997e-20,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/39/6e6e893243c045c4bb1989c5c70f0810/cum",
+    "name": "R5_39",
+    "params": {
+      "Prefactor": 1.808081814e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/53/b528d40affb94226a639148ce4d506bd/bin",
+    "name": "R5_53",
+    "params": {
+      "Prefactor": 1.5332313200000001e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/53/b528d40affb94226a639148ce4d506bd/cum",
+    "name": "R5_53",
+    "params": {
+      "Prefactor": 1.429673047e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/54/63acfab296bb443b98586bbdadda3b26/bin",
+    "name": "R5_54",
+    "params": {
+      "Prefactor": 5.638446932e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/54/63acfab296bb443b98586bbdadda3b26/cum",
+    "name": "R5_54",
+    "params": {
+      "Prefactor": 5.551115123e-23,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/38/8fd5fd8632334530a7a4653b25450925/bin",
+    "name": "R5_38",
+    "params": {
+      "Prefactor": 4.443570211e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/38/8fd5fd8632334530a7a4653b25450925/cum",
+    "name": "R5_38",
+    "params": {
+      "Prefactor": 4.262314541e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/43/6f36d97b19ae461ca3ebdbe7ac6122ca/bin",
+    "name": "R5_43",
+    "params": {
+      "Prefactor": 4.0275827980000005e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/43/6f36d97b19ae461ca3ebdbe7ac6122ca/cum",
+    "name": "R5_43",
+    "params": {
+      "Prefactor": 9.122973318e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/44/0c409bb0abb24cf7902a0bbf188481a2/bin",
+    "name": "R5_44",
+    "params": {
+      "Prefactor": 1.6837919949999997e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/44/0c409bb0abb24cf7902a0bbf188481a2/cum",
+    "name": "R5_44",
+    "params": {
+      "Prefactor": 6.685959872e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.533536053e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.533536053e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/6883ef63c182490cb80ee1774639c81f/bin",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/6883ef63c182490cb80ee1774639c81f/cum",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/bc39152b7ecd4ca9b4140f0935eae7ea/bin",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/bc39152b7ecd4ca9b4140f0935eae7ea/cum",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/53af586fbca64510bbeb8b80dd62d6c7/bin",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/53af586fbca64510bbeb8b80dd62d6c7/cum",
+    "name": "R5_1",
+    "params": {
+      "Prefactor": 7.486946668e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/17/6a73128112864c99b77e2a9f0ca81461/bin",
+    "name": "R5_17",
+    "params": {
+      "Prefactor": 3.520600478e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/17/6a73128112864c99b77e2a9f0ca81461/cum",
+    "name": "R5_17",
+    "params": {
+      "Prefactor": 4.028189748e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/28/5cbbeeac78804eab81ea078116d1b299/bin",
+    "name": "R5_28",
+    "params": {
+      "Prefactor": 8.357321491999999e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/28/5cbbeeac78804eab81ea078116d1b299/cum",
+    "name": "R5_28",
+    "params": {
+      "Prefactor": 8.357321491999999e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/6/9d24e69a0b5349a6b1d502c0231f89e3/bin",
+    "name": "R5_6",
+    "params": {
+      "Prefactor": 4.4097503429999995e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/6/2d63a22b14224a81a29ad6affa636f10/bin",
+    "name": "R5_6",
+    "params": {
+      "Prefactor": 4.4097503429999995e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/6/2d63a22b14224a81a29ad6affa636f10/cum",
+    "name": "R5_6",
+    "params": {
+      "Prefactor": 1.80472884e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/45/e745de5b3b4b4bba9e25c65aac6cdc75/bin",
+    "name": "R5_45",
+    "params": {
+      "Prefactor": 8.915891574999999e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/45/e745de5b3b4b4bba9e25c65aac6cdc75/cum",
+    "name": "R5_45",
+    "params": {
+      "Prefactor": 7.147376184e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/42/2bc557024da5431d82ceb81814458692/bin",
+    "name": "R5_42",
+    "params": {
+      "Prefactor": 6.225908677e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/42/2bc557024da5431d82ceb81814458692/cum",
+    "name": "R5_42",
+    "params": {
+      "Prefactor": 5.643515685999999e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/16/983ebf7559fb428db096d16db95479ec/bin",
+    "name": "R5_16",
+    "params": {
+      "Prefactor": 2.0386900739999997e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/16/983ebf7559fb428db096d16db95479ec/cum",
+    "name": "R5_16",
+    "params": {
+      "Prefactor": 5.5783285539999996e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/7/d281e7968e74457b81cb3b5b35db5c85/bin",
+    "name": "R5_7",
+    "params": {
+      "Prefactor": 8.77064421e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/7/d281e7968e74457b81cb3b5b35db5c85/cum",
+    "name": "R5_7",
+    "params": {
+      "Prefactor": 1.8344013509999998e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/11/21dd566c8537484f9d833d2193aa7e39/bin",
+    "name": "R5_11",
+    "params": {
+      "Prefactor": 1.339872657e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/11/21dd566c8537484f9d833d2193aa7e39/cum",
+    "name": "R5_11",
+    "params": {
+      "Prefactor": 5.480823669e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/33/934e553925d44299bff1cb1941b3125e/bin",
+    "name": "R5_33",
+    "params": {
+      "Prefactor": 6.425720749e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/33/934e553925d44299bff1cb1941b3125e/cum",
+    "name": "R5_33",
+    "params": {
+      "Prefactor": 6.838629113999999e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/34/5b023725d703451994d5326660ce973c/bin",
+    "name": "R5_34",
+    "params": {
+      "Prefactor": 5.551115123e-23,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/34/5b023725d703451994d5326660ce973c/cum",
+    "name": "R5_34",
+    "params": {
+      "Prefactor": 4.120207711e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/51/7b20d0c254ef4e4081afcd22ba86f8ed/bin",
+    "name": "R5_51",
+    "params": {
+      "Prefactor": 1.127376692e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/51/7b20d0c254ef4e4081afcd22ba86f8ed/cum",
+    "name": "R5_51",
+    "params": {
+      "Prefactor": 1.174277342e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/50/5cfe0888fd724377b6fdd332017ac6ae/bin",
+    "name": "R5_50",
+    "params": {
+      "Prefactor": 8.448572454e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/50/5cfe0888fd724377b6fdd332017ac6ae/cum",
+    "name": "R5_50",
+    "params": {
+      "Prefactor": 4.6238568529999996e-18,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round5_replay/science/r5_runs/86/free_index_probe/cum",
+    "name": "R5_86",
+    "params": {
+      "Prefactor": 1.863781254e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round5_replay/science/r5_runs/116/free_index_probe/cum",
+    "name": "R5_116",
+    "params": {
+      "Prefactor": 3.03759323e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 2.249955341e-11,
+      "Index": -2.441617211,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round5_replay/science/r5_runs/56/free_index_probe/cum",
+    "name": "R5_56",
+    "params": {
+      "Prefactor": 4.363708569e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round6_replay/science/r5_runs/long_native/cum",
+    "name": "Round6_target",
+    "params": {
+      "Prefactor": 2.379189803e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 2.0427482349999997e-11,
+      "Index": -2.380420118,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round6_replay/science/r5_runs/medium_native/cum",
+    "name": "Round6_target",
+    "params": {
+      "Prefactor": 3.037595477e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 2.249956409e-11,
+      "Index": -2.441617489,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round6_replay/science/r5_runs/medium_partial/cum",
+    "name": "Round6_target",
+    "params": {
+      "Prefactor": 3.1906581339999996e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 2.338322922e-11,
+      "Index": -2.449486707,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_25_30_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 8.581634292e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_30_40_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 2.048965608e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_3",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 8.775341565e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_4",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 2.37449351e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_50_70_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 2.179528611e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_5",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 3.092016088e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 5.544075255e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_40_50_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 5.4488247249999995e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 8.12568817e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_100_181_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 6.222604705e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_5",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 2.8031615359999996e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_10_15_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 4.815321217e-13,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_4",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 7.195836033e-14,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_3",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 2.198615734e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_25_30_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 3.123373227e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_30_40_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 1.14469545e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 1.0955332070000001e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_far_6",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 4.332109671e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_40_50_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 4.08618106e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_20_25_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 4.714501012e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_6",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 1.790226301e-16,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/B_near_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 6.8152110209999995e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": false,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_100_181_2",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 1.284521933e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_15_20_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 1.6868137439999999e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_70_100_1",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 4.071869286e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_replay/science/runs/A_100_181_3",
+    "name": "Round9_blank",
+    "params": {
+      "Prefactor": 5.551115123e-22,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_replay/science/runs/blank_april",
+    "name": "Round10_target",
+    "params": {
+      "Prefactor": 8.098882675999999e-17,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_replay/science/runs/target_august",
+    "name": "Round10_target",
+    "params": {
+      "Prefactor": 3.6288153719999995e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 2.240294536e-11,
+      "Index": -2.61348678,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_replay/science/runs/target_april",
+    "name": "Round10_target",
+    "params": {
+      "Prefactor": 5.019172814e-12,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 3.369027949e-12,
+      "Index": -2.695492791,
+      "Scale": 1000.0
+    }
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_replay/science/runs/blank_august_supplement",
+    "name": "Round10_target",
+    "params": {
+      "Prefactor": 3.510444269e-15,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": false
+  },
+  {
+    "run": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_replay/science/runs/target_june",
+    "name": "Round10_target",
+    "params": {
+      "Prefactor": 1.4539559529999999e-11,
+      "Index": -2.0,
+      "Scale": 1000.0
+    },
+    "binned": true,
+    "has_free": true,
+    "free_params": {
+      "Prefactor": 4.4010446219999995e-12,
+      "Index": -3.317427783,
+      "Scale": 1000.0
+    }
+  }
+]

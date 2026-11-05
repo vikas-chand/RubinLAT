@@ -1,0 +1,44 @@
+{
+  "short": {
+    "10000": {
+      "selected_ROI": 7,
+      "within_1deg": 6
+    },
+    "30000": {
+      "selected_ROI": 1,
+      "within_1deg": 0
+    },
+    "50000": {
+      "selected_ROI": 0,
+      "within_1deg": 0
+    }
+  },
+  "medium": {
+    "10000": {
+      "selected_ROI": 32,
+      "within_1deg": 0
+    },
+    "30000": {
+      "selected_ROI": 8,
+      "within_1deg": 0
+    },
+    "50000": {
+      "selected_ROI": 3,
+      "within_1deg": 0
+    }
+  },
+  "catalog": {
+    "10000": {
+      "selected_ROI": 14,
+      "within_1deg": 0
+    },
+    "30000": {
+      "selected_ROI": 1,
+      "within_1deg": 0
+    },
+    "50000": {
+      "selected_ROI": 0,
+      "within_1deg": 0
+    }
+  }
+}

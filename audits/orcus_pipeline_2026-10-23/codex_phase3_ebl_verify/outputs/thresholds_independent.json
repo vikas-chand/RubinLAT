@@ -1,0 +1,482 @@
+[
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.0028133893574755486
+  },
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.0028133893574755486
+  },
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.0028133893574755486
+  },
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": 0.9668438620353759,
+    "loss_z4": 0.1581799128346838
+  },
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": 1.1937365865339318,
+    "loss_z4": 0.1581799128346838
+  },
+  {
+    "model": "dominguez",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": 1.2458294425185275,
+    "loss_z4": 0.1581799128346838
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.0016899051348100436
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.0016899051348100436
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.0016899051348100436
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": 1.1722094288514309,
+    "loss_z4": 0.12068624369713776
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": 1.4976480361186828,
+    "loss_z4": 0.12068624369713776
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": 1.5777863980261293,
+    "loss_z4": 0.12068624369713776
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.00017188775986665128
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.00017188775986665128
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.00017188775986665128
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.024227664165556106
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.024227664165556106
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.024227664165556106
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 4.533602518741464e-05
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 4.533602518741464e-05
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 4.533602518741464e-05
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.007616385127345415
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.007616385127345415
+  },
+  {
+    "model": "dominguez",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.007616385127345415
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 1.7495656062793685e-06
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 1.7495656062793685e-06
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 1.7495656062793685e-06
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.00032895241896624405
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.00032895241896624405
+  },
+  {
+    "model": "dominguez",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.00032895241896624405
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.009537636146421669
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.009537636146421669
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.009537636146421669
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": 0.7148467798272703,
+    "loss_z4": 0.33254850756830523
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": 0.8505412793423943,
+    "loss_z4": 0.33254850756830523
+  },
+  {
+    "model": "gilmore",
+    "gamma": 1.8988692643,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": 0.8783387910962928,
+    "loss_z4": 0.33254850756830523
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.006077138992922393
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.006077138992922393
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.006077138992922393
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": 0.8381201159832626,
+    "loss_z4": 0.26386451356401497
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": 1.0023425392805732,
+    "loss_z4": 0.26386451356401497
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.0,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": 1.0340691806522169,
+    "loss_z4": 0.26386451356401497
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.0008149621829063314
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.0008149621829063314
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.0008149621829063314
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": 2.7840584302546603,
+    "loss_z4": 0.06440005070658861
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.06440005070658861
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.441617489,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.06440005070658861
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.0002548646943688615
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.0002548646943688615
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.0002548646943688615
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.023058529988823184
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.023058529988823184
+  },
+  {
+    "model": "gilmore",
+    "gamma": 2.695492791,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.023058529988823184
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 1.528003280526491e-05
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 1.528003280526491e-05
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "photon",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 1.528003280526491e-05
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.05,
+    "threshold_z": null,
+    "loss_z4": 0.001438940890571394
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.06813612609933058,
+    "threshold_z": null,
+    "loss_z4": 0.001438940890571394
+  },
+  {
+    "model": "gilmore",
+    "gamma": 3.317427783,
+    "quantity": "energy",
+    "level": 0.0721402330957543,
+    "threshold_z": null,
+    "loss_z4": 0.001438940890571394
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "dominguez": {
+    "path": "/Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/eblAtten/opdep_DOMINGUEZetal_2011.dat",
+    "sha256": "1c5ae5bff3c334b4aa68698764ea82141aaaf96f4ee5b477d5c53adb36a65173",
+    "log_max_transmission_diff": 0.002866013780075005,
+    "linear_max_transmission_diff": 0.0015026694078653091
+  },
+  "gilmore": {
+    "path": "/Users/salim/anaconda3/envs/threeML/share/fermitools/refdata/fermi/eblAtten/opdep_fiducial_Gilmore2012.dat",
+    "sha256": "5680732d63e514bd10c2487966d814231c7619e0046120cfd5f754687df813b7",
+    "log_max_transmission_diff": 0.0033279525607397,
+    "linear_max_transmission_diff": 0.0022337758510949657
+  }
+}

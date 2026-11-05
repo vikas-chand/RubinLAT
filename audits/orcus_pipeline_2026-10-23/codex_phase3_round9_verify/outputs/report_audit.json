@@ -1,0 +1,5132 @@
+{
+  "table_checks": [
+    {
+      "line": 1277,
+      "printed": "812700000",
+      "artifact_value": 812700000.0,
+      "tolerance": 0.5008127,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "12.486",
+      "artifact_value": 12.485591013844717,
+      "tolerance": 0.000500000012485591,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "15.781",
+      "artifact_value": 15.781305877627416,
+      "tolerance": 0.0005000000157813059,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "12.641",
+      "artifact_value": 12.641285164401395,
+      "tolerance": 0.0005000000126412852,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "2389.76",
+      "artifact_value": 2389.764607398214,
+      "tolerance": 0.005000002389764608,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "2577",
+      "artifact_value": 2577,
+      "tolerance": 0.500000002577,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "0.9273",
+      "artifact_value": 0.9273436582841343,
+      "tolerance": 5.000000092734366e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "276.14",
+      "artifact_value": 276.1382934284235,
+      "tolerance": 0.005000000276138294,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "316",
+      "artifact_value": 316,
+      "tolerance": 0.500000000316,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1277,
+      "printed": "0.8739",
+      "artifact_value": 0.8738553589507072,
+      "tolerance": 5.000000087385536e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1278,
+      "printed": "810000000",
+      "artifact_value": 810000000.0,
+      "tolerance": 0.50081,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "17.534",
+      "artifact_value": 17.53427623370374,
+      "tolerance": 0.0005000000175342762,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "21.634",
+      "artifact_value": 21.63380245796211,
+      "tolerance": 0.0005000000216338025,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "13.326",
+      "artifact_value": 13.325723640780321,
+      "tolerance": 0.0005000000133257237,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "2848.88",
+      "artifact_value": 2848.8798100322756,
+      "tolerance": 0.00500000284887981,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "3094",
+      "artifact_value": 3094,
+      "tolerance": 0.500000003094,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "0.9208",
+      "artifact_value": 0.9207756334945946,
+      "tolerance": 5.000000092077564e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "338.38",
+      "artifact_value": 338.3833210003785,
+      "tolerance": 0.0050000003383833215,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "426",
+      "artifact_value": 426,
+      "tolerance": 0.500000000426,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1278,
+      "printed": "0.7943",
+      "artifact_value": 0.7943270446018275,
+      "tolerance": 5.000000079432705e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1279,
+      "printed": "809481600",
+      "artifact_value": 809481600.0,
+      "tolerance": 0.5008094816,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "22.435",
+      "artifact_value": 22.43463408131653,
+      "tolerance": 0.0005000000224346341,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "26.791",
+      "artifact_value": 26.791464542112305,
+      "tolerance": 0.0005000000267914646,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "86.523",
+      "artifact_value": 86.52292178274632,
+      "tolerance": 0.0005000000865229218,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "2839.51",
+      "artifact_value": 2839.505768582832,
+      "tolerance": 0.005000002839505769,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "2935",
+      "artifact_value": 2935,
+      "tolerance": 0.500000002935,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "0.9675",
+      "artifact_value": 0.9674636349515612,
+      "tolerance": 5.000000096746364e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "336.73",
+      "artifact_value": 336.72784748837637,
+      "tolerance": 0.005000000336727848,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "373",
+      "artifact_value": 373,
+      "tolerance": 0.500000000373,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1279,
+      "printed": "0.9028",
+      "artifact_value": 0.9027556232932342,
+      "tolerance": 5.000000090275563e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1280,
+      "printed": "809071200",
+      "artifact_value": 809071200.0,
+      "tolerance": 0.5008090712,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "26.557",
+      "artifact_value": 26.557074337916777,
+      "tolerance": 0.0005000000265570744,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "31.057",
+      "artifact_value": 31.056858122098323,
+      "tolerance": 0.0005000000310568582,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "79.689",
+      "artifact_value": 79.68924013331586,
+      "tolerance": 0.0005000000796892401,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "3000.37",
+      "artifact_value": 3000.3713292753932,
+      "tolerance": 0.005000003000371329,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "3234",
+      "artifact_value": 3234,
+      "tolerance": 0.500000003234,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "0.9278",
+      "artifact_value": 0.9277586052181179,
+      "tolerance": 5.0000000927758605e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "354.89",
+      "artifact_value": 354.8890617763646,
+      "tolerance": 0.005000000354889062,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "447",
+      "artifact_value": 447,
+      "tolerance": 0.500000000447,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1280,
+      "printed": "0.7939",
+      "artifact_value": 0.7939352612446635,
+      "tolerance": 5.0000000793935266e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1281,
+      "printed": "808898400",
+      "artifact_value": 808898400.0,
+      "tolerance": 0.5008088984,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "28.331",
+      "artifact_value": 28.331047771254305,
+      "tolerance": 0.0005000000283310478,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "32.862",
+      "artifact_value": 32.86165257294211,
+      "tolerance": 0.0005000000328616525,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "57.002",
+      "artifact_value": 57.00187747768832,
+      "tolerance": 0.0005000000570018775,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "3137.52",
+      "artifact_value": 3137.522854741659,
+      "tolerance": 0.0050000031375228545,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "3511",
+      "artifact_value": 3511,
+      "tolerance": 0.500000003511,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "0.8936",
+      "artifact_value": 0.8936265607353059,
+      "tolerance": 5.0000000893626565e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "371.35",
+      "artifact_value": 371.35178253484116,
+      "tolerance": 0.005000000371351783,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "465",
+      "artifact_value": 465,
+      "tolerance": 0.500000000465,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1281,
+      "printed": "0.7986",
+      "artifact_value": 0.798605983945895,
+      "tolerance": 5.000000079860599e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1282,
+      "printed": "808423200",
+      "artifact_value": 808423200.0,
+      "tolerance": 0.5008084232,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "33.285",
+      "artifact_value": 33.285158487566555,
+      "tolerance": 0.0005000000332851585,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "37.863",
+      "artifact_value": 37.86333817995239,
+      "tolerance": 0.0005000000378633382,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "12.625",
+      "artifact_value": 12.624958187078896,
+      "tolerance": 0.0005000000126249582,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "3255.11",
+      "artifact_value": 3255.1116198273626,
+      "tolerance": 0.00500000325511162,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "3642",
+      "artifact_value": 3642,
+      "tolerance": 0.500000003642,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "0.8938",
+      "artifact_value": 0.8937703514078426,
+      "tolerance": 5.000000089377035e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "386.02",
+      "artifact_value": 386.0167569466009,
+      "tolerance": 0.005000000386016757,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "496",
+      "artifact_value": 496,
+      "tolerance": 0.500000000496,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1282,
+      "printed": "0.7783",
+      "artifact_value": 0.778259590618147,
+      "tolerance": 5.0000000778259593e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1283,
+      "printed": "808099200",
+      "artifact_value": 808099200.0,
+      "tolerance": 0.5008080992,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "36.708",
+      "artifact_value": 36.70795023248994,
+      "tolerance": 0.0005000000367079503,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "41.294",
+      "artifact_value": 41.2943201310459,
+      "tolerance": 0.0005000000412943202,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "12.625",
+      "artifact_value": 12.624958187078896,
+      "tolerance": 0.0005000000126249582,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "3303.06",
+      "artifact_value": 3303.0558673371484,
+      "tolerance": 0.005000003303055867,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "3565",
+      "artifact_value": 3565,
+      "tolerance": 0.500000003565,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "0.9265",
+      "artifact_value": 0.9265233849473067,
+      "tolerance": 5.000000092652339e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "393.83",
+      "artifact_value": 393.8266722111444,
+      "tolerance": 0.005000000393826672,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "477",
+      "artifact_value": 477,
+      "tolerance": 0.500000000477,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1283,
+      "printed": "0.8256",
+      "artifact_value": 0.825632436501351,
+      "tolerance": 5.000000082563244e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1284,
+      "printed": "807472800",
+      "artifact_value": 807472800.0,
+      "tolerance": 0.5008074728,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "43.390",
+      "artifact_value": 43.38956216045224,
+      "tolerance": 0.0005000000433895621,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "48.055",
+      "artifact_value": 48.055414868685716,
+      "tolerance": 0.0005000000480554149,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "30.238",
+      "artifact_value": 30.23830880158929,
+      "tolerance": 0.0005000000302383088,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "3672.44",
+      "artifact_value": 3672.435335722454,
+      "tolerance": 0.005000003672435336,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "3722",
+      "artifact_value": 3722,
+      "tolerance": 0.500000003722,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "0.9867",
+      "artifact_value": 0.9866833250194664,
+      "tolerance": 5.0000000986683326e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "442.09",
+      "artifact_value": 442.09160353904207,
+      "tolerance": 0.005000000442091604,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "496",
+      "artifact_value": 496,
+      "tolerance": 0.500000000496,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1284,
+      "printed": "0.8913",
+      "artifact_value": 0.8913137168125849,
+      "tolerance": 5.000000089131372e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1285,
+      "printed": "807170400",
+      "artifact_value": 807170400.0,
+      "tolerance": 0.5008071704,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "46.635",
+      "artifact_value": 46.634646798903944,
+      "tolerance": 0.0005000000466346468,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "51.266",
+      "artifact_value": 51.26568101750101,
+      "tolerance": 0.0005000000512656811,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "78.666",
+      "artifact_value": 78.66584637710312,
+      "tolerance": 0.0005000000786658464,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "3546.16",
+      "artifact_value": 3546.1640631345404,
+      "tolerance": 0.005000003546164063,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "3544",
+      "artifact_value": 3544,
+      "tolerance": 0.500000003544,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "1.0006",
+      "artifact_value": 1.0006106272952993,
+      "tolerance": 5.000000100061063e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "426.26",
+      "artifact_value": 426.2639552465495,
+      "tolerance": 0.005000000426263956,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "463",
+      "artifact_value": 463,
+      "tolerance": 0.500000000463,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1285,
+      "printed": "0.9207",
+      "artifact_value": 0.9206564908132818,
+      "tolerance": 5.000000092065649e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1286,
+      "printed": "805939200",
+      "artifact_value": 805939200.0,
+      "tolerance": 0.5008059392,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "59.907",
+      "artifact_value": 59.906628939301704,
+      "tolerance": 0.0005000000599066289,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "64.596",
+      "artifact_value": 64.59604880012948,
+      "tolerance": 0.0005000000645960488,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "13.250",
+      "artifact_value": 13.2501678382225,
+      "tolerance": 0.0005000000132501679,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "2826.53",
+      "artifact_value": 2826.527428726385,
+      "tolerance": 0.005000002826527429,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "2919",
+      "artifact_value": 2919,
+      "tolerance": 0.500000002919,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "0.9683",
+      "artifact_value": 0.9683204620508342,
+      "tolerance": 5.0000000968320465e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "336.50",
+      "artifact_value": 336.49578264282496,
+      "tolerance": 0.005000000336495783,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "386",
+      "artifact_value": 386,
+      "tolerance": 0.500000000386,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1286,
+      "printed": "0.8718",
+      "artifact_value": 0.8717507322352979,
+      "tolerance": 5.000000087175073e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1287,
+      "printed": "803628000",
+      "artifact_value": 803628000.0,
+      "tolerance": 0.500803628,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "84.942",
+      "artifact_value": 84.94184954497862,
+      "tolerance": 0.0005000000849418496,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "89.607",
+      "artifact_value": 89.6069893623393,
+      "tolerance": 0.0005000000896069894,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "12.365",
+      "artifact_value": 12.364811358564436,
+      "tolerance": 0.0005000000123648113,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "4494.50",
+      "artifact_value": 4494.500450967292,
+      "tolerance": 0.005000004494500451,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "5193",
+      "artifact_value": 5193,
+      "tolerance": 0.500000005193,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "0.8655",
+      "artifact_value": 0.8654920953143254,
+      "tolerance": 5.0000000865492095e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "540.80",
+      "artifact_value": 540.7999612584382,
+      "tolerance": 0.005000000540799961,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "624",
+      "artifact_value": 624,
+      "tolerance": 0.500000000624,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1287,
+      "printed": "0.8667",
+      "artifact_value": 0.8666666045808304,
+      "tolerance": 5.0000000866666604e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1288,
+      "printed": "800388000",
+      "artifact_value": 800388000.0,
+      "tolerance": 0.500800388,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "120.145",
+      "artifact_value": 120.14493227924251,
+      "tolerance": 0.0005000001201449323,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "124.863",
+      "artifact_value": 124.86326873815244,
+      "tolerance": 0.0005000001248632687,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "28.178",
+      "artifact_value": 28.177980665121805,
+      "tolerance": 0.0005000000281779807,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "2837.66",
+      "artifact_value": 2837.6645928393696,
+      "tolerance": 0.005000002837664593,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "2735",
+      "artifact_value": 2735,
+      "tolerance": 0.500000002735,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "1.0375",
+      "artifact_value": 1.0375373282776488,
+      "tolerance": 5.000000103753733e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "337.20",
+      "artifact_value": 337.1973778111377,
+      "tolerance": 0.005000000337197378,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "319",
+      "artifact_value": 319,
+      "tolerance": 0.500000000319,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1288,
+      "printed": "1.0570",
+      "artifact_value": 1.0570450715082687,
+      "tolerance": 5.000000105704507e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1289,
+      "printed": "798508800",
+      "artifact_value": 798508800.0,
+      "tolerance": 0.5007985088,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "140.512",
+      "artifact_value": 140.51175492016466,
+      "tolerance": 0.0005000001405117549,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "145.154",
+      "artifact_value": 145.15367330827544,
+      "tolerance": 0.0005000001451536733,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "11.944",
+      "artifact_value": 11.943609557441707,
+      "tolerance": 0.0005000000119436095,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "2883.48",
+      "artifact_value": 2883.4829290497223,
+      "tolerance": 0.005000002883482929,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "2644",
+      "artifact_value": 2644,
+      "tolerance": 0.500000002644,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "1.0906",
+      "artifact_value": 1.0905759943455833,
+      "tolerance": 5.0000001090575996e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "341.53",
+      "artifact_value": 341.5267469095006,
+      "tolerance": 0.005000000341526747,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "329",
+      "artifact_value": 329,
+      "tolerance": 0.500000000329,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1289,
+      "printed": "1.0381",
+      "artifact_value": 1.0380752185699107,
+      "tolerance": 5.000000103807522e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1290,
+      "printed": "797148000",
+      "artifact_value": 797148000.0,
+      "tolerance": 0.500797148,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "154.879",
+      "artifact_value": 154.87949478415308,
+      "tolerance": 0.0005000001548794948,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "159.358",
+      "artifact_value": 159.35792798498375,
+      "tolerance": 0.000500000159357928,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "60.793",
+      "artifact_value": 60.79287741959657,
+      "tolerance": 0.0005000000607928775,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "2849.45",
+      "artifact_value": 2849.4450961919047,
+      "tolerance": 0.005000002849445097,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "2723",
+      "artifact_value": 2723,
+      "tolerance": 0.500000002723,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "1.0464",
+      "artifact_value": 1.0464359515945298,
+      "tolerance": 5.000000104643596e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "341.93",
+      "artifact_value": 341.92604034241316,
+      "tolerance": 0.0050000003419260405,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "333",
+      "artifact_value": 333,
+      "tolerance": 0.500000000333,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1290,
+      "printed": "1.0268",
+      "artifact_value": 1.0268049259531926,
+      "tolerance": 5.0000001026804925e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1294,
+      "printed": "10.033",
+      "artifact_value": 10.03314219443837,
+      "tolerance": 0.0005000000100331422,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1294,
+      "printed": "2.105",
+      "artifact_value": 2.1050175442347925,
+      "tolerance": 0.0005000000021050176,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1294,
+      "printed": "0.010005",
+      "artifact_value": 0.010004922832465365,
+      "tolerance": 5.000000100049228e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1294,
+      "printed": "0.077705",
+      "artifact_value": 0.07770527920729364,
+      "tolerance": 5.000000777052792e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1294,
+      "printed": "4.81246e-09",
+      "artifact_value": 4.812457436934693e-09,
+      "tolerance": 5.000004812457437e-15,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1294,
+      "printed": "3.84926e-08",
+      "artifact_value": 3.849257418481629e-08,
+      "tolerance": 5.0000038492574185e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_10_15_1"
+    },
+    {
+      "line": 1295,
+      "printed": "26.019",
+      "artifact_value": 26.018713968289376,
+      "tolerance": 0.000500000026018714,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1295,
+      "printed": "2.2863",
+      "artifact_value": 2.2863300028600553,
+      "tolerance": 5.000000228633e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1295,
+      "printed": "0.010112",
+      "artifact_value": 0.010112222742813008,
+      "tolerance": 5.000000101122227e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1295,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1295,
+      "printed": "1.68581e-11",
+      "artifact_value": 1.6858105581665017e-11,
+      "tolerance": 5.000001685810558e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1295,
+      "printed": "2.14474e-08",
+      "artifact_value": 2.1447391343840285e-08,
+      "tolerance": 5.0000021447391347e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_15_20_1"
+    },
+    {
+      "line": 1296,
+      "printed": "9.5258",
+      "artifact_value": 9.525808085617427,
+      "tolerance": 5.000000952580809e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1296,
+      "printed": "2.0133",
+      "artifact_value": 2.0132781052311706,
+      "tolerance": 5.000000201327811e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1296,
+      "printed": "0.12699",
+      "artifact_value": 0.12699066292569475,
+      "tolerance": 5.000000126990664e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1296,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1296,
+      "printed": "4.7117e-12",
+      "artifact_value": 4.711697192015812e-12,
+      "tolerance": 5.000000471169719e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1296,
+      "printed": "1.26999e-08",
+      "artifact_value": 1.269991053330214e-08,
+      "tolerance": 5.000001269991053e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_20_25_1"
+    },
+    {
+      "line": 1297,
+      "printed": "23.307",
+      "artifact_value": 23.307469385286822,
+      "tolerance": 0.0005000000233074694,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1297,
+      "printed": "2.2554",
+      "artifact_value": 2.2554026518083012,
+      "tolerance": 5.0000002255402654e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1297,
+      "printed": "0.010249",
+      "artifact_value": 0.010249167446644359,
+      "tolerance": 5.000000102491675e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1297,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1297,
+      "printed": "3.12152e-12",
+      "artifact_value": 3.1215156864133667e-12,
+      "tolerance": 5.000003121515687e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1297,
+      "printed": "1.73105e-08",
+      "artifact_value": 1.7310481644616348e-08,
+      "tolerance": 5.000001731048165e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_1"
+    },
+    {
+      "line": 1298,
+      "printed": "27.385",
+      "artifact_value": 27.38450323391953,
+      "tolerance": 0.0005000000273845032,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1298,
+      "printed": "2.2952",
+      "artifact_value": 2.2951885922320323,
+      "tolerance": 5.000000229518859e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1298,
+      "printed": "0.010274",
+      "artifact_value": 0.010274203056160128,
+      "tolerance": 5.00000010274203e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1298,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1298,
+      "printed": "8.57653e-12",
+      "artifact_value": 8.576530601142327e-12,
+      "tolerance": 5.000008576530601e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1298,
+      "printed": "2.29373e-08",
+      "artifact_value": 2.2937319061191455e-08,
+      "tolerance": 5.000002293731906e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_25_30_2"
+    },
+    {
+      "line": 1299,
+      "printed": "27.107",
+      "artifact_value": 27.10747658285254,
+      "tolerance": 0.0005000000271074766,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1299,
+      "printed": "2.3065",
+      "artifact_value": 2.3064746597112027,
+      "tolerance": 5.000000230647466e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1299,
+      "printed": "0.010517",
+      "artifact_value": 0.010516503529141295,
+      "tolerance": 5.000000105165036e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1299,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1299,
+      "printed": "1.14401e-12",
+      "artifact_value": 1.144014673409853e-12,
+      "tolerance": 5.000001144014674e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1299,
+      "printed": "2.34279e-08",
+      "artifact_value": 2.3427867092439584e-08,
+      "tolerance": 5.0000023427867096e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_1"
+    },
+    {
+      "line": 1300,
+      "printed": "18.753",
+      "artifact_value": 18.752721205048147,
+      "tolerance": 0.0005000000187527212,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1300,
+      "printed": "2.2009",
+      "artifact_value": 2.2009463775427975,
+      "tolerance": 5.000000220094638e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1300,
+      "printed": "0.013477",
+      "artifact_value": 0.013476792666975997,
+      "tolerance": 5.000000134767926e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1300,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1300,
+      "printed": "2.04775e-11",
+      "artifact_value": 2.0477470423604236e-11,
+      "tolerance": 5.000002047747042e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1300,
+      "printed": "1.76889e-08",
+      "artifact_value": 1.7688904271885515e-08,
+      "tolerance": 5.0000017688904275e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_30_40_2"
+    },
+    {
+      "line": 1301,
+      "printed": "9.0941",
+      "artifact_value": 9.09413268262324,
+      "tolerance": 5.000000909413268e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1301,
+      "printed": "2.0284",
+      "artifact_value": 2.0283551718584727,
+      "tolerance": 5.0000002028355174e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1301,
+      "printed": "0.013844",
+      "artifact_value": 0.013843502025814875,
+      "tolerance": 5.00000013843502e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1301,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1301,
+      "printed": "4.08375e-11",
+      "artifact_value": 4.083750916399717e-11,
+      "tolerance": 5.000004083750916e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1301,
+      "printed": "2.02573e-08",
+      "artifact_value": 2.025726322018554e-08,
+      "tolerance": 5.000002025726322e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_1"
+    },
+    {
+      "line": 1302,
+      "printed": "1.9062",
+      "artifact_value": 1.9061562482256704,
+      "tolerance": 5.000000190615625e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1302,
+      "printed": "1.3064",
+      "artifact_value": 1.3064066275241613,
+      "tolerance": 5.000000130640663e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1302,
+      "printed": "0.77999",
+      "artifact_value": 0.7799863630043553,
+      "tolerance": 5.000000779986363e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1302,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1302,
+      "printed": "5.44558e-13",
+      "artifact_value": 5.445584186135152e-13,
+      "tolerance": 5.000005445584187e-19,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1302,
+      "printed": "1.22014e-08",
+      "artifact_value": 1.2201402840300998e-08,
+      "tolerance": 5.000001220140284e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_40_50_2"
+    },
+    {
+      "line": 1303,
+      "printed": "13.867",
+      "artifact_value": 13.867031063457944,
+      "tolerance": 0.0005000000138670311,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1303,
+      "printed": "2.1664",
+      "artifact_value": 2.1663756217916315,
+      "tolerance": 5.000000216637562e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1303,
+      "printed": "0.01266",
+      "artifact_value": 0.012659695945531402,
+      "tolerance": 5.000000012659696e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1303,
+      "printed": "0.010871",
+      "artifact_value": 0.010871267286347575,
+      "tolerance": 5.000000108712673e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1303,
+      "printed": "2.17823e-09",
+      "artifact_value": 2.1782323967925544e-09,
+      "tolerance": 5.0000021782323966e-15,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1303,
+      "printed": "3.39144e-08",
+      "artifact_value": 3.391441976546295e-08,
+      "tolerance": 5.000003391441977e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_50_70_1"
+    },
+    {
+      "line": 1304,
+      "printed": "27.37",
+      "artifact_value": 27.369877795123102,
+      "tolerance": 0.005000000027369878,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1304,
+      "printed": "2.172",
+      "artifact_value": 2.171957713623235,
+      "tolerance": 0.0005000000021719577,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1304,
+      "printed": "0.010019",
+      "artifact_value": 0.010019427402947584,
+      "tolerance": 5.000000100194273e-07,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1304,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1304,
+      "printed": "4.06945e-11",
+      "artifact_value": 4.0694476539454634e-11,
+      "tolerance": 5.000004069447654e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1304,
+      "printed": "2.23976e-08",
+      "artifact_value": 2.2397607565530938e-08,
+      "tolerance": 5.0000022397607565e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_70_100_1"
+    },
+    {
+      "line": 1305,
+      "printed": "1.472",
+      "artifact_value": 1.4720311489290907,
+      "tolerance": 0.0005000000014720312,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1305,
+      "printed": "0.75456",
+      "artifact_value": 0.7545617140212451,
+      "tolerance": 5.0000007545617145e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1305,
+      "printed": "1.1447",
+      "artifact_value": 1.144682807131322,
+      "tolerance": 5.000000114468281e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1305,
+      "printed": "1.4367",
+      "artifact_value": 1.4366848198296793,
+      "tolerance": 5.000000143668482e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1305,
+      "printed": "6.2189e-09",
+      "artifact_value": 6.218903981867398e-09,
+      "tolerance": 5.0000006218903985e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1305,
+      "printed": "2.44207e-08",
+      "artifact_value": 2.442071082555545e-08,
+      "tolerance": 5.000002442071083e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_1"
+    },
+    {
+      "line": 1306,
+      "printed": "0.25444",
+      "artifact_value": 0.2544359804624037,
+      "tolerance": 5.000000254435981e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1306,
+      "printed": "1.2532",
+      "artifact_value": 1.25322382065788,
+      "tolerance": 5.0000001253223825e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1306,
+      "printed": "0.65861",
+      "artifact_value": 0.6586056987246338,
+      "tolerance": 5.000000658605699e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1306,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1306,
+      "printed": "1.28376e-11",
+      "artifact_value": 1.2837579991799588e-11,
+      "tolerance": 5.000001283757999e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1306,
+      "printed": "2.64829e-08",
+      "artifact_value": 2.6482866001949436e-08,
+      "tolerance": 5.0000026482866004e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_2"
+    },
+    {
+      "line": 1307,
+      "printed": "1.3016",
+      "artifact_value": 1.3015720957610029,
+      "tolerance": 5.00000013015721e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1307,
+      "printed": "1.2524",
+      "artifact_value": 1.2524472374330993,
+      "tolerance": 5.000000125244724e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1307,
+      "printed": "0.5571",
+      "artifact_value": 0.5570994360743883,
+      "tolerance": 5.000000055709944e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1307,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1307,
+      "printed": "5.54781e-18",
+      "artifact_value": 5.5478137501083995e-18,
+      "tolerance": 5.0000055478137495e-24,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1307,
+      "printed": "9.01511e-09",
+      "artifact_value": 9.015109260516987e-09,
+      "tolerance": 5.00000901510926e-15,
+      "status": "match",
+      "artifact": "science_progress.json/windows/A_100_181_3"
+    },
+    {
+      "line": 1331,
+      "printed": "810100000",
+      "artifact_value": 810100000.0,
+      "tolerance": 0.5008101,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "23.893",
+      "artifact_value": 23.892769126415985,
+      "tolerance": 0.0005000000238927692,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "24.395",
+      "artifact_value": 24.394555241162482,
+      "tolerance": 0.0005000000243945553,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "1.0898",
+      "artifact_value": 1.0897544628151081,
+      "tolerance": 5.000000108975446e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "6.81116e-08",
+      "artifact_value": 6.811157861304058e-08,
+      "tolerance": 5.0000068111578615e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "2.21678e-07",
+      "artifact_value": 2.2167761503970458e-07,
+      "tolerance": 5.000002216776151e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1331,
+      "printed": "23330.869",
+      "artifact_value": 23330.86919787257,
+      "tolerance": 0.0005000233308691979,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_1"
+    },
+    {
+      "line": 1332,
+      "printed": "800950000",
+      "artifact_value": 800950000.0,
+      "tolerance": 0.50080095,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "122.342",
+      "artifact_value": 122.34154303136489,
+      "tolerance": 0.000500000122341543,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "122.905",
+      "artifact_value": 122.9047462724367,
+      "tolerance": 0.0005000001229047463,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "8.6689",
+      "artifact_value": 8.668863118501577,
+      "tolerance": 5.000000866886312e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "1.09488e-07",
+      "artifact_value": 1.0948816682749853e-07,
+      "tolerance": 5.000001094881668e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "2.4698e-07",
+      "artifact_value": 2.4697998927241344e-07,
+      "tolerance": 5.000000246979989e-12,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1332,
+      "printed": "23445.308",
+      "artifact_value": 23445.307505426717,
+      "tolerance": 0.0005000234453075054,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_1"
+    },
+    {
+      "line": 1333,
+      "printed": "810875000",
+      "artifact_value": 810875000.0,
+      "tolerance": 0.500810875,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "16.563",
+      "artifact_value": 16.563103086657858,
+      "tolerance": 0.0005000000165631031,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "16.998",
+      "artifact_value": 16.997919509418463,
+      "tolerance": 0.0005000000169979195,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "1.4261",
+      "artifact_value": 1.4260527074711717,
+      "tolerance": 5.000000142605271e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "8.12086e-08",
+      "artifact_value": 8.120855640087868e-08,
+      "tolerance": 5.00000812085564e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "2.45179e-07",
+      "artifact_value": 2.451785739729831e-07,
+      "tolerance": 5.00000245178574e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1333,
+      "printed": "18148.725",
+      "artifact_value": 18148.72527309217,
+      "tolerance": 0.0005000181487252731,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_2"
+    },
+    {
+      "line": 1334,
+      "printed": "802525000",
+      "artifact_value": 802525000.0,
+      "tolerance": 0.500802525,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "105.218",
+      "artifact_value": 105.2183438041601,
+      "tolerance": 0.0005000001052183438,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "105.722",
+      "artifact_value": 105.72226422211791,
+      "tolerance": 0.0005000001057222642,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "1.1498",
+      "artifact_value": 1.1498003845163112,
+      "tolerance": 5.0000001149800384e-05,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "5.54078e-08",
+      "artifact_value": 5.540778068355085e-08,
+      "tolerance": 5.0000055407780684e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "1.79592e-07",
+      "artifact_value": 1.7959156445101205e-07,
+      "tolerance": 5.000001795915645e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1334,
+      "printed": "18147.735",
+      "artifact_value": 18147.735073403906,
+      "tolerance": 0.0005000181477350734,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_2"
+    },
+    {
+      "line": 1335,
+      "printed": "811750000",
+      "artifact_value": 811750000.0,
+      "tolerance": 0.50081175,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "10.965",
+      "artifact_value": 10.96544679811061,
+      "tolerance": 0.0005000000109654468,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "11.110",
+      "artifact_value": 11.109926987316706,
+      "tolerance": 0.000500000011109927,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "2.19731e-12",
+      "artifact_value": 2.1973081676896837e-12,
+      "tolerance": 5.000002197308168e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "7.70768e-08",
+      "artifact_value": 7.707683030522859e-08,
+      "tolerance": 5.0000077076830307e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1335,
+      "printed": "13469.282",
+      "artifact_value": 13469.28156366121,
+      "tolerance": 0.0005000134692815637,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_3"
+    },
+    {
+      "line": 1336,
+      "printed": "800450000",
+      "artifact_value": 800450000.0,
+      "tolerance": 0.50080045,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "127.776",
+      "artifact_value": 127.77604264570009,
+      "tolerance": 0.0005000001277760427,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "128.329",
+      "artifact_value": 128.32867374353694,
+      "tolerance": 0.0005000001283286738,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "8.77012e-13",
+      "artifact_value": 8.770122671515109e-13,
+      "tolerance": 5.000008770122672e-19,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "6.27825e-08",
+      "artifact_value": 6.278248337390069e-08,
+      "tolerance": 5.000006278248338e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1336,
+      "printed": "12808.690",
+      "artifact_value": 12808.69026077304,
+      "tolerance": 0.0005000128086902608,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_3"
+    },
+    {
+      "line": 1337,
+      "printed": "812450000",
+      "artifact_value": 812450000.0,
+      "tolerance": 0.50081245,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "11.235",
+      "artifact_value": 11.23476851055252,
+      "tolerance": 0.0005000000112347686,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "11.446",
+      "artifact_value": 11.445784897213986,
+      "tolerance": 0.0005000000114457849,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "0.00013592",
+      "artifact_value": 0.0001359244870400289,
+      "tolerance": 5.000000135924487e-09,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "7.19156e-10",
+      "artifact_value": 7.191556507057178e-10,
+      "tolerance": 5.000007191556507e-16,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "1.41941e-07",
+      "artifact_value": 1.419408014606363e-07,
+      "tolerance": 5.000001419408015e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1337,
+      "printed": "20902.176",
+      "artifact_value": 20902.176390903674,
+      "tolerance": 0.0005000209021763909,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_4"
+    },
+    {
+      "line": 1338,
+      "printed": "802725000",
+      "artifact_value": 802725000.0,
+      "tolerance": 0.500802725,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "103.050",
+      "artifact_value": 103.05022160568308,
+      "tolerance": 0.0005000001030502216,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "103.586",
+      "artifact_value": 103.58588640491645,
+      "tolerance": 0.0005000001035858864,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "0.27069",
+      "artifact_value": 0.27068965692706115,
+      "tolerance": 5.0000002706896575e-06,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "2.37308e-08",
+      "artifact_value": 2.3730813448418566e-08,
+      "tolerance": 5.000002373081345e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "1.31366e-07",
+      "artifact_value": 1.3136564679724578e-07,
+      "tolerance": 5.000001313656468e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1338,
+      "printed": "20460.837",
+      "artifact_value": 20460.837164960765,
+      "tolerance": 0.000500020460837165,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_4"
+    },
+    {
+      "line": 1339,
+      "printed": "813225000",
+      "artifact_value": 813225000.0,
+      "tolerance": 0.500813225,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "16.464",
+      "artifact_value": 16.464361972495,
+      "tolerance": 0.000500000016464362,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "16.901",
+      "artifact_value": 16.900643416453665,
+      "tolerance": 0.0005000000169006434,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "2.80149e-11",
+      "artifact_value": 2.8014944330112263e-11,
+      "tolerance": 5.0000028014944327e-17,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "1.08695e-07",
+      "artifact_value": 1.0869487144048203e-07,
+      "tolerance": 5.000001086948714e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1339,
+      "printed": "22172.785",
+      "artifact_value": 22172.78532777509,
+      "tolerance": 0.0005000221727853277,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_5"
+    },
+    {
+      "line": 1340,
+      "printed": "799425000",
+      "artifact_value": 799425000.0,
+      "tolerance": 0.500799425,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "138.873",
+      "artifact_value": 138.8733661476539,
+      "tolerance": 0.0005000001388733662,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "139.395",
+      "artifact_value": 139.39526776132652,
+      "tolerance": 0.0005000001393952678,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "3.09018e-12",
+      "artifact_value": 3.0901771961017543e-12,
+      "tolerance": 5.0000030901771965e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "1.19433e-07",
+      "artifact_value": 1.1943332679105487e-07,
+      "tolerance": 5.000001194333268e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1340,
+      "printed": "22358.014",
+      "artifact_value": 22358.014139076586,
+      "tolerance": 0.0005000223580141391,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_5"
+    },
+    {
+      "line": 1341,
+      "printed": "814000000",
+      "artifact_value": 814000000.0,
+      "tolerance": 0.500814,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "23.925",
+      "artifact_value": 23.924790781201654,
+      "tolerance": 0.0005000000239247908,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "24.435",
+      "artifact_value": 24.434869094414328,
+      "tolerance": 0.0005000000244348691,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "1.78916e-12",
+      "artifact_value": 1.7891616126893338e-12,
+      "tolerance": 5.000001789161613e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "1.34485e-07",
+      "artifact_value": 1.3448480750614233e-07,
+      "tolerance": 5.000001344848075e-13,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1341,
+      "printed": "21227.562",
+      "artifact_value": 21227.562431954117,
+      "tolerance": 0.0005000212275624319,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_near_6"
+    },
+    {
+      "line": 1342,
+      "printed": "799525000",
+      "artifact_value": 799525000.0,
+      "tolerance": 0.500799525,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "137.810",
+      "artifact_value": 137.81021039358578,
+      "tolerance": 0.0005000001378102104,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "138.336",
+      "artifact_value": 138.3363449472534,
+      "tolerance": 0.000500000138336345,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "0",
+      "artifact_value": 0.0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "4.32953e-12",
+      "artifact_value": 4.32953326793272e-12,
+      "tolerance": 5.000004329533269e-18,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "5.79465e-08",
+      "artifact_value": 5.7946501369207506e-08,
+      "tolerance": 5.000005794650137e-14,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1342,
+      "printed": "21322.080",
+      "artifact_value": 21322.079575668922,
+      "tolerance": 0.0005000213220795757,
+      "status": "match",
+      "artifact": "science_progress.json/windows/B_far_6"
+    },
+    {
+      "line": 1346,
+      "printed": "0.419324",
+      "artifact_value": 0.41932384912888665,
+      "tolerance": 5.000004193238491e-07,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1346,
+      "printed": "0.658209",
+      "artifact_value": 0.6582091141114925,
+      "tolerance": 5.00000658209114e-07,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1346,
+      "printed": "1.42605",
+      "artifact_value": 1.4260527074711717,
+      "tolerance": 5.000001426052708e-06,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1347,
+      "printed": "2.50119e-08",
+      "artifact_value": 2.5011882013122577e-08,
+      "tolerance": 5.0000025011882016e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1347,
+      "printed": "3.86807e-08",
+      "artifact_value": 3.868066519738569e-08,
+      "tolerance": 5.00000386806652e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1347,
+      "printed": "8.12086e-08",
+      "artifact_value": 8.120855640087868e-08,
+      "tolerance": 5.00000812085564e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1348,
+      "printed": "1.54842e-07",
+      "artifact_value": 1.5484224995419615e-07,
+      "tolerance": 5.0000015484225e-13,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1348,
+      "printed": "6.53996e-08",
+      "artifact_value": 6.539958919819955e-08,
+      "tolerance": 5.00000653995892e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1348,
+      "printed": "2.45179e-07",
+      "artifact_value": 2.451785739729831e-07,
+      "tolerance": 5.00000245178574e-13,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1349,
+      "printed": "19875.2",
+      "artifact_value": 19875.233364209806,
+      "tolerance": 0.050000019875233365,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1349,
+      "printed": "3581.08",
+      "artifact_value": 3581.0785690170114,
+      "tolerance": 0.005000003581078569,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1349,
+      "printed": "23330.9",
+      "artifact_value": 23330.86919787257,
+      "tolerance": 0.0500000233308692,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1350,
+      "printed": "1.68156",
+      "artifact_value": 1.6815588599908249,
+      "tolerance": 5.0000016815588605e-06,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1350,
+      "printed": "3.45192",
+      "artifact_value": 3.4519171596153972,
+      "tolerance": 5.00000345191716e-06,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1350,
+      "printed": "8.66886",
+      "artifact_value": 8.668863118501577,
+      "tolerance": 5.000008668863119e-06,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1351,
+      "printed": "3.14392e-08",
+      "artifact_value": 3.143917628036652e-08,
+      "tolerance": 5.000003143917628e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1351,
+      "printed": "4.40234e-08",
+      "artifact_value": 4.402340636611779e-08,
+      "tolerance": 5.000004402340637e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1351,
+      "printed": "1.09488e-07",
+      "artifact_value": 1.0948816682749853e-07,
+      "tolerance": 5.000001094881668e-13,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1352,
+      "printed": "1.33017e-07",
+      "artifact_value": 1.330165853424724e-07,
+      "tolerance": 5.000001330165853e-13,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1352,
+      "printed": "7.19895e-08",
+      "artifact_value": 7.198953147826335e-08,
+      "tolerance": 5.000007198953148e-14,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1352,
+      "printed": "2.4698e-07",
+      "artifact_value": 2.4697998927241344e-07,
+      "tolerance": 5.000000246979989e-12,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1353,
+      "printed": "19757.1",
+      "artifact_value": 19757.110619884992,
+      "tolerance": 0.050000019757110624,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1353,
+      "printed": "3851.82",
+      "artifact_value": 3851.8174775554307,
+      "tolerance": 0.005000003851817478,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1353,
+      "printed": "23445.3",
+      "artifact_value": 23445.307505426717,
+      "tolerance": 0.05000002344530751,
+      "status": "match",
+      "artifact": "independently recomputed v1_part_b.json"
+    },
+    {
+      "line": 1373,
+      "printed": "2448724.5",
+      "artifact_value": 2448724.5,
+      "tolerance": 0.0500024487245,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "133.164304",
+      "artifact_value": 133.16430382211547,
+      "tolerance": 5.00133164303822e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "-3.234089",
+      "artifact_value": -3.234088692125866,
+      "tolerance": 5.000032340886921e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "368399.191",
+      "artifact_value": 368399.19077245396,
+      "tolerance": 0.0005003683991907725,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "116.652004498",
+      "artifact_value": 116.65200449790767,
+      "tolerance": 6.166520044979076e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "116.654691184",
+      "artifact_value": 116.65469118419043,
+      "tolerance": 6.166546911841905e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1373,
+      "printed": "0.571147881",
+      "artifact_value": 0.5711478807153583,
+      "tolerance": 5.005711478807154e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/0"
+    },
+    {
+      "line": 1374,
+      "printed": "2451545.0",
+      "artifact_value": 2451545.0,
+      "tolerance": 0.050002451545,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "223.318823",
+      "artifact_value": 223.31882281768574,
+      "tolerance": 5.002233188228176e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "5.167056",
+      "artifact_value": 5.167055552354935,
+      "tolerance": 5.000051670555523e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "402459.513",
+      "artifact_value": 402459.5125316283,
+      "tolerance": 0.0005004024595125316,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "146.773356371",
+      "artifact_value": 146.77335637083814,
+      "tolerance": 6.467733563708382e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "146.770554645",
+      "artifact_value": 146.77055464527916,
+      "tolerance": 6.467705546452792e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1374,
+      "printed": "-0.725857690",
+      "artifact_value": -0.7258576903556104,
+      "tolerance": 5.007258576903557e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/1"
+    },
+    {
+      "line": 1375,
+      "printed": "2461330.5",
+      "artifact_value": 2461330.5,
+      "tolerance": 0.0500024613305,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "275.438742",
+      "artifact_value": 275.4387421029387,
+      "tolerance": 5.002754387421029e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "-4.057407",
+      "artifact_value": -4.057406978660566,
+      "tolerance": 5.000040574069787e-07,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "404640.127",
+      "artifact_value": 404640.12706185924,
+      "tolerance": 0.0005004046401270619,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "102.679676482",
+      "artifact_value": 102.67967648170647,
+      "tolerance": 6.026796764817065e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "102.683574445",
+      "artifact_value": 102.68357444538907,
+      "tolerance": 6.026835744453891e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1375,
+      "printed": "-0.031623486",
+      "artifact_value": -0.031623485965582177,
+      "tolerance": 5.000316234859656e-10,
+      "status": "match",
+      "artifact": "hand_checked_epochs.json/epochs/2"
+    },
+    {
+      "line": 1392,
+      "printed": "26",
+      "artifact_value": 26,
+      "tolerance": 0.500000000026,
+      "status": "match",
+      "artifact": "science_progress.json counts"
+    },
+    {
+      "line": 1392,
+      "printed": "14",
+      "artifact_value": 14,
+      "tolerance": 0.500000000014,
+      "status": "match",
+      "artifact": "science_progress.json counts"
+    },
+    {
+      "line": 1392,
+      "printed": "12",
+      "artifact_value": 12,
+      "tolerance": 0.500000000012,
+      "status": "match",
+      "artifact": "science_progress.json counts"
+    },
+    {
+      "line": 1393,
+      "printed": "28",
+      "artifact_value": 28,
+      "tolerance": 0.500000000028,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1394,
+      "printed": "0",
+      "artifact_value": 0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1395,
+      "printed": "16",
+      "artifact_value": 16,
+      "tolerance": 0.500000000016,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1396,
+      "printed": "44",
+      "artifact_value": 44,
+      "tolerance": 0.500000000044,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1397,
+      "printed": "4",
+      "artifact_value": 4,
+      "tolerance": 0.500000000004,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1398,
+      "printed": "2",
+      "artifact_value": 2,
+      "tolerance": 0.500000000002,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1399,
+      "printed": "1",
+      "artifact_value": 1,
+      "tolerance": 0.500000000001,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1400,
+      "printed": "6100.08658",
+      "artifact_value": 6100.086579496,
+      "tolerance": 5.006100086579497e-06,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1401,
+      "printed": "1484.35142",
+      "artifact_value": 1484.351422173,
+      "tolerance": 5.001484351422173e-06,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1402,
+      "printed": "92.3537393",
+      "artifact_value": 92.35373925000067,
+      "tolerance": 5.0092353739249996e-08,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1403,
+      "printed": "10143.5154",
+      "artifact_value": 10143.515434287996,
+      "tolerance": 5.001014351543429e-05,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1404,
+      "printed": "8961.5926",
+      "artifact_value": 8961.592596708,
+      "tolerance": 5.000896159259671e-05,
+      "status": "match",
+      "artifact": "science_progress.json raw timing/call sums"
+    },
+    {
+      "line": 1414,
+      "printed": "0",
+      "artifact_value": 0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "footprint.json/commands/dry_run"
+    },
+    {
+      "line": 1414,
+      "printed": "0",
+      "artifact_value": 0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "footprint.json/commands/dry_run"
+    },
+    {
+      "line": 1415,
+      "printed": "6",
+      "artifact_value": 6,
+      "tolerance": 0.500000000006,
+      "status": "match",
+      "artifact": "footprint.json/commands/schedule"
+    },
+    {
+      "line": 1415,
+      "printed": "0",
+      "artifact_value": 0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "footprint.json/commands/schedule"
+    },
+    {
+      "line": 1416,
+      "printed": "26",
+      "artifact_value": 26,
+      "tolerance": 0.500000000026,
+      "status": "match",
+      "artifact": "footprint.json/commands/daemon"
+    },
+    {
+      "line": 1416,
+      "printed": "0",
+      "artifact_value": 0,
+      "tolerance": 0.5,
+      "status": "match",
+      "artifact": "footprint.json/commands/daemon"
+    }
+  ],
+  "mismatches": [],
+  "line_trace": [
+    {
+      "report_line": 1252,
+      "numeric_tokens": [
+        "9"
+      ],
+      "claim": "## Round 9",
+      "artifacts": [
+        "pytest_final.txt",
+        "pytest_new_final.txt",
+        "pytest_negative_round8.txt",
+        "source_changes.diff",
+        "outputs/test_runs.json",
+        "outputs/supplemental_tests.json"
+      ],
+      "assessment": "Historical log supported; current pristine runs restricted by no-commit rule; supplemental 26-case test and negative control reproduce."
+    },
+    {
+      "report_line": 1254,
+      "numeric_tokens": [
+        "9",
+        "25",
+        "0"
+      ],
+      "claim": "Authority: [Round-9 brief]. **M1 is implemented; the Sun experiments are complete. The requested close-Moon experiment is unavailable in this archive, so the round is PARTIAL.** The 25\u00b0 Sun-cut default, SHORT flag-only ruling, likelihood recipes, nuisance settings and QC criteria are unchanged. Only the Part-A scratch policy sets `sun_cut_deg: 0`. No network or project commit was used.",
+      "artifacts": [
+        "pytest_final.txt",
+        "pytest_new_final.txt",
+        "pytest_negative_round8.txt",
+        "source_changes.diff",
+        "outputs/test_runs.json",
+        "outputs/supplemental_tests.json"
+      ],
+      "assessment": "Historical log supported; current pristine runs restricted by no-commit rule; supplemental 26-case test and negative control reproduce."
+    },
+    {
+      "report_line": 1258,
+      "numeric_tokens": [
+        "26",
+        "644",
+        "0",
+        "26",
+        "26",
+        "8"
+      ],
+      "claim": "| M1 | done | 26 new cases; 644 full-suite passes / 0 failures; 26/26 fail on Round 8 without collection failures | [Moon geometry], [shared good time and digest], [policy], [FINAL recomputation], [page/history] |",
+      "artifacts": [
+        "pytest_final.txt",
+        "pytest_new_final.txt",
+        "pytest_negative_round8.txt",
+        "source_changes.diff",
+        "outputs/test_runs.json",
+        "outputs/supplemental_tests.json"
+      ],
+      "assessment": "Historical log supported; current pristine runs restricted by no-commit rule; supplemental 26-case test and negative control reproduce."
+    },
+    {
+      "report_line": 1260,
+      "numeric_tokens": [
+        "8",
+        "4"
+      ],
+      "claim": "[Combined engine/tests + code/tests] \u00b7 [Focused tests] \u00b7 [Untouched Round-8 negative control] \u00b7 [Complete source/test diff]. The existing Round-4 exact-settings test now expects the Moon flag for all three recipes; no prior test was removed.",
+      "artifacts": [
+        "pytest_final.txt",
+        "pytest_new_final.txt",
+        "pytest_negative_round8.txt",
+        "source_changes.diff",
+        "outputs/test_runs.json",
+        "outputs/supplemental_tests.json"
+      ],
+      "assessment": "Historical log supported; current pristine runs restricted by no-commit rule; supplemental 26-case test and negative control reproduce."
+    },
+    {
+      "report_line": 1264,
+      "numeric_tokens": [
+        "186.95000",
+        "8.50000",
+        "0.353564",
+        "4",
+        "1.073527",
+        "4",
+        "223.5",
+        "0818"
+      ],
+      "claim": "- Blank position: **RA 186.95000\u00b0, Dec 8.50000\u00b0 (ICRS)**, 0.353564\u00b0 from the archive centre; its closest 4FGL source is 1.073527\u00b0 away (4FGL J1223.5+0818).",
+      "artifacts": [
+        "position.json",
+        "windows.json",
+        "select_windows.py (read only)",
+        "outputs/report_audit.json#independent_position"
+      ],
+      "assessment": "Selection constants/receipt; independent spherical geometry agrees within displayed precision except catalogue float rounding at ~4e-6 deg."
+    },
+    {
+      "report_line": 1265,
+      "numeric_tokens": [
+        "000",
+        "2.77073975e-10",
+        "3.044851",
+        "1.491961",
+        "15",
+        "10"
+      ],
+      "claim": "- The closest source above the catalog median `Flux1000` (2.77073975e-10 ph cm\u207b\u00b2 s\u207b\u00b9) is 3.044851\u00b0 away; spherical-cap integration gives **1.491961%** of the 15\u00b0 ROI outside the archive, below 10%.",
+      "artifacts": [
+        "position.json",
+        "windows.json",
+        "select_windows.py (read only)",
+        "outputs/report_audit.json#independent_position"
+      ],
+      "assessment": "Selection constants/receipt; independent spherical geometry agrees within displayed precision except catalogue float rounding at ~4e-6 deg."
+    },
+    {
+      "report_line": 1267,
+      "numeric_tokens": [
+        "6",
+        "864000",
+        "25",
+        "50",
+        "100",
+        "100000",
+        "10000",
+        "25",
+        "90",
+        "30"
+      ],
+      "claim": "Selection used geometry and livetime only, before inspecting photons or fitted TS. Part A uses a 6-hour start grid, one 864000-s window in each broad bin, two in each 25\u201350\u00b0 bin, and three >100\u00b0 references. Narrow-bin windows overlap and are not independent replicates. Part B uses six non-overlapping 100000-s windows per group, requires \u226510000 s in-view livetime, keeps the near Sun <25\u00b0 throughout good time and the far Sun >90\u00b0, and jointly minimizes absolute livetime mismatches on the available candidate grid. Far controls also keep the Moon >30\u00b0. [Exact windows and selection] \u00b7 [Catalog and coverage receipt].",
+      "artifacts": [
+        "position.json",
+        "windows.json",
+        "select_windows.py (read only)",
+        "outputs/report_audit.json#independent_position"
+      ],
+      "assessment": "Selection constants/receipt; independent spherical geometry agrees within displayed precision except catalogue float rounding at ~4e-6 deg."
+    },
+    {
+      "report_line": 1271,
+      "numeric_tokens": [
+        "65",
+        "864000",
+        "1",
+        "2."
+      ],
+      "claim": "Angles use the pre-cut FT1 GTIs, FT2 quality/configuration and recipe ROI zenith rule; means weight each row by its overlapping LIVETIME. In-view livetime additionally requires target boresight angle <65\u00b0. All windows are 864000 s. The MEDIUM nuisance model is frozen at catalog source values and Galactic/isotropic normalizations 1; the test-source normalization is fitted at \u0393=2. The released-diffuse comparison frees only the two diffuse normalizations, retaining the fixed source index.",
+      "artifacts": [
+        "science_progress.json/window plan and commands",
+        "artifact_validation.json",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "Dimensions/cuts from recipes and FITS; independent manual STG 13x13 counts. Original 9x9 error is artifact-traced, not recomputed using its primitive."
+    },
+    {
+      "report_line": 1273,
+      "numeric_tokens": [
+        "200",
+        "200",
+        "0.05",
+        "320",
+        "320",
+        "0.1",
+        "700",
+        "700",
+        "0.1",
+        "5",
+        "5",
+        "0.262",
+        "5",
+        "5",
+        "9",
+        "9",
+        "0.00348",
+        "1.49",
+        "15",
+        "5"
+      ],
+      "claim": "The recipe likelihood uses its original 200\u00d7200, 0.05\u00b0 counts square. Full-circle predictions are an **evaluation of the same fitted frozen model**, using auxiliary 320\u00d7320, 0.1\u00b0 response maps, a wider 700\u00d7700 auxiliary exposure grid at 0.1\u00b0, the same energy bins/dispersion/IRF, and 5\u00d75 subpixel aperture weights. These auxiliary maps are never fitted. Their central-square predictions agree with the native recipe predictions within 0.262%; changing aperture boundary sampling from 5\u00d75 to 9\u00d79 changes predictions by at most 0.00348%. Observed aperture counts use exact selected-photon separations. The archive lacks 1.49% of the full 15\u00b0 circle; the inner 5\u00b0 is fully contained. This constant geometry limitation remains in the count-ratio comparison.",
+      "artifacts": [
+        "science_progress.json/window plan and commands",
+        "artifact_validation.json",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "Dimensions/cuts from recipes and FITS; independent manual STG 13x13 counts. Original 9x9 error is artifact-traced, not recomputed using its primitive."
+    },
+    {
+      "report_line": 1275,
+      "numeric_tokens": [
+        "15",
+        "5"
+      ],
+      "claim": "| window / MET start | Sun min / mean (\u00b0) | Moon min (\u00b0) | 15\u00b0 predicted / observed (ratio) | 5\u00b0 predicted / observed (ratio) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1277,
+      "numeric_tokens": [
+        "0",
+        "5",
+        "812700000",
+        "12.486",
+        "15.781",
+        "12.641",
+        "2389.76",
+        "2577",
+        "0.9273",
+        "276.14",
+        "316",
+        "0.8739"
+      ],
+      "claim": "| A_10_15_1 / 812700000 | 12.486 / 15.781 | 12.641 | 2389.76 / 2577 (0.9273) | 276.14 / 316 (0.8739) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1278,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "810000000",
+        "17.534",
+        "21.634",
+        "13.326",
+        "2848.88",
+        "3094",
+        "0.9208",
+        "338.38",
+        "426",
+        "0.7943"
+      ],
+      "claim": "| A_15_20_1 / 810000000 | 17.534 / 21.634 | 13.326 | 2848.88 / 3094 (0.9208) | 338.38 / 426 (0.7943) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1279,
+      "numeric_tokens": [
+        "0",
+        "5",
+        "809481600",
+        "22.435",
+        "26.791",
+        "86.523",
+        "2839.51",
+        "2935",
+        "0.9675",
+        "336.73",
+        "373",
+        "0.9028"
+      ],
+      "claim": "| A_20_25_1 / 809481600 | 22.435 / 26.791 | 86.523 | 2839.51 / 2935 (0.9675) | 336.73 / 373 (0.9028) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1280,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "809071200",
+        "26.557",
+        "31.057",
+        "79.689",
+        "3000.37",
+        "3234",
+        "0.9278",
+        "354.89",
+        "447",
+        "0.7939"
+      ],
+      "claim": "| A_25_30_1 / 809071200 | 26.557 / 31.057 | 79.689 | 3000.37 / 3234 (0.9278) | 354.89 / 447 (0.7939) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1281,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "808898400",
+        "28.331",
+        "32.862",
+        "57.002",
+        "3137.52",
+        "3511",
+        "0.8936",
+        "371.35",
+        "465",
+        "0.7986"
+      ],
+      "claim": "| A_25_30_2 / 808898400 | 28.331 / 32.862 | 57.002 | 3137.52 / 3511 (0.8936) | 371.35 / 465 (0.7986) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1282,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "808423200",
+        "33.285",
+        "37.863",
+        "12.625",
+        "3255.11",
+        "3642",
+        "0.8938",
+        "386.02",
+        "496",
+        "0.7783"
+      ],
+      "claim": "| A_30_40_1 / 808423200 | 33.285 / 37.863 | 12.625 | 3255.11 / 3642 (0.8938) | 386.02 / 496 (0.7783) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1283,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "808099200",
+        "36.708",
+        "41.294",
+        "12.625",
+        "3303.06",
+        "3565",
+        "0.9265",
+        "393.83",
+        "477",
+        "0.8256"
+      ],
+      "claim": "| A_30_40_2 / 808099200 | 36.708 / 41.294 | 12.625 | 3303.06 / 3565 (0.9265) | 393.83 / 477 (0.8256) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1284,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "807472800",
+        "43.390",
+        "48.055",
+        "30.238",
+        "3672.44",
+        "3722",
+        "0.9867",
+        "442.09",
+        "496",
+        "0.8913"
+      ],
+      "claim": "| A_40_50_1 / 807472800 | 43.390 / 48.055 | 30.238 | 3672.44 / 3722 (0.9867) | 442.09 / 496 (0.8913) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1285,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "807170400",
+        "46.635",
+        "51.266",
+        "78.666",
+        "3546.16",
+        "3544",
+        "1.0006",
+        "426.26",
+        "463",
+        "0.9207"
+      ],
+      "claim": "| A_40_50_2 / 807170400 | 46.635 / 51.266 | 78.666 | 3546.16 / 3544 (1.0006) | 426.26 / 463 (0.9207) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1286,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "805939200",
+        "59.907",
+        "64.596",
+        "13.250",
+        "2826.53",
+        "2919",
+        "0.9683",
+        "336.50",
+        "386",
+        "0.8718"
+      ],
+      "claim": "| A_50_70_1 / 805939200 | 59.907 / 64.596 | 13.250 | 2826.53 / 2919 (0.9683) | 336.50 / 386 (0.8718) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1287,
+      "numeric_tokens": [
+        "0",
+        "00",
+        "803628000",
+        "84.942",
+        "89.607",
+        "12.365",
+        "4494.50",
+        "5193",
+        "0.8655",
+        "540.80",
+        "624",
+        "0.8667"
+      ],
+      "claim": "| A_70_100_1 / 803628000 | 84.942 / 89.607 | 12.365 | 4494.50 / 5193 (0.8655) | 540.80 / 624 (0.8667) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1288,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "800388000",
+        "120.145",
+        "124.863",
+        "28.178",
+        "2837.66",
+        "2735",
+        "1.0375",
+        "337.20",
+        "319",
+        "1.0570"
+      ],
+      "claim": "| A_100_181_1 / 800388000 | 120.145 / 124.863 | 28.178 | 2837.66 / 2735 (1.0375) | 337.20 / 319 (1.0570) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1289,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "798508800",
+        "140.512",
+        "145.154",
+        "11.944",
+        "2883.48",
+        "2644",
+        "1.0906",
+        "341.53",
+        "329",
+        "1.0381"
+      ],
+      "claim": "| A_100_181_2 / 798508800 | 140.512 / 145.154 | 11.944 | 2883.48 / 2644 (1.0906) | 341.53 / 329 (1.0381) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1290,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "797148000",
+        "154.879",
+        "159.358",
+        "60.793",
+        "2849.45",
+        "2723",
+        "1.0464",
+        "341.93",
+        "333",
+        "1.0268"
+      ],
+      "claim": "| A_100_181_3 / 797148000 | 154.879 / 159.358 | 60.793 | 2849.45 / 2723 (1.0464) | 341.93 / 333 (1.0268) |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1292,
+      "numeric_tokens": [
+        "2",
+        "2",
+        "5"
+      ],
+      "claim": "| window | 2\u0394lnL | Gal / Iso fitted norm | TS (\u0393=2) | flux | UL95 | fixed / diffuse QC |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1294,
+      "numeric_tokens": [
+        "0",
+        "5",
+        "10.033",
+        "2.105",
+        "0.010005",
+        "0.077705",
+        "4.81246e-09",
+        "3.84926e-08"
+      ],
+      "claim": "| A_10_15_1 | 10.033 | 2.105 / 0.010005 | 0.077705 | 4.81246e-09 | 3.84926e-08 | PASS / FAIL |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1295,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "26.019",
+        "2.2863",
+        "0.010112",
+        "0",
+        "1.68581e-11",
+        "2.14474e-08"
+      ],
+      "claim": "| A_15_20_1 | 26.019 | 2.2863 / 0.010112 | 0 | 1.68581e-11 | 2.14474e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1296,
+      "numeric_tokens": [
+        "0",
+        "5",
+        "9.5258",
+        "2.0133",
+        "0.12699",
+        "0",
+        "4.7117e-12",
+        "1.26999e-08"
+      ],
+      "claim": "| A_20_25_1 | 9.5258 | 2.0133 / 0.12699 | 0 | 4.7117e-12 | 1.26999e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1297,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "23.307",
+        "2.2554",
+        "0.010249",
+        "0",
+        "3.12152e-12",
+        "1.73105e-08"
+      ],
+      "claim": "| A_25_30_1 | 23.307 | 2.2554 / 0.010249 | 0 | 3.12152e-12 | 1.73105e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1298,
+      "numeric_tokens": [
+        "5",
+        "0",
+        "27.385",
+        "2.2952",
+        "0.010274",
+        "0",
+        "8.57653e-12",
+        "2.29373e-08"
+      ],
+      "claim": "| A_25_30_2 | 27.385 | 2.2952 / 0.010274 | 0 | 8.57653e-12 | 2.29373e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1299,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "27.107",
+        "2.3065",
+        "0.010517",
+        "0",
+        "1.14401e-12",
+        "2.34279e-08"
+      ],
+      "claim": "| A_30_40_1 | 27.107 | 2.3065 / 0.010517 | 0 | 1.14401e-12 | 2.34279e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1300,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "18.753",
+        "2.2009",
+        "0.013477",
+        "0",
+        "2.04775e-11",
+        "1.76889e-08"
+      ],
+      "claim": "| A_30_40_2 | 18.753 | 2.2009 / 0.013477 | 0 | 2.04775e-11 | 1.76889e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1301,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "9.0941",
+        "2.0284",
+        "0.013844",
+        "0",
+        "4.08375e-11",
+        "2.02573e-08"
+      ],
+      "claim": "| A_40_50_1 | 9.0941 | 2.0284 / 0.013844 | 0 | 4.08375e-11 | 2.02573e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1302,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "1.9062",
+        "1.3064",
+        "0.77999",
+        "0",
+        "5.44558e-13",
+        "1.22014e-08"
+      ],
+      "claim": "| A_40_50_2 | 1.9062 | 1.3064 / 0.77999 | 0 | 5.44558e-13 | 1.22014e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1303,
+      "numeric_tokens": [
+        "0",
+        "0",
+        "13.867",
+        "2.1664",
+        "0.01266",
+        "0.010871",
+        "2.17823e-09",
+        "3.39144e-08"
+      ],
+      "claim": "| A_50_70_1 | 13.867 | 2.1664 / 0.01266 | 0.010871 | 2.17823e-09 | 3.39144e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1304,
+      "numeric_tokens": [
+        "0",
+        "00",
+        "27.37",
+        "2.172",
+        "0.010019",
+        "0",
+        "4.06945e-11",
+        "2.23976e-08"
+      ],
+      "claim": "| A_70_100_1 | 27.37 | 2.172 / 0.010019 | 0 | 4.06945e-11 | 2.23976e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1305,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "1.472",
+        "0.75456",
+        "1.1447",
+        "1.4367",
+        "6.2189e-09",
+        "2.44207e-08"
+      ],
+      "claim": "| A_100_181_1 | 1.472 | 0.75456 / 1.1447 | 1.4367 | 6.2189e-09 | 2.44207e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1306,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "0.25444",
+        "1.2532",
+        "0.65861",
+        "0",
+        "1.28376e-11",
+        "2.64829e-08"
+      ],
+      "claim": "| A_100_181_2 | 0.25444 | 1.2532 / 0.65861 | 0 | 1.28376e-11 | 2.64829e-08 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1307,
+      "numeric_tokens": [
+        "00",
+        "81",
+        "1.3016",
+        "1.2524",
+        "0.5571",
+        "0",
+        "5.54781e-18",
+        "9.01511e-09"
+      ],
+      "claim": "| A_100_181_3 | 1.3016 | 1.2524 / 0.5571 | 0 | 5.54781e-18 | 9.01511e-09 | PASS / PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1309,
+      "numeric_tokens": [
+        "5",
+        "100",
+        "100",
+        "864000"
+      ],
+      "claim": "Fluxes and profile UL95 are in ph cm\u207b\u00b2 s\u207b\u00b9 over 100 MeV\u2013100 GeV. QC-failed entries, if any, are diagnostic only; the engine page retains its existing QC masking. Each window\u2019s stop is start +864000 s. [All per-window values] \u00b7 [Fit values, errors, commands, records and provenance].",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1313,
+      "numeric_tokens": [
+        "100",
+        "25",
+        "15",
+        "5",
+        "2",
+        "5"
+      ],
+      "claim": "Each point is plotted at its minimum Sun separation; the horizontal bar ends at its livetime-weighted mean. Shading is the min\u2013max range of the three >100\u00b0 windows, not a confidence band. The dotted line is the unchanged 25\u00b0 default. Red crosses mark fits that fail QC and are diagnostic only. [Combined figure PDF]. Separate PNG/PDF figures: [15\u00b0 counts], [5\u00b0 counts], [2\u0394lnL], [Galactic norm], [isotropic norm], [TS], [flux], [UL95], [Moon minimum].",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_windows.json"
+      ],
+      "assessment": "All numeric table cells checked against raw artifact; independent numerical checks in V1."
+    },
+    {
+      "report_line": 1315,
+      "numeric_tokens": [
+        "11",
+        "11",
+        "12.49",
+        "84.94",
+        "120.15",
+        "154.88",
+        "84.94",
+        "120.15",
+        "84.94",
+        "120.15",
+        "25"
+      ],
+      "claim": "**Measured separation statement:** the two count ratios are below the observed far-Sun range in **11/11 windows with minimum Sun separation 12.49\u201384.94\u00b0**, compared with **three references at 120.15\u2013154.88\u00b0**. The largest sampled separation showing this departure is **84.94\u00b0**; the next sample, at **120.15\u00b0**, belongs to the reference set. Thus the sampled contrast is bracketed by **84.94\u2013120.15\u00b0**, with no observations in that gap. This is an empirical sample boundary, not an estimated physical Sun-contamination radius or a calibrated safe-cut threshold. There is **no sharp or monotonic transition near 25\u00b0** in these measurements.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/report_audit.json#independent_ranges",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "Descriptive ranges reproduce. No causal Sun threshold established; date/source confounding addressed by verifier."
+    },
+    {
+      "report_line": 1317,
+      "numeric_tokens": [
+        "1.0375",
+        "1.0906",
+        "15",
+        "1.0268",
+        "1.0570",
+        "5",
+        "0.8655",
+        "1.0006",
+        "0.7783",
+        "0.9207",
+        "25",
+        "50",
+        "6",
+        "6"
+      ],
+      "claim": "The three-reference ranges are 1.0375\u20131.0906 for the full-15\u00b0 predicted/observed ratio and 1.0268\u20131.0570 for the inner-5\u00b0 ratio. All eleven closer windows have ratios 0.8655\u20131.0006 and 0.7783\u20130.9207, respectively. In the specifically requested 25\u201350\u00b0 interval, **6/6 windows** (two per bin) lie below both ranges. Those windows overlap substantially; six windows are not six independent trials.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/report_audit.json#independent_ranges",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "Descriptive ranges reproduce. No causal Sun threshold established; date/source confounding addressed by verifier."
+    },
+    {
+      "report_line": 1319,
+      "numeric_tokens": [
+        "2",
+        "0.2544",
+        "1.4720",
+        "1.9062",
+        "27.3845",
+        "10",
+        "10",
+        "12.49",
+        "2",
+        "10.0331",
+        "0.7546",
+        "1.2532",
+        "11",
+        "11",
+        "0.5571",
+        "1.1447",
+        "10",
+        "11",
+        "46.64"
+      ],
+      "claim": "The far-Sun 2\u0394lnL range is 0.2544\u20131.4720. All eleven closer windows exceed it (1.9062\u201327.3845), including all **10/10 closer windows whose diffuse fit passes QC**. The 12.49\u00b0 window has diffuse QC FAIL because its isotropic normalization is at the lower bound, so its 2\u0394lnL=10.0331 is diagnostic only. Galactic normalizations exceed the far range 0.7546\u20131.2532 in 11/11 closer windows; isotropic normalizations fall below the far range 0.5571\u20131.1447 in 10/11, with the 46.64\u00b0 window inside. The frequent near-zero isotropic normalization and compensating Galactic normalization show background-model tension and parameter degeneracy; they do not identify its physical cause.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/report_audit.json#independent_ranges",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "Descriptive ranges reproduce. No causal Sun threshold established; date/source confounding addressed by verifier."
+    },
+    {
+      "report_line": 1321,
+      "numeric_tokens": [
+        "14",
+        "0",
+        "1.4367",
+        "5.55",
+        "10",
+        "6.22",
+        "10",
+        "2",
+        "11",
+        "5",
+        "9.02",
+        "10",
+        "2.65",
+        "10",
+        "12.49",
+        "59.91"
+      ],
+      "claim": "The source result behaves differently: **all 14 fixed-index source fits pass QC**, and every closer-window TS and flux remains inside the three-reference ranges (TS 0\u20131.4367; flux 5.55\u00d710\u207b\u00b9\u2078\u20136.22\u00d710\u207b\u2079 ph cm\u207b\u00b2 s\u207b\u00b9). Only **2/11** closer-window UL95 values exceed the far range 9.02\u00d710\u207b\u2079\u20132.65\u00d710\u207b\u2078: the windows at 12.49\u00b0 and 59.91\u00b0. The Moon minima span different lunar passages, with no monotonic relation to Sun separation; they provide a confounder diagnostic, not a Sun-cut criterion.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/report_audit.json#independent_ranges",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "Descriptive ranges reproduce. No causal Sun threshold established; date/source confounding addressed by verifier."
+    },
+    {
+      "report_line": 1323,
+      "numeric_tokens": [
+        "84.94",
+        "25"
+      ],
+      "claim": "The reference min\u2013max ranges are descriptive, not confidence intervals. Time, exposure and background behavior vary together in this single field and season, so departure at 84.94\u00b0 cannot by itself establish solar contamination there. The experiment measures background-model differences but does not validate a unique Sun threshold or establish a blank-source false-detection excess. The **25\u00b0 default remains unchanged for PI review**.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/report_audit.json#independent_ranges",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "Descriptive ranges reproduce. No causal Sun threshold established; date/source confounding addressed by verifier."
+    },
+    {
+      "report_line": 1329,
+      "numeric_tokens": [
+        "5"
+      ],
+      "claim": "| pair / group | MET start | Sun min / mean (\u00b0) | TS | flux | UL95 | in-view live (s) | QC |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1331,
+      "numeric_tokens": [
+        "1",
+        "810100000",
+        "23.893",
+        "24.395",
+        "1.0898",
+        "6.81116e-08",
+        "2.21678e-07",
+        "23330.869"
+      ],
+      "claim": "| 1 / near | 810100000 | 23.893 / 24.395 | 1.0898 | 6.81116e-08 | 2.21678e-07 | 23330.869 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1332,
+      "numeric_tokens": [
+        "1",
+        "800950000",
+        "122.342",
+        "122.905",
+        "8.6689",
+        "1.09488e-07",
+        "2.4698e-07",
+        "23445.308"
+      ],
+      "claim": "| 1 / far | 800950000 | 122.342 / 122.905 | 8.6689 | 1.09488e-07 | 2.4698e-07 | 23445.308 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1333,
+      "numeric_tokens": [
+        "2",
+        "810875000",
+        "16.563",
+        "16.998",
+        "1.4261",
+        "8.12086e-08",
+        "2.45179e-07",
+        "18148.725"
+      ],
+      "claim": "| 2 / near | 810875000 | 16.563 / 16.998 | 1.4261 | 8.12086e-08 | 2.45179e-07 | 18148.725 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1334,
+      "numeric_tokens": [
+        "2",
+        "802525000",
+        "105.218",
+        "105.722",
+        "1.1498",
+        "5.54078e-08",
+        "1.79592e-07",
+        "18147.735"
+      ],
+      "claim": "| 2 / far | 802525000 | 105.218 / 105.722 | 1.1498 | 5.54078e-08 | 1.79592e-07 | 18147.735 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1335,
+      "numeric_tokens": [
+        "3",
+        "811750000",
+        "10.965",
+        "11.110",
+        "0",
+        "2.19731e-12",
+        "7.70768e-08",
+        "13469.282"
+      ],
+      "claim": "| 3 / near | 811750000 | 10.965 / 11.110 | 0 | 2.19731e-12 | 7.70768e-08 | 13469.282 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1336,
+      "numeric_tokens": [
+        "3",
+        "800450000",
+        "127.776",
+        "128.329",
+        "0",
+        "8.77012e-13",
+        "6.27825e-08",
+        "12808.690"
+      ],
+      "claim": "| 3 / far | 800450000 | 127.776 / 128.329 | 0 | 8.77012e-13 | 6.27825e-08 | 12808.690 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1337,
+      "numeric_tokens": [
+        "4",
+        "812450000",
+        "11.235",
+        "11.446",
+        "0.00013592",
+        "7.19156e-10",
+        "1.41941e-07",
+        "20902.176"
+      ],
+      "claim": "| 4 / near | 812450000 | 11.235 / 11.446 | 0.00013592 | 7.19156e-10 | 1.41941e-07 | 20902.176 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1338,
+      "numeric_tokens": [
+        "4",
+        "802725000",
+        "103.050",
+        "103.586",
+        "0.27069",
+        "2.37308e-08",
+        "1.31366e-07",
+        "20460.837"
+      ],
+      "claim": "| 4 / far | 802725000 | 103.050 / 103.586 | 0.27069 | 2.37308e-08 | 1.31366e-07 | 20460.837 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1339,
+      "numeric_tokens": [
+        "5",
+        "813225000",
+        "16.464",
+        "16.901",
+        "0",
+        "2.80149e-11",
+        "1.08695e-07",
+        "22172.785"
+      ],
+      "claim": "| 5 / near | 813225000 | 16.464 / 16.901 | 0 | 2.80149e-11 | 1.08695e-07 | 22172.785 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1340,
+      "numeric_tokens": [
+        "5",
+        "799425000",
+        "138.873",
+        "139.395",
+        "0",
+        "3.09018e-12",
+        "1.19433e-07",
+        "22358.014"
+      ],
+      "claim": "| 5 / far | 799425000 | 138.873 / 139.395 | 0 | 3.09018e-12 | 1.19433e-07 | 22358.014 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1341,
+      "numeric_tokens": [
+        "6",
+        "814000000",
+        "23.925",
+        "24.435",
+        "0",
+        "1.78916e-12",
+        "1.34485e-07",
+        "21227.562"
+      ],
+      "claim": "| 6 / near | 814000000 | 23.925 / 24.435 | 0 | 1.78916e-12 | 1.34485e-07 | 21227.562 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1342,
+      "numeric_tokens": [
+        "6",
+        "799525000",
+        "137.810",
+        "138.336",
+        "0",
+        "4.32953e-12",
+        "5.79465e-08",
+        "21322.080"
+      ],
+      "claim": "| 6 / far | 799525000 | 137.810 / 138.336 | 0 | 4.32953e-12 | 5.79465e-08 | 21322.080 | PASS |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1344,
+      "numeric_tokens": [
+        "6"
+      ],
+      "claim": "| group (n=6) | metric | mean | sample SD | maximum |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1346,
+      "numeric_tokens": [
+        "0.419324",
+        "0.658209",
+        "1.42605"
+      ],
+      "claim": "| near | TS | 0.419324 | 0.658209 | 1.42605 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1347,
+      "numeric_tokens": [
+        "2.50119e-08",
+        "3.86807e-08",
+        "8.12086e-08"
+      ],
+      "claim": "| near | flux | 2.50119e-08 | 3.86807e-08 | 8.12086e-08 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1348,
+      "numeric_tokens": [
+        "5",
+        "1.54842e-07",
+        "6.53996e-08",
+        "2.45179e-07"
+      ],
+      "claim": "| near | UL95 | 1.54842e-07 | 6.53996e-08 | 2.45179e-07 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1349,
+      "numeric_tokens": [
+        "19875.2",
+        "3581.08",
+        "23330.9"
+      ],
+      "claim": "| near | livetime | 19875.2 | 3581.08 | 23330.9 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1350,
+      "numeric_tokens": [
+        "1.68156",
+        "3.45192",
+        "8.66886"
+      ],
+      "claim": "| far | TS | 1.68156 | 3.45192 | 8.66886 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1351,
+      "numeric_tokens": [
+        "3.14392e-08",
+        "4.40234e-08",
+        "1.09488e-07"
+      ],
+      "claim": "| far | flux | 3.14392e-08 | 4.40234e-08 | 1.09488e-07 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1352,
+      "numeric_tokens": [
+        "5",
+        "1.33017e-07",
+        "7.19895e-08",
+        "2.4698e-07"
+      ],
+      "claim": "| far | UL95 | 1.33017e-07 | 7.19895e-08 | 2.4698e-07 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1353,
+      "numeric_tokens": [
+        "19757.1",
+        "3851.82",
+        "23445.3"
+      ],
+      "claim": "| far | livetime | 19757.1 | 3851.82 | 23445.3 |",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1355,
+      "numeric_tokens": [
+        "0.4193",
+        "0.6582",
+        "1.4261",
+        "1.6816",
+        "3.4519",
+        "8.6689",
+        "2.50",
+        "10",
+        "3.14",
+        "10",
+        "10"
+      ],
+      "claim": "**This sample does not show an upward near-Sun bias in blank-position TS or fitted flux.** For six windows per group, near-Sun TS has mean 0.4193, sample SD 0.6582 and maximum 1.4261; far-Sun TS has mean 1.6816, SD 3.4519 and maximum 8.6689. Mean fitted flux is 2.50\u00d710\u207b\u2078 near versus 3.14\u00d710\u207b\u2078 ph cm\u207b\u00b2 s\u207b\u00b9 far. All twelve source fits pass QC; none reaches the recipe\u2019s TS\u226510 free-index-refit trigger.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1357,
+      "numeric_tokens": [
+        "\u22121.2622",
+        "0.75",
+        "8.6689"
+      ],
+      "claim": "The mean paired TS difference (near minus far) is \u22121.2622. An exploratory exact two-sided sign-flip calculation over the six pairs gives p=0.75, under the assumption that paired differences are sign-exchangeable under the null. It is a descriptive small-sample check, not a calibrated solar-bias test. The far-group mean is dominated by one TS=8.6689 window, and a non-significant result cannot establish absence of bias.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1359,
+      "numeric_tokens": [
+        "5",
+        "1.55",
+        "10",
+        "1.33",
+        "10",
+        "16.4",
+        "19875.2",
+        "19757.1",
+        "4.90"
+      ],
+      "claim": "Mean profile UL95 is **1.55\u00d710\u207b\u2077 near versus 1.33\u00d710\u207b\u2077 far**, about **16.4% higher near the Sun**. Thus this sample has somewhat weaker mean near-Sun limits even though TS and fitted flux are not elevated; the twelve windows do not establish that solar emission caused this difference. Mean in-view livetimes are 19875.2 and 19757.1 s, with maximum absolute pair mismatch 4.90%. Livetime matching does not exactly match energy-dependent exposure or background conditions. The sample covers one position and one season, and cannot rule out a small bias or a rare tail. SHORT remains flag-only.",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1361,
+      "numeric_tokens": [
+        "5",
+        "100000"
+      ],
+      "claim": "Flux/UL95 units are ph cm\u207b\u00b2 s\u207b\u00b9; every interval is exactly 100000 s. [Group statistics and exact pair mismatches].",
+      "artifacts": [
+        "science_progress.json/windows",
+        "outputs/v1_part_b.json"
+      ],
+      "assessment": "Arithmetic reproduces; exact 48/64 sign-flip tail gives p=.75; 16.4082% is group contrast, not causal solar degradation."
+    },
+    {
+      "report_line": 1365,
+      "numeric_tokens": [
+        "000",
+        "8"
+      ],
+      "claim": "Every recipe now records `moon_min_deg`, `moon_mean_deg`, `moon_status`, the ephemeris, threshold and warning. The shared Sun/Moon weight helper uses the same good time **before any Sun cut**. At each FT2 START the code computes the geocentric Moon in GCRS using explicit `get_body(\"moon\", ..., ephemeris=\"builtin\")`, subtracts the J2000 spacecraft `SC_POSITION` converted from the FT2 length unit, and compares vectors with the target at infinity transformed into GCRS. Astropy uses **builtin ERFA moon98**; no external ephemeris was downloaded.",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1367,
+      "numeric_tokens": [
+        "10",
+        "0",
+        "180"
+      ],
+      "claim": "`moon_flag_deg` defaults to **10\u00b0 provisionally**, with the same finite numeric [0,180] validation as `sun_flag_deg`. Below it, the page says: \u201cMoon within N\u00b0 of the target during this window; the background model omits lunar emission.\u201d There is **no Moon cut**. FINAL promotion recomputes the values even with an unchanged science digest. Spacecraft position, effective time/unit/frame metadata and the policy enter the digest/fingerprint paths; the Moon module and Astropy/ERFA versions enter the execution identity.",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1369,
+      "numeric_tokens": [
+        "20",
+        "47",
+        "20",
+        "21",
+        "24",
+        "610",
+        "0",
+        "5",
+        "0.012907600",
+        "0.004029731",
+        "0.05"
+      ],
+      "claim": "The independent primitive uses the leading 20 Meeus ch.47 longitude/distance and 20 latitude periodic terms, mean obliquity and ch.21 precession, plus the same spacecraft parallax. It imports neither Astropy nor ERFA and uses spherical haversine separation. Over **all 24,610 FT2 rows** of `A_10_15_1`, absolute disagreement is **maximum 0.012907600\u00b0, median 0.004029731\u00b0**. The truncated calculation is expected to be accurate to about **0.05\u00b0 conservatively** over these epochs; it omits nutation, aberration and light time and is not an occultation ephemeris. [Every-row cross-check].",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1373,
+      "numeric_tokens": [
+        "2448724.5",
+        "133.164304",
+        "-3.234089",
+        "368399.191",
+        "116.652004498",
+        "116.654691184",
+        "0.571147881"
+      ],
+      "claim": "| 2448724.5 | 133.164304 / -3.234089 | 368399.191 | 116.652004498 / 116.654691184 | 0.571147881 |",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1374,
+      "numeric_tokens": [
+        "2451545.0",
+        "223.318823",
+        "5.167056",
+        "402459.513",
+        "146.773356371",
+        "146.770554645",
+        "-0.725857690"
+      ],
+      "claim": "| 2451545.0 | 223.318823 / 5.167056 | 402459.513 | 146.773356371 / 146.770554645 | -0.725857690 |",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1375,
+      "numeric_tokens": [
+        "2461330.5",
+        "275.438742",
+        "-4.057407",
+        "404640.127",
+        "102.679676482",
+        "102.683574445",
+        "-0.031623486"
+      ],
+      "claim": "| 2461330.5 | 275.438742 / -4.057407 | 404640.127 | 102.679676482 / 102.683574445 | -0.031623486 |",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1377,
+      "numeric_tokens": [
+        "10",
+        "20",
+        "0",
+        "7000000",
+        "0",
+        "1992",
+        "-04",
+        "-12"
+      ],
+      "claim": "These regression epochs use an ICRS target (10\u00b0,20\u00b0) and spacecraft vector (0,7000000,0) m. The 1992-04-12 worked-example gate checks the truncated longitude, latitude and distance against Meeus\u2019s full-series example. New tests promote Astropy coordinate warnings to errors and check both the parallax correction and unit conversion. [Epoch calculations] \u00b7 [Independent reference code].",
+      "artifacts": [
+        "engine/r5_moon.py",
+        "engine/tests/test_r5_round9.py",
+        "moon_ephemeris_crosscheck.npz",
+        "hand_checked_epochs.json",
+        "outputs/v3_code_review.json"
+      ],
+      "assessment": "Implementation/epoch values traced, warning fixture tested. Current independent Moon primitive is local DE405, not this reference."
+    },
+    {
+      "report_line": 1379,
+      "numeric_tokens": [
+        "3",
+        "496",
+        "125",
+        "11.943610",
+        "11.691465",
+        "2",
+        "9.69",
+        "3",
+        "90"
+      ],
+      "claim": "**There are no eligible Moon-within-3\u00b0 windows.** Across all **496,125 native FT2 rows**, the minimum spacecraft Moon separation is **11.943610\u00b0** at the chosen blank position and **11.691465\u00b0** at the archive centre. Any position within the allowed 2\u00b0 disk therefore remains above approximately **9.69\u00b0** at these rows. This excludes the requested 3\u00b0 conjunctions even before the Sun >90\u00b0 and good-time restrictions. [Complete archive geometry].",
+      "artifacts": [
+        "archive_moon_rows.npz",
+        "outputs/v1_archive.json"
+      ],
+      "assessment": "Archive minimum independently confirmed to <.001 deg; zero close-Moon pairs follows."
+    },
+    {
+      "report_line": 1381,
+      "numeric_tokens": [
+        "90",
+        "5",
+        "3"
+      ],
+      "claim": "| Moon group; Sun >90\u00b0 | N windows | TS mean / SD / max | flux or UL95 mean / SD / max | 3\u00b0 counts mean / SD / max |",
+      "artifacts": [
+        "archive_moon_rows.npz",
+        "outputs/v1_archive.json"
+      ],
+      "assessment": "Archive minimum independently confirmed to <.001 deg; zero close-Moon pairs follows."
+    },
+    {
+      "report_line": 1383,
+      "numeric_tokens": [
+        "3",
+        "0"
+      ],
+      "claim": "| Moon <3\u00b0 | 0 | \u2014 | \u2014 | \u2014 |",
+      "artifacts": [
+        "archive_moon_rows.npz",
+        "outputs/v1_archive.json"
+      ],
+      "assessment": "Archive minimum independently confirmed to <.001 deg; zero close-Moon pairs follows."
+    },
+    {
+      "report_line": 1384,
+      "numeric_tokens": [
+        "30",
+        "0"
+      ],
+      "claim": "| matched Moon >30\u00b0 | 0 | \u2014 | \u2014 | \u2014 |",
+      "artifacts": [
+        "archive_moon_rows.npz",
+        "outputs/v1_archive.json"
+      ],
+      "assessment": "Archive minimum independently confirmed to <.001 deg; zero close-Moon pairs follows."
+    },
+    {
+      "report_line": 1386,
+      "numeric_tokens": [
+        "3"
+      ],
+      "claim": "**Does the Moon bias SHORT results? Not measurable from this archive under the specified criteria.** Zero close-Moon windows imply zero matched controls; no substitute geometry or threshold was used. The 3\u00b0 counts are nevertheless retained for every completed SHORT window in the measurement CSV. A first close-Moon comparison requires another field or season.",
+      "artifacts": [
+        "archive_moon_rows.npz",
+        "outputs/v1_archive.json"
+      ],
+      "assessment": "Archive minimum independently confirmed to <.001 deg; zero close-Moon pairs follows."
+    },
+    {
+      "report_line": 1392,
+      "numeric_tokens": [
+        "26",
+        "14",
+        "12"
+      ],
+      "claim": "| fitted windows | 26 (14 MEDIUM + 12 SHORT) |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1393,
+      "numeric_tokens": [
+        "28"
+      ],
+      "claim": "| real likelihood adapter calls | 28 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1394,
+      "numeric_tokens": [
+        "0"
+      ],
+      "claim": "| additional free-index adapter calls included above | 0 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1395,
+      "numeric_tokens": [
+        "16"
+      ],
+      "claim": "| additional two-diffuse-normalization optimizer fits | 16 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1396,
+      "numeric_tokens": [
+        "44"
+      ],
+      "claim": "| total adapter/diagnostic fit calls | 44 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1397,
+      "numeric_tokens": [
+        "4"
+      ],
+      "claim": "| completed fits retained from failed window attempts | 4 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1398,
+      "numeric_tokens": [
+        "2"
+      ],
+      "claim": "| failed window attempts | 2 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1399,
+      "numeric_tokens": [
+        "1"
+      ],
+      "claim": "| interrupted auxiliary tool attempts | 1 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1400,
+      "numeric_tokens": [
+        "6100.08658"
+      ],
+      "claim": "| preparation + recipe measurements (s) | 6100.08658 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1401,
+      "numeric_tokens": [
+        "1484.35142"
+      ],
+      "claim": "| recipe likelihood adapter wall time (s) | 1484.35142 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1402,
+      "numeric_tokens": [
+        "92.3537393"
+      ],
+      "claim": "| diffuse diagnostic wall time (s) | 92.3537393 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1403,
+      "numeric_tokens": [
+        "10143.5154"
+      ],
+      "claim": "| all windows including auxiliary maps (s) | 10143.5154 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1404,
+      "numeric_tokens": [
+        "8961.5926"
+      ],
+      "claim": "| resumed driver elapsed (s) | 8961.5926 |",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1406,
+      "numeric_tokens": [
+        "0",
+        "3e9",
+        "8",
+        "794e05",
+        "0",
+        "396",
+        "820",
+        "5678",
+        "9",
+        "79327004",
+        "6000",
+        "68074",
+        "0",
+        "5",
+        "0",
+        "5"
+      ],
+      "claim": "Fits ran serially in activated threeML, under the existing live `fermitools.lock` opened read-only. The protected production source was finished before the first fit and stayed constant, with identity assertions before every likelihood adapter call. Execution digest: `ce0d80fd43e9f68a7b9b0794e05bd2b90b2396a5820b75678c09f1b079327004`. Native archive copies are hash-identical. A pre-fit adapter check found a last-row horizon short of the requested stop; adding 6000 s of native FT2 acquisition padding fixed it before any fit. The analysis bounds did not change. The first auxiliary count-map attempt exceeded the native exposure-map footprint; the wider auxiliary exposure grid fixed this. That attempt and its two real fits are retained under `failed_aux_attempt/` and included in the total fit-call count and likelihood wall times. A later model-capacity interruption killed session 68074 during the A_20_25_1 auxiliary gtsrcmaps, after one native and one diffuse fit had completed. Its run, data, progress and log are preserved under `failed_capacity_attempt/`; both completed fits remain in the totals. The interrupted tool is counted as a failed attempt, not as a completed optimizer call. Resume skipped the two already completed windows and retried A_20_25_1. Completed-window timings exclude both failed attempts, while likelihood timings include their completed fits. Resumed-driver elapsed starts at the restart; the earlier driver durations were not checkpointed, so a total elapsed time for all attempts is unavailable. [Timing breakdown] \u00b7 [Full replay log] \u00b7 [Replay driver] \u00b7 [Completed-window preservation and exact retry reproduction] \u00b7 [Final-source receipt].",
+      "artifacts": [
+        "science_progress.json",
+        "final_source_before_fits.json",
+        "failed_aux_attempt/",
+        "failed_capacity_attempt/",
+        "resume_validation.json"
+      ],
+      "assessment": "Raw call/timing sums independently aggregated; historical session/padding facts are log provenance, not new scientific measurements."
+    },
+    {
+      "report_line": 1410,
+      "numeric_tokens": [
+        "8."
+      ],
+      "claim": "Each command used an independent copy of the current operational root, an explicit catalog, dummy credentials and blocked HTTP/socket connections. Fermitools imports were forbidden; the daemon lock was redirected to its copied root. Python write operations and SQLite sidecar changes were observed as in Round 8.",
+      "artifacts": [
+        "footprint.json"
+      ],
+      "assessment": "Every command outcome/HTTP count traced to stored footprint; not rerun (V5 requests report audit)."
+    },
+    {
+      "report_line": 1414,
+      "numeric_tokens": [
+        "0",
+        "0"
+      ],
+      "claim": "| schedule --dry-run --live | none | none | none | 0 | 0 |",
+      "artifacts": [
+        "footprint.json"
+      ],
+      "assessment": "Every command outcome/HTTP count traced to stored footprint; not rerun (V5 requests report audit)."
+    },
+    {
+      "report_line": 1415,
+      "numeric_tokens": [
+        "6",
+        "0"
+      ],
+      "claim": "| schedule --live | logs/r5_poll.jsonl<br>logs/r5_poll.lock | none | state/ledger.sqlite3-shm<br>state/ledger.sqlite3-wal | 6 | 0 |",
+      "artifacts": [
+        "footprint.json"
+      ],
+      "assessment": "Every command outcome/HTTP count traced to stored footprint; not rerun (V5 requests report audit)."
+    },
+    {
+      "report_line": 1416,
+      "numeric_tokens": [
+        "26",
+        "0"
+      ],
+      "claim": "| daemon --once --live | logs/r5_poll.jsonl<br>logs/r5_poll.lock<br>state/daemon_heartbeat.json<br>state/host_quota.json<br>state/host_quota.lock | logs/pipeline_events.jsonl<br>state/ledger.sqlite3 | state/ledger.sqlite3-shm<br>state/ledger.sqlite3-wal | 26 | 0 |",
+      "artifacts": [
+        "footprint.json"
+      ],
+      "assessment": "Every command outcome/HTTP count traced to stored footprint; not rerun (V5 requests report audit)."
+    },
+    {
+      "report_line": 1422,
+      "numeric_tokens": [
+        "25"
+      ],
+      "claim": "- **Sun threshold: measured; PI to confirm 25\u00b0 or change**.",
+      "artifacts": [
+        "engine/r5_policy.py",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "25deg remains unchanged; \"Sun threshold: measured\" overstates what the confounded experiment establishes."
+    },
+    {
+      "report_line": 1423,
+      "numeric_tokens": [
+        "10"
+      ],
+      "claim": "- **moon_flag_deg provisional 10\u00b0: PI to confirm**.",
+      "artifacts": [
+        "engine/r5_policy.py",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "25deg remains unchanged; \"Sun threshold: measured\" overstates what the confounded experiment establishes."
+    },
+    {
+      "report_line": 1425,
+      "numeric_tokens": [
+        "0",
+        "25"
+      ],
+      "claim": "- MEDIUM/LONG reference validation, missing-ROI control limitations, SUN_TEMPLATE, trigger-clock cache growth, D50, peak-based clocks and trial calibration remain open. SHORT remains flag-only; the existing 25\u00b0 cut remains on MEDIUM and LONG.",
+      "artifacts": [
+        "engine/r5_policy.py",
+        "outputs/v2_lightcurve.json"
+      ],
+      "assessment": "25deg remains unchanged; \"Sun threshold: measured\" overstates what the confounded experiment establishes."
+    },
+    {
+      "report_line": 1429,
+      "numeric_tokens": [
+        "256",
+        "639",
+        "9",
+        "8",
+        "56",
+        "25317",
+        "60",
+        "85088488e9296905703",
+        "21938",
+        "5",
+        "6e2",
+        "8"
+      ],
+      "claim": "All **256,639 earlier evidence files**, all **9 protected science files**, the original Round-8 snapshot sources, live state/log files and the project git index remain unchanged. The live ledger SHA256 remains `d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8`. All new replay evidence is under `RubinLAT_data/test_tmp_phase3/round9_replay/`. Earlier report text is retained verbatim after its replaced verdict line. No network transfer, live scheduling, launchd action or project commit occurred. Existing tests use disposable toy-repository commits. [Preservation receipt] \u00b7 [Output/source validation].",
+      "artifacts": [
+        "invariants.json",
+        "baseline.json",
+        "outputs/preservation.json"
+      ],
+      "assessment": "Historical preservation numbers traced to receipt; verifier separately checks its baseline unchanged."
+    }
+  ],
+  "independent_position": {
+    "offset": 0.3535644891144313,
+    "closest": 1.073530364896153,
+    "closest_name": "4FGL J1223.5+0818",
+    "bright_closest": 3.04485368262323,
+    "median_flux": 2.7707397487475305e-10,
+    "outside_fraction": 0.014919608731249626
+  },
+  "independent_ranges": {
+    "ratio15": {
+      "reference": [
+        1.0375373282776488,
+        1.0905759943455833
+      ],
+      "late": [
+        0.8654920953143254,
+        1.0006106272952993
+      ],
+      "late_below": 11,
+      "late_above": 0
+    },
+    "ratio5": {
+      "reference": [
+        1.0268049259531926,
+        1.0570450715082687
+      ],
+      "late": [
+        0.778259590618147,
+        0.9206564908132818
+      ],
+      "late_below": 11,
+      "late_above": 0
+    },
+    "two_dlogL": {
+      "reference": [
+        0.2544359804624037,
+        1.4720311489290907
+      ],
+      "late": [
+        1.9061562482256704,
+        27.38450323391953
+      ],
+      "late_below": 0,
+      "late_above": 11
+    },
+    "gal": {
+      "reference": [
+        0.7545617140212451,
+        1.25322382065788
+      ],
+      "late": [
+        1.3064066275241613,
+        2.3064746597112027
+      ],
+      "late_below": 0,
+      "late_above": 11
+    },
+    "iso": {
+      "reference": [
+        0.5570994360743883,
+        1.144682807131322
+      ],
+      "late": [
+        0.010004922832465365,
+        0.7799863630043553
+      ],
+      "late_below": 10,
+      "late_above": 0
+    },
+    "TS": {
+      "reference": [
+        0.0,
+        1.4366848198296793
+      ],
+      "late": [
+        0.0,
+        0.07770527920729364
+      ],
+      "late_below": 0,
+      "late_above": 0
+    },
+    "flux": {
+      "reference": [
+        5.5478137501083995e-18,
+        6.218903981867398e-09
+      ],
+      "late": [
+        5.445584186135152e-13,
+        4.812457436934693e-09
+      ],
+      "late_below": 0,
+      "late_above": 0
+    },
+    "UL95": {
+      "reference": [
+        9.015109260516987e-09,
+        2.6482866001949436e-08
+      ],
+      "late": [
+        1.2201402840300998e-08,
+        3.849257418481629e-08
+      ],
+      "late_below": 0,
+      "late_above": 2
+    }
+  },
+  "moon_crosscheck_array_statistics": {
+    "start": {
+      "shape": [
+        24610
+      ],
+      "min": 812699971.6,
+      "max": 813563989.6,
+      "median": 813132488.6
+    },
+    "astropy_deg": {
+      "shape": [
+        24610
+      ],
+      "min": 12.64128516445741,
+      "max": 87.68868853788399,
+      "median": 35.67418711426484
+    },
+    "meeus_deg": {
+      "shape": [
+        24610
+      ],
+      "min": 12.643379020171425,
+      "max": 87.69297077688806,
+      "median": 35.67590127795849
+    },
+    "absolute_difference_deg": {
+      "shape": [
+        24610
+      ],
+      "min": 2.5276811896901563e-06,
+      "max": 0.01290759981192835,
+      "median": 0.004029730851925706
+    }
+  },
+  "independent_fit_timing_values": [
+    26,
+    28,
+    0,
+    16,
+    44,
+    4,
+    2,
+    1,
+    6100.086579496,
+    1484.351422173,
+    92.35373925000067,
+    10143.515434287996,
+    8961.592596708
+  ],
+  "footprints": {
+    "dry_run": {
+      "blocked_HTTP": 0,
+      "exit": 0,
+      "created": [],
+      "modified": [],
+      "deleted": []
+    },
+    "schedule": {
+      "blocked_HTTP": 6,
+      "exit": 0,
+      "created": [
+        "logs/r5_poll.jsonl",
+        "logs/r5_poll.lock"
+      ],
+      "modified": [],
+      "deleted": [
+        "state/ledger.sqlite3-shm",
+        "state/ledger.sqlite3-wal"
+      ]
+    },
+    "daemon": {
+      "blocked_HTTP": 26,
+      "exit": 0,
+      "created": [
+        "logs/r5_poll.jsonl",
+        "logs/r5_poll.lock",
+        "state/daemon_heartbeat.json",
+        "state/host_quota.json",
+        "state/host_quota.lock"
+      ],
+      "modified": [
+        "logs/pipeline_events.jsonl",
+        "state/ledger.sqlite3"
+      ],
+      "deleted": [
+        "state/ledger.sqlite3-shm",
+        "state/ledger.sqlite3-wal"
+      ]
+    }
+  }
+}

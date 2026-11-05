@@ -1,0 +1,80 @@
+[
+  {
+    "label": "m1_current",
+    "returncode": 0,
+    "command": [
+      "/Users/salim/anaconda3/bin/python3",
+      "-B",
+      "-m",
+      "pytest",
+      "engine/tests/test_r5_round9.py",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "no_commit_fixture",
+      "--basetemp",
+      "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/m1_current"
+    ]
+  },
+  {
+    "label": "m1_round8",
+    "returncode": 1,
+    "command": [
+      "/Users/salim/anaconda3/bin/python3",
+      "-B",
+      "-m",
+      "pytest",
+      "engine/tests/test_r5_round9.py",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "no_commit_fixture",
+      "--basetemp",
+      "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/m1_round8"
+    ]
+  },
+  {
+    "label": "fixture_reuse_unset",
+    "returncode": 1,
+    "command": [
+      "/Users/salim/anaconda3/bin/python3",
+      "-B",
+      "-m",
+      "pytest",
+      "engine/tests",
+      "code/tests",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "no_commit_fixture",
+      "--basetemp",
+      "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/fixture_reuse_unset"
+    ]
+  },
+  {
+    "label": "fixture_reuse_set",
+    "returncode": 1,
+    "command": [
+      "/Users/salim/anaconda3/bin/python3",
+      "-B",
+      "-m",
+      "pytest",
+      "engine/tests",
+      "code/tests",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "no_commit_fixture",
+      "--basetemp",
+      "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify/scratch/fixture_reuse_set"
+    ]
+  }
+]

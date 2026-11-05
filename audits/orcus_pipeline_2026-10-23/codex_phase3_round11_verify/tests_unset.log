@@ -1,0 +1,1650 @@
+.............F................................F......................... [ 10%]
+................................................................F....... [ 20%]
+..................................FF...............FF.F.F..........F.... [ 30%]
+........................................................................ [ 40%]
+.................................FF..F.................................. [ 50%]
+...FF.......F.FFF.F.........F............FF................FFF.......... [ 60%]
+................FF...............F...........................F....FFF..F [ 70%]
+.F........F...........F.............F.F...FFF........................... [ 80%]
+........................................................................ [ 90%]
+.....................................................................    [100%]
+=================================== FAILURES ===================================
+___________ test_acquisition_abandoned_pending_dirs_never_reclaimed ____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_acquisition_abandoned_pen0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_acquisition_abandoned_pen0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7025a89850>
+
+    def test_acquisition_abandoned_pending_dirs_never_reclaimed(tmp_path, toy_repo, monkeypatch):
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); A = isolate(state)
+        clk = Clock(wall_from_met(T0+400000)); deadline = clk.mono + 600
+        def pages(url):
+            if 'QueryResults' in url: return 200, 'wget %s\nwget %s' % (PH, SC), b''
+            if url == PH: clk.mono = deadline + 1; return 200, '', (REAL/'ph_0000.fits').read_bytes()   # budget runs out after PH
+            return 200, '', (REAL/'ft2.fits').read_bytes()
+        f, submits = fake_fssc(monkeypatch, clk, pages)
+        r1 = R5Runner(toy_repo, state, stages=Stages(Acquisitions(state.data, f)), autofix=NoAgent(),
+                      clock=clk.time, lock_path=tmp_path/'l')
+        r1.run(maximum=1, seen=set(), deadline=deadline, monotonic=clk.monotonic)
+        orphan = next(p.parent for p in (state.data/'r5_data').rglob('pending.json'))
+        print('1) pending saved:', bool(state.get(A)['result'].get('pending_query')), '| raw in pending dir:',
+              sorted(p.name for p in orphan.iterdir()))
+        # 2) Anchor T0 revision (same position) resets the checkpoint; its pending query is dropped.
+        t = target(); t.meta['t0_met'] = T0 + 50
+        state.reconcile(state.snapshot(t, asdict(t), T0+2000001)); A = isolate(state)
+        print('2) after T0 revision, pending in ledger:', bool((state.get(A)['result'] or {}).get('pending_query')))
+        # 3) The checkpoint completes PROVISIONAL then FINAL from two fresh deliveries.
+        r2 = R5Runner(toy_repo, state, stages=Stages(Acquisitions(state.data, Fetch())), autofix=NoAgent(),
+                      clock=clk.time, lock_path=tmp_path/'l')
+        r2.one(state.get(A)); r2.one(state.get(A))
+        row = state.get(A)
+        removed = retain_acquisitions(state.data, state); cleanup_runs(state.data, state)
+        left = sorted(p.relative_to(orphan.parent).as_posix() for p in orphan.rglob('*'))
+        import json
+        manifests = {m.parent.name[-8:]: json.loads(m.read_text())['status'] for m in (state.data/'r5_data').rglob('retention_manifest.json')}
+        acqs = {p.name[-8:]: ('receipt' if (p/'receipt.json').exists() else 'pending-only') for p in orphan.parent.glob('acq_*')}
+        print('3) checkpoint', row['state'], row['finality'], '| acquisitions', acqs, '| retention manifests (incl. those run inside R5Runner.one)', manifests)
+        print('   orphan pending dir still holds:', left, '| bytes', sum(p.stat().st_size for p in orphan.rglob('*')))
+>       assert not (orphan/'ph_0000.fits').exists(), 'abandoned raw FITS never reclaimed'
+E       AssertionError: abandoned raw FITS never reclaimed
+E       assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...y/pytest_unset/test_acquisition_abandoned_pen0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793079870506304000_8d88b85a') / 'ph_0000.fits').exists
+
+engine/tests/round5_acquisition/test_repro_orphan_pending.py:57: AssertionError
+----------------------------- Captured stdout call -----------------------------
+1) pending saved: True | raw in pending dir: ['pending.json', 'ph_0000.fits']
+2) after T0 revision, pending in ledger: False
+3) checkpoint done FINAL | acquisitions {'8d88b85a': 'pending-only', 'd8dadc63': 'receipt', '7660c048': 'receipt'} | retention manifests (incl. those run inside R5Runner.one) {'8d88b85a': 'pending', 'd8dadc63': 'pending'}
+   orphan pending dir still holds: ['acq_1793079870506304000_8d88b85a/pending.json', 'acq_1793079870506304000_8d88b85a/ph_0000.fits', 'acq_1793079870506304000_8d88b85a/retention_manifest.json'] | bytes 90314
+________________ test_cli_poll_twice_and_dry_run_with_mock_http ________________
+
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cli_poll_twice_and_dry_ru0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f6ddc70>
+capsys = <_pytest.capture.CaptureFixture object at 0x16f6dfef0>
+
+    def test_cli_poll_twice_and_dry_run_with_mock_http(toy_repo, monkeypatch, capsys):
+        monkeypatch.setattr(config, 'REPO', toy_repo)
+        monkeypatch.setenv('ORCUS_TOKEN', 'offline-test-token')
+        calls = []
+        def get(url, **kwargs):
+            calls.append(url)
+            if url.endswith('/api/sources'):
+                assert kwargs['params']['group_ids'] == '13'
+                return Response({'sources': [{'id': '12345'}], 'totalMatches': 1})
+            if url.endswith('/photometry'):
+                return Response([{'mjd': 58000, 'mag': 19}])
+            if url.endswith('/api/sources/12345'):
+                return Response({'ra': 100, 'dec': 40, 'groups': [{'id': 13}], 'classifications': []})
+            if url.endswith('/api/gcn_event'):
+                return Response({'totalMatches': 2, 'events': [
+                    {'id': 1, 'dateobs': '2020-01-01T00:00:00', 'localizations': [{'name': '1_2_0.5'}]},
+                    {'id': 2, 'dateobs': '2020-01-01T00:00:00', 'localizations': [{'name': '1_2_35'}]}]})
+            raise AssertionError(url)
+        monkeypatch.setattr('requests.get', get)
+        assert cli.main(['poll', '--groups', '13']) == 0
+        assert json.loads(capsys.readouterr().out)['counts'] == {'new': 2}
+        assert cli.main(['poll', '--groups', '13']) == 0
+        assert json.loads(capsys.readouterr().out)['counts'] == {'new': 2}
+        count = len(calls)
+        assert cli.main(['run', '--dry-run', '--max', '3']) == 0
+        plans = json.loads(capsys.readouterr().out)
+        assert len(plans) == 2 and all(p['dry_run'] for p in plans)
+        assert len(calls) == count
+>       cli.main(['status'])
+
+engine/tests/test_cli.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/rubinlat_orcus.py:88: in main
+    if args.command=='schedule' else r5_daemon.status(config.data_root()))
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cli_poll_twice_and_dry_ru0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cli_poll_twice_and_dry_ru0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+____________________________ test_readonly_commands ____________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_commands0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f3da030>
+
+    def test_readonly_commands(tmp_path,monkeypatch):
+        data=tmp_path/'data';Ledger(data).add(target()); p=data/'state/ledger.sqlite3';before=sha256(p)
+        monkeypatch.setattr(Ledger,'__init__',lambda *a:pytest.fail('DDL constructor'))
+>       assert schedule(data,dry_run=True)['legacy_rows']==1
+
+engine/tests/test_r5.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:226: in schedule
+    if dry_run: return preview(data,policies)
+engine/r5_daemon.py:157: in preview
+    db = readonly(data); rows = []; snapshots = []
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_commands0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_commands0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+___________________ test_daemon_lock_signal_heartbeat[False] ___________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f63e330>
+restart = False
+
+    @pytest.mark.parametrize('restart',[False,True])
+    def test_daemon_lock_signal_heartbeat(tmp_path,toy_repo,monkeypatch,restart):
+        data=tmp_path/'data';state=state_target(tmp_path);b=prepared(tmp_path/'b')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setattr(r5_products,'render',lambda *a,**k:None)
+        stages=MockStages(b,signal_during=not restart)
+        def factory(state,stop):
+            if restart:return SimpleNamespace(run=lambda maximum:dict(processed=0,restart_required=True))
+            return R5Runner(toy_repo,state,stages=stages,autofix=NoAgent(),clock=lambda:wall_from_met(T0+2000000),stop=stop,lock_path=tmp_path/'lock')
+        # SIGALRM turns any nested flock deadlock into a bounded test failure.
+        old=signal.signal(signal.SIGALRM,lambda *a:(_ for _ in ()).throw(AssertionError('deadlock')));signal.alarm(10)
+>       try:code=daemon(data,once=True,max_per_cycle=1,client=MockOrcus(),runner_factory=factory,clock=lambda:wall_from_met(T0+2000000))
+
+engine/tests/test_r5.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+___________________ test_daemon_lock_signal_heartbeat[True] ____________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb1')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb1/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7025a88470>
+restart = True
+
+    @pytest.mark.parametrize('restart',[False,True])
+    def test_daemon_lock_signal_heartbeat(tmp_path,toy_repo,monkeypatch,restart):
+        data=tmp_path/'data';state=state_target(tmp_path);b=prepared(tmp_path/'b')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setattr(r5_products,'render',lambda *a,**k:None)
+        stages=MockStages(b,signal_during=not restart)
+        def factory(state,stop):
+            if restart:return SimpleNamespace(run=lambda maximum:dict(processed=0,restart_required=True))
+            return R5Runner(toy_repo,state,stages=stages,autofix=NoAgent(),clock=lambda:wall_from_met(T0+2000000),stop=stop,lock_path=tmp_path/'lock')
+        # SIGALRM turns any nested flock deadlock into a bounded test failure.
+        old=signal.signal(signal.SIGALRM,lambda *a:(_ for _ in ()).throw(AssertionError('deadlock')));signal.alarm(10)
+>       try:code=daemon(data,once=True,max_per_cycle=1,client=MockOrcus(),runner_factory=factory,clock=lambda:wall_from_met(T0+2000000))
+
+engine/tests/test_r5.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb1/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_lock_signal_heartb1/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+________________________ test_ended_reopens_append_only ________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_ended_reopens_append_only0')
+
+    def test_ended_reopens_append_only(tmp_path):
+        t=target('source','source','SN II');t.meta['photometry']=[dict(mjd=t.t0_mjd,mag=18,filter='r'),dict(mjd=t.t0_mjd-.01,mag=None,limiting_mag=20,filter='r')]
+        state=state_target(tmp_path,t)
+        for r in state.items():state.update(r['id'],'done',finality='FINAL')
+>       state.end_if_complete(t.orcus_id);assert status(state.data)['events']=={'ENDED':1}
+
+engine/tests/test_r5.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_ended_reopens_append_only0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_ended_reopens_append_only0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+___________________ test_explicit_r5_resolution_keeps_legacy ___________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_explicit_r5_resolution_ke0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f3f1040>
+
+    def test_explicit_r5_resolution_keeps_legacy(tmp_path,monkeypatch):
+        from engine.products import resolve_event
+        state=state_target(tmp_path);old=Ledger(state.data).add(target());p={'t0_met':T0,'met_start':T0-300,'met_stop':T0+1000}
+        Ledger(state.data).update(old['id'],plan=p)
+        prefix=hashlib.sha256(old['orcus_id'].encode()).hexdigest()[:16]+f'_grb_{int(T0-300)}_{int(T0+1000)}'
+        legacy=state.data/'runs'/prefix/'attempt1';legacy.mkdir(parents=True);(legacy/'prep_meta.json').write_text('{}')
+        item=state.items()[0];event=dict(orcus_id=old['orcus_id'],name='R5')
+        r5_products.publish(state.data,event,item['plan'],'cum','SUMMARY',{},evidence={},inputs=[],science_digest='x',stamp={},finality='PROVISIONAL',run_dir=tmp_path/'r5_run')
+>       assert resolve_event(state.data,old['orcus_id'])[1]==legacy
+
+engine/tests/test_r5.py:470: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/products.py:58: in resolve_event
+    matches=[r for r in ledger_items(data) if r['window_label']==r['channel'] and (str(r['id'])==str(identifier) or r['orcus_id']==str(identifier))]
+engine/products.py:44: in ledger_items
+    db=sqlite3.connect('file:'+str(path.resolve())+'?mode=ro',uri=True);db.row_factory=sqlite3.Row
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_explicit_r5_resolution_ke0/data/state/ledger.sqlite3?mode=ro'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_explicit_r5_resolution_ke0/data/state/ledger.sqlite3?mode=ro
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_________________ test_poll_conflict_and_list_failure_continue _________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_poll_conflict_and_list_fa0')
+
+    def test_poll_conflict_and_list_failure_continue(tmp_path):
+        state=initialize(tmp_path/'data');raw=json.loads(next(FIX.glob('gcn_event_SWIFT*.json')).read_text());e=raw.get('data',raw)
+        e['dateobs']='2026-10-17T16:04:05'
+        class Client(MockOrcus):
+            def list_sources(self,*a):raise InfraError('Orcus list down')
+            def list_gcn_events(self):return [None,e,dict(id=8,dateobs='2026-10-17T16:05:05',localizations=[{'name':'1_2_.5'}])]
+        result=poll_registry(state,Client()); assert result['last_error']
+        from engine.r5_daemon import reconcile
+>       reconcile(state)
+
+engine/tests/test_r5.py:489: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_poll_conflict_and_list_fa0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_poll_conflict_and_list_fa0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+________________ test_readonly_forecast_unresolved_placeholder _________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_forecast_unresol0')
+
+    def test_readonly_forecast_unresolved_placeholder(tmp_path):
+        data=tmp_path/'data';Ledger(data).add(dict(orcus_id='unresolved',channel='sn',unresolved=True))
+>       output=schedule(data,dry_run=True)
+
+engine/tests/test_r5.py:513: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:226: in schedule
+    if dry_run: return preview(data,policies)
+engine/r5_daemon.py:157: in preview
+    db = readonly(data); rows = []; snapshots = []
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_forecast_unresol0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_readonly_forecast_unresol0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_______________ test_code_change_queues_p3_preserves_ended_event _______________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_code_change_queues_p3_pre0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_code_change_queues_p3_pre0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f3db950>
+
+    def test_code_change_queues_p3_preserves_ended_event(tmp_path,toy_repo,monkeypatch):
+        from engine import r5_daemon
+        from engine.r5_identity import code_stamp
+        state=state_target(tmp_path);item=state.items()[0]
+        for row in state.items():state.update(row['id'],'done',finality='FINAL')
+        r5_products.publish(state.data,dict(orcus_id=item['orcus_id'],name='x'),item['plan'],'bin','SUMMARY',
+            dict(livetime=100),evidence={},inputs=[],science_digest='s',stamp=code_stamp(toy_repo),finality='FINAL')
+>       state.end_if_complete(item['orcus_id']);assert status(state.data)['events']=={'ENDED':1}
+
+engine/tests/test_r5.py:616: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_code_change_queues_p3_pre0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_code_change_queues_p3_pre0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_____________ test_daemon_claims_waiting_item_once_per_cycle[C13] ______________
+
+finding = 'C13'
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x138749850>
+
+    @pytest.mark.parametrize('finding',['C13','C29'])
+    def test_daemon_claims_waiting_item_once_per_cycle(finding,tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);clock=[wall_from_met(T0+2e6)];stages=MockStages(None);calls=[]
+        def fetch(*args):calls.append(args[0]['id']);clock[0]+=1000;return None
+        stages.fetch=fetch;monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        def factory(s,stop):return R5Runner(toy_repo,s,stages=stages,autofix=NoAgent(),clock=lambda:clock[0],stop=stop)
+>       assert daemon(state.data,once=True,client=MockOrcus(),runner_factory=factory,clock=lambda:clock[0])==0
+
+engine/tests/test_r5_round2.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_____________ test_daemon_claims_waiting_item_once_per_cycle[C29] ______________
+
+finding = 'C29'
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite1')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite1/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e323950>
+
+    @pytest.mark.parametrize('finding',['C13','C29'])
+    def test_daemon_claims_waiting_item_once_per_cycle(finding,tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);clock=[wall_from_met(T0+2e6)];stages=MockStages(None);calls=[]
+        def fetch(*args):calls.append(args[0]['id']);clock[0]+=1000;return None
+        stages.fetch=fetch;monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        def factory(s,stop):return R5Runner(toy_repo,s,stages=stages,autofix=NoAgent(),clock=lambda:clock[0],stop=stop)
+>       assert daemon(state.data,once=True,client=MockOrcus(),runner_factory=factory,clock=lambda:clock[0])==0
+
+engine/tests/test_r5_round2.py:280: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite1/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_claims_waiting_ite1/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+___________________________ test_cycle_wall_time_cap ___________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cycle_wall_time_cap0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cycle_wall_time_cap0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1481239b0>
+
+    def test_cycle_wall_time_cap(tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);mono=[0.];calls=[];stages=MockStages(None)
+        def fetch(*a):calls.append(a[0]['id']);mono[0]+=11;return None
+        stages.fetch=fetch;monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        def factory(s,stop):return R5Runner(toy_repo,s,stages=stages,autofix=NoAgent(),clock=lambda:wall_from_met(T0+2e6))
+>       daemon(state.data,once=True,client=MockOrcus(),runner_factory=factory,max_cycle_seconds=10,monotonic=lambda:mono[0])
+
+engine/tests/test_r5_round2.py:301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cycle_wall_time_cap0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_cycle_wall_time_cap0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+____________ test_backlog_reads_measured_cost_receipt_once[preview] ____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13f64c290>
+command = 'preview'
+
+    @pytest.mark.parametrize('command',['preview','status'])
+    def test_backlog_reads_measured_cost_receipt_once(tmp_path,monkeypatch,command):
+        from engine import r5_daemon,r5_policy
+        state=state_target(tmp_path);ledger=state.data/'state/ledger.sqlite3';before=sha256(ledger)
+        calls=[];model=dict(SHORT=117.,MEDIUM=222.,LONG=333.,IMAGE=1.)
+        def load_model():calls.append(1);return model
+        monkeypatch.setattr(r5_daemon,'cost_model',load_model)
+        monkeypatch.setattr(r5_policy,'cost_model',lambda:pytest.fail('Repeated cost-receipt read inside checkpoint loop'))
+>       result=getattr(r5_daemon,command)(state.data)
+
+engine/tests/test_r5_round2.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:157: in preview
+    db = readonly(data); rows = []; snapshots = []
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+____________ test_backlog_reads_measured_cost_receipt_once[status] _____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e322870>
+command = 'status'
+
+    @pytest.mark.parametrize('command',['preview','status'])
+    def test_backlog_reads_measured_cost_receipt_once(tmp_path,monkeypatch,command):
+        from engine import r5_daemon,r5_policy
+        state=state_target(tmp_path);ledger=state.data/'state/ledger.sqlite3';before=sha256(ledger)
+        calls=[];model=dict(SHORT=117.,MEDIUM=222.,LONG=333.,IMAGE=1.)
+        def load_model():calls.append(1);return model
+        monkeypatch.setattr(r5_daemon,'cost_model',load_model)
+        monkeypatch.setattr(r5_policy,'cost_model',lambda:pytest.fail('Repeated cost-receipt read inside checkpoint loop'))
+>       result=getattr(r5_daemon,command)(state.data)
+
+engine/tests/test_r5_round2.py:523: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co1/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_backlog_reads_measured_co1/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+__________ test_X9_manifest_restart_finishes_adapter_after_raw_unlink __________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X9_manifest_restart_finis0')
+
+    def test_X9_manifest_restart_finishes_adapter_after_raw_unlink(tmp_path):
+        state,item,dest,refs=retention_case(tmp_path)
+        adapter=dest/'adapter';adapter.mkdir();extra=adapter/'joined_ft2.fits';extra.write_bytes(b'joined')
+        files=[dict(file_record(p),path=str(p.relative_to(state.data))) for p in (dest/'ph.fits',dest/'ft2.fits',extra)]
+        write_json(dest/'retention_manifest.json',dict(status='pending',files=files))
+        (dest/'ph.fits').unlink();(dest/'ft2.fits').unlink()
+>       assert len(retain_acquisitions(state.data,state))==1 and not extra.exists()
+E       AssertionError: assert (0 == 1)
+E        +  where 0 = len([])
+E        +    where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X9_manifest_restart_finis0/data'), <engine.r5_state.R5State object at 0x16e347380>)
+E        +      where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X9_manifest_restart_finis0/data') = <engine.r5_state.R5State object at 0x16e347380>.data
+
+engine/tests/test_r5_round3.py:85: AssertionError
+_____ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[None] ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a0')
+outcome = None
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a0/data'), <engine.r5_state.R5State object at 0x7025a79370>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a0/data') = <engine.r5_state.R5State object at 0x7025a79370>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[not_applicable] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a1')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a1/data'), <engine.r5_state.R5State object at 0x16f437cb0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a1/data') = <engine.r5_state.R5State object at 0x16f437cb0>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+__ test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[no_exposure] __
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a2')
+outcome = 'no_exposure'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a2/data'), <engine.r5_state.R5State object at 0x16bb3b050>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_orphans_a2/data') = <engine.r5_state.R5State object at 0x16bb3b050>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_____ test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_4_run_clean0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e4bf350>
+
+    def test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest(tmp_path,monkeypatch):
+        state,item,_,_=retention_case(tmp_path)
+        run=state.data/'r5_runs'/str(item['id'])/'attempt'/'cum';run.mkdir(parents=True)
+        for name in ('srcmaps.fits','ft2.fits','gtmktime.fits','model.xml','prep_meta.json','figure.png','log.txt'): (run/name).write_bytes(name.encode())
+        before={p.name:file_record(p) for p in run.iterdir()}
+>       assert cleanup_runs(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = cleanup_runs(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_4_run_clean0/data'), <engine.r5_state.R5State object at 0x16e4bc9b0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_4_run_clean0/data') = <engine.r5_state.R5State object at 0x16e4bc9b0>.data
+
+engine/tests/test_r5_round3.py:120: AssertionError
+_______________ test_W_daemon_1_slow_poll_leaves_a_claim_budget ________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_daemon_1_slow_poll_leav0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e47f4a0>
+
+    def test_W_daemon_1_slow_poll_leaves_a_claim_budget(tmp_path,monkeypatch):
+        state=state_target(tmp_path);mono=[0.];calls=[]
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        monkeypatch.setattr('engine.r5_daemon.poll_registry',lambda *a,**k:(mono.__setitem__(0,700) or {'last_error':None}))
+        class Runner:
+            def run(self,**k):calls.append(1);return {'claimed':1,'processed':1}
+>       daemon(state.data,once=True,max_per_cycle=1,client=MockOrcus(),runner_factory=lambda *a:Runner(),monotonic=lambda:mono[0])
+
+engine/tests/test_r5_round3.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_daemon_1_slow_poll_leav0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_daemon_1_slow_poll_leav0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_________________ test_X7_readonly_creates_no_sidecars[False] __________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X7_readonly_creates_no_si0')
+wal = False
+
+    @pytest.mark.parametrize('wal',[False,True])
+    def test_X7_readonly_creates_no_sidecars(tmp_path,wal):
+        data=tmp_path/'data';(data/'state').mkdir(parents=True);p=data/'state/ledger.sqlite3'
+        db=sqlite3.connect(p);db.execute('PRAGMA journal_mode=WAL');db.execute('CREATE TABLE sample(n)');db.commit()
+        if wal: db.execute('INSERT INTO sample VALUES (42)');db.commit()
+        else: db.close()
+        before={x.name:x.read_bytes() for x in p.parent.iterdir()}
+>       ro=readonly(data);assert ro.execute('SELECT count(*) FROM sample').fetchone()[0]==int(wal);ro.close()
+
+engine/tests/test_r5_round3.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X7_readonly_creates_no_si0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X7_readonly_creates_no_si0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+__________________ test_X7_readonly_creates_no_sidecars[True] __________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_X7_readonly_creates_no_si1')
+wal = True
+
+    @pytest.mark.parametrize('wal',[False,True])
+    def test_X7_readonly_creates_no_sidecars(tmp_path,wal):
+        data=tmp_path/'data';(data/'state').mkdir(parents=True);p=data/'state/ledger.sqlite3'
+        db=sqlite3.connect(p);db.execute('PRAGMA journal_mode=WAL');db.execute('CREATE TABLE sample(n)');db.commit()
+        if wal: db.execute('INSERT INTO sample VALUES (42)');db.commit()
+        else: db.close()
+        before={x.name:x.read_bytes() for x in p.parent.iterdir()}
+>       ro=readonly(data);assert ro.execute('SELECT count(*) FROM sample').fetchone()[0]==int(wal);ro.close()
+
+engine/tests/test_r5_round3.py:309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/tmp/r5-readonly-y_vzv78p/ledger.sqlite3?mode=ro'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/tmp/r5-readonly-y_vzv78p/ledger.sqlite3?mode=ro
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_________________________ test_W_state_8_orphans[None] _________________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_None_0')
+outcome = None
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_None_0/data'), <engine.r5_state.R5State object at 0x1380b6300>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_None_0/data') = <engine.r5_state.R5State object at 0x1380b6300>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+____________________ test_W_state_8_orphans[not_applicable] ____________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_not_app0')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_not_app0/data'), <engine.r5_state.R5State object at 0x16e3467e0>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_not_app0/data') = <engine.r5_state.R5State object at 0x16e3467e0>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+_____________________ test_W_state_8_orphans[no_exposure] ______________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_no_expo0')
+outcome = 'no_exposure'
+
+    @pytest.mark.parametrize('outcome',[None,'not_applicable','no_exposure'])
+    def test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed(tmp_path,outcome):
+        state,item,dest,refs=retention_case(tmp_path)
+        if outcome is None: state.update(item['id'],result=None)
+        else: state.update(item['id'],outcome=outcome)
+>       assert retain_acquisitions(state.data,state)
+E       AssertionError: assert []
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_no_expo0/data'), <engine.r5_state.R5State object at 0x7025fc0a40>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_state_8_orphans_no_expo0/data') = <engine.r5_state.R5State object at 0x7025fc0a40>.data
+
+engine/tests/test_r5_round3.py:104: AssertionError
+____ test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[merged] ____
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re0')
+outcome = 'merged'
+
+    @pytest.mark.parametrize('outcome',['merged','not_applicable'])
+    def test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL(tmp_path,outcome):
+        from engine.r5_state import install
+        state,item,dest,refs=retention_case(tmp_path)
+        state.update(item['id'],outcome=outcome,finality='WAITING_DATA')
+        install(state)
+        assert state.get(item['id'])['finality']=='FINAL'
+>       assert retain_acquisitions(state.data,state) and not (dest/'ph.fits').exists()
+E       AssertionError: assert ([])
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re0/data'), <engine.r5_state.R5State object at 0x16f632e40>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re0/data') = <engine.r5_state.R5State object at 0x16f632e40>.data
+
+engine/tests/test_r5_round3.py:648: AssertionError
+_ test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[not_applicable] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re1')
+outcome = 'not_applicable'
+
+    @pytest.mark.parametrize('outcome',['merged','not_applicable'])
+    def test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL(tmp_path,outcome):
+        from engine.r5_state import install
+        state,item,dest,refs=retention_case(tmp_path)
+        state.update(item['id'],outcome=outcome,finality='WAITING_DATA')
+        install(state)
+        assert state.get(item['id'])['finality']=='FINAL'
+>       assert retain_acquisitions(state.data,state) and not (dest/'ph.fits').exists()
+E       AssertionError: assert ([])
+E        +  where [] = retain_acquisitions(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re1/data'), <engine.r5_state.R5State object at 0x148107110>)
+E        +    where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_W_acquisition_7_legacy_re1/data') = <engine.r5_state.R5State object at 0x148107110>.data
+
+engine/tests/test_r5_round3.py:648: AssertionError
+____________ test_daemon_1_policy_reread_saved_environment_explicit ____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_1_policy_reread_sa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e3e2d50>
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_1_policy_reread_sa0/repo')
+
+    def test_daemon_1_policy_reread_saved_environment_explicit(tmp_path,monkeypatch,toy_repo):
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        state=d.initialize(tmp_path/'data');clock=[0.];cycles=[]
+        original=d.reconcile
+        def reconcile(state,policies,*a,**kw):
+            out=original(state,policies,*a,**kw)
+            cycles.append(d.policy_config(state.data,policies,persist=False))
+            if len(cycles)==1:
+                p=state.data/'state/r5_policies.json';saved=json.loads(p.read_text());saved['unmapped stream']='10 d floor';write_json(p,saved)
+                monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"no_bracket":"10 d floor"}')
+            if len(cycles)==2:monkeypatch.delenv('RUBINLAT_R5_POLICIES')
+            return out
+        monkeypatch.setattr(d,'reconcile',reconcile)
+        runner=SimpleNamespace(repo=toy_repo,startup_stamp=code_stamp(toy_repo),run=lambda **kw:{'claimed':0})
+>       assert d.daemon(state.data,interval=1,client=MockOrcus(),runner_factory=lambda *a:runner,
+            clock=lambda:clock[0],monotonic=lambda:clock[0],sleep=lambda s:clock.__setitem__(0,clock[0]+s),
+            stop=lambda:len(cycles)==3,policies={'unmapped class':'365 d generic ladder'})==0
+
+engine/tests/test_r5_round5_daemon.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/tests/test_r5_round5_daemon.py:20: in reconcile
+    out=original(state,policies,*a,**kw)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_1_policy_reread_sa0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_daemon_1_policy_reread_sa0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+________________ test_deletion_1_cleanup_deletes_sentinel_first ________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_deletion_1_cleanup_delete0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x138749280>
+
+    def test_deletion_1_cleanup_deletes_sentinel_first(tmp_path,monkeypatch):
+        from engine.r5_safety import execute_manifest
+        run=tmp_path/'r5_runs/1/a/cum';run.mkdir(parents=True)
+        for name in ('ccube.fits','gtmktime.fits','ft2.fits'):(run/name).write_bytes(b'fits')
+        removed=[];original=os.unlink
+        def unlink(name,*a,**kw):removed.append(str(name));return original(name,*a,**kw)
+        monkeypatch.setattr(os,'unlink',unlink)
+>       execute_manifest(tmp_path,run,run/'run_manifest.json',sorted(run.glob('*.fits')),'r5_runs')
+
+engine/tests/test_r5_round5_deletion.py:143: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_safety.py:154: in execute_manifest
+    unlink_verified(data,p,f['sha256'])
+engine/r5_safety.py:179: in unlink_verified
+    os.unlink(parts[-1],dir_fd=fd)
+engine/tests/test_r5_round5_deletion.py:141: in unlink
+    def unlink(name,*a,**kw):removed.append(str(name));return original(name,*a,**kw)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:24: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'gtmktime.fits'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/gtmktime.fits
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+______ test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done] _______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16b879ac0>
+cause = 'hard_kill_after_done'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[hard_kill_after_done] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+__________ test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled] ___________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo1')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo1/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7027f4a9c0>
+cause = 'keep_toggled'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+[keep_toggled] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+______ test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once] ______
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo2')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_cleanup_sweep_befo2/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16f34a900>
+cause = 'retention_raises_once'
+
+    @pytest.mark.parametrize('cause', ['hard_kill_after_done', 'keep_toggled', 'retention_raises_once'])
+    def test_disk_2_cleanup_sweep_before_disk_guard(tmp_path, toy_repo, monkeypatch, cause):
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        stages = FileStages(state.data, b)
+        r = R5Runner(toy_repo, state, stages=stages, autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        # Make this the last open checkpoint of the event (as for the final t_stop checkpoint).
+        for other in state.items()[1:]: state.update(other['id'], 'done', outcome='not_applicable', finality='FINAL')
+        if cause == 'hard_kill_after_done':
+            def render(*a, **k): raise Killed()
+            monkeypatch.setattr(products, 'render', render)
+            state.ready(wall_from_met(T0 + 2e6)); claimed = state.claim(); assert claimed['id'] == item['id']
+            with pytest.raises(Killed): r.one(claimed)
+            monkeypatch.undo()
+        elif cause == 'keep_toggled':
+            monkeypatch.setenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES', '1')
+            r.run(1)
+            monkeypatch.delenv('RUBINLAT_R5_KEEP_RUN_INTERMEDIATES')
+        else:
+            import sqlite3
+            def boom(*a, **k): raise sqlite3.OperationalError('database is locked')
+            monkeypatch.setattr('engine.r5_safety.retain_acquisitions', boom)
+            r.run(1)
+            monkeypatch.undo()
+            print('cleanup log:', (state.data / 'logs/r5_cleanup.jsonl').read_text().strip()[:200])
+        row = state.get(item['id'])
+        print('\n[%s] ITEM state=%s finality=%s; heavy bytes in r5_runs=%d' % (cause, row['state'], row['finality'], heavy_bytes(state.data)))
+        # New daemon process, cleanup enabled, disk below the guard: nothing is ever reclaimed.
+        r2 = R5Runner(toy_repo, state, stages=FileStages(state.data, b), autofix=NoAgent(), clock=lambda: wall_from_met(T0 + 3e6), lock_path=tmp_path / 'fermi.lock')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '1e9')
+        for cycle in range(3):
+            out = r2.run(5)
+            print('  low cycle %d: claimed=%s disk_low=%s heavy bytes=%d' % (cycle, out['claimed'], out.get('disk_low'), heavy_bytes(state.data)))
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        out = r2.run(5)
+        print('  space OK: claimed=%s heavy bytes=%d' % (out['claimed'], heavy_bytes(state.data)))
+        still = heavy_bytes(state.data)
+        removed = cleanup_runs(state.data, state)
+        print('  a manual cleanup_runs() would free: %d bytes in %d manifests' % (still - heavy_bytes(state.data), len(removed)))
+>       assert still==0 and not removed
+E       assert (16777216 == 0)
+
+engine/tests/test_r5_round5_disk.py:191: AssertionError
+----------------------------- Captured stdout call -----------------------------
+cleanup log: {"utc": "2026-10-27T05:45:58.682577+00:00", "action": "cleanup_failed", "operation": "boom", "error": "database is locked"}
+{"utc": "2026-10-27T05:45:59.503953+00:00", "action": "cleanup_failed", "ope
+
+[retention_raises_once] ITEM state=done finality=FINAL; heavy bytes in r5_runs=16777216
+  low cycle 0: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 1: claimed=0 disk_low=True heavy bytes=16777216
+  low cycle 2: claimed=0 disk_low=True heavy bytes=16777216
+  space OK: claimed=0 heavy bytes=16777216
+  a manual cleanup_runs() would free: 0 bytes in 0 manifests
+_____________ test_disk_6_cleanup_pfiles_and_published_duplicates ______________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_6_cleanup_pfiles_and0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_6_cleanup_pfiles_and0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16bb3a450>
+
+    def test_disk_6_cleanup_pfiles_and_published_duplicates(tmp_path, toy_repo, monkeypatch):
+        import shutil
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB', '0')
+        state = state_target(tmp_path); b = final_bundle(tmp_path / 'b')
+        attempts = {'n': 0}
+        class Stages(FollowupStages):
+            def fetch(self, *a): return b
+            def product(self, product, event, run, out, summary, *, lock_held):
+                out.mkdir(parents=True)
+                (out / 'counts.fits').write_bytes(b'c' * 325440); (out / 'image.png').write_bytes(b'p' * 157432)
+                return dict(counts=1), []
+        def prepare(run, name, plan, window, bundle, **kw):
+            run.mkdir(parents=True)
+            for n in HEAVY_NAMES: (run / n).write_bytes(b'x' * 1000)
+            if run.name == 'cum' and attempts['n'] < 3:
+                attempts['n'] += 1; raise OSError(errno.EIO, 'transient tool failure')   # CODE/INFRA retry fodder
+            (run/'model.xml').write_text('<source_library/>')
+            (run/'prep_meta.json').write_text(json.dumps({'recipe':window['recipe']}))
+            return {}
+        monkeypatch.setattr('engine.r5_recipes.prepare', prepare)
+        monkeypatch.setattr('engine.r5_recipes.measurement', lambda run, event, window, live: dict(
+            outcome='ok', TS_g2=1, photon_flux=1e-8, ul95_profile=3e-8, fit_qc={'status': 'PASS'}, livetime=live, exposure=200,
+            recipe=window['recipe']['name']))
+        class Agent(NoAgent):
+            def open(self, item, stage, exc, paths=()): state.update(item['id'], 'failed_infra', retry_at=0)
+        r = R5Runner(toy_repo, state, stages=Stages(state.data), autofix=Agent(), clock=lambda: wall_from_met(T0 + 2e6), lock_path=tmp_path / 'fermi.lock')
+        item = state.items()[0]
+        for _ in range(4):
+            state.update(item['id'], retry_at=0) if state.get(item['id'])['state'] != 'done' else None
+            state.ready(wall_from_met(T0 + 2e6)); c = state.claim(exclude=[i['id'] for i in state.items() if i['id'] != item['id']])
+            if c is None: break
+            r.one(c)
+        row = state.get(item['id'])
+        root = state.data / 'r5_runs' / str(item['id'])
+        def du(p): return sum(f.stat().st_size for f in p.rglob('*') if f.is_file())
+        print('\nITEM state=%s finality=%s' % (row['state'], row['finality']))
+        for rr in sorted(root.iterdir()):
+            print('  runroot %s: %s' % (rr.name[:8], {d.name: du(d) for d in sorted(rr.iterdir())}))
+        print('TOTAL retained in r5_runs/%s after cleanup: %d bytes; heavy .fits left: %d' % (item['id'], du(root), heavy_bytes(state.data)))
+>       assert du(root)<100000
+E       AssertionError: assert 553344 < 100000
+E        +  where 553344 = <function test_disk_6_cleanup_pfiles_and_published_duplicates.<locals>.du at 0x70279de3e0>(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_6_cleanup_pfiles_and0/data/r5_runs/1'))
+
+engine/tests/test_r5_round5_disk.py:294: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+ITEM state=done finality=FINAL
+  runroot 0bdf6185: {'IMAGE': 483534, 'IMAGE_pfiles': 0, 'cum': 12022, 'cum_pfiles': 0, 'reprepare_cum': 12112}
+  runroot 2ee2eb0e: {'cum': 11218, 'cum_pfiles': 0}
+  runroot 9a4b4141: {'cum': 11218, 'cum_pfiles': 0}
+  runroot aad5390c: {'bin': 12022, 'bin_pfiles': 0, 'cum': 11218, 'cum_pfiles': 0}
+TOTAL retained in r5_runs/1 after cleanup: 553344 bytes; heavy .fits left: 379440
+_______ test_disk_2_interrupted_running_prep_reclaimed_before_low_guard ________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_interrupted_runnin0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_interrupted_runnin0/repo')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16b35d070>
+
+    def test_disk_2_interrupted_running_prep_reclaimed_before_low_guard(tmp_path,toy_repo,monkeypatch):
+        state=state_target(tmp_path);item=state.items()[0]
+        state.update(item['id'],'running')
+        run=state.data/'r5_runs'/str(item['id'])/'interrupted'/'cum';run.mkdir(parents=True)
+        (run/'srcmaps.fits').write_bytes(b'unpublished heavy data')
+        monkeypatch.setenv('RUBINLAT_R5_MIN_FREE_GB','1e9')
+        r=R5Runner(toy_repo,state,stages=MockStages(None),autofix=NoAgent(),lock_path=tmp_path/'lock')
+        out=r.run(1)
+>       assert out['disk_low'] and out['claimed']==0 and not (run/'srcmaps.fits').exists()
+E       AssertionError: assert (True and 0 == 0 and not True)
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_disk_2_interrupted_runnin0/data/r5_runs/1/interrupted/cum') / 'srcmaps.fits').exists
+
+engine/tests/test_r5_round5_disk.py:339: AssertionError
+____________ test_state_render_failure_reclassifies_final_reconcile ____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_state_render_failure_recl1')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_state_render_failure_recl1/repo')
+
+    def test_state_render_failure_reclassifies_final_reconcile(tmp_path,toy_repo):
+        from engine.tests.test_r5 import target
+        from engine.r5_daemon import reconcile as daemon_reconcile
+        state=state_target(tmp_path);b=final_bundle(tmp_path/'b')
+        items={i['t_k']:i for i in state.items()}
+        R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'l').one(items[1000])
+        moved=tmp_path/'moved';shutil.move(str(state.data),str(moved));st=R5State(moved)
+        t=target();t.meta['trigger_streams']=['WXT']   # stream relabel: class F1->F2, windows unchanged
+        st.snapshot(t,{},T0+3e6)
+        error=None
+        try:
+            daemon_reconcile(st,None,wall_from_met(T0+3e6)); print('reconcile ok')
+        except Exception as exc:
+            error=exc
+            print('daemon reconcile raised:',type(exc).__name__,str(exc)[:120])
+        print('anchor revision committed:',st.anchor('gcn:test')['revision'])
+>       assert error is None
+E       AssertionError: assert PermissionError('Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipelin...tmp_phase3/round11_verify/pytest_unset/test_state_render_failure_recl1/moved/state/ledger.sqlite3?mode=ro&immutable=1') is None
+
+engine/tests/test_r5_round5_state.py:171: AssertionError
+----------------------------- Captured stdout call -----------------------------
+daemon reconcile raised: PermissionError Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim
+anchor revision committed: 2
+__________________ test_R5_3_cli_policy_reaches_runner_record __________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_cli_policy_reaches_r0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x13f6c2ab0>
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_cli_policy_reaches_r0/repo')
+
+    def test_R5_3_cli_policy_reaches_runner_record(tmp_path,monkeypatch,toy_repo):
+        from engine.rubinlat_orcus import main
+        state=state_target(tmp_path);b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw'))
+        with_sun(b['ft2'],30.,20.)
+        write_json(state.data/'state/r5_policies.json',{'sun_flag_deg':5.})
+        monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_flag_deg":10}')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
+                        clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        original=d.daemon
+        def daemon(data,**kw):
+            return original(data,**kw,client=MockOrcus(),runner_factory=lambda *a:runner,clock=runner.clock)
+        monkeypatch.setattr(d,'daemon',daemon)
+        # Test the actual daemon API as well as CLI forwarding; the former exposes
+        # the round-5 runner's environment-over-CLI precedence defect.
+>       assert original(state.data,once=True,max_per_cycle=1,client=MockOrcus(),
+            runner_factory=lambda *a:runner,clock=runner.clock,policies={'sun_flag_deg':40.})==0
+
+engine/tests/test_r5_round6.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_cli_policy_reaches_r0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_cli_policy_reaches_r0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+___________________ test_R5_3_medium_CLI_cut_reaches_record ____________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_medium_CLI_cut_reach0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7027f48200>
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_medium_CLI_cut_reach0/repo')
+
+    def test_R5_3_medium_CLI_cut_reaches_record(tmp_path,monkeypatch,toy_repo):
+        from engine.rubinlat_orcus import main
+        state=state_target(tmp_path)
+        for i in state.items():
+            if i['t_k']!=200000:state.update(i['id'],'done',finality='FINAL')
+        b=prepared(tmp_path/'adapter',bundle(tmp_path/'raw',stop=T0+600000))
+        with_sun(b['ft2'],30.,20.)  # 18.78 deg from target: cut at 25, kept at 15.
+        write_json(state.data/'state/r5_policies.json',{'sun_cut_deg':30.})
+        monkeypatch.setenv('RUBINLAT_R5_POLICIES','{"sun_cut_deg":25}')
+        monkeypatch.setenv('RUBINLAT_AUTOFIX_COMMAND','["/usr/bin/true"]')
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent(),
+            clock=lambda:wall_from_met(T0+2e6),lock_path=tmp_path/'fermi.lock')
+        original=d.daemon
+        monkeypatch.setattr(d,'daemon',lambda data,**kw:original(data,**kw,client=MockOrcus(),
+            runner_factory=lambda *a:runner,clock=runner.clock))
+>       assert main(['daemon','--once','--max-per-cycle','1','--sun-cut-deg','15','--sun-flag-deg','40'])==0
+
+engine/tests/test_r5_round6.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/rubinlat_orcus.py:85: in main
+    return r5_daemon.daemon(config.data_root(),interval=args.interval,once=args.once,
+engine/tests/test_r5_round6.py:204: in <lambda>
+    monkeypatch.setattr(d,'daemon',lambda data,**kw:original(data,**kw,client=MockOrcus(),
+engine/r5_daemon.py:302: in daemon
+    reconcile(state,policies,clock(),stamp=startup)
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_medium_CLI_cut_reach0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R5_3_medium_CLI_cut_reach0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_________ test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs __________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_1_excluded_sun_final_r0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_1_excluded_sun_final_r0/repo')
+
+    def test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs(tmp_path, toy_repo):
+        # skeptic_excl_sun_pv/e2e_real_acq.py: real acquisition management,
+        # fake delivery/measurement only; PROVISIONAL followed by FINAL refetch.
+        state = state_target(tmp_path)
+        clock = [wall_from_met(T0+200000+LATENCY_S+7000)]
+        class Fetch:
+            count = 0
+            def acquire(self, query, dest):
+                self.count += 1
+                value = bundle(dest, start=query['met_start'], stop=query['met_stop'])
+                with_sun(dest/'sc.fits', 10., 30.)
+                return dict(value, query=query, submit_met=query['met_stop'],
+                            query_url=f'https://fermi.gsfc.nasa.gov/q/{self.count}')
+        class Stages(MockStages):
+            def __init__(self):
+                super().__init__(None)
+                self.acquisitions = Acquisitions(state.data, Fetch())
+            def fetch(self, item, anchor, snapshot_met, now_met):
+                return self.acquisitions.obtain(item, anchor, snapshot_met, now_met)
+            def measure(self, event, plan, role, b, live, run, *, lock_held):
+                numbers = super().measure(event, plan, role, b, live, run, lock_held=lock_held)
+                for name in ('srcmaps.fits', 'ltcube.fits', 'gtmktime.fits'):
+                    (run/name).write_bytes(b'heavy intermediate')
+                return numbers
+        runner = R5Runner(toy_repo, state, stages=Stages(), autofix=NoAgent(),
+                          clock=lambda: clock[0], lock_path=tmp_path/'fermi.lock')
+        item = next(i for i in state.items() if i['t_k']==200000)
+        runner.one(item)
+        assert state.get(item['id'])['finality']=='PROVISIONAL'
+        clock[0] = wall_from_met(T0+200000+72*3600+LATENCY_S+5000)
+        runner.one(state.get(item['id']))
+        item = state.get(item['id'])
+        assert (item['state'], item['finality'], item['rerun_pending'])==('done', 'FINAL', 0)
+        assert products.current(state.data, item['orcus_id'], item['t_k'], 'cum')['outcome']=='excluded_sun'
+        refs = item['result']['acquisitions']
+        assert len(refs)==2
+        first, latest = [state.data/ref for ref in refs]
+>       assert not (first.parent/'ph.fits').exists(), 'closed excluded_sun acquisition leaked'
+E       AssertionError: closed excluded_sun acquisition leaked
+E       assert not True
+E        +  where True = exists()
+E        +    where exists = (PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...y/pytest_unset/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793079984601307000_3ec1c02f') / 'ph.fits').exists
+E        +      where PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...y/pytest_unset/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793079984601307000_3ec1c02f') = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3...t/test_R6_1_excluded_sun_final_r0/data/r5_data/b135c7c3c85b4f5e88d67eb3/acq_1793079984601307000_3ec1c02f/receipt.json').parent
+
+engine/tests/test_r5_round7.py:74: AssertionError
+_ test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-move] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r2')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r2/repo')
+change = 'move', cycle = True
+
+    @pytest.mark.parametrize('change', ['move', 'timing'])
+    @pytest.mark.parametrize('cycle', [False, True], ids=['refresh', 'daemon_reconcile'])
+    def test_R6_2_reanchor_preserves_retry_and_claim_priority(tmp_path, toy_repo, change, cycle):
+        # sunlens/r2*, r3* and skeptic_reanchor/s1_daemon_cycle.py.
+        state, b, clock, stages, runner = runner_for(tmp_path, toy_repo)
+        for tk in (1000, 2000, 3000):
+            runner.one(next(i for i in state.items() if i['t_k']==tk))
+        other = target('gcn:other')
+        other.meta['t0_met'] = T0+1.5e6
+        other.t0_mjd = met_to_mjd(other.meta['t0_met'])
+        state.reconcile(state.snapshot(other, asdict(other), T0+2e6), None, clock[0])
+        revised = target()
+        if change=='move':
+            revised.ra += .2
+        else:
+            revised.meta['t0_met'] = T0+2e6
+            revised.t0_mjd = met_to_mjd(revised.meta['t0_met'])
+        snapshot = state.snapshot(revised, asdict(revised), T0+2e6+1)
+        state.reconcile(snapshot, None, clock[0])
+        before = state.items(orcus_id=revised.orcus_id)
+        if cycle:
+>           d.reconcile(state, None, clock[0], stamp=runner.startup_stamp)
+
+engine/tests/test_r5_round7.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r2/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r2/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+_ test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-timing] _
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r3')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r3/repo')
+change = 'timing', cycle = True
+
+    @pytest.mark.parametrize('change', ['move', 'timing'])
+    @pytest.mark.parametrize('cycle', [False, True], ids=['refresh', 'daemon_reconcile'])
+    def test_R6_2_reanchor_preserves_retry_and_claim_priority(tmp_path, toy_repo, change, cycle):
+        # sunlens/r2*, r3* and skeptic_reanchor/s1_daemon_cycle.py.
+        state, b, clock, stages, runner = runner_for(tmp_path, toy_repo)
+        for tk in (1000, 2000, 3000):
+            runner.one(next(i for i in state.items() if i['t_k']==tk))
+        other = target('gcn:other')
+        other.meta['t0_met'] = T0+1.5e6
+        other.t0_mjd = met_to_mjd(other.meta['t0_met'])
+        state.reconcile(state.snapshot(other, asdict(other), T0+2e6), None, clock[0])
+        revised = target()
+        if change=='move':
+            revised.ra += .2
+        else:
+            revised.meta['t0_met'] = T0+2e6
+            revised.t0_mjd = met_to_mjd(revised.meta['t0_met'])
+        snapshot = state.snapshot(revised, asdict(revised), T0+2e6+1)
+        state.reconcile(snapshot, None, clock[0])
+        before = state.items(orcus_id=revised.orcus_id)
+        if cycle:
+>           d.reconcile(state, None, clock[0], stamp=runner.startup_stamp)
+
+engine/tests/test_r5_round7.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r3/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_reanchor_preserves_r3/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+________________ test_R6_2_timing_revision_fetches_once_at_due _________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_timing_revision_fetc0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_timing_revision_fetc0/repo')
+
+    def test_R6_2_timing_revision_fetches_once_at_due(tmp_path, toy_repo):
+        # skeptic_reanchor/s2_shift_latency.py: delayed data delivery exposes backoff.
+        state, full, clock, stages, runner = runner_for(tmp_path, toy_repo)
+        clock[0] = wall_from_met(T0+3000+LATENCY_S+60)
+        item = next(i for i in state.items() if i['t_k']==3000)
+        runner.one(item)
+        partial = prepared(tmp_path/'partial', bundle(tmp_path/'partial_raw', stop=T0+3100))
+        with_sun(partial['ft2'], 100., 20.)
+        fetches = []
+        def fetch(item, anchor, snapshot_met, now_met):
+            fetches.append(now_met)
+            return full if now_met-LATENCY_S>=item['plan']['windows']['cum']['met_stop'] else partial
+        stages.fetch = fetch
+        clock[0] += 600
+        revised = target()
+        revised.meta['t0_met'] += 86400
+        revised.t0_mjd = met_to_mjd(revised.meta['t0_met'])
+        state.snapshot(revised, asdict(revised), met_from_wall(clock[0]))
+>       d.reconcile(state, None, clock[0], stamp=runner.startup_stamp)
+
+engine/tests/test_r5_round7.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/r5_daemon.py:136: in reconcile
+    return status(state.data)
+engine/r5_daemon.py:211: in status
+    db = readonly(data)
+engine/r5_state.py:37: in readonly
+    db = sqlite3.connect(uri,uri=True,factory=ReadonlyConnection)
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:28: in audit
+    writable(args[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = 'file:///Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_timing_revision_fetc0/data/state/ledger.sqlite3?mode=ro&immutable=1'
+
+    def writable(path):
+        if isinstance(path, int) or path is None:
+            return
+        p = Path(os.fsdecode(path)).resolve()
+        if p == Path('/dev/null'):
+            return
+        if not p.is_relative_to(BOUND):
+>           raise PermissionError('Verifier write boundary: '+str(p))
+E           PermissionError: Verifier write boundary: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/file:/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/pytest_unset/test_R6_2_timing_revision_fetc0/data/state/ledger.sqlite3?mode=ro&immutable=1
+
+RubinLAT_data/test_tmp_phase3/round11_verify/scripts/sitecustomize.py:16: PermissionError
+=============================== warnings summary ===============================
+engine/tests/round5_acquisition/test_repro_budget_timeout.py::test_acquisition_budget_shortened_timeout_misclassified
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round11_verify/unset.xml -
+=========================== short test summary info ============================
+FAILED engine/tests/round5_acquisition/test_repro_orphan_pending.py::test_acquisition_abandoned_pending_dirs_never_reclaimed
+FAILED engine/tests/test_cli.py::test_cli_poll_twice_and_dry_run_with_mock_http
+FAILED engine/tests/test_r5.py::test_readonly_commands - PermissionError: Ver...
+FAILED engine/tests/test_r5.py::test_daemon_lock_signal_heartbeat[False] - Pe...
+FAILED engine/tests/test_r5.py::test_daemon_lock_signal_heartbeat[True] - Per...
+FAILED engine/tests/test_r5.py::test_ended_reopens_append_only - PermissionEr...
+FAILED engine/tests/test_r5.py::test_explicit_r5_resolution_keeps_legacy - Pe...
+FAILED engine/tests/test_r5.py::test_poll_conflict_and_list_failure_continue
+FAILED engine/tests/test_r5.py::test_readonly_forecast_unresolved_placeholder
+FAILED engine/tests/test_r5.py::test_code_change_queues_p3_preserves_ended_event
+FAILED engine/tests/test_r5_round2.py::test_daemon_claims_waiting_item_once_per_cycle[C13]
+FAILED engine/tests/test_r5_round2.py::test_daemon_claims_waiting_item_once_per_cycle[C29]
+FAILED engine/tests/test_r5_round2.py::test_cycle_wall_time_cap - PermissionE...
+FAILED engine/tests/test_r5_round2.py::test_backlog_reads_measured_cost_receipt_once[preview]
+FAILED engine/tests/test_r5_round2.py::test_backlog_reads_measured_cost_receipt_once[status]
+FAILED engine/tests/test_r5_round3.py::test_X9_manifest_restart_finishes_adapter_after_raw_unlink
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[None]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[not_applicable]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_orphans_and_closed_empty_users_reclaimed[no_exposure]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_4_run_cleanup_preserves_diagnostics_and_manifest
+FAILED engine/tests/test_r5_round3.py::test_W_daemon_1_slow_poll_leaves_a_claim_budget
+FAILED engine/tests/test_r5_round3.py::test_X7_readonly_creates_no_sidecars[False]
+FAILED engine/tests/test_r5_round3.py::test_X7_readonly_creates_no_sidecars[True]
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[None] - Asserti...
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[not_applicable]
+FAILED engine/tests/test_r5_round3.py::test_W_state_8_orphans[no_exposure] - ...
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[merged]
+FAILED engine/tests/test_r5_round3.py::test_W_acquisition_7_legacy_retired_disposition_migrates_FINAL[not_applicable]
+FAILED engine/tests/test_r5_round5_daemon.py::test_daemon_1_policy_reread_saved_environment_explicit
+FAILED engine/tests/test_r5_round5_deletion.py::test_deletion_1_cleanup_deletes_sentinel_first
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[hard_kill_after_done]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[keep_toggled]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_cleanup_sweep_before_disk_guard[retention_raises_once]
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_6_cleanup_pfiles_and_published_duplicates
+FAILED engine/tests/test_r5_round5_disk.py::test_disk_2_interrupted_running_prep_reclaimed_before_low_guard
+FAILED engine/tests/test_r5_round5_state.py::test_state_render_failure_reclassifies_final_reconcile
+FAILED engine/tests/test_r5_round6.py::test_R5_3_cli_policy_reaches_runner_record
+FAILED engine/tests/test_r5_round6.py::test_R5_3_medium_CLI_cut_reaches_record
+FAILED engine/tests/test_r5_round7.py::test_R6_1_excluded_sun_final_reclaims_acquisitions_and_runs
+FAILED engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-move]
+FAILED engine/tests/test_r5_round7.py::test_R6_2_reanchor_preserves_retry_and_claim_priority[daemon_reconcile-timing]
+FAILED engine/tests/test_r5_round7.py::test_R6_2_timing_revision_fetches_once_at_due
+42 failed, 675 passed, 2 warnings in 241.44s (0:04:01)

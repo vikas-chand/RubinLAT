@@ -1,0 +1,132 @@
+{
+  "verdict": "CONFIRMED_WITH_FINDINGS",
+  "findings_count": 2,
+  "blocking_count": 1,
+  "live_ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "live_ledger_sha_unchanged": true,
+  "findings": [
+    {
+      "id": "R10V-1",
+      "severity": "medium",
+      "blocking": true,
+      "category": "FT2_metadata_validation",
+      "claim": "R9V-3 is done; incompatible effective FT2 epochs fail before output.",
+      "evidence": "Both scratch primary HDUs contain MJDREF=51910.25. Their SC_DATA extensions contain MJDREFI/MJDREFF=51910/0.25 and 51911/0.25. geometry_metadata returns 51910.25 for both because the inherited scalar wins over extension split keywords; join_spacecraft writes the two-row joined file. The converse valid same-extension case is falsely rejected when primary scalars differ. Native 496125-row split/rejoin remains identical.",
+      "file": "engine/r5_moon.py",
+      "line": 11,
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_moon.py",
+      "related_locations": [
+        {
+          "file": "engine/r5_moon.py",
+          "line": 14
+        },
+        {
+          "file": "engine/r5_data.py",
+          "line": 226
+        },
+        {
+          "file": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+          "line": 1443
+        },
+        {
+          "file": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+          "line": 1459
+        }
+      ],
+      "artifacts": [
+        "code_probes.json",
+        "code_probes_completed/primary_scalar_masks_extension_split/a.fits",
+        "code_probes_completed/primary_scalar_masks_extension_split/b.fits",
+        "code_probes_completed/primary_scalar_masks_extension_split/joined.fits",
+        "scripts/code_probes.py"
+      ],
+      "recommendation": "Resolve epoch and frame keyword families in the extension first, then fall back to the primary. Reject contradictory same-scope encodings; regress scalar/split and frame aliases across HDUs. Reassess the R9V-3 and six-of-seven completion labels.",
+      "blocking_scope": "Blocks claiming the required R9V-3 fix complete; does not invalidate native-archive P6/P7 results or the retained Sun policy."
+    },
+    {
+      "id": "R10V-2",
+      "severity": "medium",
+      "blocking": false,
+      "category": "scientific_interpretation",
+      "claim": "The page warning says the named source is N sigma brighter/fainter than its catalog flux and attributes the residual to its variability.",
+      "evidence": "The statistic compares selected photons with the total model in a 1-degree aperture, including diffuse emission, overlapping sources and fitted target. It estimates neither a deblended source flux nor a cause for the residual. The report correctly states this at line 1482, but the emitted warning at r5_neighbours.py:100-101 and the June example at report:1561 retain the stronger prescribed wording.",
+      "file": "engine/r5_neighbours.py",
+      "line": 100,
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_neighbours.py",
+      "related_locations": [
+        {
+          "file": "engine/r5_neighbours.py",
+          "line": 105
+        },
+        {
+          "file": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+          "line": 1482
+        },
+        {
+          "file": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+          "line": 1561
+        }
+      ],
+      "artifacts": [
+        "p7_verification.json",
+        "evaluator_probe.json",
+        "report_audit.json"
+      ],
+      "recommendation": "Describe an excess/deficit around the catalog source relative to the total frozen-model prediction; identify source variability as one possible explanation. This is a wording/scientific-interpretation finding, not a deviation from the PI-prescribed sentence."
+    }
+  ],
+  "verification": {
+    "V1": "Complete: all 51 real-data and 112 historical source/window rows audited, 35+98 usable apertures independently recomputed; candidate selection and all skip reasons confirmed; scratch evaluator model/fit-output preservation checked.",
+    "V2": "Complete: 54/0 SHORT, 35/0 MEDIUM, 5/1 LONG, 14/11 diffuse diagnostics; 472/273/30/51 occurrence counts match. Wider scan of 1753 raw JSON artifacts finds no novel QC payload; copied historical QC excluded from unique-fit census. Valid zero-Prefactor non-detection passes.",
+    "V3": "Complete with R10V-1: source diff, nine protected files, identity/digests/FINAL/cleanup/SHORT/Sun/Moon reviewed and probed; 684/684 current suite passes, 40/40 expected round9 failures.",
+    "V4": "Complete: fresh operational-root clone, 1292 claims, zero reruns, 2584 revision rows; exact recipe counts and invariants reproduced; only approved Moon/P6/P7 settings and fingerprints differ from regenerated round9 plans.",
+    "V5": "Complete: 123 numeric lines, 719 numeric tokens, 370 checked table cells, 47 resolved links; two interpretation/completion findings; historical limited-caution statement supported, including native-grid counterfactual."
+  },
+  "tests": {
+    "unset": {
+      "tests": 684,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 684,
+      "new_round10_cases": 40
+    },
+    "set": {
+      "tests": 684,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 684,
+      "new_round10_cases": 40
+    },
+    "round9_negative": {
+      "tests": 40,
+      "errors": 0,
+      "failures": 40,
+      "skipped": 0,
+      "passed": 0,
+      "new_round10_cases": 40
+    },
+    "harness_note": "Initial runs had 18 failures each because the verifier write guard resolved dir_fd-relative deletions against cwd. Corrected guard resolves the pinned directory; complete final runs pass. Initial logs retained; no source/test changes."
+  },
+  "constraints": {
+    "writes_only": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify",
+    "no_network": true,
+    "no_project_commits": true,
+    "toy_repo_commits_only": true,
+    "fermitools_processes_serial_under_live_lock": true,
+    "activated_environment": "threeML",
+    "fermitools_seconds": 49.270163999,
+    "new_fits": 0,
+    "protected_science_files_unchanged": 9,
+    "initial_hashed_files": 232,
+    "prior_metadata_files_checked": 346696
+  },
+  "limitations": [
+    "September exclusion is an accepted brief error and is not a finding.",
+    "The one historical warning is local/unadjusted across sources and windows; it is not a diagnosis of the confound.",
+    "The reported 1805.610-second driver sum contains an initial duration recorded only to one-second precision.",
+    "Footprint command numbers were traced to their saved request/write logs and copied daemon heartbeat, not rerun; V4 claims were independently executed on a fresh clone."
+  ],
+  "completed_utc": "2026-10-27T05:21:00.599662+00:00"
+}

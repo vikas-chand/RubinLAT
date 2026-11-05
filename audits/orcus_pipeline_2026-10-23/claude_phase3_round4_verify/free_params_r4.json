@@ -1,0 +1,944 @@
+{
+ "r5_runs/20/f22ab255a54949d0b1e9e4aa698c325c/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_20:Prefactor",
+   "R5_20:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/20/f22ab255a54949d0b1e9e4aa698c325c/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_20:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/20/f22ab255a54949d0b1e9e4aa698c325c/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/20/f22ab255a54949d0b1e9e4aa698c325c/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 200000.0,
+  "n_free": 1,
+  "free": [
+   "R5_20:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/20/f22ab255a54949d0b1e9e4aa698c325c/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 200000.0,
+  "n_free": 1,
+  "free": [
+   "R5_20:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/21/29a2dcda2e33443d8c604cba43c881e2/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_21:Prefactor",
+   "R5_21:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/21/29a2dcda2e33443d8c604cba43c881e2/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_21:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/21/29a2dcda2e33443d8c604cba43c881e2/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/21/29a2dcda2e33443d8c604cba43c881e2/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 300000.0,
+  "n_free": 1,
+  "free": [
+   "R5_21:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/21/29a2dcda2e33443d8c604cba43c881e2/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 300000.0,
+  "n_free": 1,
+  "free": [
+   "R5_21:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/22/5c50f725804b492b811c77e8f5edc8c0/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_22:Prefactor",
+   "R5_22:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/22/5c50f725804b492b811c77e8f5edc8c0/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_22:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/22/5c50f725804b492b811c77e8f5edc8c0/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/22/5c50f725804b492b811c77e8f5edc8c0/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 400000.0,
+  "n_free": 1,
+  "free": [
+   "R5_22:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/22/5c50f725804b492b811c77e8f5edc8c0/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 400000.0,
+  "n_free": 1,
+  "free": [
+   "R5_22:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/23/3d8e8a75726449ecaa24e536d85ddc4e/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_23:Prefactor",
+   "R5_23:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/23/3d8e8a75726449ecaa24e536d85ddc4e/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_23:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/23/3d8e8a75726449ecaa24e536d85ddc4e/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/23/3d8e8a75726449ecaa24e536d85ddc4e/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 500000.0,
+  "n_free": 1,
+  "free": [
+   "R5_23:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/23/3d8e8a75726449ecaa24e536d85ddc4e/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 500000.0,
+  "n_free": 1,
+  "free": [
+   "R5_23:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/24/804ba8eed55145eb92d9272bb216bfe6/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_24:Prefactor",
+   "R5_24:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/24/804ba8eed55145eb92d9272bb216bfe6/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_24:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/24/804ba8eed55145eb92d9272bb216bfe6/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/24/804ba8eed55145eb92d9272bb216bfe6/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 600000.0,
+  "n_free": 1,
+  "free": [
+   "R5_24:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/24/804ba8eed55145eb92d9272bb216bfe6/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 600000.0,
+  "n_free": 1,
+  "free": [
+   "R5_24:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/25/5ecf5c02135341f8b23268ceda638bb5/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_25:Prefactor",
+   "R5_25:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/25/5ecf5c02135341f8b23268ceda638bb5/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_25:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/25/5ecf5c02135341f8b23268ceda638bb5/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/25/5ecf5c02135341f8b23268ceda638bb5/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 700000.0,
+  "n_free": 1,
+  "free": [
+   "R5_25:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/25/5ecf5c02135341f8b23268ceda638bb5/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 700000.0,
+  "n_free": 1,
+  "free": [
+   "R5_25:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/26/f7b56146b3b3410e9d5d7ecd9197091e/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 2,
+  "free": [
+   "R5_26:Prefactor",
+   "R5_26:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/26/f7b56146b3b3410e9d5d7ecd9197091e/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 1,
+  "free": [
+   "R5_26:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/26/f7b56146b3b3410e9d5d7ecd9197091e/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 100000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/26/f7b56146b3b3410e9d5d7ecd9197091e/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 800000.0,
+  "n_free": 1,
+  "free": [
+   "R5_26:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/26/f7b56146b3b3410e9d5d7ecd9197091e/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 800000.0,
+  "n_free": 1,
+  "free": [
+   "R5_26:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/27/451acb466a0047998e724f2f201e2031/bin/model.xml": {
+  "recipe": "SHORT",
+  "duration": 64000.0,
+  "n_free": 2,
+  "free": [
+   "R5_27:Prefactor",
+   "R5_27:Index"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/27/451acb466a0047998e724f2f201e2031/bin/model_g2.xml": {
+  "recipe": "SHORT",
+  "duration": 64000.0,
+  "n_free": 1,
+  "free": [
+   "R5_27:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/27/451acb466a0047998e724f2f201e2031/bin/model_nogrb.xml": {
+  "recipe": "SHORT",
+  "duration": 64000.0,
+  "n_free": 0,
+  "free": [],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/27/451acb466a0047998e724f2f201e2031/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 864000.0,
+  "n_free": 1,
+  "free": [
+   "R5_27:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/27/451acb466a0047998e724f2f201e2031/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 864000.0,
+  "n_free": 1,
+  "free": [
+   "R5_27:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/58/a5d53ba98b3c43c883eba4b2779e15d6/bin/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 136000.0,
+  "n_free": 1,
+  "free": [
+   "R5_58:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/58/a5d53ba98b3c43c883eba4b2779e15d6/bin/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 136000.0,
+  "n_free": 1,
+  "free": [
+   "R5_58:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/58/a5d53ba98b3c43c883eba4b2779e15d6/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 1000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_58:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/58/a5d53ba98b3c43c883eba4b2779e15d6/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 1000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_58:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/59/0f63f1a4e62c42068098e9e4904db498/bin/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 1000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_59:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/59/0f63f1a4e62c42068098e9e4904db498/bin/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 1000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_59:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/59/0f63f1a4e62c42068098e9e4904db498/cum/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 2000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_59:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/59/0f63f1a4e62c42068098e9e4904db498/cum/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 2000000.0,
+  "n_free": 1,
+  "free": [
+   "R5_59:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/60/a01a676f6a504882a5a6bbcb900a9c41/bin/model.xml": {
+  "recipe": "MEDIUM",
+  "duration": 678400.0,
+  "n_free": 1,
+  "free": [
+   "R5_60:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/60/a01a676f6a504882a5a6bbcb900a9c41/bin/model_g2.xml": {
+  "recipe": "MEDIUM",
+  "duration": 678400.0,
+  "n_free": 1,
+  "free": [
+   "R5_60:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ "r5_runs/60/a01a676f6a504882a5a6bbcb900a9c41/cum/model.xml": {
+  "recipe": "LONG",
+  "duration": 2678400.0,
+  "n_free": 8,
+  "free": [
+   "R5_60:Prefactor",
+   "GalDiffuse:Prefactor",
+   "IsoDiffuse:Normalization",
+   "4FGL J1215.1+0731:Prefactor",
+   "4FGL J1216.1+0930:Prefactor",
+   "4FGL J1223.0+1100:norm",
+   "4FGL J1223.5+0818:Prefactor",
+   "4FGL J1226.7+0637:norm"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1.0",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "1.0",
+    "1"
+   ]
+  }
+ },
+ "r5_runs/60/a01a676f6a504882a5a6bbcb900a9c41/cum/model_g2.xml": {
+  "recipe": "LONG",
+  "duration": 2678400.0,
+  "n_free": 8,
+  "free": [
+   "4FGL J1215.1+0731:Prefactor",
+   "4FGL J1216.1+0930:Prefactor",
+   "4FGL J1223.0+1100:norm",
+   "4FGL J1223.5+0818:Prefactor",
+   "4FGL J1226.7+0637:norm",
+   "GalDiffuse:Prefactor",
+   "IsoDiffuse:Normalization",
+   "R5_60:Prefactor"
+  ],
+  "diffuse": {
+   "GalDiffuse": [
+    "1",
+    "0"
+   ],
+   "IsoDiffuse": [
+    "0.01000443405",
+    "1"
+   ]
+  }
+ }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "window": "short",
+    "model": "dominguez",
+    "all_indices_max_intrinsic_flux_bias": 0.004685362677244398,
+    "all_indices_max_intrinsic_UL_bias": 0.004681004016985124,
+    "gamma2_z4": {
+      "window": "short",
+      "model": "dominguez",
+      "gamma": 2.0,
+      "z": 4.0,
+      "count_loss": 0.0028504578975655503,
+      "intrinsic_flux_bias": 0.002851081025142088,
+      "intrinsic_UL_bias": 0.002852702306990418,
+      "observed_photon_flux_bias": -0.0011718066323234133,
+      "observed_photon_UL_bias": -0.0011734306445332354,
+      "observed_energy_flux_bias": 0.13351062742589392,
+      "observed_energy_UL_bias": 0.13350878443116154,
+      "stat_fraction_fixed_gamma": 0.05536990065351789,
+      "unabsorbed_loglike": -2092.1537813054483,
+      "absorbed_loglike": -2091.97325634728,
+      "intrinsic_flux_absorbed_fit": 6.389780888360898e-05,
+      "intrinsic_UL_absorbed_fit": 6.989614577547123e-05
+    }
+  },
+  {
+    "window": "short",
+    "model": "gilmore",
+    "all_indices_max_intrinsic_flux_bias": 0.015039111798928362,
+    "all_indices_max_intrinsic_UL_bias": 0.015083932849493054,
+    "gamma2_z4": {
+      "window": "short",
+      "model": "gilmore",
+      "gamma": 2.0,
+      "z": 4.0,
+      "count_loss": 0.010265548825969972,
+      "intrinsic_flux_bias": 0.009213769367394153,
+      "intrinsic_UL_bias": 0.009283885001731496,
+      "observed_photon_flux_bias": -0.0031787509675474945,
+      "observed_photon_UL_bias": -0.0032492936860835098,
+      "observed_energy_flux_bias": 0.3452238414867368,
+      "observed_energy_UL_bias": 0.34512864312804403,
+      "stat_fraction_fixed_gamma": 0.05536990065351789,
+      "unabsorbed_loglike": -2092.1537813054483,
+      "absorbed_loglike": -2095.3669319245696,
+      "intrinsic_flux_absorbed_fit": 6.430815152979169e-05,
+      "intrinsic_UL_absorbed_fit": 7.034987301007981e-05
+    }
+  },
+  {
+    "window": "medium",
+    "model": "dominguez",
+    "all_indices_max_intrinsic_flux_bias": 0.011715923232820225,
+    "all_indices_max_intrinsic_UL_bias": 0.011287081306847857,
+    "gamma2_z4": {
+      "window": "medium",
+      "model": "dominguez",
+      "gamma": 2.0,
+      "z": 4.0,
+      "count_loss": 0.0035172884164517138,
+      "intrinsic_flux_bias": 0.00733260774696376,
+      "intrinsic_UL_bias": 0.00706884794920748,
+      "observed_photon_flux_bias": -0.00566088058497638,
+      "observed_photon_UL_bias": -0.0053966765957198515,
+      "observed_energy_flux_bias": 0.12841624476186775,
+      "observed_energy_UL_bias": 0.1287160741335447,
+      "stat_fraction_fixed_gamma": 0.07216769768252014,
+      "unabsorbed_loglike": -12500.664508953698,
+      "absorbed_loglike": -12499.25295612045,
+      "intrinsic_flux_absorbed_fit": 3.0569617097066124e-07,
+      "intrinsic_UL_absorbed_fit": 3.428922722906149e-07
+    }
+  },
+  {
+    "window": "medium",
+    "model": "gilmore",
+    "all_indices_max_intrinsic_flux_bias": 0.03822624820686926,
+    "all_indices_max_intrinsic_UL_bias": 0.03686171858586773,
+    "gamma2_z4": {
+      "window": "medium",
+      "model": "gilmore",
+      "gamma": 2.0,
+      "z": 4.0,
+      "count_loss": 0.012412710980658548,
+      "intrinsic_flux_bias": 0.025402032229838167,
+      "intrinsic_UL_bias": 0.024507579470385177,
+      "observed_photon_flux_bias": -0.019465618817844477,
+      "observed_photon_UL_bias": -0.018565717820725136,
+      "observed_energy_flux_bias": 0.3232444916718833,
+      "observed_energy_UL_bias": 0.3244589203144086,
+      "stat_fraction_fixed_gamma": 0.07216769768252014,
+      "unabsorbed_loglike": -12500.664508953698,
+      "absorbed_loglike": -12495.890206837475,
+      "intrinsic_flux_absorbed_fit": 3.11363896595717e-07,
+      "intrinsic_UL_absorbed_fit": 3.490221059534087e-07
+    }
+  }
+]

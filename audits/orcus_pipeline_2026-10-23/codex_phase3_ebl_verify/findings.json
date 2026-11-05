@@ -1,0 +1,20 @@
+{
+  "verdict": "CONFIRMED_WITH_FINDINGS",
+  "findings_count": 1,
+  "blocking_count": 0,
+  "findings": [
+    {
+      "id": "EBL-V1",
+      "severity": "low",
+      "blocking": false,
+      "claim": "The first-line 5% flux threshold is stated without its photon-flux and two-window scope.",
+      "evidence": "EBL_STUDY.md:1 says \"not reached through 4 (SHORT)\" and \"not reached through 4 (MEDIUM)\". Lines 3, 22 and 29 correctly qualify photon flux, two saved windows, five tested indices and two models; those qualifications should travel with the headline. Independent grid maxima are 1.509/1.514% SHORT and 3.832/3.695% MEDIUM photon flux/profile UL, while physical energy-flux loss crosses 5% at z=1.17594/0.83812.",
+      "file_line": "RubinLAT_data/test_tmp_phase3/ebl_study/EBL_STUDY.md:1",
+      "evidence_files": [
+        "outputs/numerical_summary.json",
+        "outputs/native_python_tables_thresholds.json"
+      ],
+      "recommendation": "Say: photon-flux/profile-UL bias <5% at the tested z<=4, for these two saved windows and tested Gamma values. Do not imply a recipe-wide or universal redshift bound."
+    }
+  ]
+}

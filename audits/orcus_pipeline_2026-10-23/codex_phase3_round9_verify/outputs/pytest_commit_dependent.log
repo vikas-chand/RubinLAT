@@ -1,0 +1,37 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_merge_end_to_end_and_applied_dedup ____________________
+engine/tests/test_autofix.py:96: in test_merge_end_to_end_and_applied_dedup
+    assert row['status'] == 'merged', row['metadata'].get('reason')
+E   AssertionError: Verification/merge failed: RuntimeError: Verification hard rule: git commits forbidden
+E   assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+______________________ test_manual_approval_runs_verifier ______________________
+engine/tests/test_autofix.py:162: in test_manual_approval_runs_verifier
+    assert manager.decide(incident['id'], True)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+________________ test_supervisor_to_agent_to_restart_to_result _________________
+engine/tests/test_autofix.py:220: in test_supervisor_to_agent_to_restart_to_result
+    assert finish(manager, incident)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+_____________ test_rejected_items_are_not_requeued_by_a_later_fix ______________
+engine/tests/test_autofix.py:250: in test_rejected_items_are_not_requeued_by_a_later_fix
+    assert finish(manager, retry)['status'] == 'merged'
+E   AssertionError: assert 'held' == 'merged'
+E     
+E     - merged
+E     + held
+=========================== short test summary info ============================
+FAILED engine/tests/test_autofix.py::test_merge_end_to_end_and_applied_dedup
+FAILED engine/tests/test_autofix.py::test_manual_approval_runs_verifier - Ass...
+FAILED engine/tests/test_autofix.py::test_supervisor_to_agent_to_restart_to_result
+FAILED engine/tests/test_autofix.py::test_rejected_items_are_not_requeued_by_a_later_fix
+4 failed in 7.95s

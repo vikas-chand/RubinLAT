@@ -1,0 +1,116 @@
+{
+  "submit_ast_unchanged_except_endpoint_read": true,
+  "submissions": {
+    "round11": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+          "kwargs": {
+            "allow_redirects": false,
+            "data": {
+              "shapefield": "12.0",
+              "coordsystem": "J2000",
+              "coordfield": "100.00000,40.00000",
+              "destination": "query",
+              "timefield": "100000.0, 200000.0",
+              "timetype": "MET",
+              "energyfield": "100.0, 100000.0",
+              "photonOrExtendedOrNone": "Photon",
+              "spacecraft": "on"
+            },
+            "timeout": 45.0
+          }
+        }
+      ],
+      "result": "https://fermi.gsfc.nasa.gov/query_result",
+      "session_verify": true,
+      "trust_env": true
+    },
+    "round12": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+          "kwargs": {
+            "allow_redirects": false,
+            "data": {
+              "shapefield": "12.0",
+              "coordsystem": "J2000",
+              "coordfield": "100.00000,40.00000",
+              "destination": "query",
+              "timefield": "100000.0, 200000.0",
+              "timetype": "MET",
+              "energyfield": "100.0, 100000.0",
+              "photonOrExtendedOrNone": "Photon",
+              "spacecraft": "on"
+            },
+            "timeout": 45.0
+          }
+        }
+      ],
+      "result": "https://fermi.gsfc.nasa.gov/query_result",
+      "session_verify": true,
+      "trust_env": true
+    }
+  },
+  "endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+  "astroquery_endpoint": "https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi",
+  "timer_controls": [
+    {
+      "initial": 0,
+      "interval": 0,
+      "elapsed": 0.03003350005019456,
+      "after": [
+        0.0,
+        0.0
+      ],
+      "handler_restored": true,
+      "expired_prior_alarm_delivered": 0,
+      "exception_control": false
+    },
+    {
+      "initial": 1.0,
+      "interval": 0.3,
+      "elapsed": 0.030045791994780302,
+      "after": [
+        0.977464,
+        0.3
+      ],
+      "handler_restored": true,
+      "expired_prior_alarm_delivered": 0,
+      "exception_control": false
+    },
+    {
+      "initial": 1.0,
+      "interval": 0.3,
+      "elapsed": 0.02715374995023012,
+      "after": [
+        0.98036,
+        0.3
+      ],
+      "handler_restored": true,
+      "expired_prior_alarm_delivered": 0,
+      "exception_control": true
+    },
+    {
+      "initial": 0.01,
+      "interval": 0.1,
+      "elapsed": 0.04752699995879084,
+      "after": [
+        0.0,
+        0.1
+      ],
+      "handler_restored": true,
+      "expired_prior_alarm_delivered": 1,
+      "exception_control": false
+    }
+  ],
+  "scheduler_store_unchanged": {
+    "code/rubinlat/store.py": true,
+    "code/rubinlat/scheduler.py": true,
+    "engine/r5_daemon.py": true,
+    "engine/r5_state.py": true,
+    "engine/r5_runner.py": true
+  }
+}

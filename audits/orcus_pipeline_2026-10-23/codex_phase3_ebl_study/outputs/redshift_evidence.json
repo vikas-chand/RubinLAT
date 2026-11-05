@@ -1,0 +1,13 @@
+{
+  "short_redshift": {
+    "path": "/Users/salim/Desktop/Projects/LAT_Localization_Systematics/data/heasarc_fermilgrb.csv",
+    "line": 165,
+    "sha256": "8fb45915399474e60e94590a828c45761e422cdd43615a42a381806cf3916ad2",
+    "row": {
+      "name": "GRB090902462",
+      "gcn_name": "GRB090902B",
+      "redshift": "1.822",
+      "gbm_cat_name": "GRB090902462"
+    }
+  }
+}

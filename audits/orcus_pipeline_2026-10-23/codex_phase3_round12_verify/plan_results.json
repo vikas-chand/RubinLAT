@@ -1,0 +1,46 @@
+{
+  "status_paths": 314,
+  "classifications": {
+    "commit": 90,
+    "ask PI": 9,
+    "exclude": 215
+  },
+  "missing_from_plan": [],
+  "not_in_status": [],
+  "status_mismatches": [],
+  "core_count": 92,
+  "core_equals_nul": true,
+  "pin_count": 93,
+  "pin_mismatches": [],
+  "core_classifications": {
+    "commit": 90,
+    "ask PI": 2
+  },
+  "core_not_commit": [
+    "engine/prep.py",
+    "engine/rubinlat_search.py"
+  ],
+  "commit_missing_from_core": [],
+  "large_core": [],
+  "binary_core": [],
+  "secret_match_count": 2,
+  "machine_path_count": 18,
+  "ignore_patch_exit": 0,
+  "ignore_results": {
+    ".env": true,
+    ".env.local": true,
+    ".env.example": false,
+    "nested/.env": true,
+    "nested/.env.test": true,
+    "nested/secret.key": true,
+    "nested/cert.pem": true,
+    ".pytest_cache/test": true,
+    "RubinLAT_data/test.fits": true,
+    "engine/tests/fixtures/x.fit": true,
+    "audits/orcus_pipeline_2026-10-23/example.json": true,
+    "engine/fssc_probe.py": false
+  },
+  "head": "d13b1107b58371e7c3f6183cebbd9e677caf8501",
+  "branch": "orcus-pipeline",
+  "core_paths_with_pathspec_magic": []
+}

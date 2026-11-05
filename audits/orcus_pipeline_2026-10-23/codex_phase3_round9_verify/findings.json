@@ -1,0 +1,91 @@
+{
+  "verdict": "CONFIRMED_WITH_FINDINGS",
+  "findings_count": 3,
+  "blocking_count": 1,
+  "confound_verdict": "time",
+  "confound_detail": "Time-dependent source variability supported; a smaller solar contribution is not excluded.",
+  "live_ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8",
+  "live_ledger_sha_unchanged": true,
+  "findings": [
+    {
+      "id": "R9V-1",
+      "severity": "high",
+      "blocking": true,
+      "category": "scientific_interpretation",
+      "claim": "Sun threshold: measured",
+      "file": "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+      "line": 1422,
+      "evidence": "Inner 5-degree exposure-corrected rate rises 24.38 +/- 3.10 percent on 2026-06-15 (conditional step interval June 15\u201316), when the Sun is about 99 degrees away. Above 1 GeV, aperture ratios across this boundary are 2.338 +/- 0.421 for 3C 273 and 3.942 +/- 1.205 for MG1 J123931+0443. June inner excess is 75.0 counts opposite the Sun and 8.4 sunward. The 84.94\u2013120.15 degree bracket is a time/source contrast, not a measured solar threshold.",
+      "artifacts": [
+        "outputs/v2_lightcurve.json",
+        "outputs/daily_lightcurve.csv",
+        "outputs/spatial_sectors.json",
+        "outputs/source_apertures.csv",
+        "figures/archive_lightcurve.png",
+        "figures/spatial_residuals.png"
+      ],
+      "recommendation": "Keep 25 degrees unchanged; relabel the outcome as a confounded background/source-variability measurement. A causal Sun-threshold decision requires independent season/field controls or modeling the variable sources.",
+      "blocking_scope": "Blocks treating this experiment as a measured Sun-cut threshold; does not block retaining the existing 25-degree policy.",
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md"
+    },
+    {
+      "id": "R9V-2",
+      "severity": "medium",
+      "blocking": false,
+      "category": "diagnostic_QC",
+      "claim": "Formal diffuse PASS labels do not establish an interior, identifiable diffuse solution",
+      "file": "engine/product_likelihood.py",
+      "line": 42,
+      "evidence": "Nine of 11 late isotropic estimates are only 0.00159\u20130.03246 reported sigma above the 0.01 floor; 10/11 are within 0.210 sigma. The inverse observed Poisson-Hessian covariance gives Galactic\u2013isotropic correlations from -0.9692 to -0.9834. Reconstructed MINUIT covariance near boundaries is unstable and can disguise this degeneracy. The likelihood difference and normalizations quantify model tension, not solar emission.",
+      "artifacts": [
+        "outputs/v4_table.csv",
+        "outputs/v4_covariance.json"
+      ],
+      "recommendation": "Retain numerical likelihood differences as diagnostics, disclose boundary proximity in error units and covariance, and do not use these columns as a Sun metric. Original covariance was not saved; verifier reconstruction is explicitly labeled.",
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/product_likelihood.py"
+    },
+    {
+      "id": "R9V-3",
+      "severity": "medium",
+      "blocking": false,
+      "category": "code_correctness",
+      "claim": "FT2 join silently discards later chunks effective coordinate/time metadata",
+      "file": "engine/r5_data.py",
+      "line": 224,
+      "evidence": "A second scratch FT2 chunk with EQUINOX 1950 is rejected by spacecraft_moon_angles alone, but join_spacecraft accepts it with a preceding EQUINOX 2000 chunk and emits both rows with 2000 metadata. Column definitions are compared, effective header geometry is not. The native archive has consistent J2000 metadata, so its numerical Moon check is unaffected.",
+      "artifacts": [
+        "outputs/v3_code_review.json",
+        "outputs/independent_source.diff",
+        "scratch/metadata_check/0.fits",
+        "scratch/metadata_check/1.fits",
+        "scratch/metadata_check/joined.fits"
+      ],
+      "recommendation": "Validate effective Moon geometry across all FT2 chunks before concatenation, or normalize coordinates/times explicitly; add a mixed-metadata regression. Qualify M1 done until this input-validation edge case is addressed.",
+      "file_absolute": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/engine/r5_data.py"
+    }
+  ],
+  "verification": {
+    "V1": "Complete: independent Almanac Sun, JPL DE405 Moon, Cartesian counts, manual STG 13x13 model integration, lifetimes and sign enumeration.",
+    "V2": "Complete: 201 daily bins, exposures, spatial residuals, 11 catalog source apertures, provenance and all 14 within-window splits. Annular change date depends on exposure weighting.",
+    "V3": "Complete with test limitation: both pristine FGL states give 479 passes and 165 commit-blocked errors; copied existing toy baseline gives 640 passes and 4 commit-dependent failures in each state. All 26 new M1 tests pass and all 26 fail on round8.",
+    "V4": "Complete: each floor/error distance, reconstructed MINUIT covariance and independent physical-template covariance.",
+    "V5": "Complete: 374 numeric table cells match artifacts; 106 numeric lines traced; interpretation findings listed."
+  },
+  "constraints": {
+    "no_network": true,
+    "no_git_commits": true,
+    "writes_only": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round9_verify",
+    "fermitools_serial_live_lock": true,
+    "fermitools_seconds": 1287.3928347500002,
+    "earlier_evidence_files_stat_checked": 306821,
+    "protected_files_hashed": 750
+  },
+  "limitations": [
+    "One field/season; source-aperture rates include diffuse background and are not deblended likelihood fluxes.",
+    "3C 279: 1-degree aperture lies outside native archive; 3-degree aperture is partially covered.",
+    "Annulus uses eight azimuthal exposure samples; breakpoint changes under central-exposure weighting.",
+    "Step-date uncertainty is conditional on the two-rate model; statistical errors exclude exposure/spectral systematics.",
+    "Overlapping late-window stack is descriptive; no independent-trials significance assigned.",
+    "Four autofix tests necessarily create commits and cannot pass under the user hard rule."
+  ]
+}

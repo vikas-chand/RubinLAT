@@ -1,0 +1,147 @@
+{
+  "outputs/windows/short/ft2.fits": {
+    "sha256": "cea0d7e60e6ad30efb051358445b2331d5b42374af316a3ac024f68645a40445",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/ft2.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/ltcube.fits": {
+    "sha256": "59b58d15201bda22230bf9f678591f19b1c2b726c0ff3a8010c4969eecb0325b",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/ltcube.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/gtmktime.fits": {
+    "sha256": "666124245d351b806092abef915dabfdf29d4fe6ee205a0aa997d22600b12f05",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/gtmktime.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/prep_meta.json": {
+    "sha256": "1fdc61705730e51e068e8b357283742f449af504a9bd343a37910da78a71b397",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/prep_meta.json",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/model.xml": {
+    "sha256": "2e2d92381df49879fbefa0ee42c79f10f3de806e2fae0a082fcdd8d555eff2b8",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/model.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/diffrsp.fits": {
+    "sha256": "52346c31f1b3dcdb20e3d76df5c258cc42492ceb5e664c37ae454d370b7f5104",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/diffrsp.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/expmap.fits": {
+    "sha256": "20ca74f4d97c5c52f7bbb811edd2b68598ae5f3af2fca7bc71976a0dcb172401",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/expmap.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/model_fitted.xml": {
+    "sha256": "fb37fcc4dcdf587809de5ac8760ed8c804361879c67e4f0da312ecdefcae4637",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/model_fitted.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/short/gate.json": {
+    "sha256": "4b85df5ebe3381ac76a996b4855bee6b30b79f99351553a1989fb093edfbf346",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/gate.json",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/ft2.fits": {
+    "sha256": "fed2af8f002922a7b0429118e1c73364db5809fcce525f49e013aff2bd908955",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/ft2.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/ltcube.fits": {
+    "sha256": "a858da996187b18e20e0ce7e6fd95ec2af14c66a414d7fb3a6ff7a32f665d688",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/ltcube.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/gtmktime.fits": {
+    "sha256": "8584dcb98f4e3e2b3daa9a691dd583465fb14b516d0009ba0b3d35d6a052e9aa",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/gtmktime.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/prep_meta.json": {
+    "sha256": "59d5b680a889f90e14dad54c1c71b9f531d073a7e29ce0312b7b0a5ddf423f76",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/prep_meta.json",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/model.xml": {
+    "sha256": "62733a3a5eead5e02e25da227f2255f56aed512a63afc4d3274767be99c9461f",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/model.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/ccube.fits": {
+    "sha256": "30301eb5708cd2d9daa85dcc916a03524ee5ff47e7a0511742438a253812bf51",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/ccube.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/srcmaps.fits": {
+    "sha256": "085f0f1d41b66fa0f6e97dd72d7fa5ff8044e698ad6fa4d6c7caa855a07d2cfe",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/srcmaps.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/bexpmap.fits": {
+    "sha256": "e56a075050ab53c31d3a1945c0153b6fd1239c1e3c73ba00f18735e12529c878",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/bexpmap.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/model_g2.xml": {
+    "sha256": "44a2bf7671b86b1227fa0a4e86ba930cc84322ecc0905232971b61bfadbe72b5",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/model_g2.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/medium/model_free.xml": {
+    "sha256": "34b3077fa578e4ad33f4104a246d6fd4bff91f4cd3ef4a5e433681408c3f6ba5",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/medium/model_free.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/ft2.fits": {
+    "sha256": "4ca2b222b43814962c4cb93c627f7005d08d7d6019281c292b7a7c99e6d2c6a4",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/ft2.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/ltcube.fits": {
+    "sha256": "317cc05ca866bc49d8fcf201ffd350cb8d2df95e4dbbd6b44d92e420d67b9049",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/ltcube.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/gtmktime.fits": {
+    "sha256": "ba21dc3528bc7fdb2c920b4d8395b8b062fdcc202ac3e082cb143492b32799a5",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/gtmktime.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/prep_meta.json": {
+    "sha256": "eb3df5c50aeae7b66911d57df457f8dba95fa76c076e3eade186dfbb80cabd8e",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/prep_meta.json",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/model.xml": {
+    "sha256": "ad6817d4975e62c0863bdf6914dfe099ad8373bc8c799101d5d33d42105fa527",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/model.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/ccube.fits": {
+    "sha256": "1440cdbe3c831f55ef86e6ee8d296f325a9eb4ab69a1e140f562402e38317f7e",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/ccube.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/srcmaps.fits": {
+    "sha256": "3037dbe7222316a0792b5b8e6fa5ef62be7755c1db9b97c7f5e5dc920a0ba90d",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/srcmaps.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/bexpmap.fits": {
+    "sha256": "fd0b4f13d72c92fe80f3a9b41c4cc1fae07e26dba45bc9f822ab337e0d1c854b",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/bexpmap.fits",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/model_g2.xml": {
+    "sha256": "f3d12c291cae8cdf51550c1e59223b4052d25fe4f5f751a3605d525728ead5c4",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/model_g2.xml",
+    "matches_saved_original": true
+  },
+  "outputs/windows/catalog/model_free.xml": {
+    "sha256": "43f4746e1ccd6a4653117510a1fb490fded80db08be8966107248d68e7c0f31c",
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/catalog/model_free.xml",
+    "matches_saved_original": true
+  }
+}

@@ -1,0 +1,7 @@
+COMPLETE: E1-E5 and E3b delivered in EBL_STUDY.md.
+All writes confined to this study; no source/test/report/live edits, network, commits, or full test suite.
+Live ledger sha matches d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8; nine protected files and source input files unchanged.
+319 model-fit cases including repeats/validation; 251 retained plus one Bayesian UL optimizer call; about 9.5 min recorded Fermitools wall time.
+26 fine likelihood bins and both figures completed and visually reviewed. All numerical/artifact checks pass.
+Limits: 3C273 z=0.158 and observed catalog-spectrum provenance not independently verified locally; no threshold extrapolation past z=4.
+Reproduce with scripts/RERUN.sh. Detailed raw outputs, numerical caveats, costs and manifest under outputs/.

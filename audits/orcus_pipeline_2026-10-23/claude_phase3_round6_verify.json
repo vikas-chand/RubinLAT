@@ -1,0 +1,66 @@
+{
+  "verified_by": "Claude (independent re-derivation) + Claude review workflow wf_95bdbec1-559 (2 lenses, skeptic per finding)",
+  "date": "2026-10-26",
+  "snapshot": {
+    "path": "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/phase3_round6_worktree.tar.gz",
+    "sha256": "fa7b8c9c1148676643b0413c7de4cd7147945954cb361ef89fed92ec014d0241"
+  },
+  "codex_verdict": "VERDICT: BUILT; tests 589 passed / 0 failed; round-6 items done 5 of 5; real fits 4; live ledger sha unchanged: yes",
+  "confirmed": [
+    "Tests in a clean shell (RUBINLAT_FGL unset): 588 passed / 1 failed (test_credentials_before_schema, test isolation, see R6-4). Passes with RUBINLAT_FGL set, so 589/589 reproduces only with the catalog exported.",
+    "All 22 round-6 regression cases fail on the round-5 snapshot (20 assertion/argparse failures, 1 TypeError for the missing refresh_code(policies=) parameter); none at collection.",
+    "Live ledger sha 4dc64a0c... unchanged; schedule --dry-run --live on the live root (run by Claude 2026-10-26 with RUBINLAT_FGL) wrote nothing.",
+    "P1 partial control, astropy separation (different primitive from codex numpy haversine and production arccos): only RA_SUN/DEC_SUN changed; 3105 in-view rows edited, MET 808338782.6-808827922.6, all at 10.0000036 deg; removed in-view livetime 84885.59166487237 s (record 84885.591664872); fraction 0.216148483.",
+    "P1 photons by (RUN_ID,EVENT_ID): native 6988, partial 5711, removed 1277, added 0; all 1277 removed lie inside cut rows, 0 kept inside cut rows; 0 gtmktime GTIs violate the cut.",
+    "P1 all control: 14318 in-view rows edited, surviving in-view livetime 0, record outcome excluded_sun with TS/flux/UL null; 950 photons remain from out-of-view rows (as reported).",
+    "Native MEDIUM control reproduces the round-5 R4-1 refit: TS_g2 568.962, TS_free 615.626, Gamma 2.4416 +- 0.0681.",
+    "P2 LONG: model_g2.xml sha 6107d4e5... equals the reported before/after value; model_free.xml 4102e7fb... present in the run dir and index_refit/. Same isolation holds for both MEDIUM controls.",
+    "Diff read in full (engine/r5_daemon,r5_data,r5_policy,r5_products,r5_recipes,r5_render,r5_runner,r5_state,rubinlat_orcus; ops plist). The gtmktime filter and visibility() use the same strict >25 deg rule on the plan target coordinates; carry keeps per-checkpoint bin records, so the new fingerprint test does not loop."
+  ],
+  "findings": [
+    {
+      "id": "R6-1",
+      "severity": "minor (fix before daemon --live)",
+      "title": "excluded_sun cum never passes products_verified, so cleanup never reclaims that item's acquisitions or run intermediates",
+      "where": "engine/r5_safety.py:126,129",
+      "repro": "claude_phase3_round6_verify/review_repros/skeptic_excl_sun_pv/e2e_real_acq.py (+ sunlens/r1_products_verified.py, r1b_retain.py)",
+      "fix": "treat excluded_sun like no_exposure at both lines"
+    },
+    {
+      "id": "R6-2",
+      "severity": "minor (fix before daemon --live)",
+      "title": "refresh_code fingerprint test flags items just reset by a moved/timing anchor revision as P3 reruns: retry_at=now, rerun_pending=1, claim priority 3",
+      "where": "engine/r5_daemon.py:397-407",
+      "repro": "review_repros/sunlens/r2_reanchor_retry.py, r2b_backoff.py, r3_moved_priority.py; review_repros/skeptic_reanchor/*",
+      "effect": "premature fetches with data_waits backoff after a T0 revision; reset early checkpoints claimed after later ones after a >0.05 deg position refinement (routine BAT->XRT)"
+    },
+    {
+      "id": "R6-3",
+      "severity": "minor",
+      "title": "QC-failed fits still show TS_free, Gamma and Gamma error unmasked on the page (mask covers only TS_g2/flux/UL95)",
+      "where": "engine/r5_render.py:48,113",
+      "repro": "review_repros/skeptic_longqc/scripts/e2e.py, review_repros/scripts/repro_long_qc.py"
+    },
+    {
+      "id": "R6-4",
+      "severity": "minor",
+      "title": "test_credentials_before_schema depends on RUBINLAT_FGL being exported; conftest does not pin the catalog",
+      "where": "engine/tests/test_r5_round3.py:440-443; engine/tests/conftest.py"
+    },
+    {
+      "id": "R6-5",
+      "severity": "note",
+      "title": "adding the recipe to the science digest makes propagate_delivery requeue every done round-5 checkpoint of an event as delivery_changed in one call, outside the bounded P3 path (one-time migration; live root has no R5 records)",
+      "where": "engine/r5_data.py:307,492; engine/r5_runner.py:103-107",
+      "repro": "review_repros/sunlens/r4_propagate_migration.py"
+    }
+  ],
+  "design_notes": [
+    "Sun cut coverage on the real ladder: GRB/FXT (27 checkpoints) - all 27 bins are SHORT (1e5 s) and uncut, 8 of 27 cum windows are MEDIUM and cut. CCSN: 3/30 bins and 10/30 cums MEDIUM. SLSN: 11/40 bins, 10/40 cums MEDIUM. Within one checkpoint the cum excludes near-Sun time while the bin keeps it. Feeds the open PI question on extending the cut to SHORT/LONG.",
+    "LONG control fixed fit: two nearby 4FGL sources driven to ~2e-4 (errors 100x value, QC FAIL), Gal 2.03, Iso 0.078 - with Sun min 20.3 deg AND 20.6% of the ROI outside the archive; the control cannot separate the two causes."
+  ],
+  "open_pi": [
+    "Extend the Sun cut to SHORT/LONG?",
+    "SUN_TEMPLATE (needs solar_profile_v2r0.fits from FSSC)"
+  ]
+}

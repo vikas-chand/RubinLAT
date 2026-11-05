@@ -1,0 +1,9 @@
+{"old": {"child_exits": [0, 0], "observed_outcomes": ["BP", "OK"], "retained": ["OK\n"], "sql_attempts": 1, "schedule": "Both old reads finish before BP writes; OK writes last. New writes rendezvous and use same order."}, "fixed": {"child_exits": [0, 0], "observed_outcomes": ["BP", "OK"], "retained": ["BP\n", "OK\n"], "sql_attempts": 1, "schedule": "Both old reads finish before BP writes; OK writes last. New writes rendezvous and use same order."}}
+25/200 passed
+50/200 passed
+75/200 passed
+100/200 passed
+125/200 passed
+150/200 passed
+175/200 passed
+200/200 passed

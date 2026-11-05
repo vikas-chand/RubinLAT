@@ -1,0 +1,31 @@
+{
+  "q": 13.254102833663124,
+  "loglike": -8487.289213912922,
+  "null_loglike": -9437.24211326578,
+  "TS": 1899.9057987057167,
+  "success": true,
+  "q_ul95_profile": 14.198707650975763,
+  "q_hi68": 13.823712480164765,
+  "q_lo68": 12.697423139925412,
+  "photon_flux": 1.3266026591472185e-06,
+  "energy_flux": 6.244796840476457e-10,
+  "npred": 745.6450499401255,
+  "gamma": 2.489221680770147,
+  "free_success": true,
+  "free_message": "CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=_PGTOL",
+  "high_energy_counts": {
+    "10000.0": {
+      "selected_ROI": 14,
+      "within_1deg": 0
+    },
+    "30000.0": {
+      "selected_ROI": 1,
+      "within_1deg": 0
+    },
+    "50000.0": {
+      "selected_ROI": 0,
+      "within_1deg": 0
+    }
+  },
+  "target": "4FGL J1229.0+0202"
+}

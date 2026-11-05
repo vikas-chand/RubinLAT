@@ -1,0 +1,795 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="40" skipped="0" tests="40" time="1.837" timestamp="2026-10-27T00:18:20.851377-05:00" hostname="Mac.lan"><testcase classname="engine.tests.test_r5_round10" name="test_P5_moon15_no_cut_and_Sun25[1000]" time="0.010"><failure message="assert (10.0 == 15.0)">duration = 1000
+
+    @pytest.mark.parametrize('duration',[1000,100000,864000,3000000])
+    def test_P5_moon15_no_cut_and_Sun25(duration):
+        p=r5_policy.recipe(duration)['settings']
+&gt;       assert p['moon_flag_deg']==15. and 'moon_cut_deg' not in p
+E       assert (10.0 == 15.0)
+
+engine/tests/test_r5_round10.py:26: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P5_moon15_no_cut_and_Sun25[100000]" time="0.002"><failure message="assert (10.0 == 15.0)">duration = 100000
+
+    @pytest.mark.parametrize('duration',[1000,100000,864000,3000000])
+    def test_P5_moon15_no_cut_and_Sun25(duration):
+        p=r5_policy.recipe(duration)['settings']
+&gt;       assert p['moon_flag_deg']==15. and 'moon_cut_deg' not in p
+E       assert (10.0 == 15.0)
+
+engine/tests/test_r5_round10.py:26: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P5_moon15_no_cut_and_Sun25[864000]" time="0.002"><failure message="assert (10.0 == 15.0)">duration = 864000
+
+    @pytest.mark.parametrize('duration',[1000,100000,864000,3000000])
+    def test_P5_moon15_no_cut_and_Sun25(duration):
+        p=r5_policy.recipe(duration)['settings']
+&gt;       assert p['moon_flag_deg']==15. and 'moon_cut_deg' not in p
+E       assert (10.0 == 15.0)
+
+engine/tests/test_r5_round10.py:26: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P5_moon15_no_cut_and_Sun25[3000000]" time="0.002"><failure message="assert (10.0 == 15.0)">duration = 3000000
+
+    @pytest.mark.parametrize('duration',[1000,100000,864000,3000000])
+    def test_P5_moon15_no_cut_and_Sun25(duration):
+        p=r5_policy.recipe(duration)['settings']
+&gt;       assert p['moon_flag_deg']==15. and 'moon_cut_deg' not in p
+E       assert (10.0 == 15.0)
+
+engine/tests/test_r5_round10.py:26: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_R9V_2_round9_near_floor_values" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">def test_P6_R9V_2_round9_near_floor_values():
+        # R9V outputs/v4_table.csv A_70_100_1, rounded value requested by brief.
+&gt;       out=qc_module().rescore(q(value=.01002,error=.0035923777970343503),'target')
+
+engine/tests/test_r5_round10.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_unreliable_error_fails_closed[None]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">error = None
+
+    @pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
+    def test_P6_unreliable_error_fails_closed(error):
+&gt;       out=qc_module().rescore(q(value=50.,error=error),'target')
+
+engine/tests/test_r5_round10.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_unreliable_error_fails_closed[nan]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">error = nan
+
+    @pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
+    def test_P6_unreliable_error_fails_closed(error):
+&gt;       out=qc_module().rescore(q(value=50.,error=error),'target')
+
+engine/tests/test_r5_round10.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_unreliable_error_fails_closed[inf]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">error = inf
+
+    @pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
+    def test_P6_unreliable_error_fails_closed(error):
+&gt;       out=qc_module().rescore(q(value=50.,error=error),'target')
+
+engine/tests/test_r5_round10.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_unreliable_error_fails_closed[0.0]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">error = 0.0
+
+    @pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
+    def test_P6_unreliable_error_fails_closed(error):
+&gt;       out=qc_module().rescore(q(value=50.,error=error),'target')
+
+engine/tests/test_r5_round10.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_unreliable_error_fails_closed[-1.0]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">error = -1.0
+
+    @pytest.mark.parametrize('error',[None,float('nan'),float('inf'),0.,-1.])
+    def test_P6_unreliable_error_fails_closed(error):
+&gt;       out=qc_module().rescore(q(value=50.,error=error),'target')
+
+engine/tests/test_r5_round10.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_relative_or_one_sigma_inclusive[0.01-0.001-FAIL-rules0]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">value = 0.01, error = 0.001, expected = 'FAIL'
+rules = ['lower_relative', 'lower_1sigma']
+
+    @pytest.mark.parametrize('value,error,expected,rules',[(.01,.001,'FAIL',['lower_relative','lower_1sigma']),
+        (99.,1.,'FAIL',['upper_1sigma']),(50.,.1,'PASS',[])])
+    def test_P6_relative_or_one_sigma_inclusive(value,error,expected,rules):
+&gt;       out=qc_module().rescore(q(value=value,error=error),'target')
+
+engine/tests/test_r5_round10.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_relative_or_one_sigma_inclusive[99.0-1.0-FAIL-rules1]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">value = 99.0, error = 1.0, expected = 'FAIL', rules = ['upper_1sigma']
+
+    @pytest.mark.parametrize('value,error,expected,rules',[(.01,.001,'FAIL',['lower_relative','lower_1sigma']),
+        (99.,1.,'FAIL',['upper_1sigma']),(50.,.1,'PASS',[])])
+    def test_P6_relative_or_one_sigma_inclusive(value,error,expected,rules):
+&gt;       out=qc_module().rescore(q(value=value,error=error),'target')
+
+engine/tests/test_r5_round10.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_relative_or_one_sigma_inclusive[50.0-0.1-PASS-rules2]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">value = 50.0, error = 0.1, expected = 'PASS', rules = []
+
+    @pytest.mark.parametrize('value,error,expected,rules',[(.01,.001,'FAIL',['lower_relative','lower_1sigma']),
+        (99.,1.,'FAIL',['upper_1sigma']),(50.,.1,'PASS',[])])
+    def test_P6_relative_or_one_sigma_inclusive(value,error,expected,rules):
+&gt;       out=qc_module().rescore(q(value=value,error=error),'target')
+
+engine/tests/test_r5_round10.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_only_target_Prefactor_lower_exempt" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">def test_P6_only_target_Prefactor_lower_exempt():
+&gt;       m=qc_module()
+
+engine/tests/test_r5_round10.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_every_recipe_fixed_and_free_QC_adapter[1000]" time="0.021"><failure message="AssertionError: assert 'PASS' == 'FAIL'&#10;  &#10;  - FAIL&#10;  + PASS">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P6_every_recipe_fixed_and0')
+duration = 1000
+
+    @pytest.mark.parametrize('duration',[1000,864000,3000000])
+    def test_P6_every_recipe_fixed_and_free_QC_adapter(tmp_path,duration):
+        from engine.r5_recipes import measurement
+        b=bundle(tmp_path/'run',count=1);wd=tmp_path/'run';shutil.copyfile(b['ph_files'][0],wd/'gtmktime.fits')
+        calls=[]
+        def fit(*a,**kw):
+            calls.append(kw)
+            return dict(TS_g2=25.,photon_flux=1e-8,ul95_profile=2e-8,fit_status=0,fit_qc=q(),free_fit_qc=q(),TS_free=30.)
+        n=measurement(wd,dict(source_name='target',ra=10,dec=20),{'recipe':r5_policy.recipe(duration)},10.,fit=fit,exposure=100.)
+&gt;       assert n['fit_qc']['status']==n['free_fit_qc']['status']=='FAIL'
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+engine/tests/test_r5_round10.py:69: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_every_recipe_fixed_and_free_QC_adapter[864000]" time="0.018"><failure message="AssertionError: assert 'PASS' == 'FAIL'&#10;  &#10;  - FAIL&#10;  + PASS">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P6_every_recipe_fixed_and1')
+duration = 864000
+
+    @pytest.mark.parametrize('duration',[1000,864000,3000000])
+    def test_P6_every_recipe_fixed_and_free_QC_adapter(tmp_path,duration):
+        from engine.r5_recipes import measurement
+        b=bundle(tmp_path/'run',count=1);wd=tmp_path/'run';shutil.copyfile(b['ph_files'][0],wd/'gtmktime.fits')
+        calls=[]
+        def fit(*a,**kw):
+            calls.append(kw)
+            return dict(TS_g2=25.,photon_flux=1e-8,ul95_profile=2e-8,fit_status=0,fit_qc=q(),free_fit_qc=q(),TS_free=30.)
+        n=measurement(wd,dict(source_name='target',ra=10,dec=20),{'recipe':r5_policy.recipe(duration)},10.,fit=fit,exposure=100.)
+&gt;       assert n['fit_qc']['status']==n['free_fit_qc']['status']=='FAIL'
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+engine/tests/test_r5_round10.py:69: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_every_recipe_fixed_and_free_QC_adapter[3000000]" time="0.017"><failure message="AssertionError: assert 'PASS' == 'FAIL'&#10;  &#10;  - FAIL&#10;  + PASS">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P6_every_recipe_fixed_and2')
+duration = 3000000
+
+    @pytest.mark.parametrize('duration',[1000,864000,3000000])
+    def test_P6_every_recipe_fixed_and_free_QC_adapter(tmp_path,duration):
+        from engine.r5_recipes import measurement
+        b=bundle(tmp_path/'run',count=1);wd=tmp_path/'run';shutil.copyfile(b['ph_files'][0],wd/'gtmktime.fits')
+        calls=[]
+        def fit(*a,**kw):
+            calls.append(kw)
+            return dict(TS_g2=25.,photon_flux=1e-8,ul95_profile=2e-8,fit_status=0,fit_qc=q(),free_fit_qc=q(),TS_free=30.)
+        n=measurement(wd,dict(source_name='target',ra=10,dec=20),{'recipe':r5_policy.recipe(duration)},10.,fit=fit,exposure=100.)
+&gt;       assert n['fit_qc']['status']==n['free_fit_qc']['status']=='FAIL'
+E       AssertionError: assert 'PASS' == 'FAIL'
+E         
+E         - FAIL
+E         + PASS
+
+engine/tests/test_r5_round10.py:69: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[EQUINOX-1950.0]" time="0.070"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje0')
+key = 'EQUINOX', value = 1950.0
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[RADECSYS-FK4]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje1')
+key = 'RADECSYS', value = 'FK4'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[RADESYS-FK4]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje2')
+key = 'RADESYS', value = 'FK4'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[TIMESYS-UTC]" time="0.062"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje3')
+key = 'TIMESYS', value = 'UTC'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[TIMEREF-SOLARSYSTEM]" time="0.062"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje4')
+key = 'TIMEREF', value = 'SOLARSYSTEM'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[MJDREFI-51000.0]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje5')
+key = 'MJDREFI', value = 51000.0
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[MJDREFF-0.1]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje6')
+key = 'MJDREFF', value = 0.1
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[MJDREF-51000.0]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje7')
+key = 'MJDREF', value = 51000.0
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[TIMEUNIT-d]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje8')
+key = 'TIMEUNIT', value = 'd'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[TIMEZERO-1]" time="0.061"><failure message="Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje9')
+key = 'TIMEZERO', value = 1
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       Failed: DID NOT RAISE (&lt;class 'engine.r5_data.DataConflict'&gt;, &lt;class 'engine.pipeline_common.ConfigError'&gt;)
+
+engine/tests/test_r5_round10.py:86: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_mixed_metadata_rejected_no_output[SC_POSITION-km]" time="0.049"><failure message="AssertionError: Regex pattern did not match.&#10; Regex: 'metadata|RADESYS'&#10; Input: 'FT2 chunk column definitions differ'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje10')
+key = 'SC_POSITION', value = 'km'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+        with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+&gt;           r5_data.join_spacecraft([a,b],dest)
+
+engine/tests/test_r5_round10.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+paths = ['/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_...s-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje10/b/sc.fits']
+dest = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje10/joined.fits')
+
+    def join_spacecraft(paths, dest):
+        """Join one delivery's FT2 chunks, preserving ColDefs and decoded fields."""
+        with fits.open(paths[0], memmap=False) as h:
+            output = fits.HDUList([x.copy() for x in h])
+        columns = output['SC_DATA'].columns
+        fields = {c.name: [] for c in columns}
+        for path in paths:
+            with fits.open(path, memmap=False) as h:
+                if str(h['SC_DATA'].columns) != str(columns):
+&gt;                   raise DataConflict('FT2 chunk column definitions differ')
+E                   engine.r5_data.DataConflict: FT2 chunk column definitions differ
+
+engine/r5_data.py:231: DataConflict
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_mixed_metadata_reje10')
+key = 'SC_POSITION', value = 'km'
+
+    @pytest.mark.parametrize('key,value',[('EQUINOX',1950.),('RADECSYS','FK4'),('RADESYS','FK4'),
+        ('TIMESYS','UTC'),('TIMEREF','SOLARSYSTEM'),('MJDREFI',51000.),('MJDREFF',.1),('MJDREF',51000.),
+        ('TIMEUNIT','d'),('TIMEZERO',1),('SC_POSITION','km')])
+    def test_R9V_3_mixed_metadata_rejected_no_output(tmp_path,key,value):
+        a=bundle(tmp_path/'a',start=T0,stop=T0+1000)['sc_files'][0]
+        b=bundle(tmp_path/'b',start=T0+1000,stop=T0+2000)['sc_files'][0]
+        add_position(a);add_position(b)
+        with fits.open(b,mode='update') as h:
+            if key=='SC_POSITION':h['SC_DATA'].header['TUNIT'+str(h['SC_DATA'].columns.names.index(key)+1)]=value
+            else:h['SC_DATA'].header[key]=value
+        dest=tmp_path/'joined.fits'
+&gt;       with pytest.raises((r5_data.DataConflict,__import__('engine.pipeline_common',fromlist=['ConfigError']).ConfigError),match='metadata|RADESYS'):
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'metadata|RADESYS'
+E        Input: 'FT2 chunk column definitions differ'
+
+engine/tests/test_r5_round10.py:86: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_R9V_3_primary_header_inheritance" time="0.054"><failure message="Failed: DID NOT RAISE &lt;class 'engine.r5_data.DataConflict'&gt;">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_R9V_3_primary_header_inhe0')
+
+    def test_R9V_3_primary_header_inheritance(tmp_path):
+        paths=[bundle(tmp_path/str(i),start=T0+1000*i,stop=T0+1000*(i+1))['sc_files'][0] for i in range(2)]
+        for p in paths:add_position(p)
+        with fits.open(paths[1],mode='update') as h:h[0].header['TIMEREF']='SOLARSYSTEM'
+&gt;       with pytest.raises(r5_data.DataConflict,match='timeref'):r5_data.join_spacecraft(paths,tmp_path/'bad.fits')
+E       Failed: DID NOT RAISE &lt;class 'engine.r5_data.DataConflict'&gt;
+
+engine/tests/test_r5_round10.py:101: Failed</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_catalog_own_threshold_and_selection" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_catalog_own_threshold_0')
+
+    def test_P7_catalog_own_threshold_and_selection(tmp_path):
+&gt;       out=neighbours().candidates(catalog(tmp_path/'c.fits'),10,20)
+
+engine/tests/test_r5_round10.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_exact_small_count_both_directions[12-1-1]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">observed = 12, predicted = 1, sign = 1
+
+    @pytest.mark.parametrize('observed,predicted,sign',[(12,1,1),(0,10,-1),(1,.9,0)])
+    def test_P7_exact_small_count_both_directions(observed,predicted,sign):
+&gt;       z,p=neighbours().poisson_sigma(observed,predicted)
+
+engine/tests/test_r5_round10.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_exact_small_count_both_directions[0-10--1]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">observed = 0, predicted = 10, sign = -1
+
+    @pytest.mark.parametrize('observed,predicted,sign',[(12,1,1),(0,10,-1),(1,.9,0)])
+    def test_P7_exact_small_count_both_directions(observed,predicted,sign):
+&gt;       z,p=neighbours().poisson_sigma(observed,predicted)
+
+engine/tests/test_r5_round10.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_exact_small_count_both_directions[1-0.9-0]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">observed = 1, predicted = 0.9, sign = 0
+
+    @pytest.mark.parametrize('observed,predicted,sign',[(12,1,1),(0,10,-1),(1,.9,0)])
+    def test_P7_exact_small_count_both_directions(observed,predicted,sign):
+&gt;       z,p=neighbours().poisson_sigma(observed,predicted)
+
+engine/tests/test_r5_round10.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_aperture_counts_edges_FINAL_hash_and_no_fit" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_aperture_counts_edges_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x12dc891c0&gt;
+
+    def test_P7_aperture_counts_edges_FINAL_hash_and_no_fit(tmp_path,monkeypatch):
+&gt;       m=neighbours();cat,cube,ev=inputs(tmp_path);monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+
+engine/tests/test_r5_round10.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_SHORT_excluded_and_identity_digest" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_SHORT_excluded_and_ide0')
+
+    def test_P7_SHORT_excluded_and_identity_digest(tmp_path):
+&gt;       m=neighbours()
+
+engine/tests/test_r5_round10.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P5_P6_P7_bounded_P3_and_unmeasured_claim" time="0.080"><failure message="assert 10.0 == 15">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P5_P6_P7_bounded_P3_and_u0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x12cf4fa10&gt;
+
+    def test_P5_P6_P7_bounded_P3_and_unmeasured_claim(tmp_path,monkeypatch):
+        from engine.r5_daemon import refresh_code
+        from engine.tests.test_r5_round3 import published
+        # Ensure this case fails on round9 as a test, not at collection.
+&gt;       assert r5_policy.recipe(864000)['settings']['moon_flag_deg']==15
+E       assert 10.0 == 15
+
+engine/tests/test_r5_round10.py:169: AssertionError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_FINAL_runner_history_page" time="0.074"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_FINAL_runner_history_p0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_FINAL_runner_history_p0/repo')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x12db75c70&gt;
+
+    def test_P7_FINAL_runner_history_page(tmp_path,toy_repo,monkeypatch):
+&gt;       m=neighbours();from engine.r5_runner import R5Runner
+
+engine/tests/test_r5_round10.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P6_deep_product_band_QC" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_qc'">def test_P6_deep_product_band_QC():
+&gt;       m=qc_module();n=dict(rows=[dict(fit_qc=q(),free_fit_qc=q(),TS_g2=20.)])
+
+engine/tests/test_r5_round10.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:17: in qc_module
+    def qc_module():return importlib.import_module('engine.r5_qc')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_qc', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_qc'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_evaluation_only_restores_catalog_and_never_fits[False]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_evaluation_only_restor0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x12db76630&gt;
+zero = False
+
+    @pytest.mark.parametrize('zero',[False,True])
+    def test_P7_evaluation_only_restores_catalog_and_never_fits(tmp_path,monkeypatch,zero):
+        from types import SimpleNamespace
+&gt;       m=neighbours();cat,cube,ev=inputs(tmp_path);monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+
+engine/tests/test_r5_round10.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase><testcase classname="engine.tests.test_r5_round10" name="test_P7_evaluation_only_restores_catalog_and_never_fits[True]" time="0.002"><failure message="ModuleNotFoundError: No module named 'engine.r5_neighbours'">tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round10_verify/final_negative_tmp/test_P7_evaluation_only_restor1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x12cfdd3d0&gt;
+zero = True
+
+    @pytest.mark.parametrize('zero',[False,True])
+    def test_P7_evaluation_only_restores_catalog_and_never_fits(tmp_path,monkeypatch,zero):
+        from types import SimpleNamespace
+&gt;       m=neighbours();cat,cube,ev=inputs(tmp_path);monkeypatch.setenv('RUBINLAT_FGL',str(cat))
+
+engine/tests/test_r5_round10.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+engine/tests/test_r5_round10.py:18: in neighbours
+    def neighbours():return importlib.import_module('engine.r5_neighbours')
+/Users/salim/anaconda3/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import
+    ???
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'engine.r5_neighbours', import_ = &lt;function _gcd_import at 0x1050340e0&gt;
+
+&gt;   ???
+E   ModuleNotFoundError: No module named 'engine.r5_neighbours'
+
+&lt;frozen importlib._bootstrap&gt;:1324: ModuleNotFoundError</failure></testcase></testsuite></testsuites>
