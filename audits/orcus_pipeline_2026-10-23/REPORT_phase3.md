@@ -2,6 +2,7 @@ VERDICT: BUILT; tests 752 passed / 0 failed (RUBINLAT_FGL unset) and 752 / 0 (se
 PARALLEL P1: PARTIAL; tests 778 passed / 0 failed (RUBINLAT_FGL unset) and 778 / 0 (set, worst of 3); identity: same; timing N=12: pending (machine contention; rerun by orchestrator when idle); live ledger sha unchanged: yes
 PARALLEL P2: PARTIAL; tests 790 passed / 0 failed (unset) and 790 / 0 (set, worst of 3); findings fixed 5 of 5 (+ optional); live ledger sha unchanged: yes
 ROUND P3: PARTIAL; tests 804/804 (unset), 804/804 (set, worst of 3); T1–T6 done 6 of 6; real fits 0; live ledger sha unchanged: yes
+ROUND P4: PARTIAL; tests 816/816 (unset), 816/816 (set, worst of 3); X1–X10 done 10 of 10; live ledger sha unchanged: no
 
 Phase 3 v2 is implemented and tested offline. The requested scientific replay is
 PARTIAL because the allowed cache cannot support SHORT re-selection. No scientific
@@ -2092,3 +2093,88 @@ Live ledger SHA256 remains `d6e625317c760b185088488e9296905703fdc721938b9baa65a1
 Only this report was changed: the fourth top line was inserted and this section appended. Removing those additions restores the prior report byte-for-byte. The partial snapshot is `W/phase3_tsmaps_p3_worktree.tar.gz`, with `W/phase3_tsmaps_p3_worktree.receipt.json`; it contains the usual source/configuration/tests/audits set, excluding `.git`, caches, and `RubinLAT_data`. The orchestrator can move these two files to the audit folder.
 
 **Decision needed before resuming:** establish the intended baseline for the 1292 stored plans—preserve their original recipe settings, or explicitly authorize and separately audit the existing P2 recipe migration. The LONG Sun-cut change must be addressed explicitly. A later P3 implementation must also separate scheduling changes from the current execution digest without masking real measurement-code changes; this round did not alter that identity mechanism.
+
+## Round P4 (XRT-style pages)
+
+2026-11-04. **PARTIAL; rendering and tests complete; the live ledger changed during a concurrent daemon run; browser screenshots unavailable under the sandbox restriction.** Codex built this round. Independent verification remains assigned to a separate Codex session. This round changes presentation only; it does not run scientific measurements or change the scheduler, records, plans, or science identity.
+
+The starting gate was `tsmaps_p3_verify/VERIFY_P3.md`: “One minor presentation defect remains.” No blocker or major finding was listed. The supplied XRT layout was used without fetching the reference website. Evidence root: `RubinLAT_data/test_tmp_phase3/xrtpages_p4/`.
+
+### X1–X10 status
+
+| ID | Status | Implementation and evidence |
+|---|---|---|
+| X1 | done | `product_render.py:511`: newest-T0 catalogue, year links and All, one row per stored event identity, requested product columns, and separate no-LAT/scope-held list with reasons. Missing products include their reason and build command. UTC MJD-only snapshots are converted for display using the same SI-second conversion as `fetch.py:49`; no record is edited. `test_X1_index_years_order_and_held_reason`. |
+| X2 | done | `product_render.py:289`: stored event/Orcus identity, checkpoint, rN, Fermitools/pipeline metadata, and product UTC generation time. Legacy records without checkpoint metadata explicitly say not recorded. `test_X2_header_uses_record_revision_and_versions`. |
+| X3 | done | Shared related-pages navigation on event, product and retained map revision pages. Orcus and GCN links are constructed from stored identity/URLs; no remote service is contacted. `test_X3_related_bar_stored_source_and_gcn`. |
+| X4 | done | `product_render.py:330`: current bin windows and reasons for no LAT view, Sun exclusion, QC failure, waiting data, Moon proximity and neighbouring-source flare flags. Failed fits remain diagnostic downloads and are omitted from light-curve plots. `test_X4_quality_notices_windows_reasons`. |
+| X5 | done | `product_render.py:349`: flux/95% UL and TS_g2 panels, CSV/JSON for each, per-bin windows/TS/flux-or-UL/livetime/flags, and links to applicable P3 bin maps. Missing historical bin maps are explicitly not built; none was computed for this round. `test_X5_lightcurve_panels_table_downloads_and_bin_link`. |
+| X6 | done | Current cumulative and bin maps have their recorded windows, estimator/provenance and explicit non-localization notices where appropriate. Systematics documentation is linked. Historical map revision pages retain their own stored numbers. `test_X6_position_windows_estimator_and_systematics`. |
+| X7 | done | `product_render.py:409`: deterministic tar.gz/zip bundles made only from retained files and presentation exports; individual files, manifest and both bundles have SHA256 checksums. Every bundle member was checked against both archive formats. `test_X7_bundles_and_individual_sha256`. |
+| X8 | done | One `site/about.html` provides all eight requested anchors. The systematics paragraph identifies the LAT localization-systematics project and quotes no adopted numerical systematic error. `test_X8_all_docs_anchors_and_no_adopted_systematic_number`. |
+| X9 | done | The shared catalogue is serialized under a presentation-only file lock so parallel event workers cannot overwrite newer catalogue entries. Pages follow stored checkpoint/product revisions; pure re-rendering keeps their rN. Current plot caching depends on current rows and renderer source. Revision and withdrawal regressions cover replacements. `test_X9_regeneration_follows_stored_revision`. |
+| X10 | done | Only the two already-excluded presentation modules changed in production. The 39-file science execution set and the `flux_point` predicate are unchanged. Copied live tables/plans, retained replay records, science digests and numerical payloads are unchanged; zero measurement reruns and zero plan changes. `test_X10_render_changes_no_records_plans_or_identity`, `stored_render_receipt.json`, `page_validation.json`. |
+
+### V-P3-01 and revision applicability
+
+Verifier source: `VERIFY_P3.md` states that the prior event page “still embeds the byte-identical old SVG.” The renderer now replaces the plot when its current rows change, including an empty plot after the last point is withdrawn. It selects bin maps only when they match the current plan, flux eligibility and measurement science digest. A newer flux measurement awaiting a map cannot retain the previous map link. Historical map and measurement record bytes are preserved.
+
+The verifier's unchanged `final_to_empty_plot` function was run from copied verifier scripts with its own stub stages and the P4 renderer. Result: **PASS**, `current_outcome=no_exposure`, `svg_unchanged=false`, `obsolete_flux_links=[]`; the event page embeds the new empty SVG. This is a builder-run reproduction, not a claim of independent P4 verification. Evidence: `verifier_scenario/result.json`, `verifier_scenario.log`. Two additional regression tests cover withdrawal and a replacement measurement whose map is pending. X9 also includes a controlled two-writer catalogue regression: it fails before the publication lock (`concurrent_before/`) and passes with the lock (`concurrent_after/`).
+
+### Real stored outputs and preservation
+
+Open [the generated index](../../RubinLAT_data/test_tmp_phase3/xrtpages_p4/site/index.html). It includes SN 2017egm, AT 2026nlu and AT 2026kyv, plus the stored `GRB261010A_C5` follow-up replay and `GRB261010A_P3` real-map check. The replay names are retained so their provenance remains distinguishable. The AT 2026nlu on-demand check does not create a duplicate Orcus catalogue row.
+
+The live root's complete state and retained product tree were byte-copied at the start to `site/data/live/`. The GRB replay and the orchestrator's `tsmaps_p3/real_checks/nice10_orchestrator/data/` were copied to separate roots inside `site/data/`. Rendering operates only on those copies. The accepted receipt checks **644**, **149** and **21** stored/state files respectively, and compares all copied SQLite tables before/after. Original source files are read only. P4 invoked no replan, refresh-code invalidation, acquisition, likelihood or TS-map build. Missing bin maps in the older replay remain explicitly unavailable. A concurrent live-daemon run and the preservation stop it caused are documented under Handoff.
+
+The final export has **61 HTML pages**. All **8424 local links** resolve, including documentation fragments; **6 event bundle pairs** pass tar/zip member SHA256 checks. External links were enumerated but never contacted. See `page_validation.json`.
+
+### Screenshots and layout inspection
+
+**Browser screenshots are unavailable in this sandbox.** A local Playwright installation and Chromium headless executable were found, but Chromium exits before opening a page: `bootstrap_check_in ... Permission denied (1100)`. The launch log is `screenshots.log`; `scripts/screenshots.cjs` is ready to capture the index, event page, all eight product types, documentation and both R5 map/light-curve examples in a session that permits browser launch. No screenshot is claimed as captured or visually inspected. The configured browser makes no external page requests.
+
+The following are descriptions of the generated HTML structure, not browser screenshot observations:
+
+| Page | XRT-style structure in the generated output |
+|---|---|
+| Index | Year/All navigation, compact event table in descending T0 order, explicit product availability, followed by the separate held/no-LAT list and reasons. |
+| Event / Summary | Identity and stored revision/software metadata, related-products bar, quality notices, overview/current measurements, downloads and documentation links. |
+| Light curve | Quality notices precede the flux/95% UL and TS_g2 plots; each plot has PNG/PDF/SVG and CSV/JSON links, followed by the bin table. |
+| Position | Current maps are grouped by their cumulative/bin windows; non-localizations and the stored estimator are explicit, with the systematic-error note linked. |
+| Spectrum | Stored spectrum plot, energy-bin table and method/limitations, then the common download and documentation sections. |
+| Image | Stored counts image and recorded source/PSF metadata, followed by the common sections. |
+| Flash | Stored status/reason is visible; missing or inapplicable flash products do not become fabricated detections. |
+| Coincidences | Stored query status, matches or pending reason, with raw response products available in the downloads. |
+| Data | Event-wide tar.gz/zip archives, manifest and individual files with SHA256 checksums. |
+
+The actual **plot PNGs** were inspected directly: SN 2017egm's light curve has two retained QC-passing flux points and a 95% upper limit; the GRB replay has its early flux point and later upper limits; the P3 TS_g2 panel retains its first-bin measurement; the first-bin P3 map is explicitly labelled “No localization” and shows the target marker and free-index TS colour bar. Plot inspection does not substitute for browser layout verification.
+
+### Tests and environment
+
+**816 passed / 0 failed / 0 errors / 0 skipped** in each of the four full runs (804 existing + 12 new):
+
+| Run | Catalogue at invocation | Passed | Time [s] |
+|---|---|---:|---:|
+| `isolated_unset` | unset | 816 | 1720.94 |
+| `isolated_set1` | set | 816 | 842.49 |
+| `isolated_set2` | set | 816 | 1901.08 |
+| `isolated_set3` | set | 816 | 752.58 |
+
+**Negative control: all 12 new tests fail on the unchanged P3 source snapshot, with no collection/import errors.** Final full suites pass every X1–X10 test and both V-P3-01 regressions. Logs and JUnit are under `suites/`; the final negative control is `release_negative/`. The final focused P4 contract run passed 12/12, including the concurrent catalogue-writer check.
+
+The existing local-link tests were updated to parse URL paths and verify fragment IDs, while allowing explicit HTTP(S) links. They continue to require every local target to exist. No earlier test was removed. Early interrupted development runs and a corrected fixture-year assertion are retained but are not counted as final suites. The first complete development suite had 814 passes and two failures because JSON serialization escaped the degree and sigma symbols in cumulative neighbour-warning history. The renderer now preserves those characters; both original warning-text tests passed in the focused correction check before the final suites.
+
+The four final full suites run from `p4_snapshot/`, whose 126 Python source/test files match the frozen W files byte-for-byte (`baseline/isolated_source_identity.json`). Its default data-root state is copied from the original frozen live copy. This isolates the existing live-state-metadata assertions from the separate live daemon without changing the tests or their assertions. The worktree run `release_unset` is retained as diagnostic evidence; it encountered concurrent live-directory changes and was also affected by attempted interrupts that a daemon test consumed as stop requests.
+
+The four full suites use base Python with `RUBINLAT_TEST_PYTHON` unset; `RUBINLAT_FGL` is unset once and set to the existing catalogue three times. The same P1–P3 free-disk adjustment adds exactly 100 GiB to reported total/free space without allocating it. Test-specific disk mocks still override it. The copied scratch guard blocks external network and writes outside P4 evidence; local loopback TLS fixtures and the suite's disposable toy Git repositories retain their prior permissions. Incidental Git metadata calls on W/the extracted snapshots are intercepted and logged, without running Git there. Suites run sequentially; the largest worker test has eight workers, its pytest coordinator and resource tracker.
+
+### Handoff
+
+**The live ledger preservation condition is not met.** Its starting SHA256 was `d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8`; its final SHA256 is `bdc694814d9c51f8c962470b98ffb72d5925c2edd25a7a273aef20b366f13949`. The live parallel log records coordinator PID 88426 and workers 88475/88476 from 22:47:56 to 22:55:10 UTC, with a real `gcn:2` checkpoint and new bin/cumulative/IMAGE records. This activity is outside the P4 Python guard, which permits writes only below the P4 evidence root. No live daemon or real fit was invoked by the P4 commands. That first run had stopped when inspected. A later daemon run also changed live state during testing; its coordinator events and log are retained in `concurrent_live_activity/later_observation.json` and `r5_parallel_later.jsonl`. Neither live run was interrupted or rolled back by P4. See `concurrent_live_activity/observation.json` and its copied live log/heartbeat.
+
+The demonstration initially copied a later live R5 product arrival on a repeated invocation. Its preservation assertion stopped that invocation. That imported copy and descriptor were moved to `concurrent_live_activity/` for evidence, and the demonstrator was pinned to the original root: the starting live root had no R5 products. The original copied ledger still has SHA256 `d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8`. Its tables/plans and the retained product records remain unchanged; the two transient SQLite sidecars have been closed/removed. The accepted export contains only the original products and requested stored replays. No new live measurements were used in the accepted P4 pages. All X1–X10 rendering checks pass, but the round is conservatively marked PARTIAL because the whole-session live-ledger invariant cannot be claimed.
+
+The **nine protected science files** and worktree HEAD/index hashes match the start. Only two production renderers, two URL-resolution test assertions and the new P4 test module changed. P4 used no Git writes on W or external network. All P4 writes stay under W/P4 scratch; scratch file bytes at finalization are **2,882,741,998**, below the 5 GB cap. `RUBINLAT_DATA` was always a scratch/copy root during P4 tests and renders. The unchanged science-source digest is `ede747a778cc87ba1ecbb606782e148b57a2b805eda1464905fede9a228914d7`.
+
+The first four top lines and earlier report body are preserved byte-for-byte; top line five and this section are added. Snapshot: `W/phase3_xrtpages_p4_worktree.tar.gz`; receipt: `W/phase3_xrtpages_p4_worktree.receipt.json`. The archive contains the worktree source/configuration/tests/audits and report, excluding `.git`, caches and runtime data, as in earlier rounds. The receipt pins the archive manifest, source freeze, test results, copied-data checks and protected/live hashes. Browser layout verification remains an explicit environment limitation for the separate verifier.
+

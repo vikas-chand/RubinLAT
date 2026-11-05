@@ -108,7 +108,10 @@ def test_site_structure_links_and_idempotency(tmp_path,event):
         assert scrub(old)==scrub(p.read_text())
         links=Links();links.feed(p.read_text())
         for url in links.urls:
-            if not urlsplit(url).scheme:assert (p.parent/unquote(url)).exists(),url
+            if not urlsplit(url).scheme:
+                parsed=urlsplit(url);target=p.parent/unquote(parsed.path)
+                assert target.exists(),url
+                if parsed.fragment:assert 'id="'+parsed.fragment+'"' in target.read_text(),url
     text=next((root/'AT2026nlu').glob('summary.html')).read_text()
     assert 'Provenance' in text and 'Test method' in text
 

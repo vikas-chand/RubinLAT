@@ -15,6 +15,16 @@ def flux_point(numbers):
             and numbers.get('outcome')!='fit_failed' and (numbers.get('TS_g2') or 0)>=4)
 
 
+def applicable_position(data,oid,item,role,record):
+    """Only link a map belonging to the current measurement, including revisions."""
+    if not matches_position(record,item):return False
+    summary=current(data,oid,item['t_k'],role)
+    if role=='bin' and (not matches_plan(summary,item) or not flux_point(summary['numbers'])):return False
+    if matches_plan(summary,item):return record.get('science_digest')==summary.get('science_digest')
+    # Bracket-merged cumulative maps and explicit unavailable windows have no fit.
+    return role=='cum'
+
+
 def qc_reason(qc):
     if qc.get('reason') or qc.get('reasons'): return qc.get('reason') or qc.get('reasons')
     if qc.get('status')!='FAIL': return None
@@ -45,7 +55,7 @@ def history(data,state,oid):
             numbers = r['numbers'] if active else {}
             own=current(data,oid,item['t_k'],'bin') if carried else r
             pos=current(data,oid,item['t_k'],role,'POSITION')
-            pos=pos if matches_position(pos,item) else None
+            pos=pos if applicable_position(data,oid,item,role,pos) else None
             window=position_window(item['plan'],role)
             rows.append(dict(current=True,t_k=item['t_k'],role=role,finality=item['finality'] if carried else r['finality'] if active else item['finality'],
                     outcome='carried' if carried else numbers.get('outcome',item['outcome'] or 'waiting_data'),carried_from=carried,TS_g2=numbers.get('TS_g2'),
@@ -89,93 +99,74 @@ def anchor_revision(state,oid):
     return (state.anchor(oid) or {}).get('revision')
 
 
-def position_page(record):
-    """Local per-revision page; regeneration never edits the immutable record."""
+def position_page(record,*,event_base=None,files=(),site=None):
+    """A revision page describes its stored map, while navigation leads to current pages."""
+    from engine.product_render import (record_header,related_pages,notices,product_content,
+        downloads_section,about_links,html_page,docs_page)
     base=Path(record['record_path']).parent
-    w=record.get('window') or position_window(record['plan'],record['role'])
+    event_base=Path(event_base or base.parents[2]);site=Path(site or event_base.parent.parent/'site')
+    docs=docs_page(site);event=record['event'];w=record.get('window') or position_window(record['plan'],record['role'])
     label=f"{w['kind']} [{w['start_s']:g}, {w['stop_s']:g}] s since T0"
-    lines=['<!doctype html><meta charset="utf-8"><title>POSITION '+escape(label)+'</title>',
-           '<h1>TS map: '+escape(record['event'].get('name',record['event']['orcus_id']))+'</h1>',
-           '<p>'+escape(label)+f"; MET [{w['met_start']:.9f}, {w['met_stop']:.9f}]</p>",
-           '<p>'+escape(record['finality'])+f" · revision {record['revision']} · generated "+escape(record['generated_utc'])+'</p>',
-           '<p><a href="record.json">Record, window and provenance (JSON)</a></p>',
-           '<p>Method: Fermitools gttsmap, 51 × 51 pixels at 0.1°, with dropout repair; TS uses a free index.</p>']
-    for f in record['files']:
-        link=escape(os.path.relpath(f['path'],base),quote=True)
-        lines.append('<p><a href="'+link+'">'+escape(Path(f['path']).name)+'</a></p>')
-        if str(f['path']).endswith('.png'): lines.append('<img style="max-width:900px" src="'+link+'" alt="TS map '+escape(label)+'">')
-    lines.append('<table>'+''.join('<tr><th>'+escape(str(k))+'</th><td>'+escape(str(v))+'</td></tr>'
-                                  for k,v in record['numbers'].items() if not isinstance(v,(dict,list)))+'</table>')
-    lines.append('<h2>Provenance</h2><pre>'+escape(json.dumps(dict(recipe=record['interval']['recipe'],
-                 code=record['code'],inputs=record['inputs']),indent=2))+'</pre>')
-    atomic_text(base/'index.html','\n'.join(lines))
-    return str(base/'index.html')
+    page=base/'index.html'
+    body=record_header(event,[record])+related_pages(event,event_base,page,site/'index.html')
+    body+=notices([dict(record['numbers'],window_start_s=w['start_s'],window_stop_s=w['stop_s'])],event)
+    body+='<p>'+escape(label)+f"; MET [{w['met_start']:.9f}, {w['met_stop']:.9f}]</p>"
+    body+=product_content('POSITION',[record],page,event_base,event,[])
+    body+=downloads_section(page,files)+about_links(page,docs)
+    html_page(page,event.get('name',event['orcus_id'])+' | TS map · '+label,body,record['revision'])
+    return str(page)
 
 
-def render(data,state,oid,*,plot=True):
-    reconcile_pointers(data,state,oid)
-    rows,k = history(data,state,oid)
-    base = event_root(data,oid); base.mkdir(parents=True,exist_ok=True)
-    anchor = state.anchor(oid)
+def render(data,state,oid,*,plot=True,update_index=True,site=None):
+    # Selection is read-only. Never reconcile pointers or alter a stored record here.
+    from engine.product_render import render_event_pages,build_index,table
+    from engine.product_store import sha256
+    rows,k=history(data,state,oid)
+    base=event_root(data,oid);base.mkdir(parents=True,exist_ok=True)
+    anchor=state.anchor(oid)
     write_json(base/'history.json',path_tree(data,dict(rows=rows,trials_note=f'not trial-calibrated; K = {k}',anchor=anchor),relative=True))
     with (base/'lightcurve.csv').open('w',newline='') as f:
-        keys = [x for x in rows[0] if x!='record_path'] if rows else ['t_k']
-        writer = csv.DictWriter(f,fieldnames=keys);writer.writeheader()
+        keys=[x for x in rows[0] if x!='record_path'] if rows else ['t_k']
+        writer=csv.DictWriter(f,fieldnames=keys);writer.writeheader()
         writer.writerows(path_tree(data,{key:r.get(key) for key in keys},relative=True) for r in rows if r['role']=='bin' and r['current'])
-    if plot and any((r.get('flux') or r.get('UL95')) for r in rows if r['role']=='bin' and r['current']):
-        from engine.product_render import pyplot
-        plt = pyplot(); fig,ax = plt.subplots(figsize=(8,5),layout='constrained')
-        for r in rows:
-            if r['role']!='bin' or not r['current']: continue
-            if r.get('qc')!='PASS' or r['outcome']=='fit_failed': continue
-            point = flux_point(dict(TS_g2=r['TS_g2'],fit_qc={'status':r['qc']},outcome=r['outcome']))
-            y = r['flux'] if point else r['UL95']
-            if y and y>0:
-                artist,=ax.plot(r['t_k'],y,'o' if point else 'v',color='#0072b2')
-                if point and r.get('position_page'): artist.set_url(r['position_page'])
-        ax.set(xscale='log',yscale='log',xlabel='Checkpoint since T0 (s)',ylabel=r'$F\ [\mathrm{ph\ cm^{-2}\ s^{-1}}]$')
-        ax.set_title(f'R5 measurements; not trial-calibrated (K = {k})',fontsize=14)
-        for ext in ('png','pdf','svg'): fig.savefig(base/('lightcurve.'+ext),bbox_inches='tight',dpi=300)
-        plt.close(fig)
-    def cell(value): return escape('—' if value is None else str(value))
-    headers = ('t_k','role','window_start_s','window_stop_s','position_page','finality','outcome','qc','qc_reason','free_qc','free_qc_reason','TS_g2','TS_free','gamma','gamma_err','flux','UL95','livetime','sun_min_deg','sun_mean_deg','sun_warning','sun_cut_note','moon_min_deg','moon_mean_deg','moon_warning','neighbour_warnings','recipe','validation','revision','generated_utc')
-    lines = ['<!doctype html><meta charset="utf-8"><title>R5 '+escape(oid)+'</title>',
-             '<style>body{font:16px serif;margin:2em}table{border-collapse:collapse}td,th{padding:.4em;border:1px solid #aaa}img{max-width:800px}</style>',
-             '<h1>R5 '+escape(oid)+'</h1>',f'<p>not trial-calibrated; K = {k}</p>',
-             '<p><a href="history.json">History JSON and merge map</a> · <a href="lightcurve.csv">Light curve CSV</a></p>']
-    if (base/'lightcurve.svg').exists():
-        lines.append('<object type="image/svg+xml" data="lightcurve.svg" aria-label="R5 per-bin measurements; flux points link to TS maps"></object>')
-    elif (base/'lightcurve.png').exists(): lines.append('<img src="lightcurve.png" alt="R5 per-bin measurements">')
+    records=[]
     for item in state.items(orcus_id=oid):
         for role in ('bin','cum'):
-            r=current(data,oid,item['t_k'],role,'POSITION')
-            if not matches_position(r,item): continue
-            page=position_page(r);w=r.get('window') or position_window(r['plan'],role)
+            for product in ('SUMMARY','POSITION','SPECTRUM','IMAGE'):
+                r=current(data,oid,item['t_k'],role,product)
+                if (applicable_position(data,oid,item,role,r) if product=='POSITION' else matches_plan(r,item)):records.append(r)
+    event=dict(next((r['event'] for r in records),{'name':oid,'orcus_id':oid}))
+    snapshot=next((s['payload'] for s in state.snapshots() if s['orcus_id']==oid),{})
+    event.setdefault('name',snapshot.get('name') or oid)
+    event.setdefault('class',snapshot.get('classification'))
+    event.setdefault('meta',snapshot.get('meta',{}))
+    bins=[r for r in rows if r['role']=='bin' and r['current'] and r['outcome'] not in ('merged','not_applicable')]
+    extra=f'<p>not trial-calibrated; K = {k}</p><p><a href="history.json">History JSON and merge map</a> · <a href="lightcurve.csv">Light curve CSV</a></p>'
+    for r in records:
+        if r['product']=='POSITION':
+            w=r.get('window') or position_window(r['plan'],r['role'])
             label=f"{w['kind']} [{w['start_s']:g}, {w['stop_s']:g}] s since T0"
-            lines.append('<p>POSITION '+escape(label)+': <a href="'+escape(os.path.relpath(page,base),quote=True)+'">TS map</a></p>')
-    for p in sorted((base/'current').glob('*.json')):
-        ptr = json.loads(p.read_text())
-        if not ptr.get('record_path'):continue
-        r = path_tree(data,json.loads(resolve_path(data,ptr['record_path']).read_text()))
-        lines.append('<p>'+escape(p.stem)+f' at {ptr["t_k"]} s: <a href="'+os.path.relpath(r['record_path'],base)+'">record</a></p>')
-        for f in r['files']:
-            if f['path'].endswith('.png'): lines.append('<img src="'+os.path.relpath(f['path'],base)+'" alt="'+escape(p.stem)+'">')
-    lines.append('<table><tr>'+''.join('<th>'+h+'</th>' for h in headers)+'</tr>')
+            extra+='<p>POSITION '+escape(label)+': <a href="'+escape(os.path.relpath(Path(r['record_path']).with_name('index.html'),base),quote=True)+'">TS map</a></p>'
+    # Retain the diagnostic history, but mask failed scientific values in the page.
+    shown=[]
     for r in rows:
-        shown = {**r,'outcome':'not in LAT view' if r['outcome']=='no_exposure' else (f"carried from {r['carried_from']} s" if r['outcome']=='carried' else r['outcome'])}
-        if r['outcome']=='excluded_sun': shown['outcome']='excluded: Sun'
+        x={**r}
+        if r['outcome']=='no_exposure':x['outcome']='not in LAT view'
+        if r['outcome']=='excluded_sun':x['outcome']='excluded: Sun'
         if r.get('qc')=='FAIL':
-            for key in ('TS_g2','TS_free','gamma','gamma_err','flux','UL95'): shown[key]='QC_FAIL (diagnostic)'
-        elif r.get('display')=='UL above grid': shown['UL95']='UL above grid'
+            for key in ('TS_g2','TS_free','gamma','gamma_err','flux','UL95'):x[key]='QC_FAIL (diagnostic)'
         if r.get('free_qc')=='FAIL':
-            for key in ('TS_free','gamma','gamma_err'): shown[key]='QC_FAIL (diagnostic)'
-        def table_cell(h):
-            link=r.get('position_page')
-            if link and (h=='position_page' or (h=='flux' and r['role']=='bin' and
-                    flux_point(dict(TS_g2=r['TS_g2'],fit_qc={'status':r['qc']},outcome=r['outcome'])))):
-                return '<a href="'+escape(link,quote=True)+'">'+('TS map' if h=='position_page' else cell(shown.get(h)))+'</a>'
-            return cell(shown.get(h))
-        lines.append('<tr>'+''.join('<td>'+table_cell(h)+'</td>' for h in headers)+'</tr>')
-    lines.append('</table><p>Generated '+utcnow()+'</p>')
-    atomic_text(base/'index.html','\n'.join(lines))
+            for key in ('TS_free','gamma','gamma_err'):x[key]='QC_FAIL (diagnostic)'
+        if r.get('display')=='UL above grid':x['UL95']='UL above grid'
+        shown.append(x)
+    extra+='<details><summary>Measurement history and diagnostics</summary>'+table([{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()} for row in shown])+'</details>'
+    render_event_pages(data,event,base,records,rows=bins,extra=extra,plot=plot,site=site)
+    # Bundle membership is already fixed before adding presentation-only HTML pages.
+    manifest=json.loads((base/'downloads.json').read_text())
+    files=[(base/name,sha256(base/name)) for name in ('products.tar.gz','products.zip','downloads.json')]
+    files += [(base/m['name'],m['sha256']) for m in manifest if not m['name'].startswith('external/')]
+    for path in base.glob('*_*/POSITION/r*/record.json'):
+        r=path_tree(data,json.loads(path.read_text()))
+        position_page(r,event_base=base,files=files,site=site)
+    if update_index:build_index(data,site)
     return str(base/'index.html')

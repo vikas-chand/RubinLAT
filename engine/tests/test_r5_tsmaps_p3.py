@@ -130,7 +130,15 @@ def test_T4_record_page_index_and_lightcurve_link(tmp_path,toy_repo):
     class Links(HTMLParser):
         def handle_starttag(self,tag,attrs):
             for key,value in attrs:
-                if key in ('href','src'):assert (self.base/value).exists(),value
+                if key in ('href','src'):
+                    from urllib.parse import urlsplit,unquote
+                    url=urlsplit(value)
+                    if url.scheme:
+                        assert url.scheme in ('https','http')
+                        continue
+                    target=self.base/unquote(url.path)
+                    assert target.exists(),value
+                    if url.fragment:assert 'id="'+url.fragment+'"' in target.read_text(),value
     for path in products.event_root(moved,'gcn:test').rglob('*.html'):
         parser=Links();parser.base=path.parent;parser.feed(path.read_text())
 
