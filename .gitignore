@@ -16,3 +16,15 @@ __pycache__/
 # Secrets (Orcus API token etc.) never enter git.
 .env
 .env.*
+
+# D1 documentation build cache. Frozen gallery downloads are intentional source assets.
+/docs/_build/
+/docs/**/.ipynb_checkpoints/
+!/docs/_static/**/*.fits
+!/docs/_static/**/*.fit
+!/docs/_static/**/*.fits.gz
+!/docs/_static/**/*.npz
+!/docs/_static/**/*.tar.gz
+
+# Docs gallery is generated locally from stored outputs (docs/_ext copy step); never committed (2026-11-05).
+/docs/_static/gallery/

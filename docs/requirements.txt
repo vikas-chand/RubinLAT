@@ -1,0 +1,7 @@
+# Documentation build, including FITS provenance metadata. No Fermitools.
+Sphinx==8.2.3
+myst-parser==5.1.0
+furo==2025.12.19
+nbsphinx==0.9.8
+nbformat==5.10.4
+astropy==7.1.0

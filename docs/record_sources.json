@@ -1,0 +1,10 @@
+{
+  "SUMMARY": "data/live/products/AT2026nlu/SUMMARY/SUMMARY.json",
+  "IMAGE": "data/live/products/AT2026nlu/IMAGE/IMAGE.json",
+  "POSITION": "data/live/products/SN2017egm/POSITION/POSITION.json",
+  "LIGHTCURVE": "data/live/products/AT2026nlu/LIGHTCURVE/LIGHTCURVE.json",
+  "SPECTRUM": "data/live/products/SN2017egm/SPECTRUM/SPECTRUM.json",
+  "FLASH": "data/live/products/AT2026nlu/FLASH/FLASH.json",
+  "COINCIDENCES": "data/live/products/AT2026nlu/COINCIDENCES/COINCIDENCES.json",
+  "DATA": "data/live/products/AT2026nlu/DATA/DATA.json"
+}

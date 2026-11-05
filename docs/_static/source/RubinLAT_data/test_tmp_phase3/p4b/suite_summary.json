@@ -1,0 +1,50 @@
+{
+  "unset": {
+    "tests": 825,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 825,
+    "seconds": 1075.146
+  },
+  "set1": {
+    "tests": 825,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 825,
+    "seconds": 1058.358
+  },
+  "set2": {
+    "tests": 825,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 825,
+    "seconds": 2232.876
+  },
+  "set3": {
+    "tests": 825,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 825,
+    "seconds": 1340.34
+  },
+  "negative": {
+    "tests": 9,
+    "failures": 9,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 0,
+    "seconds": 2.37
+  },
+  "focused": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 22,
+    "seconds": 32.99
+  }
+}
