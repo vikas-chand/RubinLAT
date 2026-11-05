@@ -3,6 +3,7 @@ PARALLEL P1: PARTIAL; tests 778 passed / 0 failed (RUBINLAT_FGL unset) and 778 /
 PARALLEL P2: PARTIAL; tests 790 passed / 0 failed (unset) and 790 / 0 (set, worst of 3); findings fixed 5 of 5 (+ optional); live ledger sha unchanged: yes
 ROUND P3: PARTIAL; tests 804/804 (unset), 804/804 (set, worst of 3); T1–T6 done 6 of 6; real fits 0; live ledger sha unchanged: yes
 ROUND P4: PARTIAL; tests 816/816 (unset), 816/816 (set, worst of 3); X1–X10 done 10 of 10; live ledger sha unchanged: no
+ROUND P4b: BUILT; tests 825/825 (unset), 825/825 (set, worst of 3); V-P4-01 fixed: yes
 
 Phase 3 v2 is implemented and tested offline. The requested scientific replay is
 PARTIAL because the allowed cache cannot support SHORT re-selection. No scientific
@@ -2177,4 +2178,64 @@ The demonstration initially copied a later live R5 product arrival on a repeated
 The **nine protected science files** and worktree HEAD/index hashes match the start. Only two production renderers, two URL-resolution test assertions and the new P4 test module changed. P4 used no Git writes on W or external network. All P4 writes stay under W/P4 scratch; scratch file bytes at finalization are **2,882,741,998**, below the 5 GB cap. `RUBINLAT_DATA` was always a scratch/copy root during P4 tests and renders. The unchanged science-source digest is `ede747a778cc87ba1ecbb606782e148b57a2b805eda1464905fede9a228914d7`.
 
 The first four top lines and earlier report body are preserved byte-for-byte; top line five and this section are added. Snapshot: `W/phase3_xrtpages_p4_worktree.tar.gz`; receipt: `W/phase3_xrtpages_p4_worktree.receipt.json`. The archive contains the worktree source/configuration/tests/audits and report, excluding `.git`, caches and runtime data, as in earlier rounds. The receipt pins the archive manifest, source freeze, test results, copied-data checks and protected/live hashes. Browser layout verification remains an explicit environment limitation for the separate verifier.
+
+
+## Round P4b
+
+2026-11-05 UTC. **BUILT; V-P4-01 fixed. Codex built this round; independent verification remains assigned to a separate session.** Evidence root: `RubinLAT_data/test_tmp_phase3/p4b/`.
+
+### Evidence and revision semantics
+
+Before editing, the builder read and quoted `xrtpages_p4_verify/VERIFY_P4.md`: “AT 2026nlu's event, light-curve, and data pages: header `r4`, footer `Revision: 5`.” Its `findings.json` and retained checkpoint probe show checkpoint 1000 r1 → checkpoint 1000 r2 → checkpoint 2000 with header r1/footer 2. This was a presentation defect; the verifier found no measurement or record changes.
+
+`page_revisions.json` is the authoritative per-event presentation state. **Product pages use their header product record's rN.** When a product page displays several checkpoint records, its header record is selected deterministically by checkpoint, generation time, revision, product and role. Both header and footer use that same record's revision. Historical map pages retain their own immutable record revision.
+
+**Event and data pages use a persistent event-site revision.** Follow-up light curves assembled from SUMMARY records use that counter too; a legacy LIGHTCURVE page uses its own LIGHTCURVE record's rN. The event-site counter advances when the selected product-record identities change, including a new checkpoint, a revision to an older product, an added product, or withdrawal. It starts at the maximum current record revision when first installed, avoiding a migration drop from P4's footer. The fingerprint uses stored record bytes and logical identities, so copying a data root and re-rendering unchanged records preserve the counter. Missing product records retain an unavailable revision. Renderer-source changes and wall-clock rendering times do not advance event revisions.
+
+This distinction is necessary because each checkpoint/product has its own immutable record counter; their maximum or the latest checkpoint's rN cannot be a monotonic event counter. The event counter is stored presentation metadata, not a scientific record revision. No existing scientific record is changed to manufacture a counter.
+
+The same revision map supplies page headers/footers, catalogue descriptors and visible per-event/per-product catalogue labels, and `bundle_manifest.json` embedded in both archives. The existing `downloads.json` file-list format remains compatible and checksums both revision metadata files. The catalogue's overall footer retains its separate catalogue-publication counter; event rows show the corresponding event-site counter. Per-event rendering is serialized under a presentation-only lock inside its output directory.
+
+### Status and locations
+
+| Requirement | Status / test | File:line |
+|---|---|---|
+| One record revision per product page | Done; `test_V_P4_01_product_header_footer_choose_same_record` | `engine/product_render.py:294`; `engine/r5_render.py:111` |
+| Persistent event counter across checkpoints and other product changes | Done; `test_V_P4_01_new_checkpoint_advances_event_counter`, `test_V_P4_01_any_product_change_and_withdrawal_advance_site` | `engine/product_render.py:301`; `engine/product_render.py:521` |
+| Header, footer, index and bundle agreement | Done; `test_V_P4_01_manifest_and_catalogue_match_every_page`; all 56 actual product/event/map pages agree | `engine/product_render.py:455`; `engine/product_render.py:545`; `engine/product_render.py:626` |
+| Stored horizon displayed honestly | Done; four `test_V_P4_01_header_uses_stored_horizon` cases | `engine/product_render.py:323` |
+| Re-render/order/relocation stability | Done; `test_V_P4_01_pure_render_relocation_and_record_order_keep_counter`; six event revision files and six ZIP bundles byte-identical after repeated actual render | `engine/tests/test_p4b_revision.py:111` |
+| Regression negative control and full suites | Done; 9 assertion failures on P4, 9 passes after; four full suites pass | `engine/tests/test_p4b_revision.py:32` |
+
+Horizon source was checked in `engine/products.py` (`params=dict(coverage=c,...)`) and `engine/product_science.py:coverage`, which returns `met_start`, `met_stop`, `ft1_horizon`, and `ft2_horizon`. Legacy headers now show recorded coverage MET and its T0 offset when available. With both FT1 and FT2 horizons, the common horizon is their minimum; otherwise a recorded coverage stop or individually labelled horizon is shown. A horizon does not invent a checkpoint: absent checkpoints still read “not recorded for this product.” If neither horizon nor checkpoint is recorded, the original honest wording is retained. R5 checkpoint wording remains intact.
+
+### Tests
+
+| Run | RUBINLAT_FGL | Passed | Failed / errors / skipped | Time [s] |
+|---|---|---:|---|---:|
+| `unset` | unset | 825 | 0 / 0 / 0 | 1075.15 |
+| `set1` | set | 825 | 0 / 0 / 0 | 1058.36 |
+| `set2` | set | 825 | 0 / 0 / 0 | 2232.88 |
+| `set3` | set | 825 | 0 / 0 / 0 | 1340.34 |
+
+
+Each full run has **825 passed, 0 failed, 0 errors, 0 skipped** (816 existing plus 9 V-P4-01 regressions). The frozen candidate's 127 Python files match W byte-for-byte. Logs, JUnit and exact environment/argument receipts are in `suites/<run>/`. All full runs use base Python, `RUBINLAT_TEST_PYTHON` unset, plugin autoload/cache disabled, and exactly **100 GiB** added to reported total/free disk space; existing test-specific mocks retain precedence. Runs were sequential. Progress logging stays inside pytest, without an extra monitor process; the largest test uses eight workers plus pytest and its resource tracker, within the ten-process limit. The unset run's logging thread caused an additional Python fork deprecation warning; subsequent runs use synchronous logging hooks. Test sources and assertions are identical across all runs.
+
+Negative control: **9 failed assertions, 0 collection/import errors** on the frozen P4 archive with only the new regression module added. Archive SHA256: `dcd3bbd64dcb0f5f24b17972fda05eba97b0d233f641ceba2fe493c6f1e5056d`. Focused candidate check: **22 passed**, covering all new tests, all existing P4 tests, and original page/link idempotency. No existing test assertions were relaxed. The verifier's original stub-stage probe was rerun with only its repository/output paths adapted: header/footer **r1 → r2 → r3**, with a different SVG at every step (`revision_probe.json`). These are builder-run checks, not a claim of independent P4b verification.
+
+### Stored-data render and numerical preservation
+
+Open [the P4b site](../../RubinLAT_data/test_tmp_phase3/p4b/site/index.html). It includes the original three events, the retained AT2026nlu check, the GRB261010A_C5 replay, and the P3 real check. Inputs were copied from the verifier's already-frozen `fresh/data/`, including its pre-live SQLite backup. The current live root was neither copied, opened as a database, nor locked.
+
+`identity.json` verifies **644 + 149 + 21 = 814** unchanged retained/state files, with identical complete SQLite dump hashes and table counts across all three roots. Scientific/scheduler canaries block execution, publication, reconciliation and schema installation during the stored render. **Measurement reruns: 0; plan changes: 0.** `revision_checks.json` compares all **15,447** scientific numeric occurrences, keyed by page/event/field/value, against the P4 verifier's traces; every occurrence is unchanged. New revision labels and newly exposed horizon metadata are presentation changes, not changes to measurements.
+
+The copied verifier HTML/archive checker reports **61 HTML pages**, **8,536 resolved local links**, **448 fragment checks**, **6,913 displayed checksums**, **six matching tar.gz/zip pairs**, **743 archive members**, **66 complete numeric payload checks**, and **2,064 numeric table cells**, with no failures. Its semantic checker passes **429** bin/window/notice/map checks. A second stored render keeps all six event revision metadata files and all six ZIP bundles byte-identical. AT2026nlu's event/data pages now agree at r5; its LIGHTCURVE page agrees on its own record revision. See `p4b_html.json`, `p4b_semantics.json`, `p4b_numbers.json`, and `revision_checks.json`.
+
+### Preservation and delivery
+
+Only `engine/product_render.py`, `engine/r5_render.py`, and the new `engine/tests/test_p4b_revision.py` differ from the P4 Python source baseline. All **nine protected files**, all **39 science-execution files**, and the recorded worktree Git HEAD/index files retain their baseline hashes. The prior report's first five lines and body are preserved byte-for-byte; only top line six and this section are added. No network or real Fermitools was used. The existing suite's loopback fixtures and disposable scratch Git repositories retain the P4 test allowances; no Git write was made to W or the source snapshots.
+
+All runtime evidence is under `p4b/`; retained scratch bytes before final delivery: **2,057,407,886**, below the inherited 5 GB cap. No invariant is claimed for the live ledger over wall-clock time, since an unrelated live run may be active; this round never opens or locks it. The unchanged frozen reference ledger is `d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8`.
+
+Snapshot: `W/phase3_p4b_worktree.tar.gz`; receipt: `W/phase3_p4b_worktree.receipt.json`. The archive contains source/configuration/tests/audits and this report, excluding Git metadata, caches and runtime data. The receipt pins member hashes, source/test/environment evidence, protected-file hashes and numerical-preservation results. No browser-layout or external-link-reachability claim is made; this round checks the revision correction and preserves P4's rendering scope.
 

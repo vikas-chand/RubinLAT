@@ -244,7 +244,7 @@ DOCS={
  'quality-flags':('Quality flags','Not in LAT view, Sun exclusion, failed fit quality and waiting for data are listed by bin window. Moon proximity and neighbouring-source flare flags follow the stored diagnostics. Missing diagnostics mean not recorded, not a clean bill of health.'),
  'ebl-labelling':('EBL labelling','Observed fluxes and any intrinsic or EBL-corrected quantities retain the labels and model/redshift assumptions in their stored records. The renderer applies no EBL correction and does not infer a redshift.'),
  'systematics':('Systematics','A LAT position needs a systematic error. The calibration is being finalized in the LAT localization-systematics project. No numerical systematic error is adopted here until the PI adopts one. Statistical map contours alone do not include that systematic error.'),
- 'revisions':('Revisions','New checkpoint results regenerate the affected pages. The displayed rN is the revision in the stored product record; re-rendering alone does not increment a science revision. Historical records remain available. Retired measurements and their bin maps are excluded from current plots.')}
+ 'revisions':('Revisions','Product pages use the displayed header record\'s rN (the latest checkpoint when several records are shown). Event and data pages, and follow-up light curves assembled from multiple records, use a persistent event-site revision. That counter advances when the selected product records change, including additions and withdrawals. Initial event-site revisions start at the largest retained current record revision. Page revisions are stored in page_revisions.json and the bundle manifest, and shown in the catalogue. Re-rendering unchanged records does not increment either counter. Historical records remain available. Retired measurements and their bin maps are excluded from current plots.')}
 
 CSS+='''\nbody{background:#fff;font-size:15px;color:#182d39}header,main,footer{max-width:1480px;padding:18px 28px}header{background:#edf3f6;border-top:8px solid #173e59;border-bottom:1px solid #b6c9d5}h1{font-size:28px}h2{font-size:21px;color:#173e59;border-bottom:1px solid #bcced9;padding-bottom:6px;margin-top:28px}h3{font-size:17px}nav.related{background:#173e59;padding:12px;display:flex;flex-wrap:wrap;gap:8px 18px}nav.related a{color:white}nav.years{padding:12px 0;display:flex;flex-wrap:wrap;gap:14px}table.catalogue{font-size:13px}td,th{padding:8px}figure{margin:16px 0}figure img,object{max-width:960px;width:100%;height:auto}object{aspect-ratio:8/5}.notice{border-left:4px solid #bd8d20;background:#fff8e8;padding:10px 16px}.downloads code{font-size:11px;overflow-wrap:anywhere}.downloads td:first-child{min-width:180px}.meta{font-size:14px;margin:8px 0}.not-built{color:#6b4e32}.plot-options{margin:6px 0 20px}.overview{display:flex;flex-wrap:wrap;gap:16px}.overview a{padding:8px 0}.compact{font-size:13px}@media(max-width:700px){header,main,footer{padding:14px}h1{font-size:24px}}'''
 
@@ -286,17 +286,63 @@ def related_pages(event,base,page,index):
     return '<nav class="related" aria-label="Related pages">'+''.join(links)+'</nav>'
 
 
-def record_header(event,records):
-    latest=max(records,key=lambda r:(r.get('t_k') or -1,r.get('generated_utc',r.get('created_utc','')),r.get('revision',0)),default={})
-    tk=latest.get('t_k');rev=latest.get('revision')
+def header_record(records):
+    return max(records,key=lambda r:(r.get('t_k',-1),r.get('generated_utc',r.get('created_utc','')),
+               r.get('revision',0),r.get('product',''),r.get('role','')),default={})
+
+
+def record_revision(records):
+    """The same record supplies a product page's metadata and revision."""
+    r=header_record(records)
+    return dict(revision=r.get('revision'),scope='product record',product=r.get('product'),
+                checkpoint=r.get('t_k'),role=r.get('role'))
+
+
+def page_revisions(base,records):
+    """Presentation state only: a persistent counter for the selected record set."""
+    identities=[]
+    for r in records:
+        path=Path(r['record_path']) if r.get('record_path') else None
+        identities.append(dict(product=r['product'],checkpoint=r.get('t_k'),role=r.get('role'),
+            revision=r.get('revision'),sha256=sha256(path) if path and path.is_file() else r.get('content_sha256') or digest(r)))
+    identities.sort(key=lambda r:json.dumps(r,sort_keys=True))
+    fp=digest(identities);path=base/'page_revisions.json'
+    old=json.loads(path.read_text()) if path.exists() else None
+    revision=(old['site_revision']+(old['records_sha256']!=fp)) if old else max((r.get('revision',0) for r in records),default=1)
+    event_version=dict(revision=revision,scope='event site')
+    pages={'EVENT':event_version,'DATA':event_version}
+    for p in PAGE_PRODUCTS:
+        if p=='DATA':continue
+        selected=[r for r in records if r['product']==p]
+        pages[p]=event_version if p=='LIGHTCURVE' and not selected else record_revision(selected)
+    value=dict(schema_version=1,site_revision=revision,records_sha256=fp,records=identities,pages=pages)
+    if value!=old:write_json(path,value)
+    return value
+
+
+def record_header(event,records,*,version=None):
+    latest=header_record(records);version=record_revision(records) if version is None else version
+    tk=latest.get('t_k');rev=version['revision']
     horizon=('Last updated after the LAT data horizon reached T0+'+str(tk)+' s (checkpoint '+str(tk)+' s)') if tk is not None else 'LAT data horizon / checkpoint: not recorded for this product'
+    if tk is None:
+        coverage=latest.get('parameters',{}).get('coverage') or latest.get('data_horizon') or {}
+        if isinstance(coverage,dict):
+            known=[coverage[k] for k in ('ft1_horizon','ft2_horizon') if coverage.get(k) is not None]
+            met=min(known) if len(known)==2 else coverage.get('met_stop')
+            if met is not None:
+                horizon='Recorded LAT coverage ends at MET '+str(met)
+                t0=latest.get('event',event).get('t0_met')
+                if t0 is not None:horizon+=' (T0+'+str(met-t0)+' s)'
+                horizon+='; checkpoint: not recorded for this product'
+            elif known:
+                horizon='Recorded LAT horizon: '+', '.join(k+' MET '+str(coverage[k]) for k in ('ft1_horizon','ft2_horizon') if coverage.get(k) is not None)+'; checkpoint: not recorded for this product'
     code=latest.get('code') or latest.get('_provenance',{}).get('generator',{})
     env=code.get('environment') or latest.get('_provenance',{}).get('environment',{})
     versions=', '.join(str(t.get('name','Fermitools'))+' '+str(t.get('version','not recorded')) for t in env.get('fermitools',[])) or 'not recorded'
     pipeline=code.get('git_commit') or code.get('dep_set_sha') or 'not recorded'
     generated=latest.get('generated_utc',latest.get('created_utc','not recorded'))
     return ('<p class="meta">Orcus ID: '+escape(str(event.get('orcus_id') or 'not recorded'))+'</p><p class="meta">'+escape(horizon)+
-            ', revision '+('r'+str(rev) if rev is not None else 'not recorded')+'</p><p class="meta">Fermitools: '+escape(versions)+
+            ', revision '+('r'+str(rev) if rev is not None else 'not recorded')+' ('+escape(version['scope'])+')</p><p class="meta">Fermitools: '+escape(versions)+
             ' · Pipeline: '+escape(str(pipeline))+'</p><p class="meta">Product generation time (UTC): '+escape(generated)+'</p>')
 
 
@@ -406,7 +452,7 @@ def bin_table(rows,event):
     return body+'</table></div>'
 
 
-def data_products(base,paths):
+def data_products(base,paths,*,revisions=None):
     """Deterministic bundles of retained products and exports, never a science run."""
     import gzip,tarfile,zipfile
     files={}
@@ -417,6 +463,12 @@ def data_products(base,paths):
             if name.startswith('..'):name='external/'+sha256(path)[:12]+'/'+path.name
             files[name]=path
     manifest=[dict(name=name,sha256=sha256(path),bytes=path.stat().st_size) for name,path in sorted(files.items())]
+    if revisions is not None:
+        bundle_manifest=base/'bundle_manifest.json'
+        write_json(bundle_manifest,dict(revisions,files=manifest))
+        files[bundle_manifest.name]=bundle_manifest
+        manifest.append(dict(name=bundle_manifest.name,sha256=sha256(bundle_manifest),bytes=bundle_manifest.stat().st_size))
+        manifest.sort(key=lambda m:m['name'])
     stamp=base/'downloads.json';old=json.loads(stamp.read_text()) if stamp.exists() else None
     if old!=manifest or not all((base/('products.'+ext)).exists() for ext in ('tar.gz','zip')):
         write_json(stamp,manifest)
@@ -467,23 +519,31 @@ def product_content(product,records,page,base,event,rows):
 
 
 def render_event_pages(data,event,base,records,*,rows=(),extra='',plot=True,site=None):
+    base=Path(base);base.mkdir(parents=True,exist_ok=True)
+    with file_lock(base/'page_render.lock'):
+        return _render_event_pages(data,event,base,records,rows=rows,extra=extra,plot=plot,site=site)
+
+
+def _render_event_pages(data,event,base,records,*,rows=(),extra='',plot=True,site=None):
     data=Path(data);base=Path(base);base.mkdir(parents=True,exist_ok=True);site=Path(site or data/'site');site.mkdir(parents=True,exist_ok=True)
     docs=docs_page(site);index=site/'index.html'
     if rows:lightcurve_plots(base,rows,event)
     elif not rows and plot and any((base/('lightcurve.'+x)).exists() for x in ('svg','png','pdf')):lightcurve_plots(base,[],event)
-    paths=[p for p in base.rglob('*') if p.is_file() and p.suffix not in ('.html',) and p.name not in ('downloads.json','products.tar.gz','products.zip') and not p.name.endswith('.tmp')]
+    revisions=page_revisions(base,records)
+    paths=[p for p in base.rglob('*') if p.is_file() and p.suffix not in ('.html','.lock') and p.name not in ('downloads.json','bundle_manifest.json','products.tar.gz','products.zip') and not p.name.endswith('.tmp')]
     for r in records:
         paths += [Path(f['path']) for f in r.get('files',[])]
         paths += [Path(r[k]) for k in ('record_path','provenance') if r.get(k)]
     legacy=Path(data)/'products'/slug(event['name'])
     if legacy.exists():paths += [p for p in legacy.rglob('*') if p.is_file()]
-    files=data_products(base,paths)
+    files=data_products(base,paths,revisions=revisions)
     grouped={p:[r for r in records if r['product']==p] for p in PAGE_PRODUCTS}
     has={p:bool(grouped[p]) or p=='LIGHTCURVE' and bool(rows) or p=='DATA' and bool(records) for p in PAGE_PRODUCTS}
     for p in ('EVENT',*PAGE_PRODUCTS):
         page=base/('index.html' if p=='EVENT' else p.lower()+'.html')
-        selected=records if p in ('EVENT','LIGHTCURVE','DATA') else grouped[p]
-        header=record_header(event,selected or records)
+        selected=records if p in ('EVENT','DATA') or p=='LIGHTCURVE' and not grouped[p] else grouped[p]
+        version=revisions['pages'][p]
+        header=record_header(event,selected,version=version)
         body=header+related_pages(event,base,page,index)+notices(rows,event)
         if p=='EVENT':
             body+='<h2>Products</h2><div class="overview">'+''.join(link(base/(q.lower()+'.html'),page,LABELS[q]) for q in PAGE_PRODUCTS)+'</div>'+extra
@@ -491,9 +551,9 @@ def render_event_pages(data,event,base,records,*,rows=(),extra='',plot=True,site
         elif p=='DATA':body+='<h2>Stored event data</h2><p>Downloads below include historical revisions; current pages select only applicable records.</p>'
         else:body+=product_content(p,grouped[p],page,base,event,rows)
         body+=downloads_section(page,files)+about_links(page,docs)
-        html_page(page,event['name']+(' | Event products' if p=='EVENT' else ' | '+LABELS[p]),body,max((r.get('revision',0) for r in selected),default='not recorded'))
-    latest=max(records,key=lambda r:(r.get('t_k') or -1,r.get('generated_utc',r.get('created_utc',''))),default={})
-    descriptor=dict(event=event,base=str(base.resolve()),available=has,finality=latest.get('finality','WAITING_DATA'),checkpoint=latest.get('t_k'),revision=latest.get('revision'),has_lat=any(r['product'] in ('SUMMARY','IMAGE','POSITION','LIGHTCURVE','SPECTRUM') for r in records))
+        html_page(page,event['name']+(' | Event products' if p=='EVENT' else ' | '+LABELS[p]),body,version['revision'] if version['revision'] is not None else 'not recorded')
+    latest=header_record(records)
+    descriptor=dict(event=event,base=str(base.resolve()),available=has,finality=latest.get('finality','WAITING_DATA'),checkpoint=latest.get('t_k'),revision=revisions['site_revision'],page_revisions=revisions['pages'],has_lat=any(r['product'] in ('SUMMARY','IMAGE','POSITION','LIGHTCURVE','SPECTRUM') for r in records))
     dest=site/'events';dest.mkdir(exist_ok=True)
     identity=str(event.get('orcus_id') or event.get('source_name') or event['name'])
     pointer=dest/(digest(identity)[:24]+'.json')
@@ -563,7 +623,12 @@ def _build_index(data,site=None):
                 reason=d.get('scope_reason') or 'No LAT measurement record yet.' if held else ''
                 if reason:name+='<br><span class="muted">'+escape(reason)+'</span>'
                 cells=[name,escape(e.get('class') or e.get('classification') or 'not recorded'),escape(met_utc(e.get('t0_met')))+'<br>MET '+escape(str(e.get('t0_met','not recorded'))),escape(d['finality'])+'<br>checkpoint '+escape(str(d.get('checkpoint') if d.get('checkpoint') is not None else 'not recorded'))]
-                for p in PAGE_PRODUCTS:cells.append(link(base/(p.lower()+'.html'),page,LABELS[p]) if base and d['available'].get(p) else missing_product(e,p,reason or 'No stored '+LABELS[p]+' product.'))
+                if d.get('revision') is not None:cells[3]+='<br>event-site revision r'+str(d['revision'])
+                for p in PAGE_PRODUCTS:
+                    cell=link(base/(p.lower()+'.html'),page,LABELS[p]) if base and d['available'].get(p) else missing_product(e,p,reason or 'No stored '+LABELS[p]+' product.')
+                    v=d.get('page_revisions',{}).get(p,{})
+                    if base and d['available'].get(p) and v.get('revision') is not None:cell+=' <span class="muted">r'+str(v['revision'])+'</span>'
+                    cells.append(cell)
                 body+='<tr>'+''.join('<td>'+c+'</td>' for c in cells)+'</tr>'
             body+='</tbody></table></div>'
         html_page(page,'Fermi-LAT event products',body,rev)

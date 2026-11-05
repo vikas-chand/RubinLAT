@@ -101,19 +101,20 @@ def anchor_revision(state,oid):
 
 def position_page(record,*,event_base=None,files=(),site=None):
     """A revision page describes its stored map, while navigation leads to current pages."""
-    from engine.product_render import (record_header,related_pages,notices,product_content,
+    from engine.product_render import (record_header,record_revision,related_pages,notices,product_content,
         downloads_section,about_links,html_page,docs_page)
     base=Path(record['record_path']).parent
     event_base=Path(event_base or base.parents[2]);site=Path(site or event_base.parent.parent/'site')
     docs=docs_page(site);event=record['event'];w=record.get('window') or position_window(record['plan'],record['role'])
     label=f"{w['kind']} [{w['start_s']:g}, {w['stop_s']:g}] s since T0"
     page=base/'index.html'
-    body=record_header(event,[record])+related_pages(event,event_base,page,site/'index.html')
+    version=record_revision([record])
+    body=record_header(event,[record],version=version)+related_pages(event,event_base,page,site/'index.html')
     body+=notices([dict(record['numbers'],window_start_s=w['start_s'],window_stop_s=w['stop_s'])],event)
     body+='<p>'+escape(label)+f"; MET [{w['met_start']:.9f}, {w['met_stop']:.9f}]</p>"
     body+=product_content('POSITION',[record],page,event_base,event,[])
     body+=downloads_section(page,files)+about_links(page,docs)
-    html_page(page,event.get('name',event['orcus_id'])+' | TS map · '+label,body,record['revision'])
+    html_page(page,event.get('name',event['orcus_id'])+' | TS map · '+label,body,version['revision'])
     return str(page)
 
 
