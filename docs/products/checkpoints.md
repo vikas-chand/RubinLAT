@@ -1,4 +1,4 @@
-# XRT-style follow-up checkpoints
+# Follow-up checkpoints
 
 ## What it answers
 

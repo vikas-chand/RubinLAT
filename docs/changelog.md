@@ -26,7 +26,7 @@ Dates identify the recorded milestone, brief/ruling or audit interval, not a tag
 | 2026-11-03 | P1 | Added parallel checkpoint workers and a coordinator. | {download}`Evidence <_static/source/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md>` |
 | 2026-11-04 | P2 | Fixed independently verified concurrency findings. | {download}`Evidence <_static/source/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md>` |
 | 2026-11-04 | P3 | Added per-flux-bin and cumulative checkpoint TS maps; retained two real maps. | {download}`Evidence <_static/source/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md>` |
-| 2026-11-04 | P4 | Added XRT-style event pages and download bundles. | {download}`Evidence <_static/source/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md>` |
+| 2026-11-04 | P4 | Added per-event product pages and download bundles. | {download}`Evidence <_static/source/audits/orcus_pipeline_2026-10-23/REPORT_phase3.md>` |
 | 2026-11-05 UTC | P4b | Unified revision labels; two inherited presentation findings remain. | {download}`Evidence <_static/source/RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md>` |
 | 2026-11-05 UTC | D1 | Built product documentation from the frozen P4b export; independent statement review pending. | {download}`Evidence <_static/BUILD_REPORT.md>` |
 

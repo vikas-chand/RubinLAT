@@ -1,7 +1,7 @@
 (products)=
 # Product guide
 
-Each event page follows the pipeline's XRT-style layout. Use its Summary first. Read the flags and data maturity before interpreting a flux point or a limit. The Data page gives the files behind each result.
+Each event page has the same layout. Use its Summary first. Read the flags and data maturity before interpreting a flux point or a limit. The Data page gives the files behind each result.
 
 ```{toctree}
 :maxdepth: 1

@@ -13,7 +13,7 @@ This table separates implemented policy from briefed work. The source comments a
 | 2026-10-27 / 2026-11-02 | EBL labels and fine energy bins. Round 14 briefed, not built. | round-14 brief |
 | 2026-11-03 | Run follow-up checkpoints in parallel. P1/P2 implemented; this machine now has a tighter process budget. | `engine/pipeline_config.py`; P1/P2 reports |
 | 2026-11-04 | Build maps for every flux bin and cumulative decade/final checkpoints, plus first trigger. P3 implemented. | `engine/r5_policy.py::position_due` |
-| 2026-11-04 | Use XRT-style event pages and an About-products guide. P4/P4b built; two presentation findings remain. | P4/P4b reports and verifier |
+| 2026-11-04 | Use per-event product pages and an About-products guide. P4/P4b built; two presentation findings remain. | P4/P4b reports and verifier |
 | 2026-11-04 | BSD-3-Clause; copyright Vikas Chand and RubinLAT contributors. Applied in D1. | D1 addendum 1 |
 
 The current TS_g2≥9 compute trigger remains in force. Trigger changes and PS maps are under consideration. A discussion or brief does not count as implementation.

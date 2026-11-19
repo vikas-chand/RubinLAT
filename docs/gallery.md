@@ -1,6 +1,6 @@
 # Results gallery
 
-<a href="_static/gallery/index.html">Open the pipeline's XRT-style event index</a>.
+<a href="_static/gallery/index.html">Open the pipeline's event index</a>.
 
 This is the **P4b re-render**, copied from `RubinLAT_data/test_tmp_phase3/p4b/site/`. It contains six rendered event directories and five indexed identities. Every result below is archival, test or scratch. There are no live results. FINAL labels describe the stored acquisition evidence.
 

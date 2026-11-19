@@ -7,7 +7,7 @@
 <a href="TESTING.md"><img src="https://img.shields.io/badge/tests-825_recorded_%7C_2026--11--05-informational" alt="P4b builder: 825 passes recorded, 2026-11-05 UTC"></a>
 </p>
 
-RubinLAT follows transient positions and times with Fermi-LAT measurements. It delivers XRT-style event pages with fluxes or upper limits, counts images, TS maps, spectra, photon-triplet diagnostics, coincidence records and downloadable data.
+RubinLAT follows transient positions and times with Fermi-LAT measurements. It delivers per-event product pages with fluxes or upper limits, counts images, TS maps, spectra, photon-triplet diagnostics, coincidence records and downloadable data.
 
 | [Summary](docs/products/summary.md) | [Image](docs/products/image.md) | [Position](docs/products/position.md) | [Light curve](docs/products/lightcurve.md) |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Orcus (GET) → ledger and snapshots → checkpoint scheduler
                                         ↓
                          revisioned products and files
                                         ↓
-                            XRT-style event pages
+                           per-event product pages
                                         ↓
                       frozen documentation gallery
 ```
