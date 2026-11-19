@@ -1,0 +1,41 @@
+{
+  "errors": [],
+  "events": {
+    "AT2026nlu": {
+      "products": {
+        "SUMMARY": "built",
+        "IMAGE": "built",
+        "POSITION": "built",
+        "LIGHTCURVE": "built",
+        "SPECTRUM": "built",
+        "FLASH": "not_applicable",
+        "COINCIDENCES": "pending",
+        "DATA": "built"
+      },
+      "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/REPORT/AT2026nlu_FermiLAT_search_report_r4.pdf",
+      "pages": 9
+    },
+    "SN2017egm": {
+      "products": {
+        "SUMMARY": "built",
+        "IMAGE": "built",
+        "POSITION": "built",
+        "LIGHTCURVE": "built",
+        "SPECTRUM": "built",
+        "FLASH": "not_applicable",
+        "COINCIDENCES": "pending",
+        "DATA": "built"
+      },
+      "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/REPORT/SN2017egm_FermiLAT_search_report_r3.pdf",
+      "pages": 9
+    }
+  },
+  "output_files_checked": 120,
+  "analytic_fits_checked": 20,
+  "unique_inputs_checked": 78,
+  "retained_input_receipts_checked": 0,
+  "html_pages_checked": 19,
+  "ledger_rows": 309,
+  "ledger_rows_sha256": "7f9e494c66d6f97ec552dfc24473a8034cb0329f60140a99cbac300cee9eb12a",
+  "protected_science_unchanged": true
+}

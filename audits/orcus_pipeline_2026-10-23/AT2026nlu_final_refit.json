@@ -1,0 +1,44 @@
+{
+  "event": "AT 2026nlu",
+  "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/AT2026nlu/REPORT/AT2026nlu_FermiLAT_search_report_r3.pdf",
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html",
+  "costs": [
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 97.65821845799837,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 277.90181949999896,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_84d236104a9e"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SPECTRUM",
+      "wall_seconds": 570.6389912499999,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "DATA",
+      "wall_seconds": 0.36716866700044193,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_49103f578f4a"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.3704029580003407,
+      "status": "built"
+    }
+  ],
+  "retention": {
+    "status": "disabled"
+  }
+}

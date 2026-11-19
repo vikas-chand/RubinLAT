@@ -1,0 +1,72 @@
+{
+  "ra_deg": 354.0,
+  "dec_deg": -11.75,
+  "t0_met": 454812826.6,
+  "channel": "grb",
+  "theta_off_deg": 36.7141087571267,
+  "likelihood": {
+    "ts": -1.0309520348528167e-07,
+    "detected": false,
+    "index": -2.0,
+    "index_err": 0.0,
+    "flux": null,
+    "flux_err": null,
+    "upper_limit": 9.059368740062083e-07,
+    "npred": 9.480933067696763e-06,
+    "fit_status": 0,
+    "ul_method": "bayesian_calc_int_95",
+    "ul_status": "ok",
+    "fit_quality": {
+      "ret_code": 0,
+      "free_params": [
+        {
+          "source": "EMPTYFIELD2",
+          "param": "Prefactor",
+          "value": 1.6295519661130654e-06,
+          "error": 0.0063090061603211355,
+          "min": 1e-06,
+          "max": 1000000.0,
+          "at_bound": false,
+          "error_ok": true
+        }
+      ],
+      "nuisance_at_bound": [],
+      "bad_errors": [],
+      "covariance_available": true,
+      "bound_tol_rel": 0.01
+    },
+    "ul_diagnostics": {
+      "all_frozen": true,
+      "ul_frac": 0.95,
+      "ul_flux": 9.059368740062083e-07,
+      "ul_value": 90.64759756570591,
+      "ul_trapz": 93.78427011050876,
+      "ul_spl": 90.64759756570591,
+      "peak_fitstatus": 0,
+      "peak_value": 1.6295519661130654e-06,
+      "peak_dvalue": 0.0063090061603211355,
+      "peak_loglike": -143.0288276883701,
+      "prof_ul_frac1": 0.95,
+      "prof_ul_dlogL1": -1.920729410347062,
+      "prof_ul_value1": 59.49763242130483,
+      "prof_ul_frac2": 0.8999999999999999,
+      "prof_ul_dlogL2": -1.3527717270477064,
+      "prof_ul_value2": 42.12829657929673,
+      "flux_emin": 100,
+      "flux_emax": 100000
+    },
+    "ul_reference_index": 2.0
+  },
+  "triplet": {
+    "n_photons": 0,
+    "best_multiplet": 0,
+    "max_energy_mev": 0.0,
+    "window_s": 259200.0,
+    "radius_deg": 1.0,
+    "photons": []
+  },
+  "sigma_sys_deg": null,
+  "r90_total_deg": null,
+  "verdict": "No LAT detection (TS=-0.0 < 25); 95% UL = 9.06e-07 ph/cm2/s.",
+  "refined": null
+}

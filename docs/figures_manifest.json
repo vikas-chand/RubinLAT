@@ -1,0 +1,74 @@
+[
+  {
+    "path": "_static/examples/summary.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/SUMMARY/revisions/r5/summary.png",
+    "sha256": "e188a78120f0202a5be6b76e833c367765a3aa42c9c422aa906313feaa0fdef2",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/image.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/IMAGE/revisions/r4/image.png",
+    "sha256": "f722a84ba53bc6304745160942f8c29cec59384808d9c70e7dc2c1d8cd8a82d0",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/position.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/SN2017egm/POSITION/revisions/r3/position.png",
+    "sha256": "31ea487a8bfbadd533f29c077ada93dfc35eb421833c8312abfe48e906cf3aef",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/lightcurve.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/lightcurve.png",
+    "sha256": "16b04d3df11a202157df4b7f306929af880adf222af6bd703b915e99fb159a63",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/spectrum.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/SN2017egm/SPECTRUM/revisions/r5/spectrum.png",
+    "sha256": "63d777dafb0f0fbe1cccd2945f098fbef48a2a195ed6cb0f8b2a49a9d9902f06",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/flash.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/FLASH/revisions/r3/flash.png",
+    "sha256": "6969feff3798da81b1a01076256896e6c5b9b930c9a15f4b7c42a20050ae9866",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/coincidences.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/COINCIDENCES/revisions/r4/coincidences.png",
+    "sha256": "f2839530f9de88607e637c7993c6259931f47ad945a0bcc8c9ee8fe9f748b183",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/data.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/DATA/revisions/r4/data.png",
+    "sha256": "924e4107edc6eea4003573ece4b08fb4906c539bee7a49a10c642f472fac5dde",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/p3_bin_tsmap.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/position.png",
+    "sha256": "5c520d53258a191bf6447dda450db54269c04c8110ef683fcc0833967fc908cd",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/p3_decade_tsmap.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/data/real_p3/r5_products/bc5b6d27cce71644cae163de/10000_cum/POSITION/r1/position.png",
+    "sha256": "6ee49ceb2c0948d59e62aaae292f16b51ea50abe6340a178c5725fce5ebe7c5f",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/sn2017egm_lightcurve.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/SN2017egm/lightcurve.png",
+    "sha256": "5a34cb8a01ec825e87e1b1ef65fd864547b1a3c9dfe7a507ba083dc1dbf49d0d",
+    "kind": "stored figure, byte-identical"
+  },
+  {
+    "path": "_static/examples/at2026nlu_lightcurve.png",
+    "source": "RubinLAT_data/test_tmp_phase3/p4b/site/AT2026nlu/lightcurve.png",
+    "sha256": "9cc483a132b554ae041e27f74cc8d871675145d04702ece24b37db5ddc5574fa",
+    "kind": "stored figure, byte-identical"
+  }
+]

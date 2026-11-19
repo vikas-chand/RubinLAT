@@ -1,0 +1,19 @@
+{
+  "live_ledger_sha256": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "baseline": "4dc64a0c9fe6f195f1b715b1c2bc56dc84fc1ee03242f171916e685a21d89562",
+  "protected_unchanged": {
+    "engine/profiles.py": true,
+    "engine/prep.py": true,
+    "engine/rubinlat_search.py": true,
+    "engine/product_likelihood.py": true,
+    "engine/product_science.py": true,
+    "engine/fgl_xml.py": true,
+    "engine/pipeline_stages.py": true,
+    "engine/product_policy.py": true,
+    "engine/regress_emptyfield.py": true,
+    "engine/regress_grb090902b.py": true,
+    "engine/regress_sn2017egm.py": true
+  },
+  "no_network": true,
+  "no_commit": true
+}

@@ -37,8 +37,8 @@ NAME = "EMPTYFIELD2"
 RA, DEC = 354.0, -11.75
 DAY_MET = 454809600.0           # 2015-06-01 00:00:00 UTC (quiet survey epoch)
 FETCH = FETCH / (NAME + "_day")
-WD = RUNS / (NAME + "_r6_isoedisp")
-WD_INJ = RUNS / (NAME + "_r6_isoedisp_inj")
+WD = RUNS / (NAME + "_r5")
+WD_INJ = RUNS / (NAME + "_r5_inj")
 
 SIM_XML = """<source_library title="injection">
   <source name="INJECTED" flux="{flux_m2}">

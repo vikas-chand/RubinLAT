@@ -8,13 +8,29 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# Secrets (Orcus API token etc.) never enter git.
-.env
-
-# Bulky audit evidence stays on local disk (2026-11-04): snapshots, arrays and files over 5 MB.
+# Snapshot tarballs and arrays stay on local disk (2026-11-04).
 *.tar.gz
 *.npz
 *.fits.gz
+
+# Secrets (Orcus API token etc.) never enter git.
+.env
+.env.*
+
+# D1 documentation build cache. Frozen gallery downloads are intentional source assets.
+/docs/_build/
+/docs/**/.ipynb_checkpoints/
+!/docs/_static/**/*.fits
+!/docs/_static/**/*.fit
+!/docs/_static/**/*.fits.gz
+!/docs/_static/**/*.npz
+!/docs/_static/**/*.tar.gz
+
+# Docs gallery is generated locally from stored outputs (docs/_ext copy step); never committed (2026-11-05).
+/docs/_static/gallery/
+# Secrets (Orcus API token etc.) never enter git.
+
+# Bulky audit evidence stays on local disk (2026-11-04): snapshots, arrays and files over 5 MB.
 /audits/orcus_pipeline_2026-10-23/codex_phase1.log
 /audits/orcus_pipeline_2026-10-23/codex_phase2.log
 /audits/orcus_pipeline_2026-10-23/codex_phase3_round10_verify/claimed_plans.json

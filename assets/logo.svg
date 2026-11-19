@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="148" viewBox="0 0 620 148" role="img" aria-labelledby="title desc">
+<title id="title">RubinLAT</title><desc id="desc">Original orbital arcs and a light-curve line beside the RubinLAT wordmark. No observatory marks.</desc>
+<rect width="620" height="148" rx="18" fill="#102b38"/>
+<g fill="none" stroke="#87d3cc" stroke-width="3"><circle cx="76" cy="74" r="40"/><ellipse cx="76" cy="74" rx="57" ry="23" transform="rotate(-35 76 74)"/><path d="M27 93h20l10-33 12 50 15-69 10 52h32" stroke="#e8bd70"/></g>
+<text x="154" y="84" font-family="Georgia,serif" font-size="56" fill="#fff">RubinLAT</text><text x="157" y="115" font-family="sans-serif" font-size="17" letter-spacing="2" fill="#a9c7d1">FOLLOW-UP PRODUCTS</text></svg>

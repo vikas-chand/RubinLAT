@@ -1,0 +1,77 @@
+Matplotlib created a temporary cache directory at /var/folders/st/ng23bqyd59ndbk5_qmpyq8rr0000gn/T/matplotlib-4_8upl5f because the default path (/Users/salim/.matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib is building the font cache; this may take a moment.
+IDENTICAL FINAL PROMOTED 1000 SAA False
+IDENTICAL FINAL PROMOTED 5000 SAA False
+IDENTICAL FINAL PROMOTED 20000 SAA True
+time -p gtselect infile=@/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/corrected_delivery/r5_data/34a925ca53fb0c89a6888ac4/acq_1792977822225530000_60210000/adapter/ph_list.txt outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/selected.fits ra=248.748 dec=26.582 rad=12.0 tmin=813352628.162212 tmax=813353628.162212 emin=100.0 emax=100000.0 zmin=0.0 zmax=105.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.07
+user 0.05
+sys 0.01
+time -p gtmktime scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ft2.fits sctable="SC_DATA" filter="(DATA_QUAL>0)&&(LAT_CONFIG==1)" roicut=yes evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/selected.fits evtable="EVENTS" outfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/gtmktime.fits" apply_filter=yes overwrite=no header_obstimes=yes tstart=0.0 tstop=0.0 gtifile="default" chatter=2 clobber=yes debug=no gui=no mode="ql"
+real 0.07
+user 0.04
+sys 0.01
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=105.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ft2.fits
+...................................!
+real 0.23
+user 0.15
+sys 0.07
+time -p gtdiffrsp evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/diffrsp.fits evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ft2.fits sctable="SC_DATA" srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/model.xml irfs="P8R3_SOURCE_V3" evclsmin=0 evclass="INDEF" evtype="INDEF" convert=no chatter=2 clobber=no debug=no gui=no mode="ql"
+adding source GalDiffuse
+adding source IsoDiffuse
+Working on...
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/diffrsp.fits...........!
+real 2.21
+user 1.98
+sys 0.20
+time -p gtexpmap evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/diffrsp.fits evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/ltcube.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/bin/expmap.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" srcrad=22.0 nlong=120 nlat=120 nenergies=20 submap=no nlongmin=0 nlongmax=0 nlatmin=0 nlatmax=0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+The exposure maps generated by this tool are meant
+to be used for *unbinned* likelihood analysis only.
+Do not use them for binned analyses.
+real 105.57
+user 101.29
+sys 4.24
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 61323.803509 from DATE-OBS.
+Set MJD-END to 61323.815083 from DATE-END'. [astropy.wcs.wcs]
+FIT GRB261010A_R5 1000 bin ok 11 5.668018130611074 2.5822304359736483e-06 seconds 114.524
+time -p gtselect infile=@/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/corrected_delivery/r5_data/34a925ca53fb0c89a6888ac4/acq_1792977822225530000_60210000/adapter/ph_list.txt outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/selected.fits ra=248.748 dec=26.582 rad=12.0 tmin=813352628.162212 tmax=813353628.162212 emin=100.0 emax=100000.0 zmin=0.0 zmax=105.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.08
+user 0.05
+sys 0.01
+time -p gtmktime scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ft2.fits sctable="SC_DATA" filter="(DATA_QUAL>0)&&(LAT_CONFIG==1)" roicut=yes evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/selected.fits evtable="EVENTS" outfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/gtmktime.fits" apply_filter=yes overwrite=no header_obstimes=yes tstart=0.0 tstop=0.0 gtifile="default" chatter=2 clobber=yes debug=no gui=no mode="ql"
+real 0.07
+user 0.04
+sys 0.01
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=105.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ft2.fits
+...................................!
+real 0.24
+user 0.15
+sys 0.07
+time -p gtdiffrsp evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/diffrsp.fits evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ft2.fits sctable="SC_DATA" srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/model.xml irfs="P8R3_SOURCE_V3" evclsmin=0 evclass="INDEF" evtype="INDEF" convert=no chatter=2 clobber=no debug=no gui=no mode="ql"
+adding source GalDiffuse
+adding source IsoDiffuse
+Working on...
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/diffrsp.fits...........!
+real 2.15
+user 1.91
+sys 0.21
+time -p gtexpmap evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/diffrsp.fits evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ltcube.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/expmap.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" srcrad=22.0 nlong=120 nlat=120 nenergies=20 submap=no nlongmin=0 nlongmax=0 nlatmin=0 nlatmax=0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+The exposure maps generated by this tool are meant
+to be used for *unbinned* likelihood analysis only.
+Do not use them for binned analyses.
+real 106.13
+user 101.83
+sys 4.26
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 61323.803509 from DATE-OBS.
+Set MJD-END to 61323.815083 from DATE-END'. [astropy.wcs.wcs]
+FIT GRB261010A_R5 1000 cum ok 11 5.668018130611074 2.5822304359736483e-06 seconds 114.391
+time -p gtpsf expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/cum/ltcube.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_runs/1/17455d393e0a473d97fc7240f031a97d/IMAGE/psf_1gev.fits outtable="PSF" irfs="P8R3_SOURCE_V3" evtype=3 ra=248.748 dec=26.582 emin=1000.0 emax=1000.1 nenergies=2 thetamax=20.0 ntheta=1000 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 0.27
+user 0.23
+sys 0.03
+CORRECTED FT2 REAL REFIT {"t_k": 1000, "changed_column": "DATA_QUAL", "changed_row_midpoint_met": 813352658.6, "old_value": 1, "new_value": 0, "new_real_fits": 2, "revisions": {"cum": [4, 5], "bin": [4, 5]}, "records": {"cum": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_products/35783306268db60b9677efc7/1000_cum/SUMMARY/r5/record.json", "bin": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round2_replay/r5_products/35783306268db60b9677efc7/1000_bin/SUMMARY/r5/record.json"}}

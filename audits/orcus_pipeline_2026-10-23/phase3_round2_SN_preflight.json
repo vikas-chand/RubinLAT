@@ -1,0 +1,245 @@
+[
+  {
+    "t_k": 1000,
+    "bin": {
+      "status": "ok",
+      "livetime": 824.2352133162539,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 2000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 3000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 4000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 5000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 6000,
+    "bin": {
+      "status": "ok",
+      "livetime": 682.0755585539396,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 7000,
+    "bin": {
+      "status": "ok",
+      "livetime": 738.4059496937259,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 8000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 9000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 10000,
+    "bin": {
+      "status": "no_exposure",
+      "livetime": 0.0,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 20000,
+    "bin": {
+      "status": "ok",
+      "livetime": 2458.9506798086886,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 30000,
+    "bin": {
+      "status": "ok",
+      "livetime": 2554.4412458284587,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 40000,
+    "bin": {
+      "status": "ok",
+      "livetime": 1723.723154569639,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 50000,
+    "bin": {
+      "status": "ok",
+      "livetime": 1745.460176263015,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 60000,
+    "bin": {
+      "status": "ok",
+      "livetime": 2843.3483741632826,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 70000,
+    "bin": {
+      "status": "ok",
+      "livetime": 2610.1142447281545,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 80000,
+    "bin": {
+      "status": "ok",
+      "livetime": 2702.903727349398,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 90000,
+    "bin": {
+      "status": "ok",
+      "livetime": 1998.0808383085973,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 100000,
+    "bin": {
+      "status": "ok",
+      "livetime": 3022.1164000850804,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "SHORT"
+  },
+  {
+    "t_k": 200000,
+    "bin": {
+      "status": "ok",
+      "livetime": 26595.21878129459,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 300000,
+    "bin": {
+      "status": "ok",
+      "livetime": 22493.1628236936,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 400000,
+    "bin": {
+      "status": "ok",
+      "livetime": 16963.58007434781,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 500000,
+    "bin": {
+      "status": "ok",
+      "livetime": 15550.773580393874,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 600000,
+    "bin": {
+      "status": "ok",
+      "livetime": 14824.759190306177,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 700000,
+    "bin": {
+      "status": "ok",
+      "livetime": 15720.977209885077,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 800000,
+    "bin": {
+      "status": "ok",
+      "livetime": 16148.668198887226,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  },
+  {
+    "t_k": 864000,
+    "bin": {
+      "status": "ok",
+      "livetime": 10656.291028661393,
+      "data_qual_2_fraction": 0.0
+    },
+    "cumulative_recipe": "LONG"
+  }
+]

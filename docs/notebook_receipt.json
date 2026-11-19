@@ -1,0 +1,36 @@
+{
+  "executed_cells": 4,
+  "errors": 0,
+  "inputs": [
+    {
+      "path": "docs/_static/gallery/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/history.json",
+      "sha256": "f008aa248ad30d6736a538db53f64f9ebcc163922ffaf825375b92deac367870"
+    },
+    {
+      "path": "docs/_static/gallery/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/1000_bin/SUMMARY/r2/record.json",
+      "sha256": "d424e9cf996cadaa5714275eddf1800076af96a1c3933f543228d28615931883"
+    },
+    {
+      "path": "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/SUMMARY/r1/record.json",
+      "sha256": "0cd581e64e083db0aac11539228f856c4839dd12000c8d0b8427da73322fd687"
+    },
+    {
+      "path": "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/record.json",
+      "sha256": "a3e134ea4544b86d4138fc2c0ddf734a424d7589a9ded20e17e6efc9474816ba"
+    },
+    {
+      "path": "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/tsmap.fits",
+      "sha256": "31b5a1ac02e52b54b2bf3610be9adcef0b597b8cf1112b30f4f33790fcef29dc"
+    }
+  ],
+  "figures": [
+    {
+      "path": "_static/examples/grb261010a_notebook.pdf",
+      "sha256": "a594018d39a86c7f33a36f8300ab1488d055a925fc60bf9c7d23a6a0040ef1e6"
+    },
+    {
+      "path": "_static/examples/grb261010a_notebook.png",
+      "sha256": "f581c3911a73ff936451d866738bd683b6386cb6a28029c39a5dccca99ade8e3"
+    }
+  ]
+}

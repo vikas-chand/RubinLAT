@@ -1,0 +1,17 @@
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 72%]
+........................................................................ [ 90%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+engine/tests/test_products.py::test_report_revisions_metadata_and_payloads
+  /Users/salim/anaconda3/lib/python3.12/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+    warnings.warn(
+
+engine/tests/test_r5.py::test_fssc_failures[ssl]
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+397 passed, 2 warnings in 51.26s

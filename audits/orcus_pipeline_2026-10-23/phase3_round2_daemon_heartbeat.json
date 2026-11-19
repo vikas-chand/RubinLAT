@@ -1,0 +1,55 @@
+{
+  "utc": "2026-10-26T01:30:47.468587+00:00",
+  "cycle": 1,
+  "processed": 1,
+  "claimed": 1,
+  "legacy": {},
+  "r5": {
+    "failed_infra": 1,
+    "queued": 26
+  },
+  "events": {
+    "ACTIVE": 1
+  },
+  "backlog_lane_hours": 2.257236582393259,
+  "cost_model": {
+    "SHORT": 117.04064780636922,
+    "LONG": 334.98530343237485,
+    "IMAGE": 2.3073877801388565,
+    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/audits/orcus_pipeline_2026-10-23/phase3_costs.json",
+    "caveat": "Measured C2 prep+fit and image means; excludes optional deep products, transfers and future refits"
+  },
+  "last_error": "InfraError: Mock FSSC SSL hostname mismatch; no network call",
+  "restart_required": false,
+  "execution": {
+    "git_commit": "d13b1107b58371e7c3f6183cebbd9e677caf8501",
+    "dep_set_sha": "6bef77456d7f31489a6bf139ea2c57b65c434e2ef3617eeebd92052522f7c370",
+    "diff_sha256": "b927dc7849bd71315ebebdc5014becc8f55b7bdee7fbf75b7cfbf8847e468b7a",
+    "source_files": {
+      "engine/r5_identity.py": "6269503f2c8e5f0f6fe76852f170ce22e854c679733d8c3165922b70eb5b6a3a",
+      "engine/r5_policy.py": "38463cba3d58e58a61dd87ac3fb2da8c0edf3cc95abdc218a6e61d2640c955f7",
+      "engine/r5_state.py": "56703d9a4180fe3b808149380089e61fb99fc9a4b7223f40797095410711ad1c",
+      "engine/r5_data.py": "1921d58e4ae308902dba13429de58dbeedfdb1940fb83835cacb18b9b3e86ceb",
+      "engine/r5_maturity.py": "23f4570096751250cc07044b8152444694249a41a63159adb4adae3ef50891d6",
+      "engine/r5_recipes.py": "ee833599354ab54eab6eb1827479b1efeb80339bf39e2e20eec03ad91b6f00ff",
+      "engine/r5_runner.py": "1db21553b2f3b693d8b626f151156b76bcfcf46dc13f6bc6ce39787383aa17bb",
+      "engine/trigger_clock.py": "ae552c6955d473a138ee531e65d73228d007a7ebcb1387f0e7515561b6224241",
+      "engine/r5_products.py": "49592a43bc7c6844954151fc6561dd404874b73136e73a493bbb27dd3770b439",
+      "engine/profiles.py": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "engine/prep.py": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "engine/fetch.py": "0055e590c3925d4dd4a36b69be0574c9a9992754ad7a30f366f4745913a27255",
+      "engine/fgl_xml.py": "c8ceea197c4f3bce4e2a396dddfd768dc6c02336260abd55e0281fe91d1ffe8f",
+      "engine/paths.py": "5c966486697c7c1b814fd9ea24bad09ab8056162dffa1acc469881f2616930a9",
+      "engine/connector.py": "effba88d76019120e7b5b17271c9b7d2a11c75478003575fe0dd9fc375c06183",
+      "engine/orcus.py": "9ebd38c2800d6d26a44023710d3954013473b21b3a6038bc89e4b42c2a1dec3b",
+      "engine/product_likelihood.py": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "engine/product_science.py": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "engine/rubinlat_search.py": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "engine/rubinlat_run.py": "b9d1cf400b5ae3b71947206e00bc097b916a1903d16174d87d74863b14498351",
+      "engine/coincidences.py": "4946eb566be6c6c7c5472b12a2624fdcdbf3024af5fdd153b26a15fba17df6e8"
+    },
+    "exec_set_sha": "f326368c57709a3d80e097359a67cfd3a97816b1277e0eeae965b3e7efa17d55",
+    "exec_set_status": "explicit module execution set",
+    "tree_dirty": true
+  }
+}

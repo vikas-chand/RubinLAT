@@ -1,0 +1,344 @@
+{
+  "status": "complete",
+  "lc_binning": "n:3 for both cached demonstrations",
+  "network": "not used; coincidence timing is pending-record rendering only",
+  "cached_refit_note": "Final LC fits reuse exactly matching hashed bin preparation; full preparation costs are initial_full.",
+  "cached_windows": {
+    "AT2026nlu": {
+      "met_start": 799502436.000315,
+      "met_stop": 814502729.975526,
+      "span_days": 173.61451360197944
+    },
+    "SN2017egm": {
+      "met_start": 520905605.0,
+      "met_stop": 530582405.0,
+      "span_days": 112.0
+    }
+  },
+  "completed_logs": [
+    "demo_AT2026nlu.log",
+    "demo_SN2017egm.log",
+    "demo_AT2026nlu_full.log",
+    "demo_SN_profile_recovery.log"
+  ],
+  "measurements": [
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 117.048213083,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_2115b4b96d4e",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "IMAGE",
+      "wall_seconds": 1.8267211659999987,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/image_4bbe37a0cf77",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "COINCIDENCES",
+      "wall_seconds": 0.1412814579999946,
+      "status": "pending",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/coincidences_4add4ff7ef95",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "DATA",
+      "wall_seconds": 0.3163997500000022,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_2ed2b88ddbe6",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "FLASH",
+      "wall_seconds": 0.13242591699999195,
+      "status": "not_applicable",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/flash_96f9122f07fc",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 1.3426687919999978,
+      "status": "built",
+      "phase": "initial_cheap",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 133.411208667,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "IMAGE",
+      "wall_seconds": 1.1142835839999918,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/image_2c654e6db86b",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "POSITION",
+      "wall_seconds": 5728.537947042,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 1252.3838173330005,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 492.5150262500001,
+      "status": "failed",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "FLASH",
+      "wall_seconds": 0.13593258400032937,
+      "status": "not_applicable",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/flash_5bb5bfb1e821",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "COINCIDENCES",
+      "wall_seconds": 0.13717012500001147,
+      "status": "pending",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/coincidences_400399253e8f",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2546100839999781,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_d7339fd4d704",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.1316700830002446,
+      "status": "built",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 100.49790400000074,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_8cbd4c7cbee3",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "IMAGE",
+      "wall_seconds": 1.243557000000692,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/image_661d9e85117f",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "POSITION",
+      "wall_seconds": 7802.583588082999,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/position_3907662dd262",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 1157.517239875,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_cf151023ea11",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SPECTRUM",
+      "wall_seconds": 560.8085225829982,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_38966b3baebc",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.2278872079987195,
+      "status": "built",
+      "phase": "initial_full",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 134.006193209,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_45f0306b7ec0",
+      "phase": "profile_recovery",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN_profile_recovery.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 707.2282918340001,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_caa642b0aa14",
+      "phase": "profile_recovery",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN_profile_recovery.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2504182079999282,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_0900a6878080",
+      "phase": "profile_recovery",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN_profile_recovery.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.3069010409999464,
+      "status": "built",
+      "phase": "profile_recovery",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_SN_profile_recovery.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 130.46387624999988,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 359.7103347499997,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_de5f11acb43b",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 686.5296435420005,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2653115829998569,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_1fca22e3e366",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.2272632919994066,
+      "status": "built",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 97.65821845799837,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 277.90181949999896,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_84d236104a9e",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SPECTRUM",
+      "wall_seconds": 570.6389912499999,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "DATA",
+      "wall_seconds": 0.36716866700044193,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_49103f578f4a",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.3704029580003407,
+      "status": "built",
+      "phase": "final_cached_refit",
+      "log": "audits/orcus_pipeline_2026-10-23/demo_final_refits.log"
+    }
+  ],
+  "totals_wall_seconds": {
+    "AT 2026nlu / initial_cheap": 120.80771016599998,
+    "SN 2017egm / initial_full": 7610.621665752002,
+    "AT 2026nlu / initial_full": 9624.878698748997,
+    "SN 2017egm / profile_recovery": 843.7918042919999,
+    "SN 2017egm / final_cached_refit": 1179.1964294169993,
+    "AT 2026nlu / final_cached_refit": 948.936600832998
+  },
+  "profile_retry_diagnostic_seconds": 11.258888917
+}

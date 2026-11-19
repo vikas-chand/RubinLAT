@@ -1,0 +1,140 @@
+.................................................................F...... [ 38%]
+..........................................................F............. [ 77%]
+............................F.F.F.........                               [100%]
+=================================== FAILURES ===================================
+____________________________ test_uncached_submits _____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11c8b5e50>
+
+    def test_uncached_submits(monkeypatch):
+        monkeypatch.setattr("engine.fssc_rate.reserve",lambda **kw:None)
+        calls=[]
+        class Session:
+            def request(self,*args,**kw):
+                calls.append(kw);return response(text='The results of your query may be found at <a href="https://fermi.gsfc.nasa.gov/result'+str(len(calls))+'"')
+        f=FSSC(Session()); q=dict(ra=10,dec=20,radius_deg=15,met_start=T0,met_stop=T0+1000,emin=100,emax=1e5)
+>       assert f.submit(q)!=f.submit(q) and len(calls)==2
+
+engine/tests/test_r5.py:302: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <engine.r5_data.FSSC object at 0x11c8b64e0>
+query = {'dec': 20, 'emax': 100000.0, 'emin': 100, 'met_start': 800000000.0, ...}
+
+    def submit(self, query):
+        from astroquery import cache_conf
+        from astroquery.fermi import FermiLATClass
+        from astropy.coordinates import SkyCoord
+        import astropy.units as u
+        session = self.session; owner = self
+        from engine.fssc_rate import reserve
+        permitted = reserve(clock=self.clock,sleep=self.sleep,blocking=False)
+>       if permitted > self.clock(): raise RateLimited(permitted)
+E       TypeError: '>' not supported between instances of 'NoneType' and 'float'
+
+engine/r5_data.py:75: TypeError
+_______________ test_C11_phase2_coincidence_product_can_trigger ________________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_initial/test_C11_phase2_coincidence_pr0')
+
+    def test_C11_phase2_coincidence_product_can_trigger(tmp_path):
+        p=tmp_path/'products/e/COINCIDENCES/COINCIDENCES.json';p.parent.mkdir(parents=True)
+        p.write_text(json.dumps(dict(event={'orcus_id':'source'},numbers={'matches':[{'id':1}]})))
+>       assert products.coincidence(tmp_path,'source')
+E       AssertionError: assert False
+E        +  where False = <function coincidence at 0x10c612f20>(PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_initial/test_C11_phase2_coincidence_pr0'), 'source')
+E        +    where <function coincidence at 0x10c612f20> = products.coincidence
+
+engine/tests/test_r5_round2.py:192: AssertionError
+____________ test_acquisition_retention_latest_and_open_references _____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_initial/test_acquisition_retention_lat0')
+
+    def test_acquisition_retention_latest_and_open_references(tmp_path):
+        state=state_target(tmp_path);a=state.anchor(target().orcus_id);row=state.items()[0]
+        class Fetch:
+            def acquire(self,q,dest):
+                r=bundle(dest,start=q['met_start'],stop=q['met_stop']);return dict(r,query=q)
+        acq=Acquisitions(state.data,Fetch())
+        one=acq.obtain(row,a,T0+2e6,T0+2e6)
+        later=dict(row,plan=checkpoint_plan(a,20000,10000,1),t_k=20000)
+        two=acq.obtain(later,a,T0+2e6,T0+2e6)
+        refs=[one['acquisition'],two['acquisition']]
+        state.update(row['id'],'done',finality='FINAL',result={'acquisitions':refs})
+        open_item=state.items()[1];state.update(open_item['id'],result={'acquisitions':[one['acquisition']]})
+        assert retain_acquisitions(state.data,state)==[]
+        state.update(open_item['id'],'done',finality='FINAL')
+        removed=retain_acquisitions(state.data,state)
+>       assert len(removed)==1 and removed[0]['query_url']
+E       assert (0 == 1)
+E        +  where 0 = len([])
+
+engine/tests/test_r5_round2.py:403: AssertionError
+____________ test_C11_coincidence_fires_once_then_only_later_marks _____________
+
+tmp_path = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_initial/test_C11_coincidence_fires_onc0')
+toy_repo = PosixPath('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_initial/test_C11_coincidence_fires_onc0/repo')
+
+    def test_C11_coincidence_fires_once_then_only_later_marks(tmp_path,toy_repo):
+        state=state_target(tmp_path);first,second=state.items()[:2];b=prepared(tmp_path/'b');a=state.anchor(first['orcus_id'])
+        runner=R5Runner(toy_repo,state,stages=MockStages(b),autofix=NoAgent());calls=[]
+        runner.stages.product=lambda product,*args,**kw:(calls.append(product) or {},[])
+        p=state.data/'products/e/COINCIDENCES/COINCIDENCES.json';p.parent.mkdir(parents=True)
+        p.write_text(json.dumps(dict(event={'orcus_id':first['orcus_id']},numbers={'matches':[{'id':1}]})))
+        for row in (first,second):
+            ctx=dict(bundle=b,anchor=a,stamp=runner.startup_stamp,evidence={},finality='PROVISIONAL',
+                     runroot=tmp_path/('run'+str(row['t_k'])),event=dict(orcus_id=row['orcus_id'],name='x'))
+            runner._measure(row,ctx)
+>       assert calls==['IMAGE','POSITION','SPECTRUM','IMAGE']
+E       AssertionError: assert ['IMAGE', 'IMAGE'] == ['IMAGE', 'PO...RUM', 'IMAGE']
+E         
+E         At index 1 diff: 'IMAGE' != 'POSITION'
+E         Right contains 2 more items, first extra item: 'SPECTRUM'
+E         Use -v to get more diff
+
+engine/tests/test_r5_round2.py:428: AssertionError
+__________________ test_FSSC_limiter_applies_to_legacy_and_r5 __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11c89ab70>
+
+    def test_FSSC_limiter_applies_to_legacy_and_r5(monkeypatch):
+        from astroquery.fermi import FermiLATClass
+        from engine import fetch
+        from engine.r5_data import FSSC
+        calls=[]
+        monkeypatch.setattr('engine.fssc_rate.reserve',lambda **kwargs:calls.append(kwargs))
+        monkeypatch.setattr(FermiLATClass,'query_object_async',lambda *a,**k:'https://fermi.gsfc.nasa.gov/mock/q')
+        fetch.submit(10,20,15,0,1000)
+>       FSSC().submit(dict(ra=10,dec=20,radius_deg=15,met_start=0,met_stop=1000,emin=100,emax=1e5))
+
+engine/tests/test_r5_round2.py:451: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <engine.r5_data.FSSC object at 0x11c89abd0>
+query = {'dec': 20, 'emax': 100000.0, 'emin': 100, 'met_start': 0, ...}
+
+    def submit(self, query):
+        from astroquery import cache_conf
+        from astroquery.fermi import FermiLATClass
+        from astropy.coordinates import SkyCoord
+        import astropy.units as u
+        session = self.session; owner = self
+        from engine.fssc_rate import reserve
+        permitted = reserve(clock=self.clock,sleep=self.sleep,blocking=False)
+>       if permitted > self.clock(): raise RateLimited(permitted)
+E       TypeError: '>' not supported between instances of 'NoneType' and 'float'
+
+engine/r5_data.py:75: TypeError
+=============================== warnings summary ===============================
+engine/tests/test_r5.py::test_fssc_failures[ssl]
+  /Users/salim/anaconda3/lib/python3.12/site-packages/astroquery/fermi/__init__.py:37: UserWarning: Experimental: Fermi-LAT has not yet been refactored to have its API match the rest of astroquery.
+    warnings.warn("Experimental: Fermi-LAT has not yet been refactored to have "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED engine/tests/test_r5.py::test_uncached_submits - TypeError: '>' not su...
+FAILED engine/tests/test_r5_round2.py::test_C11_phase2_coincidence_product_can_trigger
+FAILED engine/tests/test_r5_round2.py::test_acquisition_retention_latest_and_open_references
+FAILED engine/tests/test_r5_round2.py::test_C11_coincidence_fires_once_then_only_later_marks
+FAILED engine/tests/test_r5_round2.py::test_FSSC_limiter_applies_to_legacy_and_r5
+5 failed, 181 passed, 1 warning in 33.40s

@@ -1,0 +1,21 @@
+{
+  "source_files": [
+    {
+      "role": "ph_0000.fits",
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/archive/SN_field/ph_0000.fits",
+      "sha256": "8aea44c2b1d20704771261ebc78e1d6a537e266d032d97b633e826ca395ee0e7",
+      "bytes": 12075840
+    },
+    {
+      "role": "ft2.fits",
+      "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/round3_replay/archive/SN_field/ft2.fits",
+      "sha256": "e4be5b10c520bbab5e7e85b57282333e450ca8a15e4159636a49f4a3bedea8b7",
+      "bytes": 81383040
+    }
+  ],
+  "selection": [
+    797489944.09,
+    797503944.09
+  ],
+  "purpose": "Real 7427-s FT1 GTI gap from round-3 M1/C3(d); original column definitions preserved"
+}

@@ -1,0 +1,275 @@
+{
+  "index.md": [
+    "engine/product_render.py",
+    "engine/r5_policy.py",
+    "RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md"
+  ],
+  "products/index.md": [
+    "engine/product_likelihood.py",
+    "engine/r5_recipes.py",
+    "engine/product_science.py",
+    "engine/r5_render.py",
+    "engine/r5_maturity.py",
+    "engine/product_render.py"
+  ],
+  "products/summary.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/SUMMARY/revisions/r5/summary.png"
+  ],
+  "products/image.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/IMAGE/revisions/r4/image.png"
+  ],
+  "products/position.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/SN2017egm/POSITION/revisions/r3/position.png"
+  ],
+  "products/lightcurve.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/lightcurve.png"
+  ],
+  "products/spectrum.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/SN2017egm/SPECTRUM/revisions/r5/spectrum.png"
+  ],
+  "products/flash.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/FLASH/revisions/r3/flash.png"
+  ],
+  "products/coincidences.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/COINCIDENCES/revisions/r4/coincidences.png"
+  ],
+  "products/data.md": [
+    "engine/product_science.py",
+    "engine/product_render.py",
+    "engine/product_likelihood.py",
+    "engine/r5_policy.py",
+    "engine/r5_render.py",
+    "engine/coincidences.py",
+    "engine/product.schema.json",
+    "docs/record_sources.json",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/DATA/revisions/r4/data.png"
+  ],
+  "products/checkpoints.md": [
+    "engine/r5_policy.py",
+    "engine/r5_maturity.py",
+    "engine/r5_products.py",
+    "engine/r5_render.py",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/history.json"
+  ],
+  "guides/quality.md": [
+    "engine/r5_qc.py",
+    "engine/r5_data.py",
+    "engine/r5_moon.py",
+    "engine/r5_neighbours.py",
+    "engine/r5_policy.py",
+    "engine/product_render.py"
+  ],
+  "guides/recipes.md": [
+    "engine/r5_policy.py",
+    "engine/profiles.py",
+    "engine/r5_recipes.py",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md"
+  ],
+  "guides/ebl.md": [
+    "engine/product_science.py",
+    "engine/product_likelihood.py",
+    "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round14.md"
+  ],
+  "guides/provenance.md": [
+    "engine/product_store.py",
+    "engine/r5_products.py",
+    "engine/product_render.py",
+    "RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md"
+  ],
+  "gallery.md": [
+    "RubinLAT_data/test_tmp_phase3/p4b/site/index.html",
+    "RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md",
+    "docs/_ext/copy_gallery.py"
+  ],
+  "using/index.md": [
+    "engine/rubinlat_orcus.py",
+    "env/threeML.conda-explicit.lock"
+  ],
+  "installation.md": [
+    "env/threeML.conda-explicit.lock",
+    "env/pip-requirements.txt",
+    "engine/product_config.py",
+    "engine/pipeline_config.py",
+    "engine/orcus.py",
+    "engine/paths.py",
+    "docs/conf.py"
+  ],
+  "quickstart.md": [
+    "engine/rubinlat_orcus.py",
+    "engine/r5_daemon.py",
+    "docs/_static/evidence/GRB090902B_r6_isoedisp/rubinlat_report/report.json"
+  ],
+  "using/pipeline.md": [
+    "engine/rubinlat_orcus.py",
+    "engine/r5_daemon.py",
+    "engine/r5_parallel.py",
+    "engine/r5_safety.py",
+    "engine/autofix.py",
+    "engine/askpi.py",
+    "engine/pipeline_config.py"
+  ],
+  "examples/index.md": [
+    "engine/products.py",
+    "engine/rubinlat_search.py",
+    "engine/r5_policy.py"
+  ],
+  "examples/seeded-search.md": [
+    "engine/rubinlat_search.py",
+    "engine/regress_grb090902b.py",
+    "engine/regress_emptyfield.py",
+    "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/GRB090902B_r6_isoedisp/rubinlat_report/report.json",
+    "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/EMPTYFIELD2_r6_isoedisp/rubinlat_report/report.json"
+  ],
+  "examples/package.md": [
+    "engine/products.py",
+    "engine/rubinlat_orcus.py",
+    "RubinLAT_data/test_tmp_phase3/p4b/site/AT2026nlu/index.html"
+  ],
+  "reference/configuration.md": [
+    "engine/pipeline_config.py",
+    "engine/r5_safety.py",
+    "engine/r5_identity.py",
+    "engine/orcus.py",
+    "engine/pipeline_stages.py"
+  ],
+  "reference/rulings.md": [
+    "engine/pipeline_config.py",
+    "engine/r5_policy.py",
+    "engine/r5_recipes.py",
+    "engine/r5_qc.py",
+    "engine/r5_neighbours.py",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/BRIEF_phase3_round14.md",
+    "user-provided D1 brief and addenda"
+  ],
+  "validation.md": [
+    "RubinLAT_data/test_tmp_phase3/p4b/suite_summary.json",
+    "RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md",
+    "/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/REPORT_phase0.md",
+    "engine/r5_policy.py"
+  ],
+  "citation.md": [
+    "user-provided D1 brief and addenda",
+    "LICENSE"
+  ],
+  "changelog.md": [
+    "audits/M0_design/run8/codex_findings.md",
+    "notes/HANDOFF_2026-10-03.md",
+    "audits/M1b_engine/run4/KNOWN_LIMITS.md",
+    "docs/_static/evidence/REPORT_phase0.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase1.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase2.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "audits/orcus_pipeline_2026-10-23/REPORT_phase3.md",
+    "docs/_static/source/RubinLAT_data/test_tmp_phase3/p4b_verify/VERIFY_P4b.md",
+    "docs/BUILD_REPORT.md"
+  ],
+  "reference/cli.md": [
+    "docs/_ext/build_reference.py",
+    "engine/rubinlat_orcus.py",
+    "engine/rubinlat_run.py",
+    "engine/rubinlat_search.py",
+    "engine/fetch.py",
+    "engine/connector.py"
+  ],
+  "reference/recipes.md": [
+    "docs/_ext/build_reference.py",
+    "engine/profiles.py",
+    "engine/r5_policy.py"
+  ],
+  "reference/schema.md": [
+    "engine/product.schema.json",
+    "engine/r5_products.py",
+    "docs/record_sources.json"
+  ],
+  "reference/api.md": [
+    "docs/_ext/build_reference.py",
+    "engine/r5_policy.py",
+    "engine/r5_maturity.py",
+    "engine/r5_render.py",
+    "engine/r5_products.py",
+    "engine/product_likelihood.py",
+    "engine/product_science.py",
+    "engine/products.py"
+  ],
+  "examples/grb261010a_followup.ipynb": [
+    "docs/_static/gallery/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/history.json",
+    "docs/_static/gallery/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/1000_bin/SUMMARY/r2/record.json",
+    "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/SUMMARY/r1/record.json",
+    "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/record.json",
+    "docs/_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/tsmap.fits",
+    "docs/_ext/execute_notebook.py"
+  ]
+}

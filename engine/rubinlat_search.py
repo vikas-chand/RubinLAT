@@ -661,3 +661,13 @@ if __name__ == "__main__":
                      theta_off=a.theta, emax_gev=a.emax_gev, r90_stat=a.r90_stat)
     p = write_report(rep, a.out or (Path(a.wd) / "rubinlat_report"))
     print(p.read_text())
+
+
+# Phase-2 additive entry point: no existing estimator or regression is changed.
+def product_likelihood_g2(wd, name, *, emin=100., emax=1e5, out=None,
+                          free_index=True, limits=True):
+    """Independent fixed-Gamma product fit; caller owns the Fermitools lock."""
+    from engine.product_likelihood import open_likelihood, fit_g2
+    like = open_likelihood(wd, emin=emin, emax=emax)
+    return fit_g2(like, name, emin=emin, emax=emax, out=out,
+                  free_index=free_index, limits=limits)

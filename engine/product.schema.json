@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RubinLAT local product record v1",
+  "type": "object",
+  "required": ["schema_version", "event", "product", "revision", "created_utc", "content_sha256", "status", "finality", "parameters", "numbers", "method", "files", "provenance", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "event": {"type":"object", "required":["name", "ra", "dec", "t0_met", "channel"]},
+    "product": {"enum":["SUMMARY", "IMAGE", "POSITION", "LIGHTCURVE", "SPECTRUM", "FLASH", "COINCIDENCES", "DATA"]},
+    "revision": {"type":"integer", "minimum":1},
+    "created_utc": {"type":"string", "format":"date-time"},
+    "content_sha256": {"type":"string", "pattern":"^[a-f0-9]{64}$"},
+    "status": {"enum":["built", "failed", "pending", "not_applicable"]},
+    "finality": {"enum":["PROVISIONAL", "FINAL", "WAITING_DATA"]},
+    "parameters": {"type":"object"},
+    "numbers": {"type":"object"},
+    "method": {"type":"string", "minLength":1},
+    "files": {"type":"array", "items":{"type":"object", "required":["role", "path", "sha256", "bytes"], "properties":{"role":{"type":"string"}, "path":{"type":"string"}, "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}, "bytes":{"type":"integer","minimum":0}}}},
+    "provenance": {"type":"string"},
+    "limitations": {"type":"array", "items":{"type":"string"}}
+  },
+  "additionalProperties": false
+}

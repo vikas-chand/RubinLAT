@@ -1,0 +1,86 @@
+{
+  "ra_deg": 154.773,
+  "dec_deg": 46.453,
+  "t0_met": 517190405.0,
+  "channel": "sn",
+  "theta_off_deg": null,
+  "likelihood": {
+    "ts": 32.19157631111739,
+    "detected": true,
+    "index": -2.9887986801549338,
+    "index_err": 0.38564737719127445,
+    "flux": 3.193562335462916e-08,
+    "flux_err": 1.1359119732661605e-08,
+    "upper_limit": null,
+    "npred": 187.63179570754193,
+    "fit_status": 0,
+    "ul_method": null,
+    "ul_status": null,
+    "fit_quality": {
+      "ret_code": 0,
+      "free_params": [
+        {
+          "source": "4FGL J1008.1+4706",
+          "param": "Prefactor",
+          "value": 3.690990355076321,
+          "error": 3.290310843524401,
+          "min": 0.0001,
+          "max": 10000.0,
+          "at_bound": false,
+          "error_ok": true
+        },
+        {
+          "source": "GalDiffuse",
+          "param": "Prefactor",
+          "value": 0.8834906721616606,
+          "error": 0.41482354640181174,
+          "min": 0.1,
+          "max": 10.0,
+          "at_bound": false,
+          "error_ok": true
+        },
+        {
+          "source": "IsoDiffuse",
+          "param": "Normalization",
+          "value": 1.1910223492736753,
+          "error": 0.2767599584251003,
+          "min": 0.01,
+          "max": 100.0,
+          "at_bound": false,
+          "error_ok": true
+        },
+        {
+          "source": "SN2017egm",
+          "param": "Prefactor",
+          "value": 0.6503284708740283,
+          "error": 0.29820012479117713,
+          "min": 1e-06,
+          "max": 1000000.0,
+          "at_bound": false,
+          "error_ok": true
+        },
+        {
+          "source": "SN2017egm",
+          "param": "Index",
+          "value": -2.9887986801549338,
+          "error": 0.38564737719127445,
+          "min": -5.0,
+          "max": -1.0,
+          "at_bound": false,
+          "error_ok": true
+        }
+      ],
+      "nuisance_at_bound": [],
+      "bad_errors": [],
+      "covariance_available": true,
+      "bound_tol_rel": 0.01
+    },
+    "ul_diagnostics": null,
+    "ul_reference_index": null
+  },
+  "triplet": null,
+  "sigma_sys_deg": null,
+  "r90_total_deg": null,
+  "verdict": "LAT DETECTION: TS=32 (>=25), flux=3.19e-08 ph/cm2/s. Report to team; candidate GeV counterpart.",
+  "refined": null
+}

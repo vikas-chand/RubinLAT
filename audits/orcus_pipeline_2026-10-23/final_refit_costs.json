@@ -1,0 +1,74 @@
+{
+  "driver_sha256": "53275e7e87504e4d36915628063a9592008f173f3e0a5cab3a7e6e1328f590b8",
+  "costs": [
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 130.46387624999988,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_487bc1ecc66c"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 359.7103347499997,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_de5f11acb43b"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 686.5296435420005,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_4c1d7e96437c"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2653115829998569,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_1fca22e3e366"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.2272632919994066,
+      "status": "built"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SUMMARY",
+      "wall_seconds": 97.65821845799837,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/summary_b60dcaa90445"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 277.90181949999896,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/lightcurve_84d236104a9e"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "SPECTRUM",
+      "wall_seconds": 570.6389912499999,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/spectrum_0d3971d3474b"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "DATA",
+      "wall_seconds": 0.36716866700044193,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/AT2026nlu/data_49103f578f4a"
+    },
+    {
+      "event": "AT 2026nlu",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.3704029580003407,
+      "status": "built"
+    }
+  ],
+  "note": "Reuses initial cached LC preparation when complete; these are refit costs, not full preparation costs."
+}

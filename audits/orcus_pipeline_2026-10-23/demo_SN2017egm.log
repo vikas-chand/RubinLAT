@@ -1,0 +1,1051 @@
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+{"event": "SN 2017egm", "product": "SUMMARY", "wall_seconds": 133.411208667, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce"}
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 57939.000000 from DATE-OBS.
+Set MJD-END to 58051.000000 from DATE-END'. [astropy.wcs.wcs]
+time -p gtpsf expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/ltcube.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/image_2c654e6db86b/psf_1gev.fits outtable="PSF" irfs="P8R3_SOURCE_V3" evtype=3 ra=154.773 dec=46.453 emin=1000.0 emax=1000.1 nenergies=2 thetamax=20.0 ntheta=1000 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 0.28
+user 0.23
+sys 0.03
+{"event": "SN 2017egm", "product": "IMAGE", "wall_seconds": 1.1142835839999918, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/image_2c654e6db86b"}
+WARNING: FITSFixedWarning: 'datfix' made the change 'Set MJD-OBS to 57939.000000 from DATE-OBS.
+Set MJD-END to 58051.000000 from DATE-END'. [astropy.wcs.wcs]
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+Generating SourceMap for PRODUCT_TEST 25....................!
+time -p gttsmap irfs="P8R3_SOURCE_V3" evtype="INDEF" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/ltcube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/model_null.xml statistic="BINNED" optimizer="MINUIT" ftol=0.001 toltype="ABS" evfile=none evtable="EVENTS" scfile=none sctable="SC_DATA" expmap=none cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/ccube.fits bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/run/bexpmap.fits wmap=none psfcorr=yes edisp_bins=-2 outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65/tsmap_raw.fits nxpix=51 nypix=51 binsz=0.1 coordsys="CEL" xref=154.773 yref=46.453 proj="STG" chatter=2 debug=no clobber=yes gui=no mode="ql"
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -6.39849e-16 1.71411e-15
+0.664708 0.473753 0.271873 0.125494 0.0532235 0.0173208 0.00599421 0.00154788 0.000455563 9.91128e-05 2.58516e-05 5.29574e-06 1.12227e-06 1.90252e-07 4.17235e-08 8.3777e-09 1.70488e-09 3.1679e-10 5.7378e-11 9.4842e-12 1.31489e-12 1.6181e-13 1.78536e-14 1.71411e-15 
+.....................!
+real 2169.19
+user 2157.70
+sys 10.53
+{"event": "SN 2017egm", "product": "POSITION", "wall_seconds": 5728.537947042, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65"}
+time -p gtselect infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/gtmktime.fits ra=154.773 dec=46.453 rad=15.0 tmin=520905605.0 tmax=524131205.0 emin=100.0 emax=100000.0 zmin=0.0 zmax=100.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.13
+user 0.09
+sys 0.02
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=100.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ft2.fits
+.....................!
+real 42.91
+user 42.67
+sys 0.20
+time -p gtbin evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/gtmktime.fits scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ft2.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ccube.fits algorithm="CCUBE" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile=NONE tbinalg="LIN" tbinfile=NONE nxpix=200 nypix=200 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 rafield="RA" decfield="DEC" proj="STG" hpx_ordering_scheme="RING" hpx_order=3 hpx_ebin=yes hpx_region="" evtable="EVENTS" sctable="SC_DATA" efield="ENERGY" tfield="TIME" chatter=2 clobber=yes debug=no gui=no mode="ql"
+This is gtbin version HEAD
+real 0.19
+user 0.14
+sys 0.03
+time -p gtexpcube2 infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ltcube.fits cmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/bexpmap.fits irfs="P8R3_SOURCE_V3" evtype=3 edisp_bins=-2 nxpix=700 nypix=700 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 proj="STG" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile="NONE" hpx_ordering_scheme="RING" hpx_order=6 bincalc="EDGE" ignorephi=no thmax=180.0 thmin=0.0 table="EXPOSURE" chatter=2 clobber=yes debug=no mode="ql"
+Computing binned exposure map....................!
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 22.27
+user 21.97
+sys 0.27
+time -p gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/bexpmap.fits wmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_000/srcmaps.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" convol=yes resample=yes rfactor=2 minbinsz=0.1 ptsrc=yes psfcorr=yes emapbnds=yes edisp_bins=-2 copyall=no chatter=2 clobber=yes debug=no gui=no mode="ql"
+Generating SourceMap for 4FGL J0851.9+4845 25....................!
+Generating SourceMap for 4FGL J0901.4+4542 25....................!
+Generating SourceMap for 4FGL J0903.1+4652 25....................!
+Generating SourceMap for 4FGL J0903.5+4057 25....................!
+Generating SourceMap for 4FGL J0904.6+4238 25....................!
+Generating SourceMap for 4FGL J0904.6+5200 25....................!
+Generating SourceMap for 4FGL J0906.7+4950 25....................!
+Generating SourceMap for 4FGL J0910.0+4257 25....................!
+Generating SourceMap for 4FGL J0910.8+3859 25....................!
+Generating SourceMap for 4FGL J0912.2+4127 25....................!
+Generating SourceMap for 4FGL J0916.7+3856 25....................!
+Generating SourceMap for 4FGL J0916.7+5238 25....................!
+Generating SourceMap for 4FGL J0920.9+4441 25....................!
+Generating SourceMap for 4FGL J0922.6+4454 25....................!
+Generating SourceMap for 4FGL J0923.5+3852 25....................!
+Generating SourceMap for 4FGL J0923.5+4125 25....................!
+Generating SourceMap for 4FGL J0923.5+4210 25....................!
+Generating SourceMap for 4FGL J0926.4+5412 25....................!
+Generating SourceMap for 4FGL J0928.5+3916 25....................!
+Generating SourceMap for 4FGL J0928.5+4048 25....................!
+Generating SourceMap for 4FGL J0929.3+5014 25....................!
+Generating SourceMap for 4FGL J0929.6+4621 25....................!
+Generating SourceMap for 4FGL J0930.5+4951 25....................!
+Generating SourceMap for 4FGL J0930.5+5132 25....................!
+Generating SourceMap for 4FGL J0930.7+3502 25....................!
+Generating SourceMap for 4FGL J0932.1+3634 25....................!
+Generating SourceMap for 4FGL J0932.6+5306 25....................!
+Generating SourceMap for 4FGL J0934.3+3926 25....................!
+Generating SourceMap for 4FGL J0937.1+5008 25....................!
+Generating SourceMap for 4FGL J0938.8+5155 25....................!
+Generating SourceMap for 4FGL J0941.7+4125 25....................!
+Generating SourceMap for 4FGL J0943.6+4207 25....................!
+Generating SourceMap for 4FGL J0944.2+5557 25....................!
+Generating SourceMap for 4FGL J0944.6+5729 25....................!
+Generating SourceMap for 4FGL J0945.2+5200 25....................!
+Generating SourceMap for 4FGL J0945.5+4635 25....................!
+Generating SourceMap for 4FGL J0945.7+5759 25....................!
+Generating SourceMap for 4FGL J0946.0+4735 25....................!
+Generating SourceMap for 4FGL J0949.0+4038 25....................!
+Generating SourceMap for 4FGL J0949.7+5819 25....................!
+Generating SourceMap for 4FGL J0950.2+4553 25....................!
+Generating SourceMap for 4FGL J0952.1+3932 25....................!
+Generating SourceMap for 4FGL J0954.2+4913 25....................!
+Generating SourceMap for 4FGL J0955.1+3551 25....................!
+Generating SourceMap for 4FGL J0955.2+4725 25....................!
+Generating SourceMap for 4FGL J0956.0+3936 25....................!
+Generating SourceMap for 4FGL J0957.6+5523 25....................!
+Generating SourceMap for 4FGL J0957.8+3423 25....................!
+Generating SourceMap for 4FGL J0958.0+3222 25....................!
+Generating SourceMap for 4FGL J0958.0+4728 25....................!
+Generating SourceMap for 4FGL J0958.4+5042 25....................!
+Generating SourceMap for 4FGL J0959.1+5719 25....................!
+Generating SourceMap for 4FGL J0959.6+4606 25....................!
+Generating SourceMap for 4FGL J1007.0+3455 25....................!
+Generating SourceMap for 4FGL J1007.6+4253 25....................!
+Generating SourceMap for 4FGL J1008.1+4706 25....................!
+Generating SourceMap for 4FGL J1011.6+3600 25....................!
+Generating SourceMap for 4FGL J1012.7+4228 25....................!
+Generating SourceMap for 4FGL J1013.7+3444 25....................!
+Generating SourceMap for 4FGL J1014.3+4112 25....................!
+Generating SourceMap for 4FGL J1014.6+6126 25....................!
+Generating SourceMap for 4FGL J1014.7+3210 25....................!
+Generating SourceMap for 4FGL J1015.0+4926 25....................!
+Generating SourceMap for 4FGL J1015.6+5553 25....................!
+Generating SourceMap for 4FGL J1017.3+5204 25....................!
+Generating SourceMap for 4FGL J1017.4+5956 25....................!
+Generating SourceMap for 4FGL J1018.4+3540 25....................!
+Generating SourceMap for 4FGL J1018.8+5913 25....................!
+Generating SourceMap for 4FGL J1019.3+5625 25....................!
+Generating SourceMap for 4FGL J1021.3+3805 25....................!
+Generating SourceMap for 4FGL J1021.9+5123 25....................!
+Generating SourceMap for 4FGL J1023.1+3949 25....................!
+Generating SourceMap for 4FGL J1030.7+6118 25....................!
+Generating SourceMap for 4FGL J1031.3+5053 25....................!
+Generating SourceMap for 4FGL J1031.6+6019 25....................!
+Generating SourceMap for 4FGL J1032.0+5725 25....................!
+Generating SourceMap for 4FGL J1032.6+3737 25....................!
+Generating SourceMap for 4FGL J1033.1+4115 25....................!
+Generating SourceMap for 4FGL J1033.5+4221 25....................!
+Generating SourceMap for 4FGL J1033.7+3708 25....................!
+Generating SourceMap for 4FGL J1033.9+6050 25....................!
+Generating SourceMap for 4FGL J1035.3+5541 25....................!
+Generating SourceMap for 4FGL J1035.6+4409 25....................!
+Generating SourceMap for 4FGL J1036.2+5701 25....................!
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -2.06455e-16 5.52503e-16
+0.217384 0.153943 0.0879844 0.0404922 0.0171845 0.00560183 0.00194086 0.0005031 0.000148131 3.23061e-05 8.42879e-06 1.72765e-06 3.67764e-07 6.28499e-08 1.3796e-08 2.77698e-09 5.69353e-10 1.06656e-10 1.94471e-11 3.22808e-12 4.41296e-13 5.33588e-14 5.83395e-15 5.52503e-16 
+Generating SourceMap for 4FGL J1037.7+5711 25....................!
+Generating SourceMap for 4FGL J1038.5+3926 25....................!
+Generating SourceMap for 4FGL J1039.2+3258 25....................!
+Generating SourceMap for 4FGL J1041.7+3902 25....................!
+Generating SourceMap for 4FGL J1043.0+5316 25....................!
+Generating SourceMap for 4FGL J1046.0+5448 25....................!
+Generating SourceMap for 4FGL J1049.7+5011 25....................!
+Generating SourceMap for 4FGL J1051.4+3942 25....................!
+Generating SourceMap for 4FGL J1051.6+3253 25....................!
+Generating SourceMap for 4FGL J1053.7+4930 25....................!
+Generating SourceMap for 4FGL J1054.2+3926 25....................!
+Generating SourceMap for 4FGL J1057.2+5510 25....................!
+Generating SourceMap for 4FGL J1058.0+4305 25....................!
+Generating SourceMap for 4FGL J1058.6+5627 25....................!
+Generating SourceMap for 4FGL J1100.3+4020 25....................!
+Generating SourceMap for 4FGL J1101.4+4108 25....................!
+Generating SourceMap for 4FGL J1101.5+3904 25....................!
+Generating SourceMap for 4FGL J1102.6+5251 25....................!
+Generating SourceMap for 4FGL J1104.4+3812 25....................!
+Generating SourceMap for 4FGL J1104.9+5748 25....................!
+Generating SourceMap for 4FGL J1105.8+3944 25....................!
+Generating SourceMap for 4FGL J1106.7+3623 25....................!
+Generating SourceMap for 4FGL J1109.6+3735 25....................!
+Generating SourceMap for 4FGL J1109.8+4406 25....................!
+Generating SourceMap for 4FGL J1111.0+3542 25....................!
+Generating SourceMap for 4FGL J1111.8+4858 25....................!
+Generating SourceMap for 4FGL J1113.9+5523 25....................!
+Generating SourceMap for 4FGL J1118.0+5356 25....................!
+Generating SourceMap for 4FGL J1120.8+4212 25....................!
+Generating SourceMap for 4FGL J1122.2+3926 25....................!
+Generating SourceMap for 4FGL J1124.9+4934 25....................!
+Generating SourceMap for 4FGL J1125.1+4811 25....................!
+Generating SourceMap for 4FGL J1127.4+5648 25....................!
+Generating SourceMap for 4FGL J1131.6+4657 25....................!
+Generating SourceMap for 4FGL J1133.1+5135 25....................!
+Generating SourceMap for 4FGL J1138.4+4857 25....................!
+Generating SourceMap for GalDiffuse 25....................!
+Generating SourceMap for IsoDiffuse 25....................!
+Generating SourceMap for SN2017egm 25....................!
+real 229.28
+user 221.78
+sys 7.12
+time -p gtselect infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/gtmktime.fits ra=154.773 dec=46.453 rad=15.0 tmin=524131205.0 tmax=527356805.0 emin=100.0 emax=100000.0 zmin=0.0 zmax=100.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.13
+user 0.09
+sys 0.02
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=100.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ft2.fits
+.....................!
+real 42.28
+user 42.08
+sys 0.17
+time -p gtbin evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/gtmktime.fits scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ft2.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ccube.fits algorithm="CCUBE" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 denergy=0.0 ebinfile=NONE tbinalg="LIN" tstart=0.0 tstop=0.0 dtime=0.0 tbinfile=NONE snratio=0.0 lcemin=0.0 lcemax=0.0 nxpix=200 nypix=200 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 rafield="RA" decfield="DEC" proj="STG" hpx_ordering_scheme="RING" hpx_order=3 hpx_ebin=yes hpx_region="" evtable="EVENTS" sctable="SC_DATA" efield="ENERGY" tfield="TIME" chatter=2 clobber=yes debug=no gui=no mode="ql"
+This is gtbin version HEAD
+real 0.19
+user 0.14
+sys 0.03
+time -p gtexpcube2 infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ltcube.fits cmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/bexpmap.fits irfs="P8R3_SOURCE_V3" evtype=3 edisp_bins=-2 nxpix=700 nypix=700 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 proj="STG" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile="NONE" hpx_ordering_scheme="RING" hpx_order=6 bincalc="EDGE" ignorephi=no thmax=180.0 thmin=0.0 table="EXPOSURE" chatter=2 clobber=yes debug=no mode="ql"
+Computing binned exposure map....................!
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 21.00
+user 20.70
+sys 0.26
+time -p gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/bexpmap.fits wmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_001/srcmaps.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" convol=yes resample=yes rfactor=2 minbinsz=0.1 ptsrc=yes psfcorr=yes emapbnds=yes edisp_bins=-2 copyall=no chatter=2 clobber=yes debug=no gui=no mode="ql"
+Generating SourceMap for 4FGL J0851.9+4845 25....................!
+Generating SourceMap for 4FGL J0901.4+4542 25....................!
+Generating SourceMap for 4FGL J0903.1+4652 25....................!
+Generating SourceMap for 4FGL J0903.5+4057 25....................!
+Generating SourceMap for 4FGL J0904.6+4238 25....................!
+Generating SourceMap for 4FGL J0904.6+5200 25....................!
+Generating SourceMap for 4FGL J0906.7+4950 25....................!
+Generating SourceMap for 4FGL J0910.0+4257 25....................!
+Generating SourceMap for 4FGL J0910.8+3859 25....................!
+Generating SourceMap for 4FGL J0912.2+4127 25....................!
+Generating SourceMap for 4FGL J0916.7+3856 25....................!
+Generating SourceMap for 4FGL J0916.7+5238 25....................!
+Generating SourceMap for 4FGL J0920.9+4441 25....................!
+Generating SourceMap for 4FGL J0922.6+4454 25....................!
+Generating SourceMap for 4FGL J0923.5+3852 25....................!
+Generating SourceMap for 4FGL J0923.5+4125 25....................!
+Generating SourceMap for 4FGL J0923.5+4210 25....................!
+Generating SourceMap for 4FGL J0926.4+5412 25....................!
+Generating SourceMap for 4FGL J0928.5+3916 25....................!
+Generating SourceMap for 4FGL J0928.5+4048 25....................!
+Generating SourceMap for 4FGL J0929.3+5014 25....................!
+Generating SourceMap for 4FGL J0929.6+4621 25....................!
+Generating SourceMap for 4FGL J0930.5+4951 25....................!
+Generating SourceMap for 4FGL J0930.5+5132 25....................!
+Generating SourceMap for 4FGL J0930.7+3502 25....................!
+Generating SourceMap for 4FGL J0932.1+3634 25....................!
+Generating SourceMap for 4FGL J0932.6+5306 25....................!
+Generating SourceMap for 4FGL J0934.3+3926 25....................!
+Generating SourceMap for 4FGL J0937.1+5008 25....................!
+Generating SourceMap for 4FGL J0938.8+5155 25....................!
+Generating SourceMap for 4FGL J0941.7+4125 25....................!
+Generating SourceMap for 4FGL J0943.6+4207 25....................!
+Generating SourceMap for 4FGL J0944.2+5557 25....................!
+Generating SourceMap for 4FGL J0944.6+5729 25....................!
+Generating SourceMap for 4FGL J0945.2+5200 25....................!
+Generating SourceMap for 4FGL J0945.5+4635 25....................!
+Generating SourceMap for 4FGL J0945.7+5759 25....................!
+Generating SourceMap for 4FGL J0946.0+4735 25....................!
+Generating SourceMap for 4FGL J0949.0+4038 25....................!
+Generating SourceMap for 4FGL J0949.7+5819 25....................!
+Generating SourceMap for 4FGL J0950.2+4553 25....................!
+Generating SourceMap for 4FGL J0952.1+3932 25....................!
+Generating SourceMap for 4FGL J0954.2+4913 25....................!
+Generating SourceMap for 4FGL J0955.1+3551 25....................!
+Generating SourceMap for 4FGL J0955.2+4725 25....................!
+Generating SourceMap for 4FGL J0956.0+3936 25....................!
+Generating SourceMap for 4FGL J0957.6+5523 25....................!
+Generating SourceMap for 4FGL J0957.8+3423 25....................!
+Generating SourceMap for 4FGL J0958.0+3222 25....................!
+Generating SourceMap for 4FGL J0958.0+4728 25....................!
+Generating SourceMap for 4FGL J0958.4+5042 25....................!
+Generating SourceMap for 4FGL J0959.1+5719 25....................!
+Generating SourceMap for 4FGL J0959.6+4606 25....................!
+Generating SourceMap for 4FGL J1007.0+3455 25....................!
+Generating SourceMap for 4FGL J1007.6+4253 25....................!
+Generating SourceMap for 4FGL J1008.1+4706 25....................!
+Generating SourceMap for 4FGL J1011.6+3600 25....................!
+Generating SourceMap for 4FGL J1012.7+4228 25....................!
+Generating SourceMap for 4FGL J1013.7+3444 25....................!
+Generating SourceMap for 4FGL J1014.3+4112 25....................!
+Generating SourceMap for 4FGL J1014.6+6126 25....................!
+Generating SourceMap for 4FGL J1014.7+3210 25....................!
+Generating SourceMap for 4FGL J1015.0+4926 25....................!
+Generating SourceMap for 4FGL J1015.6+5553 25....................!
+Generating SourceMap for 4FGL J1017.3+5204 25....................!
+Generating SourceMap for 4FGL J1017.4+5956 25....................!
+Generating SourceMap for 4FGL J1018.4+3540 25....................!
+Generating SourceMap for 4FGL J1018.8+5913 25....................!
+Generating SourceMap for 4FGL J1019.3+5625 25....................!
+Generating SourceMap for 4FGL J1021.3+3805 25....................!
+Generating SourceMap for 4FGL J1021.9+5123 25....................!
+Generating SourceMap for 4FGL J1023.1+3949 25....................!
+Generating SourceMap for 4FGL J1030.7+6118 25....................!
+Generating SourceMap for 4FGL J1031.3+5053 25....................!
+Generating SourceMap for 4FGL J1031.6+6019 25....................!
+Generating SourceMap for 4FGL J1032.0+5725 25....................!
+Generating SourceMap for 4FGL J1032.6+3737 25....................!
+Generating SourceMap for 4FGL J1033.1+4115 25....................!
+Generating SourceMap for 4FGL J1033.5+4221 25....................!
+Generating SourceMap for 4FGL J1033.7+3708 25....................!
+Generating SourceMap for 4FGL J1033.9+6050 25....................!
+Generating SourceMap for 4FGL J1035.3+5541 25....................!
+Generating SourceMap for 4FGL J1035.6+4409 25....................!
+Generating SourceMap for 4FGL J1036.2+5701 25....................!
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -2.58828e-16 5.52068e-16
+0.223687 0.158432 0.090347 0.0413971 0.0174669 0.00564512 0.00194834 0.000500709 0.000147277 3.20171e-05 8.35158e-06 1.71609e-06 3.64441e-07 6.20409e-08 1.36505e-08 2.7495e-09 5.59492e-10 1.03986e-10 1.88608e-11 3.10898e-12 4.24311e-13 5.13798e-14 5.70461e-15 5.52068e-16 
+Generating SourceMap for 4FGL J1037.7+5711 25....................!
+Generating SourceMap for 4FGL J1038.5+3926 25....................!
+Generating SourceMap for 4FGL J1039.2+3258 25....................!
+Generating SourceMap for 4FGL J1041.7+3902 25....................!
+Generating SourceMap for 4FGL J1043.0+5316 25....................!
+Generating SourceMap for 4FGL J1046.0+5448 25....................!
+Generating SourceMap for 4FGL J1049.7+5011 25....................!
+Generating SourceMap for 4FGL J1051.4+3942 25....................!
+Generating SourceMap for 4FGL J1051.6+3253 25....................!
+Generating SourceMap for 4FGL J1053.7+4930 25....................!
+Generating SourceMap for 4FGL J1054.2+3926 25....................!
+Generating SourceMap for 4FGL J1057.2+5510 25....................!
+Generating SourceMap for 4FGL J1058.0+4305 25....................!
+Generating SourceMap for 4FGL J1058.6+5627 25....................!
+Generating SourceMap for 4FGL J1100.3+4020 25....................!
+Generating SourceMap for 4FGL J1101.4+4108 25....................!
+Generating SourceMap for 4FGL J1101.5+3904 25....................!
+Generating SourceMap for 4FGL J1102.6+5251 25....................!
+Generating SourceMap for 4FGL J1104.4+3812 25....................!
+Generating SourceMap for 4FGL J1104.9+5748 25....................!
+Generating SourceMap for 4FGL J1105.8+3944 25....................!
+Generating SourceMap for 4FGL J1106.7+3623 25....................!
+Generating SourceMap for 4FGL J1109.6+3735 25....................!
+Generating SourceMap for 4FGL J1109.8+4406 25....................!
+Generating SourceMap for 4FGL J1111.0+3542 25....................!
+Generating SourceMap for 4FGL J1111.8+4858 25....................!
+Generating SourceMap for 4FGL J1113.9+5523 25....................!
+Generating SourceMap for 4FGL J1118.0+5356 25....................!
+Generating SourceMap for 4FGL J1120.8+4212 25....................!
+Generating SourceMap for 4FGL J1122.2+3926 25....................!
+Generating SourceMap for 4FGL J1124.9+4934 25....................!
+Generating SourceMap for 4FGL J1125.1+4811 25....................!
+Generating SourceMap for 4FGL J1127.4+5648 25....................!
+Generating SourceMap for 4FGL J1131.6+4657 25....................!
+Generating SourceMap for 4FGL J1133.1+5135 25....................!
+Generating SourceMap for 4FGL J1138.4+4857 25....................!
+Generating SourceMap for GalDiffuse 25....................!
+Generating SourceMap for IsoDiffuse 25....................!
+Generating SourceMap for SN2017egm 25....................!
+real 227.91
+user 220.58
+sys 7.08
+time -p gtselect infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/runs/SN2017egm_W2_r6_isoedisp/gtmktime.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/gtmktime.fits ra=154.773 dec=46.453 rad=15.0 tmin=527356805.0 tmax=530582405.0 emin=100.0 emax=100000.0 zmin=0.0 zmax=100.0 evclass=128 evtype=3 convtype=-1 phasemin=0.0 phasemax=1.0 evtable="EVENTS" chatter=2 clobber=yes debug=no gui=no mode="ql"
+Done.
+real 0.13
+user 0.09
+sys 0.02
+time -p gtltcube evfile="/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/gtmktime.fits" evtable="EVENTS" scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ft2.fits sctable="SC_DATA" outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ltcube.fits dcostheta=0.025 binsz=1.0 phibins=0 tmin=0.0 tmax=0.0 file_version="1" zmin=0.0 zmax=100.0 chatter=2 clobber=yes debug=no gui=no mode="ql"
+Working on file /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ft2.fits
+.....................!
+real 43.98
+user 43.66
+sys 0.29
+time -p gtbin evfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/gtmktime.fits scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ft2.fits outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ccube.fits algorithm="CCUBE" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 denergy=0.0 ebinfile=NONE tbinalg="LIN" tstart=0.0 tstop=0.0 dtime=0.0 tbinfile=NONE snratio=0.0 lcemin=0.0 lcemax=0.0 nxpix=200 nypix=200 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 rafield="RA" decfield="DEC" proj="STG" hpx_ordering_scheme="RING" hpx_order=3 hpx_ebin=yes hpx_region="" evtable="EVENTS" sctable="SC_DATA" efield="ENERGY" tfield="TIME" chatter=2 clobber=yes debug=no gui=no mode="ql"
+This is gtbin version HEAD
+real 0.19
+user 0.14
+sys 0.03
+time -p gtexpcube2 infile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ltcube.fits cmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/bexpmap.fits irfs="P8R3_SOURCE_V3" evtype=3 edisp_bins=-2 nxpix=700 nypix=700 binsz=0.05 coordsys="CEL" xref=154.773 yref=46.453 axisrot=0.0 proj="STG" ebinalg="LOG" emin=100.0 emax=100000.0 enumbins=24 ebinfile="NONE" hpx_ordering_scheme="RING" hpx_order=6 bincalc="EDGE" ignorephi=no thmax=180.0 thmin=0.0 table="EXPOSURE" chatter=2 clobber=yes debug=no mode="ql"
+Computing binned exposure map....................!
+Using evtype=3 (i.e., FRONT/BACK irfs)
+real 22.12
+user 21.66
+sys 0.39
+time -p gtsrcmaps scfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ft2.fits sctable="SC_DATA" expcube=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ltcube.fits cmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/ccube.fits srcmdl=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/model.xml bexpmap=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/bexpmap.fits wmap=none outfile=/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee/bin_002/srcmaps.fits irfs="P8R3_SOURCE_V3" evtype="INDEF" convol=yes resample=yes rfactor=2 minbinsz=0.1 ptsrc=yes psfcorr=yes emapbnds=yes edisp_bins=-2 copyall=no chatter=2 clobber=yes debug=no gui=no mode="ql"
+Generating SourceMap for 4FGL J0851.9+4845 25....................!
+Generating SourceMap for 4FGL J0901.4+4542 25....................!
+Generating SourceMap for 4FGL J0903.1+4652 25....................!
+Generating SourceMap for 4FGL J0903.5+4057 25....................!
+Generating SourceMap for 4FGL J0904.6+4238 25....................!
+Generating SourceMap for 4FGL J0904.6+5200 25....................!
+Generating SourceMap for 4FGL J0906.7+4950 25....................!
+Generating SourceMap for 4FGL J0910.0+4257 25....................!
+Generating SourceMap for 4FGL J0910.8+3859 25....................!
+Generating SourceMap for 4FGL J0912.2+4127 25....................!
+Generating SourceMap for 4FGL J0916.7+3856 25....................!
+Generating SourceMap for 4FGL J0916.7+5238 25....................!
+Generating SourceMap for 4FGL J0920.9+4441 25....................!
+Generating SourceMap for 4FGL J0922.6+4454 25....................!
+Generating SourceMap for 4FGL J0923.5+3852 25....................!
+Generating SourceMap for 4FGL J0923.5+4125 25....................!
+Generating SourceMap for 4FGL J0923.5+4210 25....................!
+Generating SourceMap for 4FGL J0926.4+5412 25....................!
+Generating SourceMap for 4FGL J0928.5+3916 25....................!
+Generating SourceMap for 4FGL J0928.5+4048 25....................!
+Generating SourceMap for 4FGL J0929.3+5014 25....................!
+Generating SourceMap for 4FGL J0929.6+4621 25....................!
+Generating SourceMap for 4FGL J0930.5+4951 25....................!
+Generating SourceMap for 4FGL J0930.5+5132 25....................!
+Generating SourceMap for 4FGL J0930.7+3502 25....................!
+Generating SourceMap for 4FGL J0932.1+3634 25....................!
+Generating SourceMap for 4FGL J0932.6+5306 25....................!
+Generating SourceMap for 4FGL J0934.3+3926 25....................!
+Generating SourceMap for 4FGL J0937.1+5008 25....................!
+Generating SourceMap for 4FGL J0938.8+5155 25....................!
+Generating SourceMap for 4FGL J0941.7+4125 25....................!
+Generating SourceMap for 4FGL J0943.6+4207 25....................!
+Generating SourceMap for 4FGL J0944.2+5557 25....................!
+Generating SourceMap for 4FGL J0944.6+5729 25....................!
+Generating SourceMap for 4FGL J0945.2+5200 25....................!
+Generating SourceMap for 4FGL J0945.5+4635 25....................!
+Generating SourceMap for 4FGL J0945.7+5759 25....................!
+Generating SourceMap for 4FGL J0946.0+4735 25....................!
+Generating SourceMap for 4FGL J0949.0+4038 25....................!
+Generating SourceMap for 4FGL J0949.7+5819 25....................!
+Generating SourceMap for 4FGL J0950.2+4553 25....................!
+Generating SourceMap for 4FGL J0952.1+3932 25....................!
+Generating SourceMap for 4FGL J0954.2+4913 25....................!
+Generating SourceMap for 4FGL J0955.1+3551 25....................!
+Generating SourceMap for 4FGL J0955.2+4725 25....................!
+Generating SourceMap for 4FGL J0956.0+3936 25....................!
+Generating SourceMap for 4FGL J0957.6+5523 25....................!
+Generating SourceMap for 4FGL J0957.8+3423 25....................!
+Generating SourceMap for 4FGL J0958.0+3222 25....................!
+Generating SourceMap for 4FGL J0958.0+4728 25....................!
+Generating SourceMap for 4FGL J0958.4+5042 25....................!
+Generating SourceMap for 4FGL J0959.1+5719 25....................!
+Generating SourceMap for 4FGL J0959.6+4606 25....................!
+Generating SourceMap for 4FGL J1007.0+3455 25....................!
+Generating SourceMap for 4FGL J1007.6+4253 25....................!
+Generating SourceMap for 4FGL J1008.1+4706 25....................!
+Generating SourceMap for 4FGL J1011.6+3600 25....................!
+Generating SourceMap for 4FGL J1012.7+4228 25....................!
+Generating SourceMap for 4FGL J1013.7+3444 25....................!
+Generating SourceMap for 4FGL J1014.3+4112 25....................!
+Generating SourceMap for 4FGL J1014.6+6126 25....................!
+Generating SourceMap for 4FGL J1014.7+3210 25....................!
+Generating SourceMap for 4FGL J1015.0+4926 25....................!
+Generating SourceMap for 4FGL J1015.6+5553 25....................!
+Generating SourceMap for 4FGL J1017.3+5204 25....................!
+Generating SourceMap for 4FGL J1017.4+5956 25....................!
+Generating SourceMap for 4FGL J1018.4+3540 25....................!
+Generating SourceMap for 4FGL J1018.8+5913 25....................!
+Generating SourceMap for 4FGL J1019.3+5625 25....................!
+Generating SourceMap for 4FGL J1021.3+3805 25....................!
+Generating SourceMap for 4FGL J1021.9+5123 25....................!
+Generating SourceMap for 4FGL J1023.1+3949 25....................!
+Generating SourceMap for 4FGL J1030.7+6118 25....................!
+Generating SourceMap for 4FGL J1031.3+5053 25....................!
+Generating SourceMap for 4FGL J1031.6+6019 25....................!
+Generating SourceMap for 4FGL J1032.0+5725 25....................!
+Generating SourceMap for 4FGL J1032.6+3737 25....................!
+Generating SourceMap for 4FGL J1033.1+4115 25....................!
+Generating SourceMap for 4FGL J1033.5+4221 25....................!
+Generating SourceMap for 4FGL J1033.7+3708 25....................!
+Generating SourceMap for 4FGL J1033.9+6050 25....................!
+Generating SourceMap for 4FGL J1035.3+5541 25....................!
+Generating SourceMap for 4FGL J1035.6+4409 25....................!
+Generating SourceMap for 4FGL J1036.2+5701 25....................!
+Drm_Cache::update Measured counts < 0 4FGL J1036.2+5701 23 -1.80926e-16 6.0954e-16
+0.223637 0.161378 0.0935414 0.0436052 0.0185721 0.00607386 0.00210501 0.000544072 0.000160155 3.47896e-05 9.07118e-06 1.852e-06 3.9006e-07 6.53617e-08 1.42769e-08 2.85122e-09 5.76031e-10 1.06148e-10 1.90701e-11 3.14715e-12 4.49288e-13 5.70712e-14 6.31502e-15 6.0954e-16 
+Generating SourceMap for 4FGL J1037.7+5711 25....................!
+Generating SourceMap for 4FGL J1038.5+3926 25....................!
+Generating SourceMap for 4FGL J1039.2+3258 25....................!
+Generating SourceMap for 4FGL J1041.7+3902 25....................!
+Generating SourceMap for 4FGL J1043.0+5316 25....................!
+Generating SourceMap for 4FGL J1046.0+5448 25....................!
+Generating SourceMap for 4FGL J1049.7+5011 25....................!
+Generating SourceMap for 4FGL J1051.4+3942 25....................!
+Generating SourceMap for 4FGL J1051.6+3253 25....................!
+Generating SourceMap for 4FGL J1053.7+4930 25....................!
+Generating SourceMap for 4FGL J1054.2+3926 25....................!
+Generating SourceMap for 4FGL J1057.2+5510 25....................!
+Generating SourceMap for 4FGL J1058.0+4305 25....................!
+Generating SourceMap for 4FGL J1058.6+5627 25....................!
+Generating SourceMap for 4FGL J1100.3+4020 25....................!
+Generating SourceMap for 4FGL J1101.4+4108 25....................!
+Generating SourceMap for 4FGL J1101.5+3904 25....................!
+Generating SourceMap for 4FGL J1102.6+5251 25....................!
+Generating SourceMap for 4FGL J1104.4+3812 25....................!
+Generating SourceMap for 4FGL J1104.9+5748 25....................!
+Generating SourceMap for 4FGL J1105.8+3944 25....................!
+Generating SourceMap for 4FGL J1106.7+3623 25....................!
+Generating SourceMap for 4FGL J1109.6+3735 25....................!
+Generating SourceMap for 4FGL J1109.8+4406 25....................!
+Generating SourceMap for 4FGL J1111.0+3542 25....................!
+Generating SourceMap for 4FGL J1111.8+4858 25....................!
+Generating SourceMap for 4FGL J1113.9+5523 25....................!
+Generating SourceMap for 4FGL J1118.0+5356 25....................!
+Generating SourceMap for 4FGL J1120.8+4212 25....................!
+Generating SourceMap for 4FGL J1122.2+3926 25....................!
+Generating SourceMap for 4FGL J1124.9+4934 25....................!
+Generating SourceMap for 4FGL J1125.1+4811 25....................!
+Generating SourceMap for 4FGL J1127.4+5648 25....................!
+Generating SourceMap for 4FGL J1131.6+4657 25....................!
+Generating SourceMap for 4FGL J1133.1+5135 25....................!
+Generating SourceMap for 4FGL J1138.4+4857 25....................!
+Generating SourceMap for GalDiffuse 25....................!
+Generating SourceMap for IsoDiffuse 25....................!
+Generating SourceMap for SN2017egm 25....................!
+real 232.93
+user 225.27
+sys 7.31
+{"event": "SN 2017egm", "product": "LIGHTCURVE", "wall_seconds": 1252.3838173330005, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee"}
+{"event": "SN 2017egm", "product": "SPECTRUM", "wall_seconds": 492.5150262500001, "status": "failed", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c"}
+{"event": "SN 2017egm", "product": "FLASH", "wall_seconds": 0.13593258400032937, "status": "not_applicable", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/flash_5bb5bfb1e821"}
+{"event": "SN 2017egm", "product": "COINCIDENCES", "wall_seconds": 0.13717012500001147, "status": "pending", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/coincidences_400399253e8f"}
+{"event": "SN 2017egm", "product": "DATA", "wall_seconds": 0.2546100839999781, "status": "built", "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_d7339fd4d704"}
+{
+  "event": "SN 2017egm",
+  "report": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/products/SN2017egm/REPORT/SN2017egm_FermiLAT_search_report_r1.pdf",
+  "site": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/site/index.html",
+  "costs": [
+    {
+      "event": "SN 2017egm",
+      "product": "SUMMARY",
+      "wall_seconds": 133.411208667,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/summary_f81b5656c0ce"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "IMAGE",
+      "wall_seconds": 1.1142835839999918,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/image_2c654e6db86b"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "POSITION",
+      "wall_seconds": 5728.537947042,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/position_e39e7a9acb65"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "LIGHTCURVE",
+      "wall_seconds": 1252.3838173330005,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/lightcurve_d60903c4fbee"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "SPECTRUM",
+      "wall_seconds": 492.5150262500001,
+      "status": "failed",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/spectrum_8cf9d54a633c"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "FLASH",
+      "wall_seconds": 0.13593258400032937,
+      "status": "not_applicable",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/flash_5bb5bfb1e821"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "COINCIDENCES",
+      "wall_seconds": 0.13717012500001147,
+      "status": "pending",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/coincidences_400399253e8f"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "DATA",
+      "wall_seconds": 0.2546100839999781,
+      "status": "built",
+      "work_dir": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/product_work/SN2017egm/data_d7339fd4d704"
+    },
+    {
+      "event": "SN 2017egm",
+      "product": "REPORT_SITE_PAYLOADS",
+      "wall_seconds": 2.1316700830002446,
+      "status": "built"
+    }
+  ],
+  "retention": {
+    "status": "disabled"
+  }
+}

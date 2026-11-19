@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>RUBINLAT_AUTOFIX_COMMAND</key>
+		<string>["/usr/bin/true"]</string>
+		<key>RUBINLAT_DATA</key>
+		<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data</string>
+		<key>RUBINLAT_FGL</key>
+		<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/catalogs/gll_psc_v35.fit</string>
+	</dict>
+	<key>ExitTimeOut</key>
+	<integer>1800</integer>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>org.rubinlat.daemon</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/salim/anaconda3/envs/threeML/bin/python</string>
+		<string>-m</string>
+		<string>engine.rubinlat_orcus</string>
+		<string>daemon</string>
+		<string>--interval</string>
+		<string>600</string>
+		<string>--live</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/logs/daemon.stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/logs/daemon.stdout.log</string>
+	<key>ThrottleInterval</key>
+	<integer>600</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline</string>
+</dict>
+</plist>

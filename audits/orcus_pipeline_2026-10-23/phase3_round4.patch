@@ -1,0 +1,111 @@
+--- round3/engine/r5_policy.py
++++ round4/engine/r5_policy.py
+@@ -99,7 +99,13 @@
+ 
+ def recipe(duration):
+     short = duration <= 100000
++    medium = 100000 < duration <= 2592000
+     p = json.loads(json.dumps(PROFILE_GRB_R3 if short else PROFILE_SN_R3))
++    if medium:
++        p.update(release='SN-r3-frozen', gal_norm=1.0, iso_norm=1.0,
++                 free_radius_deg=0.0, free_sources=[])
++        return dict(name='MEDIUM', release=p['release'], settings=p,
++                    validation='NOT_VALIDATED: frozen-nuisance recipe (PI 2026-10-26); no reference reproduction')
+     why = ('SHORT >1300 s; GRB-r3 has no 4FGL field sources' if short and duration > 1300 else
+            ('LONG reproduction failed (spec:368,753)' if not short else None))
+     return dict(name='SHORT' if short else 'LONG', release=p['release'], settings=p,
+@@ -176,13 +182,18 @@
+     if path is None and measured.exists():
+         record=json.loads(measured.read_text())
+         if record.get('measured_cost_model'):
+-            return dict(record['measured_cost_model'],source=str(measured),caveat=record.get('cost_model_note','Measured C2 prep+fit and image means; excludes optional deep products, transfers and future refits'))
++            model=dict(record['measured_cost_model'])
++            note=record.get('cost_model_note','Measured prep+fit and image means; excludes optional deep products, transfers and future refits')
++            if 'MEDIUM' not in model:
++                model['MEDIUM']=model['LONG']
++                note+='; MEDIUM provisionally estimated from LONG until C4 measurements exist'
++            return dict(model,source=str(measured),caveat=note)
+     path = Path(path or Path(__file__).resolve().parents[1]/'audits/orcus_pipeline_2026-10-23/phase2_costs.json')
+     rows = json.loads(path.read_text())['measurements']
+     long = [r['wall_seconds'] for r in rows if r['product']=='LIGHTCURVE' and r['phase']=='initial_full']
+     images = [r['wall_seconds'] for r in rows if r['product']=='IMAGE']
+-    return dict(SHORT=119.76, LONG=max(long)/3, IMAGE=max(images),
+-                source=str(path), caveat='LONG estimated from fresh 3-bin phase-2 preparation; excludes optional deep work and changed-input refits')
++    return dict(SHORT=119.76, MEDIUM=max(long)/3, LONG=max(long)/3, IMAGE=max(images),
++                source=str(path), caveat='MEDIUM and LONG estimated from fresh 3-bin phase-2 preparation; excludes optional deep work and changed-input refits')
+ 
+ 
+ def plan_cost(plan, model=None):
+--- round3/engine/r5_recipes.py
++++ round4/engine/r5_recipes.py
+@@ -42,7 +42,7 @@
+         field,shapes = build_blocks(str(prep.FGL_CATALOG),plan['ra'],plan['dec'],p['fgl_radius_deg'],
+                     free_radius=p['free_radius_deg'],exclude_radius=p['fgl_exclude_radius_deg'],
+                     free_sources=tuple(p['free_sources']),exact_shapes=p['fgl_exact_shapes'])
+-        prep._write_xml(wd/'model.xml',blocks+field,name+' R5 LONG')
++        prep._write_xml(wd/'model.xml',blocks+field,name+' R5 '+window['recipe']['name'])
+         grid = dict(coordsys='CEL',xref=plan['ra'],yref=plan['dec'],axisrot=0.,proj=p['proj'],binsz=p['binsz_deg'],
+                     ebinalg='LOG',emin=p['emin_mev'],emax=p['emax_mev'],enumbins=p['enumbins'])
+         tool('gtbin',algorithm='CCUBE',evfile=wd/'gtmktime.fits',scfile=wd/'ft2.fits',outfile=wd/'ccube.fits',
+@@ -97,6 +97,21 @@
+             fit = product_likelihood_g2
+         try:
+             r = fit(wd,event['source_name'],out=wd,free_index=False)
++            if window['recipe']['name']=='MEDIUM':
++                threshold=window['recipe']['settings']['free_index_refit_ts']
++                r['free_index_refit_ts']=threshold
++                r['free_index_refit_requested']=(r.get('TS_g2') or 0)>=threshold
++                if r['free_index_refit_requested']:
++                    # The shared product kernel refines at TS>=9. Gate it here
++                    # at the SN-r3 threshold, preserving the original Gamma=2
++                    # fit, QC, flux and profile UL independently of refinement.
++                    try:
++                        refined=fit(wd,event['source_name'],out=wd,free_index=True,limits=False)
++                        r.update({k:v for k,v in refined.items() if k.startswith(('TS_free','free_fit_'))
++                                  or k in ('gamma','gamma_err','gamma_fixed')})
++                    except RuntimeError as exc:
++                        from engine.pipeline_common import redact
++                        r.update(free_fit_status=-1,free_fit_qc={'status':'FAIL','reason':redact(str(exc))})
+             r['outcome'] = 'fit_failed' if r.get('fit_qc',{}).get('status')=='FAIL' else 'ok'
+             if r['outcome']=='fit_failed': r['display']='QC_FAIL'
+         except RuntimeError as exc:
+--- round3/engine/tests/test_r5.py
++++ round4/engine/tests/test_r5.py
+@@ -188,7 +188,7 @@
+     assert sha256(p)==before
+ 
+ 
+-@pytest.mark.parametrize('duration,name',[(1000,'SHORT'),(100000,'SHORT'),(100001,'LONG')])
++@pytest.mark.parametrize('duration,name',[(1000,'SHORT'),(100000,'SHORT'),(100001,'MEDIUM')])
+ def test_recipe_duration(duration,name): assert recipe(duration)['name']==name
+ 
+ 
+@@ -546,7 +546,7 @@
+     from engine.r5_recipes import prepare
+     from engine import fgl_xml
+     monkeypatch.setattr(fgl_xml,'build_blocks',lambda *a,**kw:([],{}))
+-    b=prepared(tmp_path/'inputs',bundle(tmp_path/'raw',count=1));a=anchor_for(target(),'s');p=checkpoint_plan(a,200000,100000,1)
++    b=prepared(tmp_path/'inputs',bundle(tmp_path/'raw',count=1));a=anchor_for(target(),'s');p=checkpoint_plan(a,2592001,2592000,1)
+     assert p['windows']['cum']['recipe']['name']=='LONG' and p['windows']['bin']['recipe']['name']=='SHORT'
+     calls=[]
+     def execute(tool,**kw):
+@@ -555,7 +555,7 @@
+             import shutil;shutil.copyfile(b['ph_files'][0],kw['outfile'])
+         elif kw.get('outfile'):Path(kw['outfile']).write_bytes(b'test')
+     prepare(tmp_path/'run','x',p,p['windows']['cum'],b,lock_held=True,execute=execute)
+-    assert calls[0][1]['tmin']==T0 and calls[0][1]['tmax']==T0+200000
++    assert calls[0][1]['tmin']==T0 and calls[0][1]['tmax']==T0+2592001
+     assert calls[0][1]['rad']==15 and any(n=='gtsrcmaps' for n,kw in calls)
+ 
+ 
+--- round3/engine/tests/test_r5_round2.py
++++ round4/engine/tests/test_r5_round2.py
+@@ -516,7 +516,7 @@
+ def test_backlog_reads_measured_cost_receipt_once(tmp_path,monkeypatch,command):
+     from engine import r5_daemon,r5_policy
+     state=state_target(tmp_path);ledger=state.data/'state/ledger.sqlite3';before=sha256(ledger)
+-    calls=[];model=dict(SHORT=117.,LONG=333.,IMAGE=1.)
++    calls=[];model=dict(SHORT=117.,MEDIUM=222.,LONG=333.,IMAGE=1.)
+     def load_model():calls.append(1);return model
+     monkeypatch.setattr(r5_daemon,'cost_model',load_model)
+     monkeypatch.setattr(r5_policy,'cost_model',lambda:pytest.fail('Repeated cost-receipt read inside checkpoint loop'))
