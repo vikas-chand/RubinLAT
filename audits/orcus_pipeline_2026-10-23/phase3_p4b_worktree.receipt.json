@@ -1,0 +1,3482 @@
+{
+  "status": "BUILT",
+  "finding": "V-P4-01",
+  "fixed": true,
+  "builder": "Codex",
+  "independent_verification": "separate session pending",
+  "utc": "2026-11-05T03:22:51Z",
+  "snapshot": {
+    "path": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/phase3_p4b_worktree.tar.gz",
+    "bytes": 11130863,
+    "sha256": "b75f2b73bbc84df94d5a46963835005ef6f988f1da7003a3078d4293053f62a7",
+    "files": 498,
+    "manifest": {
+      "./PROJECT_BRIEF.md": "804bebb96808da9f54c74cb38646856e350f12ea1680fdda0fa048753077ac62",
+      "./AUDIT_PROTOCOL.md": "6181cbfdc25af33e70457be801e6ab41554a2b3b357a513d6594bbf59820c5d2",
+      "./.gitignore": "61810fee3e615d82352c2fdecb087cb2c969ffb52f73afcf7e2f812ef0a2e00f",
+      "./engine/askpi.py": "34787745477aef49b840dcdf491ad8bced61b42f0ae4dc3be36585ad16727d85",
+      "./engine/autofix.py": "995666009a704ab2b4a95ac071180028bc9475fc98c9819317349c7fffeb5a59",
+      "./engine/autofix_worker.py": "089997761da47990f17461c3567c12be9d440129fcde2ce4090feba3ec799bfb",
+      "./engine/coincidences.py": "4946eb566be6c6c7c5472b12a2624fdcdbf3024af5fdd153b26a15fba17df6e8",
+      "./engine/connector.py": "effba88d76019120e7b5b17271c9b7d2a11c75478003575fe0dd9fc375c06183",
+      "./engine/demo_090902B/report.json": "245e272628460708d87d6ec684c7923d68a71e3bb9ff90bb34afbc2c0c639bb5",
+      "./engine/demo_090902B/report.md": "b30a44944589e12a4df2c6acf36de7c8712c13713608d177535a1e84c805e538",
+      "./engine/diffuse_sensitivity.py": "983ff010b3d8e497e4caec07fcbbd3d6501895f6fdf30b12ce2f679bcbc996cd",
+      "./engine/fetch.py": "03303643cbd56f359d3d8396093a1130a7325260b426b588d85a51650ce4f183",
+      "./engine/fgl_xml.py": "c8ceea197c4f3bce4e2a396dddfd768dc6c02336260abd55e0281fe91d1ffe8f",
+      "./engine/fssc_probe.py": "65bbfea20e06e8160ad6b5c970bdde51c98b1d63ab039ef67c4388e00edcdd31",
+      "./engine/fssc_rate.py": "9d9ae25ba1fe92726a8cf3a0be9ef5298cbb4ec5efd421749b78dcbaea6032e0",
+      "./engine/ledger.py": "788dfd7c395ffefdd8ff013af5b79e1662e1dc121030aee2d41185303515587b",
+      "./engine/orcus.py": "c09e7113d489fbcf8a02d1cbf30aa609e78426a6f550058e1e754dffe3867ac3",
+      "./engine/paths.py": "5c966486697c7c1b814fd9ea24bad09ab8056162dffa1acc469881f2616930a9",
+      "./engine/pipeline_common.py": "bf53d9fdeed543ca3e45ed28bec2272f6fd45dc5f81734621861aa0e24f3917f",
+      "./engine/pipeline_config.py": "ad526eeba5630aa051a277a45cbd2e1b2ed66c53d9c37a6fa4851763c295d95c",
+      "./engine/pipeline_stages.py": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+      "./engine/prep.py": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "./engine/product.schema.json": "585203af8ab441c1c282d8730a4ee7ddd0789f8763177af16643227076d3e88d",
+      "./engine/product_config.py": "c70dad93d71a0636bde057bb75e785a56c89ade5d4194887786667a48aaca13d",
+      "./engine/product_likelihood.py": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "./engine/product_policy.py": "88857df0ea20b54ab89b125067124e1dbdc1a3fdd32fb4caa2f7df3db4b21e7e",
+      "./engine/product_render.py": "303a80e27b33fdb4a05e4a4c8f653350364455aa76bec20b48884beaccef3886",
+      "./engine/product_science.py": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "./engine/product_store.py": "def609d597b47b106b03de1de0add4e5a7bb49c9afbaaf0d90719b4f63a22864",
+      "./engine/product_validate.py": "87e11491539a9a210d2e8ea5c6eebf7beb6ad4a3aa23479a1a144033d142d102",
+      "./engine/products.py": "3b28023ac930d1a18f116e477ec8d90d7f92fb3c1df85e23e6bb4a0bef065208",
+      "./engine/profiles.py": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "./engine/r5_autofix.py": "ec1e3cd1636e157d4ac90cbae3ed5ef763ba399512e41ef7a807e2debd647563",
+      "./engine/r5_daemon.py": "90dff583eea4f7eb72a510b0cfb482ce18312bdbef5d1dda076f94bbccc11fe2",
+      "./engine/r5_data.py": "138cd92e29f57368e491c13e6044f2f3f9a466594c896286822f9e708d06e4c3",
+      "./engine/r5_identity.py": "80b3ea288aea288ae5280f687b8e84a7e84f1d9e317b8d52a4207f28c95a5ea5",
+      "./engine/r5_maturity.py": "23f4570096751250cc07044b8152444694249a41a63159adb4adae3ef50891d6",
+      "./engine/r5_moon.py": "e0c78e7aa47106917cfc36a77cfe33e27cc7ea138c08c0ccc843ab61315344c7",
+      "./engine/r5_neighbours.py": "d882242513051c0dfa0c6dde7cf90fe1a7028fbec73ce155e4a5d1076eb18732",
+      "./engine/r5_parallel.py": "462345ddb8463ca15ee84dba8ebde5a622d4446ccbfc6d23fb55c6a5867ddd52",
+      "./engine/r5_policy.py": "502f17b76a058af287b7e4f68e00624d5c506b6b04b95626c2878071e308c212",
+      "./engine/r5_products.py": "d97ea68d79756d9f268da4bd0d9c580a9d969df22feef3dea9ce115eeead1235",
+      "./engine/r5_qc.py": "1681cfc1e4985391c5eee55b46f1726fa0a7ca75c9d4509e0f0b18191d66d4d1",
+      "./engine/r5_recipes.py": "cdcd1aff38d1489c01e67a7f606bf035d038739b41eff8e95968c750999d6c7c",
+      "./engine/r5_render.py": "3a97cec5c949fc27b162d0db8b342b27223977589f0314c47d8a2d148714c456",
+      "./engine/r5_runner.py": "c02d97790150e89dbf06562f1824a62074b41cef5047f09f0330735c43183053",
+      "./engine/r5_safety.py": "0eb41722c2b72062427897f66fbaf47caf9ae6dc8506b31810f9f75b6f42d539",
+      "./engine/r5_state.py": "2352b883996b2809b6cb02c2b9e16c1aeb33456b2d4376ccc90e8bbca496e129",
+      "./engine/r5_time.py": "46702569256f6131db27a72dbdccc928441c1888f8fd390c6147fa4fe7ecb25b",
+      "./engine/regress_emptyfield.py": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+      "./engine/regress_grb090902b.py": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+      "./engine/regress_sn2017egm.py": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281",
+      "./engine/results.py": "d323df06a447c56850e78991a823d0657c4282543d5da88ff55b3588cfbc4fba",
+      "./engine/rubinlat_orcus.py": "3ad094f9c3be4b127a33d001685c76e95ec93a9b58495dd1209a9f100bf811f0",
+      "./engine/rubinlat_run.py": "b9d1cf400b5ae3b71947206e00bc097b916a1903d16174d87d74863b14498351",
+      "./engine/rubinlat_search.py": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "./engine/search_at2026wki.py": "398fd08a959f52e5fce761803e7c79ad8b60b35d62c6a9b2fd76fd1f56050f4a",
+      "./engine/supervisor.py": "ce057a99138e2bafcd5fb6d102f5ef3ea0429e770534294da22a1902a8dac215",
+      "./engine/tests/conftest.py": "7e09d5d29fd764cdbfd8178ada7085256363e626706641a6caa66f3787ef3185",
+      "./engine/tests/fixtures/phase3/gcn_event_GRB261024A_slim.json": "a05d87637484f62c35cbe2b9c83ee6238880ad7516319743a18fc59e210575a2",
+      "./engine/tests/fixtures/phase3/gcn_event_SWIFT_2026-10-17T16-05-05.json": "490ea980ffcbb67c0d3be17aad3457d14f544eb836300a386367fa0a139a583a",
+      "./engine/tests/fixtures/phase3/gcn_event_WXT_2026-10-25T07-19-57.json": "f7c9b7457657161453e096f6e22fdacfec6bc8eabfc701f1f296299ad531266f",
+      "./engine/tests/fixtures/phase3/r5_ladder_oracle_claude.json": "9e40479949583194bb269f66205c840bcbd48d797b0d1f51dc22845ea34b1e75",
+      "./engine/tests/fixtures/phase3/real/SN_gap_ft2.fits": "4b8f04954e88c56f820f45152dbe86a874cfbf9740229e98691a258d13898858",
+      "./engine/tests/fixtures/phase3/real/SN_gap_ph_0000.fits": "0f54c9d94c3d0221d5626fa40bdf9f407afee5df134c48d5ec6d44d634059be0",
+      "./engine/tests/fixtures/phase3/real/SN_gap_provenance.json": "890877d9cadd915bb2949ef14eedd9274d8c7b08660ae10dd75d781d6e2a0c3e",
+      "./engine/tests/fixtures/phase3/real/ft2.fits": "dd309936cedbc941987e0f1c93c74708ce5d333e624827fbc4374bb9c4605be5",
+      "./engine/tests/fixtures/phase3/real/ph_0000.fits": "eab640047a9dace79a6b939c0bbb17d9c18c031684494e6796c3efe8dfa9d86e",
+      "./engine/tests/moon_reference.py": "83e8dde4a868a6e8ccd4438ffdf38f0f0957067f2b7613b88fc0541338658384",
+      "./engine/tests/parallel_stubs.py": "3ff3001c868dbf9f7e413d36ebe959f54bc981f48383cc408544ecc8e1f0a2ed",
+      "./engine/tests/phase3_archive.py": "f3aaa4b37c2cda3c2fae839f9d783b48133ee4c8de7ba5c0d147c0ddc7b42128",
+      "./engine/tests/round5_acquisition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "./engine/tests/round5_acquisition/common.py": "674fb9dfcf5112c09dcab9b061e7de443850fcb88d9ee6c1cd06932ac2c42e73",
+      "./engine/tests/round5_acquisition/kill_worker.py": "ab30467a1609f7b475a0f2f1fcbc9b83c6c49891bd41c8d3843bc3b7b760ce75",
+      "./engine/tests/round5_acquisition/test_repro_budget_timeout.py": "9efc39d81ba91ecf489c293a38cd27bdea6e01592af75caac2b9105e56704f07",
+      "./engine/tests/round5_acquisition/test_repro_dataconflict.py": "a3f2e9c393224943b6362d7c5811f747c0a92d22d774af98180544dfbc37ce00",
+      "./engine/tests/round5_acquisition/test_repro_dataconflict_event.py": "590b36f1e83256effd248202671155066dea02ecd4d127e6d07346eba0b2d324",
+      "./engine/tests/round5_acquisition/test_repro_dead_pending.py": "77a19b73ba8afed8c15cd90fb4b82274d70684090fb784a65d8c1e698537d2f2",
+      "./engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py": "6bec84d273fcd90c17f8b89e40eb48605402c9add0ca065aa76f19ba83686d01",
+      "./engine/tests/round5_acquisition/test_repro_download_error.py": "2a08b4b7ea372d3c022f56607d1d8b50115422994b9f4424ffd33957d395225b",
+      "./engine/tests/round5_acquisition/test_repro_dup_submit.py": "f0e770a84f3cb06c8bbd43311116cf23f3a76ea2700e83aae7c3575baf956ffb",
+      "./engine/tests/round5_acquisition/test_repro_final_older.py": "334bec96e2413251f2c7aa2406d43e22b604b945c245265a7f81096f548cd1a8",
+      "./engine/tests/round5_acquisition/test_repro_final_older_runner.py": "6f52be4eef6d78160d93e0d8609bba87b6ce538bc13f319eb2599643e899a4f5",
+      "./engine/tests/round5_acquisition/test_repro_kill.py": "e79f350fc5156f6c2a34db46f52f833f35f15231b5ced613f3565bed412317e8",
+      "./engine/tests/round5_acquisition/test_repro_orphan_pending.py": "1caf45e9792771ad1fb8d2acbf5645921d01b15b6a025c38bf98b1355c2ddd9c",
+      "./engine/tests/round5_acquisition/test_repro_truncated_resume.py": "cf53e241469067791928a9fbae255d7add827ebace6673a577e934d302cfddff",
+      "./engine/tests/test_autofix.py": "bbe25420e8297e2318a614265574dba8bd18d50c9d5d5b1215b5918a4c5413e4",
+      "./engine/tests/test_cli.py": "fb621376d8f115d5897996bea5a7897dfd1feb782e467d17ee07f497f187139c",
+      "./engine/tests/test_fssc_probe.py": "74adfb65674f2ecce1f5e620c826001edfd115cade0ed0d964c7cd5effde4d03",
+      "./engine/tests/test_ledger.py": "725819bd233216d9984d743c695a2aeedd272f4f7be4b8a8519aa76eccf35bf2",
+      "./engine/tests/test_orcus.py": "a4cc04a057fd92dbfcdc8d18ea5564620606ed639a76ff4646b52be79941bba8",
+      "./engine/tests/test_p4b_revision.py": "b8e8f87d36f12f42d1538ff690565beeb65dbc142cbf61d3110120305d7e00ae",
+      "./engine/tests/test_products.py": "1293bd0b9489c71d3cb5a7bb3eab803a4324189a08e596a66e75bc80f3301b13",
+      "./engine/tests/test_r5.py": "dfcb839710e47ac011a5ac34a1bf047c1957072739c738ec8402781a7ae5871a",
+      "./engine/tests/test_r5_parallel.py": "223d566eac7879a16d475e69a949d5609bc20cf8950f3e6f51ba66acbf0f8a10",
+      "./engine/tests/test_r5_round10.py": "24def55536be0111672a8c66d4f2b6de42bd6a3a0deee6de1e686459dc8ed31f",
+      "./engine/tests/test_r5_round11.py": "a9de50c757ba3be84ff0c60b7c3433dad6894c92e3b30dd24b138b8bef2eca9f",
+      "./engine/tests/test_r5_round2.py": "62a7ce6199fbad3444b85f6cdddc7d8e9e0fccfe8d7b1f9abcbe4097d01514e3",
+      "./engine/tests/test_r5_round3.py": "fd01ead54afc62b6fa277e4da838f90d6b96eccc285c62da394058bf7dc26fb8",
+      "./engine/tests/test_r5_round4.py": "c5712b22a258853b6de7bf1748d7fa35d73ba55e800c78bc3c15b9f52dfb9b9d",
+      "./engine/tests/test_r5_round5_daemon.py": "1dcaccf7462c7d61ee7f19bdc565973c343b33289371852eac1da5e3ce66e18f",
+      "./engine/tests/test_r5_round5_deletion.py": "432b1f807b5bc3779acee401c032ec5c60c7ffa0fbc942670c53ca00ebdefcff",
+      "./engine/tests/test_r5_round5_disk.py": "1a38d22a414611e9210db14f71b9c909277f96fa615d15f9c8a38138ce2b7d85",
+      "./engine/tests/test_r5_round5_science.py": "7947169bca2e1bf00b2451b0e8b03dc25598319954d7fdc95413dd4cda6f87c0",
+      "./engine/tests/test_r5_round5_state.py": "680a23e6859eef3eca8f334d8218477cc8d13dcd640d97722481762bbce2fe62",
+      "./engine/tests/test_r5_round6.py": "ee43a7e275cc4f7e9ae23fd32efa4cf99968873ba2cfc2b293791fde2d6d34bd",
+      "./engine/tests/test_r5_round7.py": "800899b79485b9374119b80ef2caddb3ee59a81a7f240df638fa6c20966e9a9d",
+      "./engine/tests/test_r5_round8.py": "55056a8618bb1e9e5b2ca0dbf191239452d5178402d458144966130b7d357125",
+      "./engine/tests/test_r5_round9.py": "b36a5ada19618b9fe17016de3b2a1c6fdff1ea433827c6e2088ead2f2186e165",
+      "./engine/tests/test_r5_tsmaps_p3.py": "a74f795d286c80e4c38f5127de6a937b9b8b201c6a181c2a77ee5aba16d13a95",
+      "./engine/tests/test_supervisor.py": "d3de552a9f3a22dd97cd8627d9235b34db95c76d32ae8637aa2d95f126a88c43",
+      "./engine/tests/test_xrtpages_p4.py": "595dc7fd8cb5baf2ffdf28b80ca5c08c33a37988345b81237039613d8df498c1",
+      "./engine/trigger_clock.py": "ae552c6955d473a138ee531e65d73228d007a7ebcb1387f0e7515561b6224241",
+      "./code/manifests/PROFILE_GRB-r1.yaml": "0a068fe8d131ba021fa00bb9837d1dec8d6c20fc6c03f535f052ba8c9adcfc29",
+      "./code/manifests/PROFILE_SN-r1.yaml": "c8118cda846c61ff1b0bfb59c0e8419a2d385098d9921fb7147734df6b20477f",
+      "./code/rubinlat/__init__.py": "4370fbe70daccff6a49eabaa0ce3460c3522d37bb347531710c4473dc7b4bcf8",
+      "./code/rubinlat/avro_check.py": "6ddd92f39bad19bfcac4e7b4e5a583ccddc73de0f2765f83586571c4cffdca08",
+      "./code/rubinlat/identity.py": "d7571d21f98b4507d7e0b47c4df81835db0f02b86c32bc55d1f5c61b04964f6f",
+      "./code/rubinlat/ingest.py": "5f900bf198b1b398faf96e82340a35123cda5930f86f154688e314df29e09849",
+      "./code/rubinlat/manifests.py": "097337f0ea7feaac2b3adab0f36d717ef4f0541de2eeae38546b15b7a51dea30",
+      "./code/rubinlat/mirror.py": "87743e61e542c588a730e0701ee9e9fe3495ee5666dfbf6ba5c18c63c8c4317b",
+      "./code/rubinlat/observability.py": "786f00a4b4eeafa9c5eb82a201f79bd71b375f622379586ba5f79ce440b47082",
+      "./code/rubinlat/scheduler.py": "c20230ecb32feb005fdd4421574d4e7c370cfd7333dd4415a874a232536d9b8f",
+      "./code/rubinlat/schemas.py": "2b357ae50a62a5236b6edf81294d5094bf3c53c7bea3c0a59d44eaaca60cfc2f",
+      "./code/rubinlat/store.py": "3b6ff3a8083c3f909490b195beb4f2d4f6bb47771cb8d5a3602e4f6f8676a8da",
+      "./code/rubinlat/timescale.py": "008b61682b16d58dacf74170729fd4b0d312d5bbcfb8b92bcedd0cb297c2f61d",
+      "./code/rubinlat/validators.py": "e07624a4df43a2ce2faad5c9e0a063902f81da6bccc9092da0967abfe3282a8c",
+      "./code/schemas/alertevent.schema.json": "a7b93f969092a13e4e7e2c5114a043c0d170ec6fe16edc0148bd846efe592fda",
+      "./code/schemas/common.defs.json": "2a64d2ac552a404304b57c4006764180b1e2a90d4053576ebb7f01e258e3a918",
+      "./code/schemas/latjob.schema.json": "0a407855440e442a3589a072d219908384603b67d0bd5c0bb6f5378ef4248c5b",
+      "./code/schemas/manifest.schema.json": "3dc122776de41120aee61249c93bfee4f68962af4ffa83886a625eed5df58374",
+      "./code/schemas/rawmessage.schema.json": "7c4124444214092071af9b4dbd9b88a31370e7b4802398e18b4ce9c6b571abe1",
+      "./code/schemas/report.schema.json": "2fea9457cc1a4609e7f2aca41bbadd4c00eb08dc114251e13881fbd30fdf99f9",
+      "./code/schemas/result.schema.json": "62c7207327ee03ed745488658cf3bfb38dffdce18dcb40abeb8e951e67ca8ffc",
+      "./code/tests/fixtures/PROVENANCE.md": "b083a916fa881a0c7d9840f4688328e317adce10167ee2e71c8ea93eeb92aea7",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.alert.avsc": "f5b5966893abf392e0ae58e179e1ca48d49a86efe241685786c8caeb7b47777c",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.diaForcedSource.avsc": "c14abceaae2008636a33fc52b62d178ba524742632af98d8aa7f21073899f290",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.diaObject.avsc": "0f6b21a7b124bfd883e2be3e91cf5a65e033e3ab9347e77c4a5dfd83a33ee582",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.diaSource.avsc": "899811a2f369878d70d3698bf71f2c2c79b22c58c22f94c5c2219d51430419f6",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.mpc_orbits.avsc": "c9a1f6b3c05c9dcb9389288d2d4963ada965ae7dee387b8954af0d2d66e5d133",
+      "./code/tests/fixtures/avsc_v11_1/lsst.v11_1.ssSource.avsc": "bb87e4d2ace9b53d7c46dd47a3ead4c0a317a0a43a80e4ee6973f5ed1839d01d",
+      "./code/tests/fixtures/rubin_alert_sample_v11_1.json": "9b9227785ae1e06286c7411843b4ac96ef7101b617bbacd84cadfa17d8bce7db",
+      "./code/tests/fixtures/rubin_alert_sample_v11_1_nulled.json": "8386d4c167f5b0fd426e82f1557579b686255f3ad05a8f75507a62dfd0c523c5",
+      "./code/tests/fixtures/rubin_alert_sample_v7_4.json": "7683a9cb4709421bdefd475b1f9c94416758a282ff248e6cb912ee2dfc99c5bb",
+      "./code/tests/test_avro_check.py": "815717629d516d6acb4f502ec6fe29e4d4567ca233b08990fabcd2854d1eb1f8",
+      "./code/tests/test_episode_log.py": "c39b2e7bb0f21a3c4e3bfd846886dec775f3e68986c0b4627d8f60ef052bbed2",
+      "./code/tests/test_identity.py": "3d361db96669f17d22406caf3e55976c3e2e0bbdc590380c159df799992bcf7b",
+      "./code/tests/test_manifests.py": "108934171215b769768151322c9cf8bf71dfc6392756f51316302b49dc28085b",
+      "./code/tests/test_mirror.py": "7e37e1d4afb82807c5bfd8d473960c701b1d28f3b8f2cbd1f7b045a1b773da18",
+      "./code/tests/test_observability.py": "73ed42c097f183f03c44954f66be3c7457c8f8b5ae5863c3e34e615c5be8d4b0",
+      "./code/tests/test_run2_hardening.py": "952debcde06936e8010bb3fd3a7069b2a4c68b898a25e45e290f3efdbd7de69f",
+      "./code/tests/test_schemas.py": "9f33d9d103fe034bfca1a090b899ef5d586fffa41243948746ca95bbbbf0439e",
+      "./code/tests/test_store_scheduler.py": "170711f09ed74fc24e68f536d306f2b09e909743ee6d7d71b67fcdcbe6d6a3c8",
+      "./code/tests/test_timescale.py": "7ed9a9f282f15a5ab94abf463ffdb897fead3cb6b29a01fcf1cc7a6100db84bb",
+      "./code/tests/test_vertical_slice.py": "448f061c25d0a5fd37b1139a5a3ce92147ec8c7e9374fc98b476e719bf4e7fd4",
+      "./code/vendor/PROVENANCE.md": "fbfc60d3f8cefa828a454318c642c46afd9d04a289b8b391a3ffe33b808c7a8c",
+      "./code/vendor/VENDOR_SHA256.txt": "935a070a507e7d577a66b6cbd2f57ae6a8e03694895625d810b661fbeea55674",
+      "./code/vendor/lat_loc/add_4fgl.py": "4045fb912c87eb19655f694c6b3e652f7087820e3a5c543620e0d18b93c6e598",
+      "./code/vendor/lat_loc/lat_sigma_sys/README.md": "e71f35333dce1304f40e6d843669e2cbfaaba8ae4087980ca7c8cb6ef9129ee6",
+      "./code/vendor/lat_loc/lat_sigma_sys/__init__.py": "63d9fcf88017d0e7f664f9b475dc52229eb9434f65f01586943cc5aa7f5b0576",
+      "./code/vendor/lat_loc/lat_sigma_sys/cli.py": "1ae8ccb0208e20771ccefd5a838c6b3da782f997147b3239a240702b6e5153a7",
+      "./code/vendor/lat_loc/lat_sigma_sys/core.py": "80536ed667532a93deba21396c8fced25f85d1bb9bf91a0f8a6f1addbe07e0b3",
+      "./code/vendor/lat_loc/lat_sigma_sys/data/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "./code/vendor/lat_loc/lat_sigma_sys/data/posterior.npz": "2ac5161854e1442141a3f01d50e6121c5d89d4a4a38f3e65bb91e89e3d417df5",
+      "./code/vendor/lat_loc/lat_sigma_sys/data/posterior_enhanced_v0.1.npz": "16dc650d62984d38ae83b40fae07c66ecc2fe93f56c11b0306e6aefa2ef6dc01",
+      "./code/vendor/lat_loc/localize_validated.py": "d40594178c49c85ac1a9f3f4c4fca7f37b940272d5d56f6d5b65b08d8f75a944",
+      "./env/DEV_ENV.txt": "0ad75c44d4f506443d6aa8a07c534e2c58c25c6420a9922febf703cfedfcd0f3",
+      "./env/Dockerfile": "d8fc722921db833888d2165315b5935079d1a6342732fdc015c9a13df342b23b",
+      "./env/pip-requirements.txt": "7832147ab5106b84132ec3b4e51f9fbeb923958d539d0b7cfbadc3599faf2b0d",
+      "./env/threeML.conda-explicit.lock": "2545b4efd4691fe4a42be63e7ce012aec9c3ec0ff634e33a98fcb41333b6087b",
+      "./env/threeML.env-export.superseded.yml": "2a01c599defb841eb20cb23269462f5b707134406d48bd91a9343d8f3b1d003b",
+      "./ops/org.rubinlat.daemon.plist": "bf3aa8cc16fb99c3325cff8301d83b3708c6cce4469b8b8979bb977a26b98559",
+      "./skills/ASK_PI.md": "f84eb10f369148d586469a83bfea1926260b843c54b16b7cabc51fd88ef84893",
+      "./skills/AUTOFIX_BRIEF.md": "a418ee72039de00971cc7bec72e0a98529d7f4b8390e43104d0b71bc161e1c3a",
+      "./skills/BUG_CATALOGUE.md": "22e6e5c38384b21dda1d11e2d1c5116b1015582d904a5224881cbbabbb56c46e",
+      "./notes/HANDOFF_2026-10-03.md": "ca853f846983ce1e34e5d2178b34f54b339db816eae15328850c52df3816a12e",
+      "./notes/archive/PROJECT_BRIEF_v1.md": "22ce3524244bcee370204e926fd365b53d437455e2acfad69f57f450d981118b",
+      "./notes/sn2017egm_regression_target.md": "fcc2ed9d3aea4babc55b99beaceed1c6066049f6c7a958f86368ceeb9a124996",
+      "./audits/M0_design/run1/SPEC.md": "be76890ba1418f5ca3091f0f381919493b6ad41c6c89fb000cee11683298a41a",
+      "./audits/M0_design/run1/codex_findings.md": "cbbe4eda116ce84d7c4739e1e23f1e8958dc271a1e3ef759184448a763efd1d3",
+      "./audits/M0_design/run2/KNOWN_LIMITS.md": "3a6fc8f1af33d38a297930ca4a60596d072fc9c68a45b6d482ce7f94ebf694f5",
+      "./audits/M0_design/run2/codex_findings.md": "7cea9435df42e98a269f753a60df91bcc15f93bfee1c0f641f07bb9240ccfdef",
+      "./audits/M0_design/run3/KNOWN_LIMITS.md": "03e4c5f3022c21a34673226650b66d0f74227d847a20daf2ae8474bb85d49619",
+      "./audits/M0_design/run3/MANIFEST.md": "4ba4e393576e4f1470e49da1337343bc7c3f47b4fb6644111c14488af94c11e1",
+      "./audits/M0_design/run3/SPEC.md": "4d93eba886df3284bac9654eb5015fc9cc8c31611eae2b4f7812e9163384b1a1",
+      "./audits/M0_design/run3/audit_prompt.txt": "51758cab739591b9d7e1e742c9f0446e38c9b897ec00918663e0d9f657810722",
+      "./audits/M0_design/run3/codex_findings.md": "3fba28c703310369a6c30fd8782d54135c82f20def65b6e70850f5f2f5fcbf36",
+      "./audits/M0_design/run4/KNOWN_LIMITS.md": "ba9560f143309a9687d6295099cf74209d414f7edd77225aa7de5b8b4d1a2f06",
+      "./audits/M0_design/run4/MANIFEST.md": "093269ad29846a49ce2ca7b9718e9bdd8857d64b9ddbb0f3833eaca15615c9d7",
+      "./audits/M0_design/run4/SPEC.md": "85272b7b62e748f28ff35438cfe13b37bc6791f32b8fa895ae5bfda8a31d9291",
+      "./audits/M0_design/run4/audit_prompt.txt": "c540794f5e6c6b2ab172835a39003162adfdc2e14728a89dcfb8a35d2f598eff",
+      "./audits/M0_design/run4/codex_findings.md": "db4c3938cc42ed87caeb4c83453b2af2d1999abd80675ddc25553af4c470af49",
+      "./audits/M0_design/run5/KNOWN_LIMITS.md": "ba9560f143309a9687d6295099cf74209d414f7edd77225aa7de5b8b4d1a2f06",
+      "./audits/M0_design/run5/MANIFEST.md": "6faea46b74f91c0514681b924c5acd06118384fd278296d9376602bbb0547d54",
+      "./audits/M0_design/run5/RERUN.sh": "aad30acd31b4948ef51a5e5acca76003adec18a05640affcfff475306add45d4",
+      "./audits/M0_design/run5/SPEC.md": "decc7c135dc58a3dfa041436f1b9e509173d73fe9381656bbb96b32d28788f35",
+      "./audits/M0_design/run5/audit_prompt.txt": "8aecc73d7c72edc0ed17167d88b7a3e405377996e53bf64b4b43721c2e92a2be",
+      "./audits/M0_design/run5/codex_findings.md": "85bb400b7ae8d79f3582399f49f8579b42fe87f6bfd3f963b3a5048f11e32da9",
+      "./audits/M0_design/run6/KNOWN_LIMITS.md": "6dca16f2220a7777701b5efc0f5b49e1080aecab2b18bd6f3b6d54370401f4d1",
+      "./audits/M0_design/run6/MANIFEST.md": "6d5a029e91ca2218533901c057fe04224fda3c51711b77d6f8f14ee8d51c0498",
+      "./audits/M0_design/run6/RERUN.sh": "57b36e67e501055436896821754b79d5ad6c6916cbaecf26ec5e0871f06eafda",
+      "./audits/M0_design/run6/SPEC.md": "3fc76fba75c56bfadd4c0258d170ba18e2a833bb0810fe788e88c74c472c9d8e",
+      "./audits/M0_design/run6/audit_prompt.txt": "4c258b72455f11c8c37326a08aa7f4cd26f3dbe069cdb994db4f93774b909f0f",
+      "./audits/M0_design/run6/codex_findings.md": "8ef6b4e7a6c854a452f99081f30b52b72f682139782aa3af14852b7b4e6ee74f",
+      "./audits/M0_design/run7/KNOWN_LIMITS.md": "94b24bbde4c77851cc01356414ce5f03c0801e26d99d43ed31d0c3c0cab627e8",
+      "./audits/M0_design/run7/MANIFEST.md": "6658e8f43fe089c12ea3d631823a5ff9254b057721b1f73ac2e487471fdc964c",
+      "./audits/M0_design/run7/RERUN.sh": "1b3984d76513d91a44feef93c4f70add627b7db4f8ecdd609d339dd8a1542e69",
+      "./audits/M0_design/run7/SPEC.md": "d10d311bf906bdb8e4a8ea59327f117e077d7700d4c04ae5be95a314e38bb977",
+      "./audits/M0_design/run7/audit_prompt.txt": "7ca10c06596c04605aae1bd54a9a355d39c452c8885994e05df61a29d053a8e8",
+      "./audits/M0_design/run7/codex_findings.md": "27fc48eb40c22f8023bed57b93744978c5e4dabc390abb73ddef0cf4b84b8c1d",
+      "./audits/M0_design/run8/KNOWN_LIMITS.md": "73a76c00aa7f8301950b55cf118b6d80b988c07f87c02d1804619118b03cdd1a",
+      "./audits/M0_design/run8/MANIFEST.md": "8446cbb83037e10879aeb96736ad5dcd7f8e873c842c373d7126f688dc5f4e8c",
+      "./audits/M0_design/run8/RERUN.sh": "4cc18addd73f8ed62fc84bc38eeeeef7145735f270684cb985c98244351682d2",
+      "./audits/M0_design/run8/SPEC.md": "d6e75a744dfb7e6d10b480d1ff5e5dd29ca7a3d0831a9a5a8282cecb537786c4",
+      "./audits/M0_design/run8/audit_prompt.txt": "ddc11c7d401452453b898db84bcc9b1ae19f8712e1f3648465ac9ec61c78ead6",
+      "./audits/M0_design/run8/codex_findings.md": "f8c9b46e44288b9cd14f7d82477bcdebb08a425959ad800e4280a8014d4a662f",
+      "./audits/M1a_contracts/run1/KNOWN_LIMITS.md": "1286e17e985278f10ec38be75e6c5c2c70120cdcff0f4fbd65a6d6111f72ebdd",
+      "./audits/M1a_contracts/run1/MANIFEST.md": "1a688b7289555ddae7128e740e8da587d197f18a4711906b77d9b75f3c4aa265",
+      "./audits/M1a_contracts/run1/RERUN.sh": "ff7cad0d3d1f6d52d7bc7c6e8a2622edb5ab7473fb44af80d40578a2abf8be50",
+      "./audits/M1a_contracts/run1/SPEC.md": "2eea98be0f4137059c39c33fc0a8baad3eef8943badb439b6f5557094b9bfb61",
+      "./audits/M1a_contracts/run1/audit_prompt.txt": "8ba161c617b14334d48c2d4aa64b5b8563583fec42200b040ce5bfa0f6ec275d",
+      "./audits/M1a_contracts/run1/codex_findings.md": "766f30ab465c3a8a5b6dcdc86f0d71b6b076fd4da1eeb1c7e7c4344e7dfc42e6",
+      "./audits/M1a_contracts/run1/precodex_code_hash.txt": "1943de5fa9f5c1918bbbab4f9fb9bdf90f7b9d2763ef3246ca658b558db81f75",
+      "./audits/M1a_contracts/run2/KNOWN_LIMITS.md": "618d1d7bbbfab4eac202e15871bc3ec59e53ab0be8bbfd1824f5c38a7886cb6b",
+      "./audits/M1a_contracts/run2/MANIFEST.md": "008b45ec35e737c663bfddfd2b95860c10c34c94d1f39404d7163d3db4911375",
+      "./audits/M1a_contracts/run2/RERUN.sh": "608508c5cc47fdcbdaefbc2b70bd4fdfd1ebb71bf47d9bca0e201790aa564014",
+      "./audits/M1a_contracts/run2/SPEC.md": "ce3e85244ae1685bba2b2a664f4c5d36891f8485d8826ce2cba388eb3f10bc17",
+      "./audits/M1a_contracts/run2/audit_prompt.txt": "0395f6aa63a1eee490a19b3b207321f59bff3a07991c3768ead8dfcd488293d1",
+      "./audits/M1a_contracts/run2/codex_findings.md": "953efbaf5e6a34d775d1158b00fba6124dafcfa72edecf8d79980e21e2f1a2d8",
+      "./audits/M1a_contracts/run2/precodex_hash.txt": "78fd18a5ab1ec43e77b715910e3e961b41d5a1f47e555790cb6eb7b4c8d2f4f6",
+      "./audits/M1a_contracts/run3/KNOWN_LIMITS.md": "b87e1e537738fbaefb955cdfe37750d6437d1a8af91315295b8ac301a7fd67b1",
+      "./audits/M1a_contracts/run3/MANIFEST.md": "0412004c73f9c30102136ae231f1a3c822888098660bef5781a4dec1d6adb540",
+      "./audits/M1a_contracts/run3/RERUN.sh": "826729b045d93214b30c3a0a4373a2057497ff46fdcc4690c01053bc34377cc4",
+      "./audits/M1a_contracts/run3/SPEC.md": "1aa779171970269a3106f00a973ed6318d12fce668a9ef64458a563196e31785",
+      "./audits/M1a_contracts/run3/audit_prompt.txt": "758103f77db5d76e76e842457d86070f330c3d33437b7b9b3b19d9a5d9f37bf8",
+      "./audits/M1a_contracts/run3/codex_findings.md": "ec08531fd5f0a67a9308b38466b8e85bcee6084d55f14b9553d8e790d97a8749",
+      "./audits/M1a_contracts/run3/precodex_hash.txt": "5d938cea836aef22fbc9445f195e1809151ac1c5909ce4875dded693c21fc7d4",
+      "./audits/M1b_engine/diffuse_sensitivity_090902B.json": "dc72181c1155a2d76846a2421b56d426b7a7c20fd9b17ce821b94ef5c7a43490",
+      "./audits/M1b_engine/edisp_attribute_investigation.json": "c0b7437c5b354cb912abb545699d51b977d073538852953d7ec98f162742b652",
+      "./audits/M1b_engine/run1/KNOWN_LIMITS.md": "c1713445c5b5e0ae8592228568f0e2622369aabf1e49d8848844218129028132",
+      "./audits/M1b_engine/run1/MANIFEST.md": "0ecbb979238ffa64f770ec39dd42f388852f5c42a8cab868ee00cd5c57abb4de",
+      "./audits/M1b_engine/run1/RERUN.sh": "a2e29d1bac967dc34e9709eeacde4800c22f3531fc20b393f69636d47c67a6ec",
+      "./audits/M1b_engine/run1/SPEC.md": "f503d891ed8e6bb848807c6de2bf8b52d8493c1a359e186b38041ec3e487ce78",
+      "./audits/M1b_engine/run1/audit_prompt.txt": "17a986e2cdf0b64e35c2bb0e834fd0bce1046a565465763dd1248976db0fd11d",
+      "./audits/M1b_engine/run1/codex.pid": "8c722e5d7a3c5a9a396ce594744702939a07b0bde58afe6484197be0e50f9942",
+      "./audits/M1b_engine/run1/codex_findings.md": "d48bfd2d45cd13bb9d0fc89cd22d28b971772498ad1f3eca251e0e8bfb341c36",
+      "./audits/M1b_engine/run1/make_manifest.sh": "a6bf2090b50ea01f9dd840adb830e402d9f0a13a9068bb139161fa16e8c1dfef",
+      "./audits/M1b_engine/run2/KNOWN_LIMITS.md": "03484d19bd0a043872d7506877a380a24e21aabb1406c59094aad63339c400e0",
+      "./audits/M1b_engine/run2/MANIFEST.md": "089853c894d307943868a0248b3aad2b0389a2e3966df0142d9ae242e4990eb2",
+      "./audits/M1b_engine/run2/RERUN.sh": "8ed3d56e5de3f226adaa8107c92e6baa6332b5e2621545a683ea3ff1991dfa0e",
+      "./audits/M1b_engine/run2/SPEC.md": "c452b1f67ef6be7ee0049a8a3e9758138eedd343ce3a9b9d5a9b5dc3865fc0ad",
+      "./audits/M1b_engine/run2/audit_prompt.txt": "a727e7b3a09cffb67778f625461d1154f80c9757c76451ddf8bd3c9d296073fc",
+      "./audits/M1b_engine/run2/codex.pid": "d31f474e8cbc2b7aebc603404290f27f6d96d40a0d3b7dc34034344b568b89bb",
+      "./audits/M1b_engine/run2/codex_findings.md": "3cbfa81ab9ff345b461910fcbbc5b45eea58a7a52cea46f91a024cf8597710bc",
+      "./audits/M1b_engine/run2/make_manifest.sh": "b09c22bdaf25c6ddba58f598cc62ebae4d8e2da2a66543440c0f0ad5c639a486",
+      "./audits/M1b_engine/run3/KNOWN_LIMITS.md": "33cc2e70e319babcc98a20e199d8670dd0d56ef13396dd876107e202f6573a78",
+      "./audits/M1b_engine/run3/MANIFEST.md": "518f4485d1b1a4967aa43d5958d49eab687a0ce3649c35219894e45aed449c9f",
+      "./audits/M1b_engine/run3/RERUN.sh": "7e0650496c08063811ff1dcce27b47c27c29be0abcd10c9b387323d4b18747c5",
+      "./audits/M1b_engine/run3/SPEC.md": "a2bc719f2fe2ea7544ee768caededf36fb81245dd8d727c401e7aaabf8e14589",
+      "./audits/M1b_engine/run3/audit_prompt.txt": "2156ee65f16846d430d6171a2844aaf4f4f19fe14ad36549228f90c80c060592",
+      "./audits/M1b_engine/run3/codex.pid": "40e9b537a692d58b3aed3955760c511444acb70407ad5eaa15e04773ce1626f7",
+      "./audits/M1b_engine/run3/codex_findings.md": "995eab3f55d19d75cc188e59860d3057de5aee048ea21bd32cf4582e32f7c33a",
+      "./audits/M1b_engine/run3/make_manifest.sh": "85922c6c3e50f19d912fa953a39f806d3f93308d01dc07c3495619eeb54db91d",
+      "./audits/M1b_engine/run3_artifacts/EMPTYFIELD2_r3_gate.json": "e4c12b7ce0da5975fe921cc15071fa0831313df9103b4262044d03a962c476c3",
+      "./audits/M1b_engine/run3_artifacts/GRB090902B_r3_gate.json": "e874a469ebe7dc186071775432323e597cd011dc7b890fdb56044a23922628cd",
+      "./audits/M1b_engine/run3_artifacts/SN2017egm_W2_r3_gate.json": "adf7f54d02a84dd2430ac8c9b62f46c53b72da31841070ab9f27ff70a1e67be9",
+      "./audits/M1b_engine/run4/KNOWN_LIMITS.md": "9aca93a15a5e0d27180631c99c62a52c3d8a7c06e6db602f5990ac553260d9e6",
+      "./audits/M1b_engine/run4/MANIFEST.md": "edc2526313c37b242ad6a19a57a4bf9e02cf13075d01866931636247daf18cf0",
+      "./audits/M1b_engine/run4/RERUN.sh": "206d04429095debdc95a712506f1efff8539f9a077bddb126c55bf0073719fcc",
+      "./audits/M1b_engine/run4/SPEC.md": "fa6f2791a80a93a7fc79fc374f074dc5c34947e37b28ec67ef9c1dbae24b31b8",
+      "./audits/M1b_engine/run4/audit_prompt.txt": "89315f5c07ef7511592e0f20145808ab16e37a30ba568fdd8a227e846f76e67e",
+      "./audits/M1b_engine/run4/codex.pid": "d9cd3a060cbb98fa8f50e2ac89a84467a0e7bbe3d8ab4f29ad66b93e12d79470",
+      "./audits/M1b_engine/run4/codex_findings.md": "f919dd4473e481e7c8b84dc50b0edc7dc4f26b1406175d5d17fc0c724ac97e2b",
+      "./audits/M1b_engine/run4/make_manifest.sh": "16915bdbf67558a1494fbed7a8bfe95296bb224a0c5d18a160c6a7924f49c6dc",
+      "./audits/orcus_pipeline_2026-10-23/ASK_PI_phase3.md": "e0cdbf476ec5d6db36844745894c37401aeaf31d9cb0c05323bdd0ecbc61e9b2",
+      "./audits/orcus_pipeline_2026-10-23/AT2026nlu_final_refit.json": "ea5eb005aa2ca5c3e8dc81e7a7bd171143e88927599008fe9d4a42cb1f8131b1",
+      "./audits/orcus_pipeline_2026-10-23/PLAN_phase2.md": "370a4b1e2d88b8c5d2dcc0ca783237c3f8a1d346e0888c4b3d694db9f49784a1",
+      "./audits/orcus_pipeline_2026-10-23/PLAN_phase3.md": "17f0a12bc7fd9260fbd3b07fc0a3ed32e4c44a0b560249ca35f09618235ed6c7",
+      "./audits/orcus_pipeline_2026-10-23/REPORT_phase1.md": "e858b1ffa156c16ec1d0e02a0a3476168ee5872840be081d373fb5bb4a2f1096",
+      "./audits/orcus_pipeline_2026-10-23/REPORT_phase2.md": "94f397ad846ba3ba8da01fe62b60b992f5d0da120da83b8fa08c4a52dd61d3f3",
+      "./audits/orcus_pipeline_2026-10-23/REPORT_phase3.md": "6a41596ee801e91adb680b2cca0f616389940e97fb0abbcc6e87e178d23899d0",
+      "./audits/orcus_pipeline_2026-10-23/SN2017egm_final_refit.json": "fc7be47ec61c7c896cb1a086de310c3e19a7e8b7976bb10b8a0ecd3613c7b7cd",
+      "./audits/orcus_pipeline_2026-10-23/audit_phase3_round5.py": "b465c26037dde38dea31bbadd49bca93ff35b97d11505f9914b1c662586e9d48",
+      "./audits/orcus_pipeline_2026-10-23/collect_phase2_costs.py": "6c76dd31e37ab91f77264e7e165fab4fffb1c0f3a821fec4efaaf94ca97ecfda",
+      "./audits/orcus_pipeline_2026-10-23/demo_AT2026nlu.log": "d0eabc2d9d687a7d4d7162096ba82e013b18e63ff14a134ac3e7b237e1bea170",
+      "./audits/orcus_pipeline_2026-10-23/demo_AT2026nlu_full.log": "0be6e7bef240587e28970f5a5228b1dcc929aea651ebf46418a6f58e9d5ca283",
+      "./audits/orcus_pipeline_2026-10-23/demo_SN2017egm.log": "1659eab16a7fbd8c6c9eff808942ddfa9f38510f13684f1a61cfe7e25dd2c66f",
+      "./audits/orcus_pipeline_2026-10-23/demo_SN_profile_recovery.log": "a57009558734a8983dc215a0b126da4893e6f552cace02a8aa44ee5290c70f15",
+      "./audits/orcus_pipeline_2026-10-23/demo_final_refits.log": "e99e23def603ea0ecadef9e12da104c4688e3a8c30c15c12c7f10eab92d70a64",
+      "./audits/orcus_pipeline_2026-10-23/demonstrate_phase3_round2.log": "85229899450c78d2266d6bbc518b643c688ad058e97b8946ef63f79e04ee6ede",
+      "./audits/orcus_pipeline_2026-10-23/demonstrate_phase3_round2.py": "bc57a1d5ef7e8055887b6cebf2ef3d537a014cabe16e9fc9e46b3d886da61f4f",
+      "./audits/orcus_pipeline_2026-10-23/final_refit_costs.json": "10850df2c049cbc14d08cc166249053240a1de06061a23b8984eab61597fe3ef",
+      "./audits/orcus_pipeline_2026-10-23/finalize_phase3_round3.log": "bcdad1dc91faeac48bcac802a251009ca8a89cb93131f5b4ed7be7afba54ef57",
+      "./audits/orcus_pipeline_2026-10-23/finalize_phase3_round3.py": "a84ac2a86ae2538e8862fc202a69e5591a8d2fd29c988a53faf68d53fc7f6d6d",
+      "./audits/orcus_pipeline_2026-10-23/finish_phase3_round3.log": "7bbd69d47d0d90fefc686c3adc22b1ccda686d8dfd975120b0d01a0a8b25f5e9",
+      "./audits/orcus_pipeline_2026-10-23/finish_phase3_round3.py": "0116c9a203948662de996c0a0284abdf0d91b6d4a9c09cb8235e9c5713bb93d7",
+      "./audits/orcus_pipeline_2026-10-23/footprint_phase3_round3.log": "62b06058147c7c94244b47ce8985b350cd873bfc6ff95ffa6343a171f6de7715",
+      "./audits/orcus_pipeline_2026-10-23/footprint_phase3_round3.py": "7aa1ddafc625863088833e05873dbff8ae900d03478a0c6e7ad46a76ad324e54",
+      "./audits/orcus_pipeline_2026-10-23/footprint_phase3_round3_final.log": "62b06058147c7c94244b47ce8985b350cd873bfc6ff95ffa6343a171f6de7715",
+      "./audits/orcus_pipeline_2026-10-23/footprint_phase3_round5.py": "8467d05ea86124331dffc440a0bb24230e150704234292aa4906da10b6af8af4",
+      "./audits/orcus_pipeline_2026-10-23/footprint_phase3_round6.py": "a8869ec8c7fbeb6e5616a39b197868c64d5c7d49fa712466dee4262c630d1467",
+      "./audits/orcus_pipeline_2026-10-23/guard_phase3_round3_demo.log": "e26bfcdd74196bc414ef9e52d7d16e2606e3770985fa98b95a34ea590accb518",
+      "./audits/orcus_pipeline_2026-10-23/guard_phase3_round3_demo.py": "fd45b4ebc6055419f748cff62e1b598e4be272eb9295c54ee17c34f1ade4fb40",
+      "./audits/orcus_pipeline_2026-10-23/pdf_layout_checks.json": "358b4c6994c2ac7a5a348c7490e0fd05132f50ccca3e18d2edb0cf238dbc248f",
+      "./audits/orcus_pipeline_2026-10-23/phase2_baseline.json": "18a1363d3ebdb998550aebba605a5108099d8a39ff1c3f00f9ebf8067d4e1fee",
+      "./audits/orcus_pipeline_2026-10-23/phase2_costs.json": "d6ea32f2655904726d7585a9a7ff1918172a0688b2b875bbff949ed83d40237a",
+      "./audits/orcus_pipeline_2026-10-23/phase2_execution_state.json": "1aa8fe14788a150d1dde055f64ae93ce310eda33200ef28f390a1f827d17179d",
+      "./audits/orcus_pipeline_2026-10-23/phase3_costs.json": "f8abfab85992db195f587c1383ab440c50a94a9a4cfcaa0205b84fb2379ab257",
+      "./audits/orcus_pipeline_2026-10-23/phase3_handoff_checks.json": "c847e0e383baf7bb41490ee6893634a7ecd42502ce17b2b507e94196c20a9262",
+      "./audits/orcus_pipeline_2026-10-23/phase3_invariants.json": "6dc213c5279b65a440d0f53aee2530cfe00861875ec08f1954e8ac0d68d09402",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round1_costs.json": "51d2cc678900de5ee8f8b83bec5995d480847f2ceb896387e8a47fcc15f04316",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_SN_preflight.json": "919cf56e538cf366a091dcf0c7831751615a339b12c2db48597e8be8e2c5e28d",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_artifact_validation.json": "e707a2774af39e4d1f77783dbeb02046f05e1d8ea4e96b22be3283673951cc60",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_daemon_heartbeat.json": "2cc20392aa5711a5909ae575cb9c896a8e4c22500439a70118194b5e646cfbf4",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_finding_dispositions.json": "5681701bffc1a95ae8e53ccc11fb1d0b1f93ba41b2b8ecc968fb29ead64f8465",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_invariants.json": "c3fe95e8bcaebad86fc1ac8e875bc01d268d9ab7625f6bec3a152660340ed3bd",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_progress.json": "5012600957d1f8f5c5c3ae4650c662e3c1a11638950a086e0fd0b98256983ee3",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_reference_comparison.json": "2166b79714b3867428a4ce77e58d5dd4012bb905768eb72a8be3c2e80d4208a1",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round2_start.json": "64b3152a5e1651e1dd836a6faac44c0ff0770e0000612e86e95b5f13d3f7aa67",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_demo_guard.json": "cc1502d7e1198beea780e12f537bd50f71e1d3835a1386088a1d355db0a51648",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_finalize.json": "c24291ffe3f1af8911cef7ce673a039ccc5a413e65d9c22bd6543bde9374e6ad",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_footprint.json": "f8a0da2863f81e4ae4c66cdea23acda381d0cd9cb444b30ec31b06f577fdab17",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_invariants.json": "dddf7572df4fab5e74d51acd81e411290de96b3d3e2c3bf52ebb59d32cf97a3a",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_progress.json": "220be3f474816330db0b2387ead0bcc6f3a7a22ad9ca6ffe282752a7d7501ba7",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_remaining.json": "8ae8f4a58dfe4474f72969d6af464e5267d58e010587f8dd480a826645ea350b",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round3_start.json": "7644b5385c07f99f256b80ed453a58e6cf5d1221d1331edc1d927a98d93bdb02",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4.patch": "10704744250cf6e937dbd3100ff04fb3966010958475bf1a33725cbc55718d34",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4_artifact_validation.json": "0fe348904421ed45ff980e332e39a9d496b8cd9f7a491aed820cf98f9e6f776d",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4_costs.json": "60b158693dfc049804a85c0037be396f5e523b41fc8f075cb9c3738ca03d9137",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4_invariants.json": "51b5da128cdc8096343c688aad3956c90719f2cc4da2881d762e696c01245e65",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4_progress.json": "abebe97aab11c4229d5207898fbf3168bdf2bcd578dc09989016207c99d08e2a",
+      "./audits/orcus_pipeline_2026-10-23/phase3_round4_start.json": "40a022ec053b5048272fc02edd006a7e802571d0cf25fa33d6a726bec18c6da8",
+      "./audits/orcus_pipeline_2026-10-23/phase3_start_sha256.json": "07d0558ce26638d6a564a1ed5bcb82053a0e4d223b74f0c98460189e9ab8cc12",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_contact.png": "f96d19d4ca042d62b5921a8801cad917ffedf9550b6bd828eb1895e7a95e741d",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-1.png": "e2b4d41be68172140b35ab6e178b4c05e79c9fc623c67ea4a9ef4a7c6efa2da7",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-2.png": "a6fe5f23a0d327de854a8f951a278d9af2a4d0a4ae1eb93a49c8c378bf154b4c",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-3.png": "ac6cb620386559e7151c162c71acd0d916a23910f9f847b773129c0e6c411d76",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-4.png": "7790c7b82837de18b5d169355144a3ce4bafd4f337c9520978aea05404295d7a",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-5.png": "4deee7f988c11f6dca7028e7f20c6b108b1810f748e403d9764a76b3bafa82fb",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-6.png": "6a94de1267446d2441cad9ebecdb58702fb1dd56e4a9a221b848ba6ce2617818",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-7.png": "f1adc8c77597068c844aafc95dcb716c71119a4e4bd02921f0869df758a3f15b",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-8.png": "b3c1bb83253f7cac6437c3c3ec82c36b7c7ecd6f4292bb4830dee10e494c00ab",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_final_report-9.png": "ec23e0e3a3ab2f57cad1e2b7dae3bc7b15a5220721fc17b56af4af03ef7964de",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_report-1.png": "6c946cbd14c4e8ed78ed6330e9e878f29807c8508b6473bc4e6cca8345d14c83",
+      "./audits/orcus_pipeline_2026-10-23/preview/at_report-2.png": "48dc32488b24cb72cbe21d156c5554e6cd1540c47070f800a10cb4dbd0a25a23",
+      "./audits/orcus_pipeline_2026-10-23/preview/image.pdf": "cf88b6461a94d7e52ec24ae659052d0c66f4bf2474c0fa9afbc2c588434a8743",
+      "./audits/orcus_pipeline_2026-10-23/preview/image.png": "d9c8ec93519a4c67a3d42a5d91331f8f98ff82cf0b90fff5f34cb3d545e5f552",
+      "./audits/orcus_pipeline_2026-10-23/preview/lightcurve.pdf": "2372f1339fa0076c099c11f88b05d079cc9c82cc042bc83ccd1bef290f04df05",
+      "./audits/orcus_pipeline_2026-10-23/preview/lightcurve.png": "74f83c242efb7655efb3495a1bb89e98415c677e36689251f5b5284eb42b8a71",
+      "./audits/orcus_pipeline_2026-10-23/preview/render.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_contact.png": "794408500a7b226ad1b14ed84c3fd913d15da418cd745b3987ece73a8e372464",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-1.png": "a6a7ee3ed543c6fe2196ba09dcefd274297a3b34ecafe48ea8df9f8f98e71476",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-2.png": "be533cd8d57db78763e2c07e54fb5deedceb0d7c1f42311dfbb71e224613f3b1",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-3.png": "8e3ca9fd98021e713f81611b6af1efbb18af591df93b04507f7f1ecc4b22e589",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-4.png": "6f83d83229ff9dad688fa54a65467aa883da612fe66cbf0d34ded6cc62cfb884",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-5.png": "b9871ea2792df19ebc03a3a0133c2528757f8613f951dd198c74b347d8b33b39",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-6.png": "7600e96966b359d2da42be6f064ee36af75075e7cac78c422ac03f09d62d4411",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-7.png": "672d795ee812616069cc43d82ba0a9f9bc94b003f739382424e613420146a0f1",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-8.png": "03e44951f737ecca3b62aa609cd5a0e8c9d4bbc3ee69cb59ae816c7dd8321a2c",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_final_report-9.png": "56dcc5e443499fea6356caed8290fb58a1057b73b1d5c2a0322c528db167eb18",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_raw_map_and_mask.png": "1c332aff4e844c9a73a5d49ca6d1e2d931dfd0fa8abc4eb061b651d1097480b4",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-1.png": "02a47e93191b5d8b9c27aa879e0e5e44f3bae60a3f94f475651e8f3df9c682bf",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-2.png": "d58064622299f5688961e0dac4e5c0f3c9324fab40dcdb0090b68bb18daaee39",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-3.png": "1fc8dce73d64d8b36387db6e4e98d4be8584ff26f4e14535748466b6d063cf10",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-4.png": "c54e02f1bc39218b1c3153ed6325cf2b2cbd6bccd6559716a168aa36c4a4a3c3",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-5.png": "d52144d5cf5100716c77f90484f4e8feb082671f0f3b003005dff38dfab14c45",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-6.png": "4258da26f04385d2c7ac45541a2abbf892c08564fdaf3816723565d07904ccf8",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-7.png": "7501a8f71170e1fbde99c857cf93154b5cf76a0652bb07f929a5c14fb0988458",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-8.png": "f0a7ca82cfe82b1b7d6593d17dd0579f2228fa3a396cc7b453c8909f3ffbe58c",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report-9.png": "ec30048cc5442b087df5c4cc6d440996923dd478cdf36f0d553895103f618f12",
+      "./audits/orcus_pipeline_2026-10-23/preview/sn_report_contact.png": "12eecad291c5326f6f7cd0a19c9e3158eb9dd82ca8f32ef6c9fb85ba2204a3d7",
+      "./audits/orcus_pipeline_2026-10-23/probe_SN_profile_retry.log": "5943f36a6653ba589684a0b671b46bb6f05c5838f56b9efd13aa5ca6be38eb21",
+      "./audits/orcus_pipeline_2026-10-23/probe_SN_profile_retry.py": "72eaf5f019b60dec1ebd8b45a1e2f2ab5ce8ae74918d16f636906e27d6222511",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/diagnostics.json": "8beeb751798cc8d5be6a945f011529435774c555a21deaf07800a74b5bd9da3a",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/model_g2.xml": "f9323361fff4ff283f45a148b4505e8e09071a907a5e40ac7a670349293e1178",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/combine_irfs.par": "8f55b5baa329c7b2f98812890b6e48ee1b435f8a3f47101ed76593efc1cb5f36",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/count_map.par": "05233207ac6fc43588e07fea2a2cdac660ff4003c8438d5ae9929295c273ce11",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/cube_display.par": "c36574e6a2281b01365379d2af9dd6a4eab8d5dc2774921f2aa73b99220611d5",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/exposure_cube.par": "5627a1dcf1d7b3a07700d169364e51f88a618affd44df816c7b36957fd9b4493",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/exposure_map.par": "b5a50046283b74c743842560f334bffff9c8449d6fa94ebc9582dc7626d522d0",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtalign.par": "ec5365af31f2f39d1aaac8ce6a496ae78b71b46cbc6371b264e0cccbf1535006",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtalphabkg.par": "1b309fec5a0c0eab3e3a07e67ab861682c049b2207e1a9ea8db0b6cb1bc098e6",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtbary.par": "08d7e8011a9d9b5bbbb55be31409c32f0aa56d410de79857eb442c19c1eb815d",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtbin.par": "fb3d1e2b2edf470a0fd5359f9d75d92c170d0dc79abda671f1526e83356357e9",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtbindef.par": "1f5bc54254f5710ef39749c05eee3b3e1d7a9035326daa73cfce5621fb738dad",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtbkg.par": "9cfea40ddc08b19448541f88d5b488338f268f288f60f1bbb7af39811e0db219",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtburstfit.par": "f0a22f20bd04668766770807ff744de2399aed51e9fa7b7f166846cdb83f6ece",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtdiffrsp.par": "3694ddd22ea4dfd09afa0e8668a38ccc7d0a7e3dae5eab3833e461aee628fb01",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtdispcube.par": "df22585b5e5f8394eff09968a121cd2dc9f86a5b15c1ab246733f59808e820b3",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtdrm.par": "43fc2281fad48ea08087df47f1ee3182ac7f900f4176aac2ffbc76180dab7b74",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtebl.par": "0f98cd967d887c1b175832a7d76f28ac5a716be6bd0674943d1a2e5564c7c8ef",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtecorrect.par": "49b154049945b812e122406151031c50478293ab9eb578ea331ce7b1080778f2",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gteffbkg.par": "e59abf57a44794695a591581526de1886a0850ddabf82443c329059c4d0c8b9d",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtephem.par": "2cdcfdebea88d9fc4dabefd9a664a9024bddb75699a93de4460e99f53dc205a3",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtexpcube2.par": "e84313b83d00658816923785b0f3e543a70b13233c79ca423cacea0f7f4866b3",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtexpcubesun.par": "59e7f57f289899697f470b32a6dea61aabf74a4e92f1d59e80b6705cf21694b1",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtexphpsun.par": "26a27ffc3ccaae70eecc93707fe1ebc62b57ad6d1cb072949b12b0b15482e7f6",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtexpmap.par": "34e207baa92564ad2d7a0f8ea47167a3f03770e22c2121735b365c6f3e82ff02",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtexposure.par": "4f7ce02dc0892e1ad1694331702302d1aefce673908c7b2e1f55ea1354507b34",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtfindsrc.par": "d8afe016bc450f3c4018ba1313a454f4adb1162428e2e56d383f95820b75508b",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gthealcube.par": "665b27b052cd0cf597f1e900796bde45377f51ff73222e407545da3a202c6683",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtirfs.par": "34605d3cfee62592c6bb1047741135b786f49322d8fd938b88cbbbfbd9396500",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtlike.par": "610e687ba55c1a2b6438d1ea6635d5dcce9d132340573e98235ff532c2ad7bf1",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtltcube.par": "6fc56f95f1e5c291a21f45b201b2dab798b5ee0e4495c5e965cd6b29f3bdbc58",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtltcubesun.par": "46ab42483eb7e85c37ee64b88fc0cf2fdde5472cb495b1f9475627ae6fd607d9",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtltsum.par": "c5ea2aaad2a60087e1d316e57327bfe5a68616a3e32e7156512fa241e38944ab",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtltsumsun.par": "2f353df3aa17918a84cfc478c56acaa846c45be98c17ddc8f2ea9169f305a943",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtmktime.par": "fc09aa7ddaa918e824ff18fa0d24f4a20ca18423f861129af28594998630296c",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtmodel.par": "77508a2bccc4bb20b770918098e017b53222e28dddfff6b072835015503a769a",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtobssim.par": "d6ad23555bbf34e9788b6b1c7a812e691a3a07643346dcb5372d983eb55ab921",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtophase.par": "43e89477c516cd2048330d8249e80a7baa616bebe2e4b76b1304f655e52db989",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtorbsim.par": "2a6fdabf67296a8b8cbe0b5d6e3beb0ca0b9717f7d1c4a682d467bf16c149b60",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtpphase.par": "074298f46be79f7df34cb29b56165dc0ea4133e8542f6fbbb357e081dd7d7933",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtpsf.par": "8b185a86145982e8b071dbc2c1e881828e4fdb79da7aef3ff372e66b4c9011fe",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtpulsardb.par": "1d06a560e1300a912e13fef56c80d6db67a2db16ece4e16d16787eb65ce93956",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtrspgen.par": "cc3669f7feeb0bd6f44d7e66292c41899fcc63b03bcc078a5ff58f04a829c3f6",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtselect.par": "3573e329c103f84d4cef7af80bbf1f2b77eee1f277a4b876ec5b4416aa8f4ab7",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtsrcid.par": "c218bb257b42857486230829331763293b86dd98c318b3182ba71d67582e1106",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtsrcmaps.par": "26826991d8450efc4026f51f518c34f184448d7a192bbfb6dafe458568701e11",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtsrcprob.par": "ed4caf935dfe9f9cfb0cafa4980407a35588ace2e84a32c28c7d42af0d61d70a",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtsuntemp.par": "75ae081ea3a5e238a302a23ba39a0fdc5e23179613c53645f08b81bba7aec63e",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gttscube.par": "a1b524700b6750c8a1bbcff04a5483102eba9e64a811f8a499f41c60c5567217",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gttsmap.par": "49c11dd388f2024546f04ed5c3c4298763012eb788abe173e210dae3862afc17",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtvcut.par": "7b876ae56be0e1189d26520357ba79df4f3d59f04d55c264397eef37c8a6f608",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/gtwtsmap.par": "33f1e05c10be4034daf723a68412ababe8bd23dedece70306e7bd018fc5e945c",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/makeFT1.par": "57ebf91357f55384b43b5e87ec0723a6a8c54f9073ee92af9428c7761a777b4d",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/makeFT1_kluge.par": "c393e294f3f91d2045419a679f1d4680fa288014a542f8b90acd2f12672e4df5",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/makeFT2.par": "aca579c2ae712ff002ff8177bb5a971c5ced875ac37814c922e6b4262efd87a7",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/map_stats.par": "bb1d9be789ba33e2d79d4df4434c6e6d45c014c195475d383dd9f2bf3d8e68a3",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/read_map.par": "21b8322ee42ee736e62c219da8d2a7a23ffd50052697dfe5fa6628605a867f81",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/test_burstFit.par": "48c9ee582e9c46653e2200a66f69df9b4f67565dbeb0fec0e5c6370de62665ce",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/test_evtbin.par": "0b078ea9b46aef9abce1154493bceb8ba55d46b618ba0562db1e822f58ddb14b",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/test_map_tools.par": "e3fa75ff40db9a83bac16e1b7e3f635b14205cbea441624f465d733e4273d446",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/test_st_app.par": "9e5c427751e9ce0336627d42c312484bc88eb6c2e81ea882880b3913fae1daeb",
+      "./audits/orcus_pipeline_2026-10-23/profile_retry_probe/pfiles/test_st_graph.par": "e37eeb4311eec10d5e888ccad9de1c12399b6dac2dbc4899dbc6a94330ed9611",
+      "./audits/orcus_pipeline_2026-10-23/project_disk_phase3_round5.py": "2365f79776bdd67003522e60cadf2e862306604777b58c2d19c3abaf9fce7ca0",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase1.txt": "651208ce852d2fa0fda98e325c1d4c5b8005ded0a1392be0b50e3e69c4b37718",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase2.txt": "cee8bdd9e054a6d031c91ca68df38ef8e3ba7a472eb75727094bbd8cf528868d",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase3.txt": "39e66fbde40a1adfe5a27c4097d82fa234bff2ed35e101e4bd2b4b5d7468b343",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase3_round2.txt": "2335f2b2861d7c18014c88f76e35f01064825c2e41c597fc98ba353733acd3fa",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase3_round3.txt": "28636eafc522d08920d9ae0005bb9aad02d585a8324e8351bc2cfb56a373f121",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase3_round4.txt": "4a51cf82341a2825d421a8f9d9d25a23e034dc52633470ea51b3c2b39383df64",
+      "./audits/orcus_pipeline_2026-10-23/pytest_phase3_round5.txt": "c938cf76f6670aaf99f2ed8a325078393884589b201898e81e1fc203cd1ee174",
+      "./audits/orcus_pipeline_2026-10-23/pytest_products.txt": "1f50ada8cebbb31d16fc6c886b2d32fe2e5b0dfb48d3a92277cc8407917bd625",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round2_boundary_checks.txt": "ee4626b245a1a9f0122b7c4623c05430f3b595f7786b45a5209d38a52e47278d",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round2_freeze_checks.txt": "4b3ecdfc7c41285287672c1e3fdae1cb09133ff89510382b1de4492f98646031",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round2_regressions.txt": "8345fcebda21f2f53230ecbb85ad472015bc65aaf99aab04c84809e5c7e6495b",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round2_regressions_extra.txt": "08e5a1475cc0c5d3669c9e24d4ccf573216f9b1b42d5490aa3005e2fa1a85dcd",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round2_targeted.txt": "96df7c303d2d0e92236e052ea6a4a68b85443797eda2472a9d1fdae6d697e574",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_candidate_extra.txt": "00cff2d6576756dbbdceb52c5130ff19e27b7883d08e94fe289ebb3e793394c0",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_candidate_final.txt": "e89dd046e4d1966e048de697e119ff0ca8e577271dc082b8da3fe340df3d2bec",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_candidate_full.txt": "73d5e88d26d83d3b98ded3547f4eee1fa5735b54dd90afd54357fc2cdadd624d",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_candidate_initial.txt": "c17ff4f319428bc310c65df3207f18726703872fac94ce3d25fb3da482c59d0b",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_extra.txt": "f92018f2054812c7b846bd0afdee557c341c6dbef1baacd2675b745416d72002",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_initial.txt": "edfdc73cbee0d54262d55fb210abc6a2f7139b7dd95566c95349e12ff7110de0",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_lastguards.txt": "fe0dba44d65a7833ac735842f928ac7884e7603042922e9da1cb5eb541692f8f",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_migration.txt": "6522e33423ddc28e338740086b84383947421617c00cec542387472931269b7e",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_realcorrection.txt": "644b45dd454f125651ca206cd6305ba8eb3857b35f77718165f85ba3a0cc43b7",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round3_regressions.txt": "45acee04feefd8a43bcfa7ec3380bf4d40f290c201a5453a94018f5bce39ec70",
+      "./audits/orcus_pipeline_2026-10-23/pytest_round4_targeted.txt": "c2b8487e19f89a236f11c19df884052bb8f264acf3992e1db4a7b9d2624ce9b7",
+      "./audits/orcus_pipeline_2026-10-23/refit_final_products.py": "53275e7e87504e4d36915628063a9592008f173f3e0a5cab3a7e6e1328f590b8",
+      "./audits/orcus_pipeline_2026-10-23/refresh_AT_final.json": "278bfb790bae259d16cda1043ed913fb49808969f71d8fd34338d96072fea1b7",
+      "./audits/orcus_pipeline_2026-10-23/refresh_SN_final.json": "1b0854df9d09acb0bc4ed55f978d53cf3a515ae0b5db11bd183a074d96e3e5a0",
+      "./audits/orcus_pipeline_2026-10-23/refresh_SN_initial.log": "8352a1e72e3077b336d028da1850b3391c05c4a61b453c9a426e1101d8e3a0df",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3.log": "2102db8439a4e37f73c978286890a1230f376c1ff0570137c49af03a95c92a58",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3.py": "b72ed727861278e8ade4fa1b7c5127e21d1e149c510da8b6d5120c0e2fd39bb4",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round2.log": "99680f50a97b6af4484ff2753fda01be1881e9f4c1d2a500b09040e6cfce4db9",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round2.py": "be9b94dd71e24a18f076dda29f35ff43e275e2a905242defcdf4b0eb0ea7caf3",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round2_final.log": "8c064739b67eb9532dacb57ec449a13c990109d4a50d3196f6b12817a85d3494",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round2_final.py": "36517f5052b35090b36d27698c85bcf4c2ea5dd8738f842e674786d945c04ca8",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round3.log": "81255f0e9d948f6f0a76142a691dc0cbfc71d74aa3a4144d28ab0bb927a3615c",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round3.py": "8f2c8305d147b3193a538c1dfd21559c6b1afaa0855cc7cf9a0a8af530bb664f",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round4.log": "47fded6e16a698d70871828a823d3518f5371b860302d56458a1c69ebc3e575d",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round4.py": "f50cd2312cae9d9328d15c764a5db37120b42f43d402e0e72ebfd813fce2c641",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round5.py": "64b06919e708526ea89b0ee8440d4dd37ebe96719788220700f978889c134492",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round5_refinement.py": "78bea9eb9a36a7e0c3a0c4adbb007ae997b6a362a480baa962dfb5692466e638",
+      "./audits/orcus_pipeline_2026-10-23/replay_phase3_round6.py": "906a631999f38a4f6ec47e0747a6acdb5adfdd834f45744e6490e6cf29481576",
+      "./audits/orcus_pipeline_2026-10-23/retention_phase2.json": "cf64206e761d8cdb5fb0155bce4b272d9cab7c6152b6d70028523d1d475f2455",
+      "./audits/orcus_pipeline_2026-10-23/schedule_phase3_dry_run.json": "97c99203ddaae0d138c99e7875cadc95be9ef01cc7d5072132e230d87792b5f6",
+      "./audits/orcus_pipeline_2026-10-23/schedule_phase3_round2_dry_run.json": "03af1acfed7b22aff25ad5dfe3963de2d81f8e85cffe237aadc93880388b37f3",
+      "./audits/orcus_pipeline_2026-10-23/schedule_phase3_round4_dry_run.json": "9bc321d332ffe3b4b4d2e58139ba2efd5ce0cc7e5933f21a65e071e4265f47e2",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round2.py": "061527137649e8de93553081376c1a7b19726ed0238b7d75bf8830b047fcc02c",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round3.py": "92034f92c0e402c0238de1bf523c42c63a0c5d9a7981ace955b886781866b0ab",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round3_final.log": "b55cbe4382831ad5d3f9521206ec4987bc3456e1867524100f903f94e48114b6",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round4.log": "62e73419c0f72e8e1b6c2aa9c0306183442788411630e1f99e4ab57e0535ec70",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round4.py": "b2bf70c41838650b29518af2992982254b42d2b4b31e42699779801316624948",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round5.py": "ef3b2ec6c8f85f3e73833417f4ad9d0efff1b3dfa3fbd2e67e202dac77d63d0a",
+      "./audits/orcus_pipeline_2026-10-23/summarize_phase3_round6.py": "29357018e93e9d4c0bbdb18539341db8a04267926f09e09b4816082b80085aca",
+      "./audits/orcus_pipeline_2026-10-23/validate_phase3_round2_artifacts.py": "b1206a47145f2562960e1fde8a9ccf23dfda2655a0c52abc22ba53f0f9488360",
+      "./audits/orcus_pipeline_2026-10-23/verification_before_retention.json": "a7ced3006ce578da9988ea548ad255ba203a782003cf5911a513a4057d154b19",
+      "./audits/orcus_pipeline_2026-10-23/verification_final.json": "eed7d13344c954a293067bd13904434eef5b0cb651c9d86a4300f809cd0f749d",
+      "./audits/orcus_pipeline_2026-10-23/verification_in_progress.json": "f213a986aa5bf0843f6bf8a8947627d9990b3e848e3cd5b43344b55a6ff3b288",
+      "./audits/orcus_pipeline_2026-10-23/verify_phase2.py": "b89123c2f7b347b0a9802eabe562f7159de0b694fce046e7e64154a9ef4791e9",
+      "./audits/orcus_pipeline_2026-10-23/verify_sun_phase3_round5.py": "1e2114063494159ab1e96bcc16c53beebcb031bec1b4d45b1e13dfc7b44b4e0c",
+      "./audits/split_2026-10-02/BRIEF.md": "f29f5188e18319d788810879cb2bc30b24d3fee4f588127ca58222b22ffe28bb",
+      "./audits/split_2026-10-02/CODEX_REPORT.md": "e3e64018ef6b70f0b6e0b79a472d0bf749e3ca2be8cca5cfcee2e259db5570a9",
+      "./audits/split_2026-10-02/codex.pid": "75ba2b8439ac3bdc0ce5782dff0afb4c1a142425697ff0921e3e08e57da15cee",
+      "./audits/split_2026-10-02/codex_stdout.log": "2c88ee65585c6dbfc38420242a2d75708f4b58a703fe12e02b816efd4cb054cc"
+    }
+  },
+  "sources": {
+    "engine/fetch.py": "03303643cbd56f359d3d8396093a1130a7325260b426b588d85a51650ce4f183",
+    "engine/fssc_probe.py": "65bbfea20e06e8160ad6b5c970bdde51c98b1d63ab039ef67c4388e00edcdd31",
+    "engine/r5_identity.py": "80b3ea288aea288ae5280f687b8e84a7e84f1d9e317b8d52a4207f28c95a5ea5",
+    "engine/r5_time.py": "46702569256f6131db27a72dbdccc928441c1888f8fd390c6147fa4fe7ecb25b",
+    "engine/autofix_worker.py": "089997761da47990f17461c3567c12be9d440129fcde2ce4090feba3ec799bfb",
+    "engine/pipeline_common.py": "bf53d9fdeed543ca3e45ed28bec2272f6fd45dc5f81734621861aa0e24f3917f",
+    "engine/pipeline_stages.py": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+    "engine/diffuse_sensitivity.py": "983ff010b3d8e497e4caec07fcbbd3d6501895f6fdf30b12ce2f679bcbc996cd",
+    "engine/product_likelihood.py": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+    "engine/r5_moon.py": "e0c78e7aa47106917cfc36a77cfe33e27cc7ea138c08c0ccc843ab61315344c7",
+    "engine/askpi.py": "34787745477aef49b840dcdf491ad8bced61b42f0ae4dc3be36585ad16727d85",
+    "engine/orcus.py": "c09e7113d489fbcf8a02d1cbf30aa609e78426a6f550058e1e754dffe3867ac3",
+    "engine/regress_emptyfield.py": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+    "engine/r5_maturity.py": "23f4570096751250cc07044b8152444694249a41a63159adb4adae3ef50891d6",
+    "engine/paths.py": "5c966486697c7c1b814fd9ea24bad09ab8056162dffa1acc469881f2616930a9",
+    "engine/regress_grb090902b.py": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+    "engine/results.py": "d323df06a447c56850e78991a823d0657c4282543d5da88ff55b3588cfbc4fba",
+    "engine/r5_parallel.py": "462345ddb8463ca15ee84dba8ebde5a622d4446ccbfc6d23fb55c6a5867ddd52",
+    "engine/r5_safety.py": "0eb41722c2b72062427897f66fbaf47caf9ae6dc8506b31810f9f75b6f42d539",
+    "engine/supervisor.py": "ce057a99138e2bafcd5fb6d102f5ef3ea0429e770534294da22a1902a8dac215",
+    "engine/coincidences.py": "4946eb566be6c6c7c5472b12a2624fdcdbf3024af5fdd153b26a15fba17df6e8",
+    "engine/product_validate.py": "87e11491539a9a210d2e8ea5c6eebf7beb6ad4a3aa23479a1a144033d142d102",
+    "engine/fgl_xml.py": "c8ceea197c4f3bce4e2a396dddfd768dc6c02336260abd55e0281fe91d1ffe8f",
+    "engine/ledger.py": "788dfd7c395ffefdd8ff013af5b79e1662e1dc121030aee2d41185303515587b",
+    "engine/fssc_rate.py": "9d9ae25ba1fe92726a8cf3a0be9ef5298cbb4ec5efd421749b78dcbaea6032e0",
+    "engine/r5_qc.py": "1681cfc1e4985391c5eee55b46f1726fa0a7ca75c9d4509e0f0b18191d66d4d1",
+    "engine/products.py": "3b28023ac930d1a18f116e477ec8d90d7f92fb3c1df85e23e6bb4a0bef065208",
+    "engine/product_science.py": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+    "engine/trigger_clock.py": "ae552c6955d473a138ee531e65d73228d007a7ebcb1387f0e7515561b6224241",
+    "engine/r5_daemon.py": "90dff583eea4f7eb72a510b0cfb482ce18312bdbef5d1dda076f94bbccc11fe2",
+    "engine/r5_neighbours.py": "d882242513051c0dfa0c6dde7cf90fe1a7028fbec73ce155e4a5d1076eb18732",
+    "engine/r5_products.py": "d97ea68d79756d9f268da4bd0d9c580a9d969df22feef3dea9ce115eeead1235",
+    "engine/r5_autofix.py": "ec1e3cd1636e157d4ac90cbae3ed5ef763ba399512e41ef7a807e2debd647563",
+    "engine/rubinlat_orcus.py": "3ad094f9c3be4b127a33d001685c76e95ec93a9b58495dd1209a9f100bf811f0",
+    "engine/product_config.py": "c70dad93d71a0636bde057bb75e785a56c89ade5d4194887786667a48aaca13d",
+    "engine/prep.py": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+    "engine/r5_runner.py": "c02d97790150e89dbf06562f1824a62074b41cef5047f09f0330735c43183053",
+    "engine/product_render.py": "303a80e27b33fdb4a05e4a4c8f653350364455aa76bec20b48884beaccef3886",
+    "engine/rubinlat_run.py": "b9d1cf400b5ae3b71947206e00bc097b916a1903d16174d87d74863b14498351",
+    "engine/rubinlat_search.py": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+    "engine/search_at2026wki.py": "398fd08a959f52e5fce761803e7c79ad8b60b35d62c6a9b2fd76fd1f56050f4a",
+    "engine/r5_render.py": "3a97cec5c949fc27b162d0db8b342b27223977589f0314c47d8a2d148714c456",
+    "engine/connector.py": "effba88d76019120e7b5b17271c9b7d2a11c75478003575fe0dd9fc375c06183",
+    "engine/pipeline_config.py": "ad526eeba5630aa051a277a45cbd2e1b2ed66c53d9c37a6fa4851763c295d95c",
+    "engine/regress_sn2017egm.py": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281",
+    "engine/r5_state.py": "2352b883996b2809b6cb02c2b9e16c1aeb33456b2d4376ccc90e8bbca496e129",
+    "engine/product_policy.py": "88857df0ea20b54ab89b125067124e1dbdc1a3fdd32fb4caa2f7df3db4b21e7e",
+    "engine/r5_recipes.py": "cdcd1aff38d1489c01e67a7f606bf035d038739b41eff8e95968c750999d6c7c",
+    "engine/product_store.py": "def609d597b47b106b03de1de0add4e5a7bb49c9afbaaf0d90719b4f63a22864",
+    "engine/profiles.py": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+    "engine/r5_policy.py": "502f17b76a058af287b7e4f68e00624d5c506b6b04b95626c2878071e308c212",
+    "engine/r5_data.py": "138cd92e29f57368e491c13e6044f2f3f9a466594c896286822f9e708d06e4c3",
+    "engine/autofix.py": "995666009a704ab2b4a95ac071180028bc9475fc98c9819317349c7fffeb5a59",
+    "engine/tests/test_r5_round9.py": "b36a5ada19618b9fe17016de3b2a1c6fdff1ea433827c6e2088ead2f2186e165",
+    "engine/tests/test_xrtpages_p4.py": "595dc7fd8cb5baf2ffdf28b80ca5c08c33a37988345b81237039613d8df498c1",
+    "engine/tests/conftest.py": "7e09d5d29fd764cdbfd8178ada7085256363e626706641a6caa66f3787ef3185",
+    "engine/tests/test_products.py": "1293bd0b9489c71d3cb5a7bb3eab803a4324189a08e596a66e75bc80f3301b13",
+    "engine/tests/test_r5_round8.py": "55056a8618bb1e9e5b2ca0dbf191239452d5178402d458144966130b7d357125",
+    "engine/tests/test_r5.py": "dfcb839710e47ac011a5ac34a1bf047c1957072739c738ec8402781a7ae5871a",
+    "engine/tests/test_r5_round3.py": "fd01ead54afc62b6fa277e4da838f90d6b96eccc285c62da394058bf7dc26fb8",
+    "engine/tests/test_r5_round5_state.py": "680a23e6859eef3eca8f334d8218477cc8d13dcd640d97722481762bbce2fe62",
+    "engine/tests/test_r5_round5_science.py": "7947169bca2e1bf00b2451b0e8b03dc25598319954d7fdc95413dd4cda6f87c0",
+    "engine/tests/parallel_stubs.py": "3ff3001c868dbf9f7e413d36ebe959f54bc981f48383cc408544ecc8e1f0a2ed",
+    "engine/tests/test_r5_round7.py": "800899b79485b9374119b80ef2caddb3ee59a81a7f240df638fa6c20966e9a9d",
+    "engine/tests/test_r5_round6.py": "ee43a7e275cc4f7e9ae23fd32efa4cf99968873ba2cfc2b293791fde2d6d34bd",
+    "engine/tests/moon_reference.py": "83e8dde4a868a6e8ccd4438ffdf38f0f0957067f2b7613b88fc0541338658384",
+    "engine/tests/test_r5_round5_daemon.py": "1dcaccf7462c7d61ee7f19bdc565973c343b33289371852eac1da5e3ce66e18f",
+    "engine/tests/test_r5_round2.py": "62a7ce6199fbad3444b85f6cdddc7d8e9e0fccfe8d7b1f9abcbe4097d01514e3",
+    "engine/tests/test_r5_parallel.py": "223d566eac7879a16d475e69a949d5609bc20cf8950f3e6f51ba66acbf0f8a10",
+    "engine/tests/test_p4b_revision.py": "b8e8f87d36f12f42d1538ff690565beeb65dbc142cbf61d3110120305d7e00ae",
+    "engine/tests/test_r5_round11.py": "a9de50c757ba3be84ff0c60b7c3433dad6894c92e3b30dd24b138b8bef2eca9f",
+    "engine/tests/phase3_archive.py": "f3aaa4b37c2cda3c2fae839f9d783b48133ee4c8de7ba5c0d147c0ddc7b42128",
+    "engine/tests/test_supervisor.py": "d3de552a9f3a22dd97cd8627d9235b34db95c76d32ae8637aa2d95f126a88c43",
+    "engine/tests/test_orcus.py": "a4cc04a057fd92dbfcdc8d18ea5564620606ed639a76ff4646b52be79941bba8",
+    "engine/tests/test_r5_round10.py": "24def55536be0111672a8c66d4f2b6de42bd6a3a0deee6de1e686459dc8ed31f",
+    "engine/tests/test_r5_round4.py": "c5712b22a258853b6de7bf1748d7fa35d73ba55e800c78bc3c15b9f52dfb9b9d",
+    "engine/tests/test_r5_round5_deletion.py": "432b1f807b5bc3779acee401c032ec5c60c7ffa0fbc942670c53ca00ebdefcff",
+    "engine/tests/test_fssc_probe.py": "74adfb65674f2ecce1f5e620c826001edfd115cade0ed0d964c7cd5effde4d03",
+    "engine/tests/test_cli.py": "fb621376d8f115d5897996bea5a7897dfd1feb782e467d17ee07f497f187139c",
+    "engine/tests/test_autofix.py": "bbe25420e8297e2318a614265574dba8bd18d50c9d5d5b1215b5918a4c5413e4",
+    "engine/tests/test_ledger.py": "725819bd233216d9984d743c695a2aeedd272f4f7be4b8a8519aa76eccf35bf2",
+    "engine/tests/test_r5_tsmaps_p3.py": "a74f795d286c80e4c38f5127de6a937b9b8b201c6a181c2a77ee5aba16d13a95",
+    "engine/tests/test_r5_round5_disk.py": "1a38d22a414611e9210db14f71b9c909277f96fa615d15f9c8a38138ce2b7d85",
+    "engine/tests/round5_acquisition/kill_worker.py": "ab30467a1609f7b475a0f2f1fcbc9b83c6c49891bd41c8d3843bc3b7b760ce75",
+    "engine/tests/round5_acquisition/test_repro_budget_timeout.py": "9efc39d81ba91ecf489c293a38cd27bdea6e01592af75caac2b9105e56704f07",
+    "engine/tests/round5_acquisition/test_repro_final_older.py": "334bec96e2413251f2c7aa2406d43e22b604b945c245265a7f81096f548cd1a8",
+    "engine/tests/round5_acquisition/test_repro_truncated_resume.py": "cf53e241469067791928a9fbae255d7add827ebace6673a577e934d302cfddff",
+    "engine/tests/round5_acquisition/test_repro_dataconflict.py": "a3f2e9c393224943b6362d7c5811f747c0a92d22d774af98180544dfbc37ce00",
+    "engine/tests/round5_acquisition/test_repro_final_older_runner.py": "6f52be4eef6d78160d93e0d8609bba87b6ce538bc13f319eb2599643e899a4f5",
+    "engine/tests/round5_acquisition/test_repro_download_error.py": "2a08b4b7ea372d3c022f56607d1d8b50115422994b9f4424ffd33957d395225b",
+    "engine/tests/round5_acquisition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "engine/tests/round5_acquisition/test_repro_dead_pending_starves_final.py": "6bec84d273fcd90c17f8b89e40eb48605402c9add0ca065aa76f19ba83686d01",
+    "engine/tests/round5_acquisition/common.py": "674fb9dfcf5112c09dcab9b061e7de443850fcb88d9ee6c1cd06932ac2c42e73",
+    "engine/tests/round5_acquisition/test_repro_orphan_pending.py": "1caf45e9792771ad1fb8d2acbf5645921d01b15b6a025c38bf98b1355c2ddd9c",
+    "engine/tests/round5_acquisition/test_repro_kill.py": "e79f350fc5156f6c2a34db46f52f833f35f15231b5ced613f3565bed412317e8",
+    "engine/tests/round5_acquisition/test_repro_dataconflict_event.py": "590b36f1e83256effd248202671155066dea02ecd4d127e6d07346eba0b2d324",
+    "engine/tests/round5_acquisition/test_repro_dup_submit.py": "f0e770a84f3cb06c8bbd43311116cf23f3a76ea2700e83aae7c3575baf956ffb",
+    "engine/tests/round5_acquisition/test_repro_dead_pending.py": "77a19b73ba8afed8c15cd90fb4b82274d70684090fb784a65d8c1e698537d2f2",
+    "code/tests/test_run2_hardening.py": "952debcde06936e8010bb3fd3a7069b2a4c68b898a25e45e290f3efdbd7de69f",
+    "code/tests/test_episode_log.py": "c39b2e7bb0f21a3c4e3bfd846886dec775f3e68986c0b4627d8f60ef052bbed2",
+    "code/tests/test_timescale.py": "7ed9a9f282f15a5ab94abf463ffdb897fead3cb6b29a01fcf1cc7a6100db84bb",
+    "code/tests/test_observability.py": "73ed42c097f183f03c44954f66be3c7457c8f8b5ae5863c3e34e615c5be8d4b0",
+    "code/tests/test_vertical_slice.py": "448f061c25d0a5fd37b1139a5a3ce92147ec8c7e9374fc98b476e719bf4e7fd4",
+    "code/tests/test_manifests.py": "108934171215b769768151322c9cf8bf71dfc6392756f51316302b49dc28085b",
+    "code/tests/test_mirror.py": "7e37e1d4afb82807c5bfd8d473960c701b1d28f3b8f2cbd1f7b045a1b773da18",
+    "code/tests/test_identity.py": "3d361db96669f17d22406caf3e55976c3e2e0bbdc590380c159df799992bcf7b",
+    "code/tests/test_avro_check.py": "815717629d516d6acb4f502ec6fe29e4d4567ca233b08990fabcd2854d1eb1f8",
+    "code/tests/test_schemas.py": "9f33d9d103fe034bfca1a090b899ef5d586fffa41243948746ca95bbbbf0439e",
+    "code/tests/test_store_scheduler.py": "170711f09ed74fc24e68f536d306f2b09e909743ee6d7d71b67fcdcbe6d6a3c8",
+    "code/rubinlat/store.py": "3b6ff3a8083c3f909490b195beb4f2d4f6bb47771cb8d5a3602e4f6f8676a8da",
+    "code/rubinlat/ingest.py": "5f900bf198b1b398faf96e82340a35123cda5930f86f154688e314df29e09849",
+    "code/rubinlat/mirror.py": "87743e61e542c588a730e0701ee9e9fe3495ee5666dfbf6ba5c18c63c8c4317b",
+    "code/rubinlat/manifests.py": "097337f0ea7feaac2b3adab0f36d717ef4f0541de2eeae38546b15b7a51dea30",
+    "code/rubinlat/validators.py": "e07624a4df43a2ce2faad5c9e0a063902f81da6bccc9092da0967abfe3282a8c",
+    "code/rubinlat/__init__.py": "4370fbe70daccff6a49eabaa0ce3460c3522d37bb347531710c4473dc7b4bcf8",
+    "code/rubinlat/observability.py": "786f00a4b4eeafa9c5eb82a201f79bd71b375f622379586ba5f79ce440b47082",
+    "code/rubinlat/avro_check.py": "6ddd92f39bad19bfcac4e7b4e5a583ccddc73de0f2765f83586571c4cffdca08",
+    "code/rubinlat/schemas.py": "2b357ae50a62a5236b6edf81294d5094bf3c53c7bea3c0a59d44eaaca60cfc2f",
+    "code/rubinlat/timescale.py": "008b61682b16d58dacf74170729fd4b0d312d5bbcfb8b92bcedd0cb297c2f61d",
+    "code/rubinlat/scheduler.py": "c20230ecb32feb005fdd4421574d4e7c370cfd7333dd4415a874a232536d9b8f",
+    "code/rubinlat/identity.py": "d7571d21f98b4507d7e0b47c4df81835db0f02b86c32bc55d1f5c61b04964f6f",
+    "code/vendor/lat_loc/localize_validated.py": "d40594178c49c85ac1a9f3f4c4fca7f37b940272d5d56f6d5b65b08d8f75a944",
+    "code/vendor/lat_loc/add_4fgl.py": "4045fb912c87eb19655f694c6b3e652f7087820e3a5c543620e0d18b93c6e598",
+    "code/vendor/lat_loc/lat_sigma_sys/__init__.py": "63d9fcf88017d0e7f664f9b475dc52229eb9434f65f01586943cc5aa7f5b0576",
+    "code/vendor/lat_loc/lat_sigma_sys/core.py": "80536ed667532a93deba21396c8fced25f85d1bb9bf91a0f8a6f1addbe07e0b3",
+    "code/vendor/lat_loc/lat_sigma_sys/cli.py": "1ae8ccb0208e20771ccefd5a838c6b3da782f997147b3239a240702b6e5153a7",
+    "code/vendor/lat_loc/lat_sigma_sys/data/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  "changed_python": [
+    "engine/product_render.py",
+    "engine/r5_render.py",
+    "engine/tests/test_p4b_revision.py"
+  ],
+  "protected": {
+    "engine/pipeline_stages.py": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+    "engine/product_likelihood.py": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+    "engine/product_science.py": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+    "engine/prep.py": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+    "engine/rubinlat_search.py": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+    "engine/profiles.py": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+    "engine/regress_emptyfield.py": "94a1af33098cb86af83170b16690420d4d9e27f3908eb28eccf738d55d9d20af",
+    "engine/regress_grb090902b.py": "da593d446e18c3ff9e0c5412c34450b047f825767b457923ebf051a372e46cea",
+    "engine/regress_sn2017egm.py": "d80811f3c1c6e8301843aa5ea5fd78b727ef1d653028115bd1dab37d0b08a281"
+  },
+  "git_files": {
+    "/Users/salim/Desktop/Projects/RubinLAT/.git/worktrees/orcus-pipeline/HEAD": "f81d63665b85277ba1c50ca538891c34925b4ca4cc809cedded7ab1769cfc86e",
+    "/Users/salim/Desktop/Projects/RubinLAT/.git/worktrees/orcus-pipeline/index": "b96669323dd944d155c5ae55406be7b46805760c4b995c75be7cfbd7d4258653"
+  },
+  "baseline_p4_sha256": "dcd3bbd64dcb0f5f24b17972fda05eba97b0d233f641ceba2fe493c6f1e5056d",
+  "science_identity": {
+    "source_files": {
+      "engine/coincidences.py": "4946eb566be6c6c7c5472b12a2624fdcdbf3024af5fdd153b26a15fba17df6e8",
+      "engine/connector.py": "effba88d76019120e7b5b17271c9b7d2a11c75478003575fe0dd9fc375c06183",
+      "engine/fetch.py": "03303643cbd56f359d3d8396093a1130a7325260b426b588d85a51650ce4f183",
+      "engine/fgl_xml.py": "c8ceea197c4f3bce4e2a396dddfd768dc6c02336260abd55e0281fe91d1ffe8f",
+      "engine/fssc_rate.py": "9d9ae25ba1fe92726a8cf3a0be9ef5298cbb4ec5efd421749b78dcbaea6032e0",
+      "engine/ledger.py": "788dfd7c395ffefdd8ff013af5b79e1662e1dc121030aee2d41185303515587b",
+      "engine/orcus.py": "c09e7113d489fbcf8a02d1cbf30aa609e78426a6f550058e1e754dffe3867ac3",
+      "engine/paths.py": "5c966486697c7c1b814fd9ea24bad09ab8056162dffa1acc469881f2616930a9",
+      "engine/pipeline_common.py": "bf53d9fdeed543ca3e45ed28bec2272f6fd45dc5f81734621861aa0e24f3917f",
+      "engine/pipeline_config.py": "ad526eeba5630aa051a277a45cbd2e1b2ed66c53d9c37a6fa4851763c295d95c",
+      "engine/pipeline_stages.py": "710402d11362d60cf61a63494de26c728de49e055623d4f5db3628883acc937c",
+      "engine/prep.py": "b809e1ceb25ed6b058a962d2b99448eeb34bb91cb1c0313afcf8f01f7b414016",
+      "engine/product_config.py": "c70dad93d71a0636bde057bb75e785a56c89ade5d4194887786667a48aaca13d",
+      "engine/product_likelihood.py": "0aae7d21447efe451c79b2349044e9e3925facee8fb1267530151326d666b37f",
+      "engine/product_policy.py": "88857df0ea20b54ab89b125067124e1dbdc1a3fdd32fb4caa2f7df3db4b21e7e",
+      "engine/product_science.py": "5f751bbad7cb9dc540a0952b994529744d98a6f74125995981d0ba6367b2a7c7",
+      "engine/product_store.py": "def609d597b47b106b03de1de0add4e5a7bb49c9afbaaf0d90719b4f63a22864",
+      "engine/products.py": "3b28023ac930d1a18f116e477ec8d90d7f92fb3c1df85e23e6bb4a0bef065208",
+      "engine/profiles.py": "ceff7f89e1f2fd99d1b880d531bd08df7fdd2915963576b5058e51247b401be9",
+      "engine/r5_daemon.py": "90dff583eea4f7eb72a510b0cfb482ce18312bdbef5d1dda076f94bbccc11fe2",
+      "engine/r5_data.py": "138cd92e29f57368e491c13e6044f2f3f9a466594c896286822f9e708d06e4c3",
+      "engine/r5_identity.py": "80b3ea288aea288ae5280f687b8e84a7e84f1d9e317b8d52a4207f28c95a5ea5",
+      "engine/r5_maturity.py": "23f4570096751250cc07044b8152444694249a41a63159adb4adae3ef50891d6",
+      "engine/r5_moon.py": "e0c78e7aa47106917cfc36a77cfe33e27cc7ea138c08c0ccc843ab61315344c7",
+      "engine/r5_neighbours.py": "d882242513051c0dfa0c6dde7cf90fe1a7028fbec73ce155e4a5d1076eb18732",
+      "engine/r5_parallel.py": "462345ddb8463ca15ee84dba8ebde5a622d4446ccbfc6d23fb55c6a5867ddd52",
+      "engine/r5_policy.py": "502f17b76a058af287b7e4f68e00624d5c506b6b04b95626c2878071e308c212",
+      "engine/r5_products.py": "d97ea68d79756d9f268da4bd0d9c580a9d969df22feef3dea9ce115eeead1235",
+      "engine/r5_qc.py": "1681cfc1e4985391c5eee55b46f1726fa0a7ca75c9d4509e0f0b18191d66d4d1",
+      "engine/r5_recipes.py": "cdcd1aff38d1489c01e67a7f606bf035d038739b41eff8e95968c750999d6c7c",
+      "engine/r5_runner.py": "c02d97790150e89dbf06562f1824a62074b41cef5047f09f0330735c43183053",
+      "engine/r5_safety.py": "0eb41722c2b72062427897f66fbaf47caf9ae6dc8506b31810f9f75b6f42d539",
+      "engine/r5_state.py": "2352b883996b2809b6cb02c2b9e16c1aeb33456b2d4376ccc90e8bbca496e129",
+      "engine/r5_time.py": "46702569256f6131db27a72dbdccc928441c1888f8fd390c6147fa4fe7ecb25b",
+      "engine/results.py": "d323df06a447c56850e78991a823d0657c4282543d5da88ff55b3588cfbc4fba",
+      "engine/rubinlat_run.py": "b9d1cf400b5ae3b71947206e00bc097b916a1903d16174d87d74863b14498351",
+      "engine/rubinlat_search.py": "a9b926eae288b00b869aa6d7d75bf41d44a78a519343f0bf0b6cd757fa00dc1a",
+      "engine/supervisor.py": "ce057a99138e2bafcd5fb6d102f5ef3ea0429e770534294da22a1902a8dac215",
+      "engine/trigger_clock.py": "ae552c6955d473a138ee531e65d73228d007a7ebcb1387f0e7515561b6224241"
+    },
+    "sha256": "f854ce16bb46ef13833b7d6a442fdcd3f78c554ccd79ae7b989c80a89421222b"
+  },
+  "tests": {
+    "unset": {
+      "tests": 825,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 825,
+      "seconds": 1075.146
+    },
+    "set1": {
+      "tests": 825,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 825,
+      "seconds": 1058.358
+    },
+    "set2": {
+      "tests": 825,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 825,
+      "seconds": 2232.876
+    },
+    "set3": {
+      "tests": 825,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 825,
+      "seconds": 1340.34
+    },
+    "negative": {
+      "tests": 9,
+      "failures": 9,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0,
+      "seconds": 2.37
+    },
+    "focused": {
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 22,
+      "seconds": 32.99
+    }
+  },
+  "identity": [
+    {
+      "root": "live",
+      "unchanged_files": 644,
+      "counts": {
+        "incidents": 1,
+        "items": 309,
+        "launches": 0,
+        "r5_anchors": 48,
+        "r5_clocks": 0,
+        "r5_events": 312,
+        "r5_items": 1309,
+        "r5_plan_revisions": 0,
+        "r5_plans": 1309,
+        "r5_snapshots": 312
+      },
+      "sqlite_dump_sha256": "b9d45e279cbadb1bc8607853b2c0918d667821427e50d45887a585baf41b1399",
+      "changed_files": [],
+      "ledger_sha256": "d6e625317c760b185088488e9296905703fdc721938b9baa65a16e2dff28d2c8"
+    },
+    {
+      "root": "grb_replay",
+      "unchanged_files": 149,
+      "counts": {
+        "incidents": 0,
+        "items": 0,
+        "launches": 0,
+        "r5_anchors": 4,
+        "r5_clocks": 0,
+        "r5_events": 4,
+        "r5_items": 117,
+        "r5_plan_revisions": 0,
+        "r5_plans": 117,
+        "r5_snapshots": 5
+      },
+      "sqlite_dump_sha256": "b3fe9ba951d48aa04ef3a76b35205b995a8eee7f9dd2ae1bee4e4c6cc1589961",
+      "changed_files": [],
+      "ledger_sha256": "5d8014d78229f2ebacf3f2e1be07b7712e41caa018cee603476d5bd27b4d69bd"
+    },
+    {
+      "root": "real_p3",
+      "unchanged_files": 21,
+      "counts": {
+        "incidents": 0,
+        "items": 0,
+        "launches": 0,
+        "r5_anchors": 1,
+        "r5_clocks": 0,
+        "r5_events": 1,
+        "r5_items": 27,
+        "r5_plan_revisions": 0,
+        "r5_plans": 27,
+        "r5_snapshots": 1
+      },
+      "sqlite_dump_sha256": "3d5cc443f73a3a52ad47f2c835c89f0d4a493f38c219913e497b5fd63515e0b8",
+      "changed_files": [],
+      "ledger_sha256": "3ca6fac2b28f89403e74b885c3209347700e452307eb035cade025648920c9ff"
+    }
+  ],
+  "revision_checks": {
+    "visible_pages": 56,
+    "visible_revisions": [
+      {
+        "page": "AT2026nlu_check/coincidences.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026nlu_check/image.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026nlu_check/index.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026nlu_check/flash.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026nlu_check/data.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026nlu_check/position.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026nlu_check/spectrum.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026nlu_check/lightcurve.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026nlu_check/summary.html",
+        "revision": "1"
+      },
+      {
+        "page": "SN2017egm/coincidences.html",
+        "revision": "3"
+      },
+      {
+        "page": "SN2017egm/image.html",
+        "revision": "3"
+      },
+      {
+        "page": "SN2017egm/index.html",
+        "revision": "5"
+      },
+      {
+        "page": "SN2017egm/flash.html",
+        "revision": "3"
+      },
+      {
+        "page": "SN2017egm/data.html",
+        "revision": "5"
+      },
+      {
+        "page": "SN2017egm/position.html",
+        "revision": "3"
+      },
+      {
+        "page": "SN2017egm/spectrum.html",
+        "revision": "5"
+      },
+      {
+        "page": "SN2017egm/lightcurve.html",
+        "revision": "4"
+      },
+      {
+        "page": "SN2017egm/summary.html",
+        "revision": "5"
+      },
+      {
+        "page": "AT2026kyv/coincidences.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026kyv/image.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026kyv/index.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026kyv/flash.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026kyv/data.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026kyv/position.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026kyv/spectrum.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026kyv/lightcurve.html",
+        "revision": "1"
+      },
+      {
+        "page": "AT2026kyv/summary.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "AT2026nlu/coincidences.html",
+        "revision": "4"
+      },
+      {
+        "page": "AT2026nlu/image.html",
+        "revision": "4"
+      },
+      {
+        "page": "AT2026nlu/index.html",
+        "revision": "5"
+      },
+      {
+        "page": "AT2026nlu/flash.html",
+        "revision": "3"
+      },
+      {
+        "page": "AT2026nlu/data.html",
+        "revision": "5"
+      },
+      {
+        "page": "AT2026nlu/position.html",
+        "revision": "3"
+      },
+      {
+        "page": "AT2026nlu/spectrum.html",
+        "revision": "4"
+      },
+      {
+        "page": "AT2026nlu/lightcurve.html",
+        "revision": "4"
+      },
+      {
+        "page": "AT2026nlu/summary.html",
+        "revision": "5"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/coincidences.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/image.html",
+        "revision": "3"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/index.html",
+        "revision": "3"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/flash.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/data.html",
+        "revision": "3"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/position.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/spectrum.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/lightcurve.html",
+        "revision": "3"
+      },
+      {
+        "page": "data/grb_replay/r5_products/73405e619ed2692feb0b2d11/summary.html",
+        "revision": "3"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/coincidences.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/image.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/index.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/flash.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/data.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/position.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/spectrum.html",
+        "revision": "not recorded"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/lightcurve.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/summary.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/10000_cum/POSITION/r1/index.html",
+        "revision": "1"
+      },
+      {
+        "page": "data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/index.html",
+        "revision": "1"
+      }
+    ],
+    "numeric_occurrences_unchanged": 15447,
+    "event_revision_files_unchanged": 6,
+    "bundle_bytes_unchanged": 6,
+    "measurement_reruns": 0,
+    "plan_changes": 0
+  },
+  "html_checks": {
+    "label": "p4b",
+    "pages": 61,
+    "checks": {
+      "unique_ids": 61,
+      "local_target": 8536,
+      "fragment": 448,
+      "eight_docs_anchors": 56,
+      "related_navigation": 56,
+      "section_order": 56,
+      "header_structure": 56,
+      "displayed_sha256": 6913,
+      "svg_target": 1,
+      "index_columns": 629,
+      "newest_first": 8,
+      "one_row_per_event": 1,
+      "year_filter": 6,
+      "bundle_membership": 6,
+      "tar_zip_bytes": 743,
+      "bundle_member_sha256": 737,
+      "external_member_individual": 413,
+      "bundle_individual_bytes": 324,
+      "embedded_manifest": 6,
+      "full_numeric_payload_equality": 66,
+      "numeric_table_cell": 2064
+    },
+    "failures": [],
+    "external_links": [
+      "https://gcn.nasa.gov/circulars?query=GRB261010A_C5",
+      "https://gcn.nasa.gov/circulars?query=GRB261010A_P3",
+      "https://orcusgate.org/source/GRB261010A_C5",
+      "https://orcusgate.org/source/GRB261010A_P3",
+      "https://orcusgate.org/source/ZTF26aaujcck",
+      "https://orcusgate.org/source/ZTF26aayhboi"
+    ],
+    "bundles": [
+      {
+        "base": "site/AT2026nlu_check",
+        "members": 23
+      },
+      {
+        "base": "site/SN2017egm",
+        "members": 210
+      },
+      {
+        "base": "site/AT2026kyv",
+        "members": 17
+      },
+      {
+        "base": "site/AT2026nlu",
+        "members": 197
+      },
+      {
+        "base": "site/data/grb_replay/r5_products/73405e619ed2692feb0b2d11",
+        "members": 239
+      },
+      {
+        "base": "site/data/real_p3/r5_products/bc5b6d27cce71644cae163de",
+        "members": 57
+      }
+    ],
+    "catalogue": [
+      [
+        {
+          "name": "GRB261010A_P3",
+          "met": 813352628.162212,
+          "utc": "2026-10-10T19:17:03.162Z",
+          "status": "PROVISIONALcheckpoint 10000event-site revision r1",
+          "columns": 12
+        },
+        {
+          "name": "GRB261010A_C5",
+          "met": 813352628.162212,
+          "utc": "2026-10-10T19:17:03.162Z",
+          "status": "FINALcheckpoint 80000event-site revision r3",
+          "columns": 12
+        },
+        {
+          "name": "SN 2017egm",
+          "met": 517190405.0,
+          "utc": "2017-05-23T00:00:00.000Z",
+          "status": "PROVISIONALcheckpoint not recordedevent-site revision r5",
+          "columns": 12
+        }
+      ],
+      [
+        {
+          "name": "gcn:293",
+          "met": 814692077.3799999,
+          "utc": "2026-10-26T07:21:12.380Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:292",
+          "met": 814687772.5250002,
+          "utc": "2026-10-26T06:09:27.525Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:290",
+          "met": 814605602.4000002,
+          "utc": "2026-10-25T07:19:57.400Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:284",
+          "met": 814438201.0990002,
+          "utc": "2026-10-23T08:49:56.099Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:286",
+          "met": 814421004.9989998,
+          "utc": "2026-10-23T04:03:19.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:278",
+          "met": 814161538.3899997,
+          "utc": "2026-10-20T03:58:53.390Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:274",
+          "met": 814087642.0000002,
+          "utc": "2026-10-19T07:27:17.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:273",
+          "met": 814071767.9999998,
+          "utc": "2026-10-19T03:02:43.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:272",
+          "met": 814045370.9999999,
+          "utc": "2026-10-18T19:42:46.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:271",
+          "met": 814044229.0000001,
+          "utc": "2026-10-18T19:23:44.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:270",
+          "met": 814036358.9999998,
+          "utc": "2026-10-18T17:12:34.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:269",
+          "met": 813989707.0,
+          "utc": "2026-10-18T04:15:02.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:268",
+          "met": 813983180.0,
+          "utc": "2026-10-18T02:26:15.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:267",
+          "met": 813976815.9999998,
+          "utc": "2026-10-18T00:40:11.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:266",
+          "met": 813971569.9999999,
+          "utc": "2026-10-17T23:12:45.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:259",
+          "met": 813945910.4699998,
+          "utc": "2026-10-17T16:05:05.470Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:258",
+          "met": 813943017.0000002,
+          "utc": "2026-10-17T15:16:52.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:256",
+          "met": 813900452.0000002,
+          "utc": "2026-10-17T03:27:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:253",
+          "met": 813816475.9999999,
+          "utc": "2026-10-16T04:07:51.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:252",
+          "met": 813814985.8489999,
+          "utc": "2026-10-16T03:43:00.849Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:251",
+          "met": 813778677.2000003,
+          "utc": "2026-10-15T17:37:52.200Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:250",
+          "met": 813762941.6500001,
+          "utc": "2026-10-15T13:15:36.650Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:245",
+          "met": 813758801.9999998,
+          "utc": "2026-10-15T12:06:37.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:244",
+          "met": 813751430.9999998,
+          "utc": "2026-10-15T10:03:46.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:242",
+          "met": 813697069.0000001,
+          "utc": "2026-10-14T18:57:44.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:236",
+          "met": 813517096.4599998,
+          "utc": "2026-10-12T16:58:11.460Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:234",
+          "met": 813455495.9999999,
+          "utc": "2026-10-11T23:51:31.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:232",
+          "met": 813438486.9999999,
+          "utc": "2026-10-11T19:08:02.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:233",
+          "met": 813432415.5699998,
+          "utc": "2026-10-11T17:26:50.570Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:231",
+          "met": 813422810.9999999,
+          "utc": "2026-10-11T14:46:46.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:230",
+          "met": 813419349.139,
+          "utc": "2026-10-11T13:49:04.139Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:229",
+          "met": 813419206.3800002,
+          "utc": "2026-10-11T13:46:41.380Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:226",
+          "met": 813362734.0,
+          "utc": "2026-10-10T22:05:29.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:223",
+          "met": 813352632.3099998,
+          "utc": "2026-10-10T19:17:07.310Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:219",
+          "met": 813337576.2379997,
+          "utc": "2026-10-10T15:06:11.238Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:215",
+          "met": 813284329.9990001,
+          "utc": "2026-10-10T00:18:44.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:213",
+          "met": 813262187.9999999,
+          "utc": "2026-10-09T18:09:43.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:211",
+          "met": 813201915.0000001,
+          "utc": "2026-10-09T01:25:10.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:208",
+          "met": 813118919.0,
+          "utc": "2026-10-08T02:21:54.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:207",
+          "met": 813112659.9999996,
+          "utc": "2026-10-08T00:37:35.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:206",
+          "met": 813106455.0000001,
+          "utc": "2026-10-07T22:54:10.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:205",
+          "met": 813078321.5490003,
+          "utc": "2026-10-07T15:05:16.549Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:203",
+          "met": 813048425.2490001,
+          "utc": "2026-10-07T06:47:00.249Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:202",
+          "met": 813044283.1070002,
+          "utc": "2026-10-07T05:37:58.107Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:199",
+          "met": 813001802.9490002,
+          "utc": "2026-10-06T17:49:57.949Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:194",
+          "met": 812929151.6300002,
+          "utc": "2026-10-05T21:39:06.630Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:195",
+          "met": 812928753.4490001,
+          "utc": "2026-10-05T21:32:28.449Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:192",
+          "met": 812927311.0000001,
+          "utc": "2026-10-05T21:08:26.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:190",
+          "met": 812908672.0000001,
+          "utc": "2026-10-05T15:57:47.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:187",
+          "met": 812876404.9999998,
+          "utc": "2026-10-05T07:00:00.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:185",
+          "met": 812819322.9999998,
+          "utc": "2026-10-04T15:08:38.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:183",
+          "met": 812806357.8300003,
+          "utc": "2026-10-04T11:32:32.830Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:182",
+          "met": 812772080.9999998,
+          "utc": "2026-10-04T02:01:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:181",
+          "met": 812750418.0000001,
+          "utc": "2026-10-03T20:00:13.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:177",
+          "met": 812687734.0,
+          "utc": "2026-10-03T02:35:29.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:175",
+          "met": 812682187.9999999,
+          "utc": "2026-10-03T01:03:03.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:174",
+          "met": 812679288.5010002,
+          "utc": "2026-10-03T00:14:43.501Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:171",
+          "met": 812615225.0000002,
+          "utc": "2026-10-02T06:27:00.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:169",
+          "met": 812575351.9999998,
+          "utc": "2026-10-01T19:22:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:168",
+          "met": 812563526.0,
+          "utc": "2026-10-01T16:05:21.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:167",
+          "met": 812559947.9999998,
+          "utc": "2026-10-01T15:05:43.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:166",
+          "met": 812502999.0,
+          "utc": "2026-09-30T23:16:34.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:165",
+          "met": 812494335.9999998,
+          "utc": "2026-09-30T20:52:11.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:97",
+          "met": 812421888.3899997,
+          "utc": "2026-09-30T00:44:43.390Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:164",
+          "met": 812397003.0000001,
+          "utc": "2026-09-29T17:49:58.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:163",
+          "met": 812394109.0,
+          "utc": "2026-09-29T17:01:44.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:28",
+          "met": 812386578.2490001,
+          "utc": "2026-09-29T14:56:13.249Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:162",
+          "met": 812347908.0,
+          "utc": "2026-09-29T04:11:43.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:161",
+          "met": 812332109.0000001,
+          "utc": "2026-09-28T23:48:24.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:160",
+          "met": 812307272.9999999,
+          "utc": "2026-09-28T16:54:28.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:159",
+          "met": 812304846.0000002,
+          "utc": "2026-09-28T16:14:01.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:157",
+          "met": 812283238.9999999,
+          "utc": "2026-09-28T10:13:54.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:156",
+          "met": 812248535.0,
+          "utc": "2026-09-28T00:35:30.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:155",
+          "met": 812225056.9999998,
+          "utc": "2026-09-27T18:04:12.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:27",
+          "met": 812116350.4990002,
+          "utc": "2026-09-26T11:52:25.499Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:154",
+          "met": 812099640.9999998,
+          "utc": "2026-09-26T07:13:56.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:66",
+          "met": 812081806.86,
+          "utc": "2026-09-26T02:16:41.860Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:153",
+          "met": 812071610.0000001,
+          "utc": "2026-09-25T23:26:45.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:152",
+          "met": 812067753.0,
+          "utc": "2026-09-25T22:22:28.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:149",
+          "met": 812060132.0,
+          "utc": "2026-09-25T20:15:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:148",
+          "met": 812057094.9999999,
+          "utc": "2026-09-25T19:24:50.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:62",
+          "met": 812013186.5100003,
+          "utc": "2026-09-25T07:13:01.510Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:147",
+          "met": 812005310.0000002,
+          "utc": "2026-09-25T05:01:45.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:146",
+          "met": 811976242.9999999,
+          "utc": "2026-09-24T20:57:18.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:61",
+          "met": 811905213.2700002,
+          "utc": "2026-09-24T01:13:28.270Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:23",
+          "met": 811884955.6989999,
+          "utc": "2026-09-23T19:35:50.699Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:145",
+          "met": 811822119.9999999,
+          "utc": "2026-09-23T02:08:35.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:60",
+          "met": 811764044.4399997,
+          "utc": "2026-09-22T10:00:39.440Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:22",
+          "met": 811692081.499,
+          "utc": "2026-09-21T14:01:16.499Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:65",
+          "met": 811675757.0299997,
+          "utc": "2026-09-21T09:29:12.030Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:20",
+          "met": 811642462.4489996,
+          "utc": "2026-09-21T00:14:17.449Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:19",
+          "met": 811612389.0490001,
+          "utc": "2026-09-20T15:53:04.049Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:21",
+          "met": 811606044.749,
+          "utc": "2026-09-20T14:07:19.749Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:144",
+          "met": 811580412.9999998,
+          "utc": "2026-09-20T07:00:08.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:143",
+          "met": 811575225.9999999,
+          "utc": "2026-09-20T05:33:41.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:18",
+          "met": 811555569.0489998,
+          "utc": "2026-09-20T00:06:04.049Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:135",
+          "met": 811547702.0,
+          "utc": "2026-09-19T21:54:57.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:134",
+          "met": 811528047.0000001,
+          "utc": "2026-09-19T16:27:22.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:133",
+          "met": 811521770.9999996,
+          "utc": "2026-09-19T14:42:46.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:17",
+          "met": 811502983.2489998,
+          "utc": "2026-09-19T09:29:38.249Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:132",
+          "met": 811495532.0000004,
+          "utc": "2026-09-19T07:25:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:131",
+          "met": 811494485.0000001,
+          "utc": "2026-09-19T07:08:00.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:63",
+          "met": 811493540.58,
+          "utc": "2026-09-19T06:52:15.580Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:130",
+          "met": 811472175.0000001,
+          "utc": "2026-09-19T00:56:10.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:129",
+          "met": 811450912.0000002,
+          "utc": "2026-09-18T19:01:47.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:128",
+          "met": 811440996.9999998,
+          "utc": "2026-09-18T16:16:32.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:127",
+          "met": 811440996.0000001,
+          "utc": "2026-09-18T16:16:31.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:16",
+          "met": 811435751.4990002,
+          "utc": "2026-09-18T14:49:06.499Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:25",
+          "met": 811396040.6200002,
+          "utc": "2026-09-18T03:47:15.620Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:126",
+          "met": 811376944.0000002,
+          "utc": "2026-09-17T22:28:59.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:125",
+          "met": 811372409.0,
+          "utc": "2026-09-17T21:13:24.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:124",
+          "met": 811365894.0000002,
+          "utc": "2026-09-17T19:24:49.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:123",
+          "met": 811333650.0000002,
+          "utc": "2026-09-17T10:27:25.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:15",
+          "met": 811330670.9990002,
+          "utc": "2026-09-17T09:37:45.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:24",
+          "met": 811309936.5399998,
+          "utc": "2026-09-17T03:52:11.540Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:14",
+          "met": 811283811.9989998,
+          "utc": "2026-09-16T20:36:46.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:78",
+          "met": 811272836.93,
+          "utc": "2026-09-16T17:33:51.930Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:8",
+          "met": 811127518.325,
+          "utc": "2026-09-15T01:11:53.325Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:7",
+          "met": 811077152.9920002,
+          "utc": "2026-09-14T11:12:27.992Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:120",
+          "met": 811027872.0000001,
+          "utc": "2026-09-13T21:31:07.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:119",
+          "met": 811026006.0000002,
+          "utc": "2026-09-13T21:00:01.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:118",
+          "met": 811024175.9999999,
+          "utc": "2026-09-13T20:29:31.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:117",
+          "met": 811015174.0000002,
+          "utc": "2026-09-13T17:59:29.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:116",
+          "met": 811005820.0000001,
+          "utc": "2026-09-13T15:23:35.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:6",
+          "met": 810977896.3520001,
+          "utc": "2026-09-13T07:38:11.352Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:94",
+          "met": 810945899.0000002,
+          "utc": "2026-09-12T22:44:54.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:93",
+          "met": 810761938.9999998,
+          "utc": "2026-09-10T19:38:54.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:92",
+          "met": 810717143.0,
+          "utc": "2026-09-10T07:12:18.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:5",
+          "met": 810645470.8679999,
+          "utc": "2026-09-09T11:17:45.868Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:90",
+          "met": 810626731.0000001,
+          "utc": "2026-09-09T06:05:26.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:88",
+          "met": 810604951.9999998,
+          "utc": "2026-09-09T00:02:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:87",
+          "met": 810595358.0000001,
+          "utc": "2026-09-08T21:22:33.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:4",
+          "met": 810570022.299,
+          "utc": "2026-09-08T14:20:17.299Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:86",
+          "met": 810547341.0,
+          "utc": "2026-09-08T08:02:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:3",
+          "met": 810472165.0990002,
+          "utc": "2026-09-07T11:09:20.099Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:83",
+          "met": 810407576.0,
+          "utc": "2026-09-06T17:12:51.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:82",
+          "met": 810372659.0,
+          "utc": "2026-09-06T07:30:54.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:81",
+          "met": 810371530.0000001,
+          "utc": "2026-09-06T07:12:05.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:79",
+          "met": 810344458.0000004,
+          "utc": "2026-09-05T23:40:53.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:59",
+          "met": 810337068.9999999,
+          "utc": "2026-09-05T21:37:44.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:58",
+          "met": 810288852.9999998,
+          "utc": "2026-09-05T08:14:08.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:57",
+          "met": 810288632.0000004,
+          "utc": "2026-09-05T08:10:27.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:2",
+          "met": 810268414.249,
+          "utc": "2026-09-05T02:33:29.249Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:56",
+          "met": 810237883.9999999,
+          "utc": "2026-09-04T18:04:39.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:53",
+          "met": 810171867.9999998,
+          "utc": "2026-09-03T23:44:23.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:1",
+          "met": 810127075.9999998,
+          "utc": "2026-09-03T11:17:51.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:51",
+          "met": 810066936.9999999,
+          "utc": "2026-09-02T18:35:32.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:50",
+          "met": 810055078.0,
+          "utc": "2026-09-02T15:17:53.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:49",
+          "met": 810041759.9999998,
+          "utc": "2026-09-02T11:35:55.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:48",
+          "met": 809943545.0000001,
+          "utc": "2026-09-01T08:19:00.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:47",
+          "met": 809907321.0000001,
+          "utc": "2026-08-31T22:15:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:46",
+          "met": 809902055.0000001,
+          "utc": "2026-08-31T20:47:30.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:43",
+          "met": 809839802.9999998,
+          "utc": "2026-08-31T03:29:58.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:41",
+          "met": 809830331.9999999,
+          "utc": "2026-08-31T00:52:07.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:40",
+          "met": 809815562.9999999,
+          "utc": "2026-08-30T20:45:58.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:39",
+          "met": 809799246.0000002,
+          "utc": "2026-08-30T16:14:01.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:38",
+          "met": 809755521.0000001,
+          "utc": "2026-08-30T04:05:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:36",
+          "met": 809747841.0000002,
+          "utc": "2026-08-30T01:57:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:37",
+          "met": 809747840.0,
+          "utc": "2026-08-30T01:57:15.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "gcn:35",
+          "met": 809734520.0,
+          "utc": "2026-08-29T22:15:15.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ocz",
+          "met": 802160946.9967875,
+          "utc": "2026-06-03T06:29:01.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026nzw",
+          "met": 801380907.0003259,
+          "utc": "2026-05-25T05:48:22.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026omv",
+          "met": 800967295.0025799,
+          "utc": "2026-05-20T10:54:50.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026lsg",
+          "met": 799923810.0012618,
+          "utc": "2026-05-08T09:03:25.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026mih",
+          "met": 799836639.0022252,
+          "utc": "2026-05-07T08:50:34.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026lor",
+          "met": 799833576.0012972,
+          "utc": "2026-05-07T07:59:31.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026lqr",
+          "met": 799826263.0016152,
+          "utc": "2026-05-07T05:57:38.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026llt",
+          "met": 799826140.9961615,
+          "utc": "2026-05-07T05:55:35.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026nlu",
+          "met": 799502436.0003147,
+          "utc": "2026-05-03T12:00:31.000Z",
+          "status": "PROVISIONALcheckpoint not recordedevent-site revision r5",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ljy",
+          "met": 799311643.001591,
+          "utc": "2026-05-01T07:00:38.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026lel",
+          "met": 799129377.0003098,
+          "utc": "2026-04-29T04:22:52.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026log",
+          "met": 799061126.9964921,
+          "utc": "2026-04-28T09:25:21.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026kzt",
+          "met": 798631409.0019379,
+          "utc": "2026-04-23T10:03:24.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026krc",
+          "met": 798374444.999345,
+          "utc": "2026-04-20T10:40:39.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026mhy",
+          "met": 798367365.9967842,
+          "utc": "2026-04-20T08:42:40.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026kyv",
+          "met": 798201162.999666,
+          "utc": "2026-04-18T10:32:38.000Z",
+          "status": "PROVISIONALcheckpoint not recordedevent-site revision r1",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026jzl",
+          "met": 797853782.0019233,
+          "utc": "2026-04-14T10:02:57.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ivw",
+          "met": 797329625.9993482,
+          "utc": "2026-04-08T08:27:00.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ism",
+          "met": 797250960.0003276,
+          "utc": "2026-04-07T10:35:55.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iyf",
+          "met": 797234580.9967923,
+          "utc": "2026-04-07T06:02:55.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026jem",
+          "met": 797227113.0041468,
+          "utc": "2026-04-07T03:58:28.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hcr",
+          "met": 797139160.8993489,
+          "utc": "2026-04-06T03:32:35.899Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "170230829273841725",
+          "met": 797139160.8993489,
+          "utc": "2026-04-06T03:32:35.899Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iqu",
+          "met": 797059689.0022252,
+          "utc": "2026-04-05T05:28:04.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iql",
+          "met": 797055987.0041597,
+          "utc": "2026-04-05T04:26:22.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iyg",
+          "met": 797055824.0019057,
+          "utc": "2026-04-05T04:23:39.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026jki",
+          "met": 797055539.0028882,
+          "utc": "2026-04-05T04:18:54.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ivc",
+          "met": 797053040.0038499,
+          "utc": "2026-04-05T03:37:15.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ilv",
+          "met": 796993988.9993417,
+          "utc": "2026-04-04T11:13:03.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iut",
+          "met": 796993191.0003307,
+          "utc": "2026-04-04T10:59:46.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026isn",
+          "met": 796985965.9990448,
+          "utc": "2026-04-04T08:59:20.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iqw",
+          "met": 796968194.0028641,
+          "utc": "2026-04-04T04:03:09.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026iif",
+          "met": 796967990.0038499,
+          "utc": "2026-04-04T03:59:45.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iqo",
+          "met": 796967908.0015991,
+          "utc": "2026-04-04T03:58:23.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ieg",
+          "met": 796806919.0025526,
+          "utc": "2026-04-02T07:15:14.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iib",
+          "met": 796800948.9958274,
+          "utc": "2026-04-02T05:35:43.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ict",
+          "met": 796793674.0035031,
+          "utc": "2026-04-02T03:34:29.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iee",
+          "met": 796537706.0028706,
+          "utc": "2026-03-30T04:28:21.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ico",
+          "met": 796535268.0022541,
+          "utc": "2026-03-30T03:47:43.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ihz",
+          "met": 796189388.9993417,
+          "utc": "2026-03-26T03:43:03.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hfq",
+          "met": 796131387.0031852,
+          "utc": "2026-03-25T11:36:22.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ijl",
+          "met": 796130068.00354,
+          "utc": "2026-03-25T11:14:23.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026jge",
+          "met": 796126154.9993771,
+          "utc": "2026-03-25T10:09:09.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026isg",
+          "met": 796122238.003524,
+          "utc": "2026-03-25T09:03:53.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ics",
+          "met": 796105602.0031933,
+          "utc": "2026-03-25T04:26:37.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hiu",
+          "met": 796038758.0038595,
+          "utc": "2026-03-24T09:52:33.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iik",
+          "met": 796035642.9987075,
+          "utc": "2026-03-24T09:00:37.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026icm",
+          "met": 796035276.999687,
+          "utc": "2026-03-24T08:54:32.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026iea",
+          "met": 796035276.999687,
+          "utc": "2026-03-24T08:54:32.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aasgweg",
+          "met": 796032953.9974409,
+          "utc": "2026-03-24T08:15:48.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hmj",
+          "met": 796032914.0028882,
+          "utc": "2026-03-24T08:15:09.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026hjl",
+          "met": 796029921.9967875,
+          "utc": "2026-03-24T07:25:16.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026icr",
+          "met": 796028984.0038466,
+          "utc": "2026-03-24T07:09:39.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hec",
+          "met": 795869661.9977701,
+          "utc": "2026-03-22T10:54:16.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hku",
+          "met": 795778886.0019121,
+          "utc": "2026-03-21T09:41:21.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hin",
+          "met": 795688561.9990561,
+          "utc": "2026-03-20T08:35:56.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026hbj",
+          "met": 795688358.0000017,
+          "utc": "2026-03-20T08:32:33.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ium",
+          "met": 795609324.9996724,
+          "utc": "2026-03-19T10:35:20.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026gai",
+          "met": 795607182.0032094,
+          "utc": "2026-03-19T09:59:37.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hhw",
+          "met": 795597651.9968035,
+          "utc": "2026-03-19T07:20:46.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hcp",
+          "met": 795423942.9996822,
+          "utc": "2026-03-17T07:05:38.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026gzj",
+          "met": 795417068.9983833,
+          "utc": "2026-03-17T05:11:03.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fqt",
+          "met": 795264162.0022509,
+          "utc": "2026-03-15T10:42:37.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026gxz",
+          "met": 795159637.0015877,
+          "utc": "2026-03-14T05:40:32.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fwr",
+          "met": 795156983.0009762,
+          "utc": "2026-03-14T04:56:18.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fro",
+          "met": 794991242.0019152,
+          "utc": "2026-03-12T06:53:57.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fxp",
+          "met": 794923673.9964906,
+          "utc": "2026-03-11T12:07:48.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fxd",
+          "met": 794923010.0038338,
+          "utc": "2026-03-11T11:56:45.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026irh",
+          "met": 794918616.0022396,
+          "utc": "2026-03-11T10:43:31.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fgd",
+          "met": 794917782.0003259,
+          "utc": "2026-03-11T10:29:37.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fxy",
+          "met": 794916510.0022364,
+          "utc": "2026-03-11T10:08:25.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fuy",
+          "met": 794916510.0022364,
+          "utc": "2026-03-11T10:08:25.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fmd",
+          "met": 794912360.9964969,
+          "utc": "2026-03-11T08:59:15.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fve",
+          "met": 794912279.9964938,
+          "utc": "2026-03-11T08:57:54.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fow",
+          "met": 794912279.9964938,
+          "utc": "2026-03-11T08:57:54.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fpy",
+          "met": 794911832.0038321,
+          "utc": "2026-03-11T08:50:27.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fiz",
+          "met": 794911627.9961679,
+          "utc": "2026-03-11T08:47:02.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fdy",
+          "met": 794911221.0003066,
+          "utc": "2026-03-11T08:40:16.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fmq",
+          "met": 794911017.0012925,
+          "utc": "2026-03-11T08:36:52.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026gnj",
+          "met": 794743386.0022235,
+          "utc": "2026-03-09T10:03:01.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fqx",
+          "met": 794730307.9971182,
+          "utc": "2026-03-09T06:25:02.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fjf",
+          "met": 794729749.9999839,
+          "utc": "2026-03-09T06:15:45.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fto",
+          "met": 794728988.0038354,
+          "utc": "2026-03-09T06:03:03.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aamftxr",
+          "met": 794728988.0038354,
+          "utc": "2026-03-09T06:03:03.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fmr",
+          "met": 794725432.9980928,
+          "utc": "2026-03-09T05:03:47.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fmu",
+          "met": 794722985.0009505,
+          "utc": "2026-03-09T04:23:00.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ffa",
+          "met": 794661218.9974489,
+          "utc": "2026-03-08T11:13:33.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fhh",
+          "met": 794659377.0012844,
+          "utc": "2026-03-08T10:42:52.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fqz",
+          "met": 794644893.0003049,
+          "utc": "2026-03-08T06:41:28.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ezw",
+          "met": 794644852.0035046,
+          "utc": "2026-03-08T06:40:47.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026fbm",
+          "met": 794642182.001612,
+          "utc": "2026-03-08T05:56:17.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026flm",
+          "met": 794559134.0019379,
+          "utc": "2026-03-07T06:52:09.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fib",
+          "met": 794555331.9958452,
+          "utc": "2026-03-07T05:48:46.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fug",
+          "met": 794552970.001294,
+          "utc": "2026-03-07T05:09:25.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026hmg",
+          "met": 794551315.000655,
+          "utc": "2026-03-07T04:41:50.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fmk",
+          "met": 794548143.9996693,
+          "utc": "2026-03-07T03:48:59.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fcu",
+          "met": 794547288.0003291,
+          "utc": "2026-03-07T03:34:43.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026fjq",
+          "met": 794486489.9964857,
+          "utc": "2026-03-06T10:41:24.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fgx",
+          "met": 794482983.0031965,
+          "utc": "2026-03-06T09:42:58.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fha",
+          "met": 794482180.0015974,
+          "utc": "2026-03-06T09:29:35.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fkm",
+          "met": 794479630.0006229,
+          "utc": "2026-03-06T08:47:05.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026flo",
+          "met": 794467480.0006229,
+          "utc": "2026-03-06T05:24:35.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026exe",
+          "met": 794466768.9977604,
+          "utc": "2026-03-06T05:12:43.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aakvazl",
+          "met": 794461573.9990222,
+          "utc": "2026-03-06T03:46:08.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fas",
+          "met": 794461164.998706,
+          "utc": "2026-03-06T03:39:19.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026euy",
+          "met": 794116770.0022284,
+          "utc": "2026-03-02T03:59:25.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fhr",
+          "met": 794055933.9996773,
+          "utc": "2026-03-01T11:05:29.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026exc",
+          "met": 794034892.9990593,
+          "utc": "2026-03-01T05:14:47.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fhm",
+          "met": 793976143.00354,
+          "utc": "2026-02-28T12:55:38.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026fba",
+          "met": 793974419.9974362,
+          "utc": "2026-02-28T12:26:54.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026exn",
+          "met": 793969670.0019169,
+          "utc": "2026-02-28T11:07:45.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fex",
+          "met": 793968120.9968004,
+          "utc": "2026-02-28T10:41:55.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026eyb",
+          "met": 793952874.9996724,
+          "utc": "2026-02-28T06:27:50.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026eye",
+          "met": 793803277.9961679,
+          "utc": "2026-02-26T12:54:32.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026eqt",
+          "met": 793801237.0035368,
+          "utc": "2026-02-26T12:20:32.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026evg",
+          "met": 793800415.9961615,
+          "utc": "2026-02-26T12:06:50.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ffq",
+          "met": 793794768.002254,
+          "utc": "2026-02-26T10:32:43.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fcy",
+          "met": 793791252.9996741,
+          "utc": "2026-02-26T09:34:08.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026eze",
+          "met": 793789784.0009632,
+          "utc": "2026-02-26T09:09:39.001Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ejy",
+          "met": 793714046.0028785,
+          "utc": "2026-02-25T12:07:21.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026enk",
+          "met": 793693653.9958435,
+          "utc": "2026-02-25T06:27:28.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026evd",
+          "met": 793615973.0000097,
+          "utc": "2026-02-24T08:52:48.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ezd",
+          "met": 793607631.9958451,
+          "utc": "2026-02-24T06:33:46.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aakslyp",
+          "met": 793540486.9961727,
+          "utc": "2026-02-23T11:54:41.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ehe",
+          "met": 793539473.9993739,
+          "utc": "2026-02-23T11:37:48.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026eip",
+          "met": 793537335.9968084,
+          "utc": "2026-02-23T11:02:10.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aalsrls",
+          "met": 793537335.9968084,
+          "utc": "2026-02-23T11:02:10.997Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026dqs",
+          "met": 793537295.0000081,
+          "utc": "2026-02-23T11:01:30.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ekh",
+          "met": 793535688.0032125,
+          "utc": "2026-02-23T10:34:43.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ezq",
+          "met": 793533303.0003371,
+          "utc": "2026-02-23T09:54:58.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026fcq",
+          "met": 793532320.0016055,
+          "utc": "2026-02-23T09:38:35.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026egq",
+          "met": 793531993.00354,
+          "utc": "2026-02-23T09:33:08.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026esm",
+          "met": 793531492.9980848,
+          "utc": "2026-02-23T09:24:47.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026dyo",
+          "met": 793531002.9977653,
+          "utc": "2026-02-23T09:16:37.998Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026evy",
+          "met": 793529956.0025591,
+          "utc": "2026-02-23T08:59:11.003Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026ejr",
+          "met": 793519557.9958322,
+          "utc": "2026-02-23T06:05:52.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2026efq",
+          "met": 793517815.9990448,
+          "utc": "2026-02-23T05:36:50.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fer",
+          "met": 793516603.003532,
+          "utc": "2026-02-23T05:16:38.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "ZTF26aainuct",
+          "met": 793436649.9987382,
+          "utc": "2026-02-22T07:04:04.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fcn",
+          "met": 793423512.9996661,
+          "utc": "2026-02-22T03:25:08.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "170019717277810735",
+          "met": 792997991.058715,
+          "utc": "2026-02-17T05:13:06.059Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026etm",
+          "met": 792761486.996484,
+          "utc": "2026-02-14T11:31:21.996Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026fjk",
+          "met": 792761444.0038385,
+          "utc": "2026-02-14T11:30:39.004Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026cyb",
+          "met": 792588589.0016022,
+          "utc": "2026-02-12T11:29:44.002Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "AT 2026ll",
+          "met": 789645807.9996902,
+          "utc": "2026-01-09T10:03:23.000Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "313888627101794342",
+          "met": 788169107.4464458,
+          "utc": "2025-12-23T07:51:42.446Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2025acgf",
+          "met": 787758576.9987124,
+          "utc": "2025-12-18T13:49:31.999Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "313853517398802512",
+          "met": 787470816.5858525,
+          "utc": "2025-12-15T05:53:31.586Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "313853517449658442",
+          "met": 787470816.5858525,
+          "utc": "2025-12-15T05:53:31.586Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "313853517457522696",
+          "met": 787470816.5858525,
+          "utc": "2025-12-15T05:53:31.586Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "313985345684242460",
+          "met": 787470816.5858525,
+          "utc": "2025-12-15T05:53:31.586Z",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        },
+        {
+          "name": "SN 2020svn",
+          "met": null,
+          "utc": "not recordedMET None",
+          "status": "WAITING_DATAcheckpoint not recorded",
+          "columns": 12
+        }
+      ]
+    ],
+    "numeric_samples": 15447,
+    "numeric_events": {
+      "AT2026nlu_check": 526,
+      "SN 2017egm": 2749,
+      "AT 2026kyv": 6,
+      "AT 2026nlu": 2684,
+      "GRB261010A_C5": 8272,
+      "GRB261010A_P3": 1210
+    }
+  },
+  "semantic_checks": {
+    "checks": 429,
+    "counts": {
+      "current_plan": 19,
+      "notice_window_reason": 42,
+      "per_bin_count": 2,
+      "no_spurious_notices": 2,
+      "window": 54,
+      "bin_TS_record": 12,
+      "bin_flux_UL_record": 12,
+      "bin_livetime_record": 54,
+      "no_inapplicable_map": 53,
+      "plot_download_count": 4,
+      "plot_download_TS": 108,
+      "plot_download_flux_UL": 54,
+      "map_measurement_digest": 1,
+      "flux_and_bin_map_links": 1,
+      "linked_map_digest": 2,
+      "estimator_systematics": 4,
+      "nonlocalization": 3,
+      "position_window": 2
+    },
+    "failures": [],
+    "details": [
+      {
+        "group": "grb_replay",
+        "notices": [
+          "[1000, 2000] s since T0: not in LAT view: no retained LAT livetime",
+          "[2000, 3000] s since T0: not in LAT view: no retained LAT livetime",
+          "[3000, 4000] s since T0: not in LAT view: no retained LAT livetime",
+          "[7000, 8000] s since T0: not in LAT view: no retained LAT livetime",
+          "[8000, 9000] s since T0: not in LAT view: no retained LAT livetime",
+          "[9000, 10000] s since T0: not in LAT view: no retained LAT livetime",
+          "[80000, 90000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[90000, 100000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[100000, 200000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[200000, 300000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[300000, 400000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[400000, 500000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[500000, 600000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[600000, 700000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[700000, 800000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[800000, 864000] s since T0: waiting for data: LAT coverage has not reached this window"
+        ],
+        "bins": 27,
+        "map_links": []
+      },
+      {
+        "group": "real_p3",
+        "notices": [
+          "[1000, 2000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[2000, 3000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[3000, 4000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[4000, 5000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[5000, 6000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[6000, 7000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[7000, 8000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[8000, 9000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[9000, 10000] s since T0: not in LAT view: no retained LAT livetime",
+          "[10000, 20000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[20000, 30000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[30000, 40000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[40000, 50000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[50000, 60000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[60000, 70000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[70000, 80000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[80000, 90000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[90000, 100000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[100000, 200000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[200000, 300000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[300000, 400000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[400000, 500000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[500000, 600000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[600000, 700000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[700000, 800000] s since T0: waiting for data: LAT coverage has not reached this window",
+          "[800000, 864000] s since T0: waiting for data: LAT coverage has not reached this window"
+        ],
+        "bins": 27,
+        "map_links": [
+          "1000_bin/POSITION/r1/index.html",
+          "1000_bin/POSITION/r1/index.html"
+        ]
+      }
+    ]
+  },
+  "source_evidence": {
+    "p4b_html.json": "2aa6c6098815ea9af7fca157e9e243115d1e633699dff54178625fc16bba4127",
+    "revision_probe.json": "c58c93b961d9185e97acdbfaadc3c24fcb85896c3f893618909136cce7f14674",
+    "suite_summary.json": "1344ef5d7c1c564d92c854cd996c334f3a45124eff4337a106684e85f41160f4",
+    "p4b_structure.json": "8fb624534c795cede11c3516447aa897c683472493eee6a821e49541584d4c32",
+    "p4b_semantics.json": "7028e45b26eb227f1f4aa83728d7abb5c3ac618af15577e2fcc9f7198dd5581d",
+    "identity.json": "fe7d116fbd015a571d3651d45e87366b821dee46ea7557626966f990eb0e803d",
+    "source_changes.diff": "8218e042184adcfed7414226326689ae4a291ea0d7d17d1b42304bee76099576",
+    "offline_git_metadata.jsonl": "54206c3b1994b14aa9c16925ea8440c29056c091afd8cb077265eacb53723648",
+    "p4b_numbers.json": "4838001913792bebd95dd1e81717e16ef12512ed3baa8227edf11c348aabe596",
+    "revision_checks.json": "e612b2e8690c2a3f9044a8d3c089d78a177748033bfbfcdbe08b0b77927b234f",
+    "baseline/grb_replay_before.json": "b4c027b771d08e18833a8e22985ba480009f602a37cfa7e0395b68776068d1d7",
+    "baseline/live_before.json": "24fc02af28e63c17336a42ab583aad4f1642e44d8cdf5be0c151472eb3c253ea",
+    "baseline/source_freeze.json": "fee22c22b0694471b9f16f933eeeb0787fde2a28bf35f16072e561fe6bba0725",
+    "baseline/science_identity.json": "1c6ae54f0080726c2e5eb98f3ed4b8e44171b202cfeafad76044ac4acc0b184c",
+    "baseline/start.json": "588b9e50f2418dee195689f63ef9b7ca6936e6c11586d06097edfbe0dc792d42",
+    "baseline/REPORT_before.md": "44d380581d3392f50935d7bd369b5ee3fe444cba42d41c8b4e900cadbeacd3eb",
+    "baseline/real_p3_before.json": "467d242b5a84f3057acef2b80ab3c62d73999ff041eb478bc4a2c51fd2cea36b",
+    "scripts/render_stored.py": "d11ceb6e62439fb8d7f3e4e86026ddf12522c20d70020018fd01265676b724da",
+    "scripts/finalize.py": "0ee01bed16f77799cb4f0e11c6556421b96f844eee395881f9721a052c280b4a",
+    "scripts/launch.py": "5589bfb8b2dbd221fd38864548b4a0c78b4a449ff6945f1a5f80369d38d8a1f3",
+    "scripts/revision_probe.py": "b1af724d59d669df65e1a1992b9ce8f446264cd9fe0faed0e26bcdbf1e9b1481",
+    "scripts/unset_progress.py": "a71cc78c06b0d2a111e810fce3510f04d5410da0f99fea163f5acd2fa8fec0b2",
+    "scripts/suite_progress.py": "34f38a121053b4c79c8021fcd20f0838dbca5cda38ba426731ad8451c4e201d9",
+    "scripts/revision_checks.py": "0a316a749b522c1b668be56354416e6b3362a276fc985680b3e85a01af01d7b5",
+    "scripts/probe_support.py": "bcc97ebc97c9ceb7eb021c668829e73d030429cf57448b4db2b071844dd11a61",
+    "scripts/html_audit.py": "47b4850efcdadbd374499552192d5515d7c221945921a3b6b7d70be2f2ec1e22",
+    "scripts/audit_site.py": "04d1b46d26b2f823a926a67bea49b9089ac3d65e97d1c9b1a6be9fa6457fbe2a",
+    "scripts/semantic_audit.py": "8e52858d5fb98536d287c8c22e4e2b2af576ab99fac53fc759be36450d1028f4",
+    "guard/sitecustomize.py": "5592694ad048d6a074bcd01fe1b5b692e89f52ca2134fc3cbdb4e98f693dc5b1",
+    "suites/revision_checks/tests.log": "17934c553e2e7b5772dd734449cc2334aa094eb6f83e0b6df519f6c697cf0fc7",
+    "suites/revision_checks/invocation.json": "dbc9f63335e44eb4151b90413ab8d2bc2a429d21973ed28457434ec00a361c92",
+    "suites/unset/tests.log": "8fa806e80cb34d239c98f908c3583b8f5718465702ebf65311c4def2eb1f53c3",
+    "suites/unset/invocation.json": "abb1f91b130b1bf72fc100e7a09a87a91470901dc082a91ea05e75f81c9deb91",
+    "suites/unset/junit.xml": "2a3f6210151d8936e47d787fbf0fc9b988f5e5f6244de7c8831081a60f565cf7",
+    "suites/set2/tests.log": "fbf0274bc8d0ac9d91da83f51ecae0de827b6d305815ced58f50dfc5d5625c8b",
+    "suites/set2/invocation.json": "2ef2a123939d62bb83dbe21461c42f361abb03b21b69cd3146d91aa43800d757",
+    "suites/set2/junit.xml": "85fd13c458138be78243681c03eb26937afb1469750588a74769301fd5213c5f",
+    "suites/set3/tests.log": "c15d5815030d0e0345fa41d7e15c9d796a3bfdea135b50fb0047c4892beaed78",
+    "suites/set3/invocation.json": "0ceff84709ce4026b9871fda5222916c4fda10e8ffdf49a5aba6d38d27224005",
+    "suites/set3/junit.xml": "d37a2baa5fce3f856e1c45d4ce755eb6fda82b581bc718a8441c3b35baa3ef56",
+    "suites/negative/tests.log": "d006c4cd1b6c51b2fdd703ae05973e07e35216ae0b5372d0f83f5633a9f11b80",
+    "suites/negative/invocation.json": "05593abe7ea67399a571d00d4a940411033cd467aa024f92fbbb0b81789bfb90",
+    "suites/negative/junit.xml": "1ca4a154aefbfc92254933d54b8f1e91083d6415b85879285f1f053d2a3c6d2e",
+    "suites/render/tests.log": "829f87fd8d401133c17e01cec7387ab43759cc6ba407c05c1bb6b93bbbe8814f",
+    "suites/render/invocation.json": "448718514984612ff614b0bf4e235b47d2e9db19523037d1cd9d9425e2a71246",
+    "suites/focused/tests.log": "d6c4b55f0da063bb1e74eee901758741b3dcabbd84295837762d6d7acab939b5",
+    "suites/focused/invocation.json": "5922a25339330b4cc4ef248460246d9e60195da088d2f49222ba90643f283f9b",
+    "suites/focused/junit.xml": "3170a5c42c033ac15c8219497a584f6fe2ec9346482ed0b249fd8efccbff8d86",
+    "suites/audit/tests.log": "4d6d7a4cd7dfa1b724c0c8ee290c9655d6e28bec83104f41ad36e6b807a05443",
+    "suites/audit/invocation.json": "467fb004584caeea83200a58cd6d1e0b45be55a8e815c3a535241229841bff31",
+    "suites/set1/tests.log": "f88c13afdd263c0c3fff737edea3b9cd9704caa15423b353747f1bfb8759d040",
+    "suites/set1/invocation.json": "1229dfa503d87f46c03b9c1be6730a792e222617fa751faef6f0b99c9324ea71",
+    "suites/set1/junit.xml": "6acb3acdae214a08c1f7d6a7ea67dd3e815a2aa9a2020b6775012a12054fa1d1",
+    "suites/probe/tests.log": "d4dbc073a2170a67cee3d49a6614e49e9dfb44cad9d11cf6f2a9deefe6a2b0e8",
+    "suites/probe/invocation.json": "785976eb0635dd2088c0e06914a7ddecc164e22c8a75151e1ab0a947e6bd5730"
+  },
+  "scratch_bytes": 2057407886,
+  "live_database_opened": false,
+  "live_locked": false,
+  "network": false,
+  "real_fermitools": false,
+  "measurement_reruns": 0,
+  "plan_changes": 0
+}

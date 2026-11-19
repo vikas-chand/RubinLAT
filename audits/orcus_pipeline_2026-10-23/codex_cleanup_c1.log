@@ -1,0 +1,1169 @@
+Reading additional input from stdin...
+OpenAI Codex v0.157.1
+--------
+workdir: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR] (network access enabled)
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1ac26-bec3-7ce3-b53d-a2180736c21f
+--------
+user
+# Brief C1: safe disk cleanup for the live run (PI-approved "Safe cleanup", 2026-11-05)
+
+The live follow-up daemon is running and its 20 GB disk floor has been reached (19 GB free). The PI approved
+deleting only regenerable files that our own build and verification rounds generated. W =
+`/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline`.
+
+## Delete only these
+1. **Fermitools working FITS, matched by exact basename**, inside these scratch folders and nowhere else (all under
+   `W/RubinLAT_data/test_tmp_phase3/`): parallel_p1, parallel_p2, tsmaps_p3, xrtpages_p4, xrtpages_p4_verify, p4b,
+   p4b_verify, docs_d1_verify, round13_replay, ebl_study, ebl_verify.
+   - Basenames: srcmaps.fits, ft2.fits, sc.fits, sc_0000.fits, sc0.fits, sc1.fits, bexpmap.fits, expmap.fits,
+     ltcube.fits, ph.fits, ph_0000.fits, gtmktime.fits, selected.fits, joined.fits, joined_ft2.fits,
+     corrected_ft2.fits, bad.fits, diffrsp.fits.
+   - Keep every other file: TS maps, counts maps and cubes (ccube.fits, cube.fits, counts.fits), PSF files, all
+     JSON/CSV/MD/HTML/PNG/PDF/XML/logs, and anything a product record or page references. If a file of a listed
+     basename is referenced by a product record or page (grep the records and pages for its path), keep it and list
+     it.
+2. **`W/docs/_build/`**, the generated Sphinx output, rebuildable with the command in README.md.
+
+## Rules
+- First write the manifest of every file to delete (size, path, sha256 for files under 50 MB, size only above) to
+  `W/RubinLAT_data/test_tmp_phase3/cleanup_c1/MANIFEST.txt`. Then delete exactly those files, using explicit
+  literal paths read from the manifest, never a glob or a shell variable in a delete command.
+- **Never touch the live root areas:** `W/RubinLAT_data/{state,r5_runs,r5_data,r5_products,products,site,runs,fetch,product_work,logs,catalogs}`.
+  Never touch any process.
+- No network, no git.
+
+## Report
+`cleanup_c1/REPORT.md`, first line `C1: DONE|PARTIAL; files deleted N; bytes freed B; kept-by-reference K`. Record
+the free disk before and after (`df -g`).
+2026-11-05T14:39:43.309986Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"No authorization provided\", resource_metadata=\"https://mcp.vercel.com/.well-known/oauth-protected-resource\"" })
+codex
+I’ll check the local instructions, build the deletion manifest, and check product records and pages for references before deleting the approved files. I’ll record disk space before and after without using network, git, or process controls.
+exec
+/bin/zsh -lc "pwd
+rg --files -g AGENTS.md -g supervision.md -g MEMORY.md -g README.md -g '"'!RubinLAT_data/test_tmp_phase3/**'"' -g '"'!docs/_build/**'"' . /Users/salim/Desktop/Projects/RubinLAT 2>/dev/null" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 0ms:
+/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+./examples/README.md
+./README.md
+./code/vendor/lat_loc/lat_sigma_sys/README.md
+/Users/salim/Desktop/Projects/RubinLAT/code/vendor/lat_loc/lat_sigma_sys/README.md
+./audits/orcus_pipeline_2026-10-23/phase3_fixtures/README.md
+/Users/salim/Desktop/Projects/RubinLAT/audits/orcus_pipeline_2026-10-23/phase3_fixtures/README.md
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+w=Path.cwd()
+for p in [*reversed(w.parents),w]:
+ for name in ('AGENTS.md','supervision.md','MEMORY.md'):
+  f=p/name
+  if f.is_file():
+   print('\\n---',f,'---\\n',f.read_text())
+print('\\n--- WORKSPACE ---')
+for p in sorted(w.iterdir()): print(p.name+('/' if p.is_dir() else ''))
+s=w/'RubinLAT_data/test_tmp_phase3'
+print('\\n--- SCRATCH PARENT',s,'---')
+for p in sorted(s.iterdir()): print(p.name+('/' if p.is_dir() else ''))
+print('\\n--- MEMORY CANDIDATES ---')
+for root in (Path.home()/'.Codex/projects',Path.home()/'.codex/projects'):
+ if root.is_dir():
+  for p in root.iterdir():
+   if 'rubinlat' in p.name.lower():
+    print(p)
+    f=p/'memory/MEMORY.md'
+    if f.is_file(): print(f.read_text())
+PY
+rg -n -i 'sphinx|_build|docs|product.*record' README.md" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 0ms:
+
+--- /Users/salim/AGENTS.md ---
+ # Salim's global Codex memory
+
+This file is loaded into every Codex session on this Mac. It points to portable skills, tools, and conventions that apply across **all** projects, so a session in any project directory can discover them without re-learning each time.
+
+---
+
+## Portable skills directories
+
+Self-contained `.md` workflow files that any AI assistant can read top-to-bottom and execute. All follow the same convention: prerequisites → inputs → phases (with concrete commands) → outputs → QC checklist → common pitfalls → hand-off.
+
+### Caption writing — `~/Desktop/Projects/CaptionHelper/`
+- `caption-suggest` (CLI launcher) — image/text query → top-k similar (figure, caption) pairs from a local Chroma DB of ~7--8 k indexed captions across ~1,100 papers
+- `CaptionWrite_README.md` — user-facing intro: install, usage examples, when to re-index
+- `SKILL_caption_writing.md` — operating protocol for AI: 5-step process (read draft → retrieve → look at figure → compose → show diff before saving), QC checklist, common pitfalls
+- DB lives at `~/.caption-helper/db/`
+
+To use in any paper-writing session: `caption-suggest <figure.pdf> -k 10` (full path: `~/Desktop/Projects/CaptionHelper/caption-suggest`)
+
+### Abstract writing — `~/Desktop/Projects/AbstractHelper/`
+- `SKILL_abstract_writing.md` — A&A-flow abstract (context→aims→methods→results→conclusions, no headings) from a
+  fact brief; composer = the session model; referee = AstroSage-70B/8B (AstroMLab) via ollama, advisory only
+- `abstract-suggest {models|draft|critique|rank}` — engine-B driver (`abstract_llm.py`, stdlib + ollama daemon);
+  refuses the 70B when free RAM < ~45 GB (the fit pool shares the machine); every run recorded under `runs/`
+- Born 2026-09-03 (Two_Breaks paper v3 abstract). Not AstroLLaMA-7B: AstroMLab 2 shows it underperforms its base.
+
+### Figure style (cross-project default) — `~/Desktop/Projects/reference_general_figure_style.md`
+The default style guide for **every** figure unless a project override exists. Beniamini-inspired but project-agnostic: serif fonts (base 16, label 18, tick 14), `mathtext='stix'`, ticks `direction='in'` on all 4 sides with minor ticks visible, savefig dpi=300, semi-framed legends with `framealpha=0.9, edgecolor='0.6'`. §1--13 are unconditional defaults; §14 is a 12-pattern menu (linestyle-per-variant, hatched overlays, per-panel colorbars, etc.) — pick patterns per figure, do not apply blindly.
+
+**Precedence rule**: project-specific style files override the cross-project default where they differ. Read the project override first; fall back to the cross-project reference for anything not overridden. Known overrides:
+- **LATBright** — `~/Desktop/LATBright/GRB260226A/plot_config.py` (`apply_pub_style()` + `PUB` dict). Implements the cross-project §1–6 defaults inline + LATBright-specific PUB colors (NaI/BGO/LAT detector palette) and helper functions (`step_from_bb`, `add_t90_shade`, `annotate_slope`, `plot_errorbar_smart`, etc.). The header comment block (lines 13–76) is an aspirational checklist; the actual `apply_pub_style()` matches the cross-project default for legend/font/tick params.
+- **Orphan Afterglow** — `~/.Codex/projects/-Users-salim-Desktop-GRB-WORK-I-Orphan-Afterglow-Nov-OA-analysis-OA-Nov23/memory/reference_figure_style_prompt.md` — paper-specific overrides (Ghirlanda n-range, no Savitzky-Golay on Fig 9, `oa_afterglow` engine, sample-CSV gotcha). Cross-project guide handles the rest.
+
+### Daily arXiv read (benty-fields) — `~/Desktop/Projects/SKILL_daily_arxiv_benty.md`
+Every day, FIRST session: offer the benty-fields read — Vikas's personalized daily
+listing at benty-fields.com/daily_arxiv, via HIS logged-in Chrome (Codex-in-chrome).
+Triage per the `scientific-paper-reading` skill; deposit project-relevant papers as
+one-line pointers to their project banks (banking ≠ starting). READ-ONLY on his benty
+account. If the Chrome extension is not connected: say so plainly — no silent fallback
+to generic arXiv. (Decision: Vikas, 2026-08-14; channel chosen over Gmail digest.)
+
+### Prose style (cross-project default) — `~/Desktop/Projects/WritingHelper.md`
+The default register guide for **every** manuscript unless a project override exists. Target voice = Principe et al. 2023 (A&A 675:A99): one action per sentence, agent first (`We adopted…`, not `The adopted method was…`), verbs stay verbs. Core insight: bad manuscript prose is usually too **dense**, not too long — measure clause-hinges/100 words, nominalizations/1k, and passives/1k before diagnosing, and never "fix" density by cutting words. Covers the four decay pathologies (referee scar tissue, gerund subjects, agent deletion, paragraph welding), the domain-loaded-word check (e.g. `prompt` collides with GRB prompt emission → use `contemporaneous`), and the ADS-token workflow for verifying every `.bib` entry against a real ADS export rather than hand-writing one.
+
+**Precedence rule**: same as figures — project-specific prose guides override this file; read the override first. Running word-choice decisions and the loaded-word table live at the bottom of the file and are appended to as we go. Applied to: FXTs; next FBOTs (`~/Desktop/Projects/FBOTs_LAT/`).
+
+### LAT transient-search campaign (FXT → FBOT lineage) — `~/Desktop/Projects/FBOTs_LAT/`
+The generalized protocol for a *Fermi*-LAT search over a population of transients, distilled from the
+FXT (130 events) and MGF (7 events) campaigns. Written 2026-07-30.
+- `SKILL_lat_transient_search.md` — the runnable campaign: sample → data → likelihood → stacking →
+  triplets/deep-dive → figures → writing → audit. Phases 0–8, each ending in a VERIFY command.
+  Phase 0 is a preflight that fixes ported code *before* running anything.
+- `notes/FXT_LESSONS_BUG_CATALOGUE.md` — 49 entries (B-01..B-49): what happened / **why it survived** /
+  detection / fix. The "why it survived" field is the transferable part. Closes with FALSE
+  CORROBORATION: independent verification must differ at the *primitive*, not just the agent
+  (the astropy Sun-angle case, where two independent checks agreed and were both wrong).
+- `notes/AUDIT_AND_WRITING_PROTOCOL.md` — the dual-track blind audit (agent workflow + `codex exec`
+  gpt-5.6-sol ultra, same brief, blinded, adjudicated by re-derivation) with a copy-pasteable brief
+  template; the PI number standard; adversarial verification; plus prose/figure/caption rules.
+- `AGENTS.md` in that directory is auto-loaded and carries the live blocker state.
+
+Applicable to any future LAT population search. For a *new* transient class, start from the SKILL file
+and the bug catalogue rather than copying a previous project's scripts — the FBOT port inherited three
+pre-audit bugs precisely because it copied files instead of the corrected pipeline.
+
+### LATBright research workflows — `~/Desktop/LATBright/skills/`
+Reusable across all GRBs in the LATBright Fermi sample (and beyond):
+- `gcn_intelligence.md` — fetch + read + classify all GCN circulars about a single GRB; produces `gcn_discovery_notes.md`, `gcn_event_story.md`, `gcn_circulars.csv`, `gcn_measurements.csv`, `gcn_schema.md`
+- `gcn_summary_paragraph.md` — convert that material into a publication-ready §2 paragraph with proper LaTeX citations (7-block structural template)
+- `bibliography_apj.md` — BibTeX setup for AAS journals; the natbib `[Author(YYYY)]` format trap; ADS fetch (with or without API token); migration from inline `\bibitem` to `\bibliography{}`
+- `qpo_search.md` — validated two-method kHz QPO search (Chen+2026 + Chirenti+2023) for any GRB: reproduction gates, full significance machinery, robustness battery, pitfall list (Nyquist-edge artifacts, windowing blind spots). Reference impl: ~/Desktop/LATBright/QPO_clean/
+- `tables_apj.md` — property/value/reference summary tables in the ApJ boxed style with `|c|l|c|` columns, `\multicolumn` section headers, numeric refs + `\tablerefs{}` block
+
+### Skill-writing convention
+Each skill file has the same shape:
+```
+# Skill: <Name>
+
+**Purpose**, **Audience**, **Time required**, **Reusable**
+
+## Inputs       (yaml, parameterized per use)
+## Outputs      (concrete file paths produced)
+## Phase 1 ...  (with concrete bash/python commands)
+## Phase 2 ...
+...
+## Quality checklist
+## Common pitfalls
+## Hand-off     (names downstream skills)
+```
+This makes them composable: skill_A's hand-off names skill_B, forming a pipeline.
+
+---
+
+## Conventions
+
+- AAS papers use `aastex631` (or 701); natbib in author-year mode by default. Every `\bibitem[...]` optional argument **must** contain `(YYYY)` or natbib silently falls back to numeric mode for the entire document. See `bibliography_apj.md` for the trap.
+- For figure-caption work in any paper, prefer `caption-suggest` retrieval over guessing; treat retrieval as **style/voice corpus**, not phrase bank. See `SKILL_caption_writing.md` for the full protocol.
+- For GRB analysis pipelines, prefer the LATBright/skills workflows over re-inventing the GCN parsing or summary writing.
+- Literature searches: ADS fielded/full-text query first; **Google Scholar as the cross-community channel** when the connecting literature doesn't share your vocabulary (the 2026-08-12 LFBOT↔GRB case: the argument-bearing paper had zero "GRB"/"gamma" mentions, Scholar's ranking found it). Scholar is a *finding* channel only — resolve every hit back to an ADS bibcode before citing. Full rules: `Two_Breaks/dev/ai_guides/LiteratureHarvest.md` Phase 1b.
+
+---
+
+## Working defaults (learned from prior friction; apply unless overridden)
+
+### Before writing files
+- If asked to create a new file/directory, **list candidate parent directories** and confirm with me before writing. My project tree is deep (~21 active research projects) and sibling directories share names; you've previously placed files in the wrong sub-project. Show the chosen `pwd`/tree before `Write`.
+
+### Before condensing or cutting
+- When I ask to shorten/condense/cut a manuscript or notebook, **propose a target outline first** (which sections kept/cut/merged, rough page or line estimates) and wait for my approval. **Never delete content first.** This rule exists because of a 40→26 page over-condensation that had to be reverted.
+
+### When verifying claims
+- For any factual claim from a reviewer, prior session, or web source you're about to act on: **quote the verifying source** (local PDF page, arXiv ID, or authoritative URL) before editing. If you can't verify, say so and don't edit. This applies especially to AI-reviewer suggestions and to citation work — past hallucinated citations have made it into drafts before I caught them.
+
+### Long explanations
+- For long physics/math derivations or conceptual explainers, **write to a markdown file** under `notes/` rather than emitting the whole thing inline. Output-token-limit truncation has killed several sessions. Short sections (≤200 words) so I can read incrementally.
+
+### Manuscript revisions
+- Default protocol for paper edits is the `/paperedit` skill: scan `%chk` / `%TODO` markers, list them, then produce `chng` entries one at a time waiting for `approved` / `revise` / `skip` before drafting the next. Don't bulk-apply.
+
+### Memory & supervision
+- `/standup` appends to the current project's `supervision.md` (never overwrite).
+- `/memsync` consolidates durable lessons into `~/.Codex/projects/<proj>/memory/` (one file per topic, updated via `MEMORY.md` index).
+- At the start of resumed sessions, read existing `supervision.md` and `MEMORY.md` BEFORE acting.
+
+---
+
+## Authoritative env / tools
+
+- **threeML conda env**: `/Users/salim/anaconda3/envs/threeML/` (has fermitools + threeML; activate it before running spectral fits)
+- **CaptionHelper python**: uses `/Users/salim/anaconda3/bin/python3` (has chromadb, transformers, pymupdf)
+- **Anthropic API key**: in per-project `.env` files (e.g., `~/Desktop/LATBright/GRB260226A/.env`); not in environment by default
+
+---
+
+## Adding a new skill
+
+When you formalize a new research workflow, write it as a `.md` file following the skill convention above and put it in the appropriate skills directory (`~/Desktop/Projects/<tool>/SKILL_*.md` for tool-specific, or `~/Desktop/LATBright/skills/<name>.md` for LATBright-specific). Then add a one-line pointer to this file under the appropriate section.
+
+
+--- WORKSPACE ---
+.git
+.github/
+.gitignore
+.pytest_cache/
+.readthedocs.yaml
+AUDIT_PROTOCOL.md
+CHANGELOG.md
+LICENSE
+PROJECT_BRIEF.md
+README.md
+RubinLAT_data/
+TESTING.md
+assets/
+audits/
+code/
+docs/
+engine/
+env/
+examples/
+notes/
+ops/
+reports/
+skills/
+
+--- SCRATCH PARENT /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3 ---
+baseline/
+docs_d1_verify/
+ebl_study/
+ebl_verify/
+outage_05575de9ec/
+outage_16cf6277c2/
+outage_521c602c39/
+outage_78181da4fd/
+p4b/
+p4b_verify/
+parallel_p1/
+parallel_p1_verify/
+parallel_p2/
+parallel_p2_verify/
+replay_27e0b0caf1/
+replay_4b68c120a7/
+replay_66574cc2fc/
+replay_d38117273b/
+round10_replay/
+round10_verify/
+round11_replay/
+round11_verify/
+round12_replay/
+round12_verify/
+round13_replay/
+round2_boundary_checks/
+round2_dry_run/
+round2_final_checks/
+round2_freeze_checks/
+round2_full/
+round2_multisc_after/
+round2_multisc_before/
+round2_outage/
+round2_outage_final/
+round2_pre_replay_final/
+round2_pytest/
+round2_regressions/
+round2_regressions_extra/
+round2_replay/
+round2_targeted/
+round3_extra_tests/
+round3_final_tests/
+round3_footprints/
+round3_footprints_final/
+round3_full/
+round3_full_v2/
+round3_initial/
+round3_patch_candidate/
+round3_patch_candidate_tests/
+round3_regressions/
+round3_replay/
+round4_replay/
+round5_replay/
+round6_replay/
+round7_replay/
+round8_replay/
+round9_replay/
+round9_verify/
+tests_final_20261025/
+tests_handoff_20261025/
+tests_overlay_20261025/
+tsmaps_p3/
+tsmaps_p3_verify/
+xrtpages_p4/
+xrtpages_p4_verify/
+
+--- MEMORY CANDIDATES ---
+6:<a href="docs/index.md"><img src="https://img.shields.io/badge/docs-Sphinx_%2B_MyST-teal" alt="Docs: Sphinx and MyST"></a>
+12:| [Summary](docs/products/summary.md) | [Image](docs/products/image.md) | [Position](docs/products/position.md) | [Light curve](docs/products/lightcurve.md) |
+14:| ![Summary](docs/_static/examples/summary.png) | ![Image](docs/_static/examples/image.png) | ![Position](docs/_static/examples/position.png) | ![Light curve](docs/_static/examples/lightcurve.png) |
+15:| [Spectrum](docs/products/spectrum.md) | [Flash](docs/products/flash.md) | [Coincidences](docs/products/coincidences.md) | [Data](docs/products/data.md) |
+16:| ![Spectrum](docs/_static/examples/spectrum.png) | ![Flash status](docs/_static/examples/flash.png) | ![Coincidences](docs/_static/examples/coincidences.png) | ![Data](docs/_static/examples/data.png) |
+18:These thumbnails come from the frozen P4b export. They include status-only products, archival replays and tests. Each linked guide gives the source path; [BUILD_REPORT](docs/BUILD_REPORT.md) records all hashes. No live result is shown.
+25:python3 -m sphinx -W --keep-going -b html docs docs/_build/html
+28:Open `docs/_build/html/index.html`. Start with the [product guide](docs/products/index.md) or the [gallery](docs/gallery.md). The [pre-executed GRB 261010A notebook](docs/examples/grb261010a_followup.ipynb) reads stored records only.
+30:![GRB 261010A stored follow-up and bin TS map](docs/_static/examples/grb261010a_notebook.png)
+32:Left: round-5 C5 archival light curve. Right: P3 0–1000 s bin TS map. The notebook replots the stored P4b copies of `data/grb_replay/.../history.json` and `data/real_p3/.../1000_bin/POSITION/r1/tsmap.fits`; [the execution receipt](docs/notebook_receipt.json) gives full paths and hashes. These are separate runs with matching first-bin measurements, not live results.
+36:- Eight product types with recorded settings, QC and downloadable files.
+53:Orcus uses `ORCUS_TOKEN` or an `ORCUS_TOKEN=` entry in the `.env` file selected by `RUBINLAT_ENV_FILE`. No real token is included. Viewing the frozen products needs no credentials. See [installation](docs/installation.md) and the [parser-generated CLI reference](docs/reference/cli.md).
+55:No packages were installed for D1. `.readthedocs.yaml` and `docs/requirements.txt` prepare a later hosting build; no service is connected.
+71:The product guide explains the measurements. [Using RubinLAT](docs/using/index.md) covers scheduling, daemon operation, status, refusals and recovery. `examples/README.md` points to the single maintained notebook in `docs/examples/`.
+77:The corrected scientific regressions are GRB 090902B PASS, empty field PASS and SN 2017egm FAIL on the fixed photon-index reference gate. They are not interchangeable with software-test counts. [Validation](docs/validation.md) records the numbers and limits.
+93:Citation and acknowledgement placeholders await the PI's release details and approved wording. See [Citation](docs/citation.md); no DOI is invented.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import os,collections
+from pathlib import Path
+w=Path.cwd(); base=w/'RubinLAT_data/test_tmp_phase3'
+roots='parallel_p1 parallel_p2 tsmaps_p3 xrtpages_p4 xrtpages_p4_verify p4b p4b_verify docs_d1_verify round13_replay ebl_study ebl_verify'.split()
+names=set('srcmaps.fits ft2.fits sc.fits sc_0000.fits sc0.fits sc1.fits bexpmap.fits expmap.fits ltcube.fits ph.fits ph_0000.fits gtmktime.fits selected.fits joined.fits joined_ft2.fits corrected_ft2.fits bad.fits diffrsp.fits'.split())
+for name in roots+['../../docs/_build']:
+ root=base/name if name"'!='"'../../docs/_build' else w/'docs/_build'
+ counts=collections.Counter(); examples=[]
+ for d,ds,fs in os.walk(root,followlinks=False):
+  for f in fs:
+   p=Path(d)/f
+   if f in ('AGENTS.md','supervision.md','MEMORY.md'): print('INSTRUCTION',p,'\\n',p.read_text())
+   if p.is_symlink(): counts['symlinks']+=1;continue
+   if name=='../../docs/_build' or f in names:
+    counts['files']+=1;counts['bytes']+=p.stat().st_size
+   if (f.endswith(('.json','.html')) and len(examples)<4): examples.append(str(p.relative_to(w)))
+ print(name,dict(counts),'record/page examples:',examples)
+for root in (w/'RubinLAT_data',w/'docs'):
+ print('PARENT',root)
+ for p in sorted(root.iterdir()): print(' ',p.name, 'symlink' if p.is_symlink() else '')
+PY
+df -g /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 28284ms:
+parallel_p1 {'files': 4872, 'bytes': 169793594, 'symlinks': 8} record/page examples: ['RubinLAT_data/test_tmp_phase3/parallel_p1/identity_analysis.json', 'RubinLAT_data/test_tmp_phase3/parallel_p1/identity_comparison.json', 'RubinLAT_data/test_tmp_phase3/parallel_p1/suites/final_set3/result.json', 'RubinLAT_data/test_tmp_phase3/parallel_p1/suites/final_set3/pytest_tmp/test_pointers_select_latest_ap0/data/r5_products/d3ea6707a6997fb16d31d365/864000_cum/SUMMARY/current.json']
+parallel_p2 {'files': 3384, 'bytes': 115572995, 'symlinks': 5} record/page examples: ['RubinLAT_data/test_tmp_phase3/parallel_p2/suite_summary.json', 'RubinLAT_data/test_tmp_phase3/parallel_p2/snapshot_receipt.json', 'RubinLAT_data/test_tmp_phase3/parallel_p2/preservation.json', 'RubinLAT_data/test_tmp_phase3/parallel_p2/suites/final_set3/pytest_tmp/test_pointers_select_latest_ap0/data/r5_products/d3ea6707a6997fb16d31d365/864000_cum/SUMMARY/current.json']
+tsmaps_p3 {'files': 3425, 'bytes': 200950595, 'symlinks': 5} record/page examples: ['RubinLAT_data/test_tmp_phase3/tsmaps_p3/suite_summary.json', 'RubinLAT_data/test_tmp_phase3/tsmaps_p3/migration_p3.json', 'RubinLAT_data/test_tmp_phase3/tsmaps_p3/migration_p2.json', 'RubinLAT_data/test_tmp_phase3/tsmaps_p3/cost_estimate.json']
+xrtpages_p4 {'files': 5015, 'bytes': 304180777, 'symlinks': 7} record/page examples: ['RubinLAT_data/test_tmp_phase3/xrtpages_p4/suite_summary.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4/stored_render_receipt.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4/page_validation.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4/final_receipt_summary.json']
+xrtpages_p4_verify {'files': 692, 'bytes': 160427239, 'symlinks': 1} record/page examples: ['RubinLAT_data/test_tmp_phase3/xrtpages_p4_verify/fresh_numbers.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4_verify/revision_probe.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4_verify/final_checks.json', 'RubinLAT_data/test_tmp_phase3/xrtpages_p4_verify/edge_cases.json']
+p4b {'files': 2752, 'bytes': 228610396, 'symlinks': 4} record/page examples: ['RubinLAT_data/test_tmp_phase3/p4b/p4b_html.json', 'RubinLAT_data/test_tmp_phase3/p4b/revision_probe.json', 'RubinLAT_data/test_tmp_phase3/p4b/suite_summary.json', 'RubinLAT_data/test_tmp_phase3/p4b/p4b_structure.json']
+p4b_verify {'files': 400, 'bytes': 146805478, 'symlinks': 1} record/page examples: ['RubinLAT_data/test_tmp_phase3/p4b_verify/fresh_identity.json', 'RubinLAT_data/test_tmp_phase3/p4b_verify/suite_skips.json', 'RubinLAT_data/test_tmp_phase3/p4b_verify/verification_receipt.json', 'RubinLAT_data/test_tmp_phase3/p4b_verify/findings.json']
+docs_d1_verify {'files': 14, 'bytes': 273974400} record/page examples: ['RubinLAT_data/test_tmp_phase3/docs_d1_verify/supplementary_link_checks.json', 'RubinLAT_data/test_tmp_phase3/docs_d1_verify/link_checks.json', 'RubinLAT_data/test_tmp_phase3/docs_d1_verify/build_results.json', 'RubinLAT_data/test_tmp_phase3/docs_d1_verify/preservation.json']
+round13_replay {'files': 5375, 'bytes': 198881350, 'symlinks': 10} record/page examples: ['RubinLAT_data/test_tmp_phase3/round13_replay/plan_negative_exact_results.json', 'RubinLAT_data/test_tmp_phase3/round13_replay/external_runtime_manifest.json', 'RubinLAT_data/test_tmp_phase3/round13_replay/candidate_round13_isolated_manifest.json', 'RubinLAT_data/test_tmp_phase3/round13_replay/baseline_summary.json']
+ebl_study {'files': 15, 'bytes': 973267200} record/page examples: ['RubinLAT_data/test_tmp_phase3/ebl_study/outputs/medium_baseline.json', 'RubinLAT_data/test_tmp_phase3/ebl_study/outputs/gilmore_free_refits.json', 'RubinLAT_data/test_tmp_phase3/ebl_study/outputs/response_medium.json', 'RubinLAT_data/test_tmp_phase3/ebl_study/outputs/protected_before.json']
+ebl_verify {'files': 15, 'bytes': 973267200} record/page examples: ['RubinLAT_data/test_tmp_phase3/ebl_verify/findings.json', 'RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/catalog_response_meta.json', 'RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/raw_exposure_crosscheck.json', 'RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/input_manifest.json']
+../../docs/_build {'files': 2555, 'bytes': 1253676254} record/page examples: ['docs/_build/d1b_before.json', 'docs/_build/d1b-changed-paths.json', 'docs/_build/checks-d1b.json', 'docs/_build/checks.json']
+PARENT /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data
+  .mpl 
+  askpi 
+  cache 
+  fetch 
+  incidents 
+  logs 
+  product_work 
+  products 
+  pycache 
+  r5_data 
+  r5_products 
+  r5_runs 
+  results 
+  runs 
+  site 
+  state 
+  test_tmp_phase2 
+  test_tmp_phase3 
+  test_tmp_products 
+  test_tmp_profile_retry 
+  tmp 
+PARENT /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/docs
+  BUILD_REPORT.md 
+  _build 
+  _ext 
+  _generated 
+  _static 
+  changelog.md 
+  citation.md 
+  conf.py 
+  examples 
+  figures_manifest.json 
+  gallery.md 
+  gallery_manifest.json 
+  guides 
+  index.md 
+  installation.md 
+  notebook_receipt.json 
+  page_sources.json 
+  products 
+  quickstart.md 
+  record_sources.json 
+  reference 
+  requirements.txt 
+  using 
+  validation.md 
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1792        19    99% 7663485 203413840    4%   /System/Volumes/Data
+
+codex
+The approved locations contain about 5.0 GB of candidate files, including 1.25 GB in `docs/_build`. Free space is 19 GB. I’ll now check references; any referenced FITS files will stay. The manifest and report will go in the exact `cleanup_c1` directory you specified.
+exec
+/bin/zsh -lc "rg --files --hidden -g AGENTS.md -g supervision.md -g MEMORY.md -g '"'!.git/**'"' -g '"'!RubinLAT_data/state/**'"' -g '"'!RubinLAT_data/r5_runs/**'"' -g '"'!RubinLAT_data/r5_data/**'"' -g '"'!RubinLAT_data/r5_products/**'"' -g '"'!RubinLAT_data/products/**'"' -g '"'!RubinLAT_data/site/**'"' -g '"'!RubinLAT_data/runs/**'"' -g '"'!RubinLAT_data/fetch/**'"' -g '"'!RubinLAT_data/product_work/**'"' -g '"'!RubinLAT_data/logs/**'"' -g '"'!RubinLAT_data/catalogs/**'"' .
+rg -n -m 3 'srcmaps\\.fits|ft2\\.fits|bexpmap\\.fits' docs/record_sources.json docs/page_sources.json docs/figures_manifest.json RubinLAT_data/test_tmp_phase3/ebl_study/outputs/medium_baseline.json RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/input_manifest.json
+rg --files --no-ignore RubinLAT_data/test_tmp_phase3/docs_d1_verify | head -35" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 0ms:
+RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/input_manifest.json:2:  "outputs/windows/short/ft2.fits": {
+RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/input_manifest.json:4:    "source": "/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/ebl_study/outputs/windows/short/ft2.fits",
+RubinLAT_data/test_tmp_phase3/ebl_verify/outputs/input_manifest.json:47:  "outputs/windows/medium/ft2.fits": {
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/write_report.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/check_supplementary_links.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/parser_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/root_link_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/notebook_hash_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/guard/sitecustomize.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/audit_parsers.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/sphinx-err-boz7oids.log
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/provenance_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/visual_sample.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/identity-tests.xml
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/matplotlib/fontlist-v390.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/source_copy_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/science_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/before_hashes.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/findings.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/sphinx_shadow.log
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/audit_evidence.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/notebook_execution.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/VERIFY_D1.md
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/notebook_execution.log
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/figure_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/regenerated_reference_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/gallery_hash_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/html/_static/nbsphinx-gallery.css
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/html/_static/nbsphinx-no-thumbnail.svg
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/html/_static/nbsphinx-code-cells.css
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/html/_static/nbsphinx-broken-thumbnail.svg
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/evidence_summary.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/number_checks.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/download_markdown_links.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/preservation.json
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/shadow/engine/autofix.py
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/shadow/engine/demo_090902B/report.md
+RubinLAT_data/test_tmp_phase3/docs_d1_verify/shadow/engine/demo_090902B/report.json
+
+exec
+/bin/zsh -lc "rg -n -m 2 'srcmaps\\.fits|ft2\\.fits|sc\\.fits' RubinLAT_data/test_tmp_phase3/p4b -g 'record.json' -g '*product*.json' --max-count 2 | head -25
+rg --files --no-ignore --hidden -g AGENTS.md -g supervision.md -g MEMORY.md -g '"'!.git/**'"' -g '"'!RubinLAT_data/state/**'"' -g '"'!RubinLAT_data/r5_runs/**'"' -g '"'!RubinLAT_data/r5_data/**'"' -g '"'!RubinLAT_data/r5_products/**'"' -g '"'!RubinLAT_data/products/**'"' -g '"'!RubinLAT_data/site/**'"' -g '"'!RubinLAT_data/runs/**'"' -g '"'!RubinLAT_data/fetch/**'"' -g '"'!RubinLAT_data/product_work/**'"' -g '"'!RubinLAT_data/logs/**'"' -g '"'!RubinLAT_data/catalogs/**'"' ." in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ exited 1 in 27000ms:
+codex
+Some product records explicitly reference files such as `archive/ft2.fits`, so those copies must stay. I’m checking absolute paths and relative links across the non-live records and pages, including references between scratch folders.
+exec
+/bin/zsh -lc "python3 -u - <<'PY'
+import os, re, json, stat, hashlib, subprocess, collections, html, urllib.parse, datetime
+from pathlib import Path
+W=Path('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline')
+BASE=W/'RubinLAT_data/test_tmp_phase3'
+OUT=BASE/'cleanup_c1'
+GROUPS='parallel_p1 parallel_p2 tsmaps_p3 xrtpages_p4 xrtpages_p4_verify p4b p4b_verify docs_d1_verify round13_replay ebl_study ebl_verify'.split()
+NAMES=set('srcmaps.fits ft2.fits sc.fits sc_0000.fits sc0.fits sc1.fits bexpmap.fits expmap.fits ltcube.fits ph.fits ph_0000.fits gtmktime.fits selected.fits joined.fits joined_ft2.fits corrected_ft2.fits bad.fits diffrsp.fits'.split())
+LIVE='state r5_runs r5_data r5_products products site runs fetch product_work logs catalogs'.split()
+BUILD=W/'docs/_build'
+def safe(p):
+    assert p.is_absolute() and p.is_relative_to(W)
+    for q in [p,*p.parents]:
+        if q==W.parent: break
+        assert not q.is_symlink(), str(q)
+def snap(p):
+    s=p.lstat()
+    assert stat.S_ISREG(s.st_mode),str(p)
+    return dict(size=s.st_size,dev=s.st_dev,ino=s.st_ino,mtime_ns=s.st_mtime_ns,blocks=s.st_blocks,nlink=s.st_nlink)
+candidates={}; build={}; skipped=[]; dirs=[]
+for root in [*(BASE/g for g in GROUPS),BUILD]:
+    safe(root)
+    assert root.is_dir(),str(root)
+    for d,ds,fs in os.walk(root,followlinks=False):
+        ds[:]=sorted(ds)
+        for dn in ds[:]:
+            p=Path(d)/dn
+            if p.is_symlink():
+                skipped.append(str(p));ds.remove(dn)
+        if root==BUILD: dirs.append(str(Path(d)))
+        for fn in sorted(fs):
+            p=Path(d)/fn
+            if p.is_symlink():
+                skipped.append(str(p));continue
+            if root==BUILD: build[str(p)]=snap(p)
+            elif fn in NAMES: candidates[str(p)]=snap(p)
+print('Inventory:',len(candidates),'FITS;',len(build),'build files',flush=True)
+# Ripgrep searches every supported record/page text, including ignored fixtures,
+# excluding all live root areas and never following symlinks.
+cmd=['rg','-l','-0','--no-ignore','--hidden','-F']
+for n in sorted(NAMES): cmd += ['-e',n]
+for ext in ['json','jsonl','html','htm','md','rst','xml','ipynb','csv','yaml','yml','txt']:
+    cmd += ['-g','*.'+ext]
+cmd += ['-g','"'!.git/**'"','-g','"'!RubinLAT_data/test_tmp_phase3/cleanup_c1/**'"']
+for n in LIVE:cmd += ['-g','"'!RubinLAT_data/'"'+n+'/**']
+cmd+=['.']
+res=subprocess.run(cmd,cwd=W,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+assert res.returncode in (0,1),res.stderr.decode()
+assert not res.stderr,res.stderr.decode()
+sources=[W/os.fsdecode(p) for p in res.stdout.split(b'\\0') if p]
+print('Reference-bearing text files:',len(sources),flush=True)
+suffix=collections.defaultdict(set)
+for p in candidates:
+    parts=Path(p).relative_to(W).parts
+    for i in range(len(parts)-1):
+        suffix['/'.join(parts[i:])].add(p)
+pattern=re.compile(r'(?:file://)?[A-Za-z0-9_./%+~@=:-]*(?:'+ '|'.join(re.escape(n) for n in sorted(NAMES,key=len,reverse=True))+r')(?"'![A-Za-z0-9_.])'"')
+kept={}
+for count,source in enumerate(sources):
+    safe(source)
+    content=html.unescape(urllib.parse.unquote(source.read_text(errors='replace'))).replace('\\\\/','/')
+    # JSON escaped newlines delimit tokens; slash paths otherwise remain literal.
+    ancestors=[source.parent,*source.parent.parents]
+    ancestors=[a for a in ancestors if a==W or a.is_relative_to(W)]
+    for lineno,line in enumerate(content.splitlines(),1):
+        for match in pattern.finditer(line):
+            token=[REDACTED_SECRET]'file://').strip()
+            matches=set()
+            if token.startswith('/'):
+                if token in candidates: matches.add(token)
+                # A copied page may retain the old workspace prefix.
+                marker='RubinLAT_data/test_tmp_phase3/'
+                if marker in token:
+                    [REDACTED_SECRET]
+            else:
+                normalized=os.path.normpath(token)
+                if '/' in normalized and not normalized.startswith('../'):
+                    matches.update(suffix.get(normalized,()))
+                for parent in ancestors:
+                    q=os.path.normpath(str(parent/token))
+                    if q in candidates:matches.add(q)
+            for q in matches:
+                if q not in kept:
+                    kept[q]={'source':str(source),'line':lineno,'reference':token}
+    if count and count%10000==0:print('Scanned',count,'text files; kept',len(kept),flush=True)
+delete={p:s for p,s in candidates.items() if p not in kept}
+delete.update(build)
+before=subprocess.check_output(['df','-g',str(W)],text=True)
+free_before=os.statvfs(W).f_bavail*os.statvfs(W).f_frsize
+meta={'type':'metadata','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'workspace':str(W),'hash_threshold_bytes':50000000,'df_before':before,'available_bytes_before':free_before,'fits_candidates':len(candidates),'build_files':len(build),'reference_source_files':len(sources),'kept_by_reference':len(kept),'skipped_symlinks':skipped,'build_directories':sorted(dirs,key=lambda s:(s.count('/'),s),reverse=True),'planned_files':len(delete),'planned_bytes':sum(s['size'] for s in delete.values()),'reference_policy':'All non-live JSON/JSONL/HTML/HTM/MD/RST/XML/IPYNB/CSV/YAML/YML/TXT, rg literal basename prefilter; absolute paths, workspace suffixes, relative-path suffixes, ancestor-relative paths; symlinks never traversed.'}
+safe(OUT)
+assert not OUT.exists(),'cleanup_c1 already exists; do not overwrite'
+OUT.mkdir()
+manifest=OUT/'MANIFEST.txt'
+with manifest.open('x') as f:
+    f.write('# C1 deletion manifest; JSON Lines; only type=file entries authorize unlink.\\n')
+    f.write(json.dumps(meta,sort_keys=True)+'\\n')
+    for i,(p,s) in enumerate(sorted(delete.items())):
+        safe(Path(p))
+        assert snap(Path(p))==s,'File changed during planning: '+p
+        row={'type':'file','path':p,**s}
+        if s['size']<50000000:
+            h=hashlib.sha256()
+            with open(p,'rb') as source:
+                for chunk in iter(lambda:source.read(1024*1024),b''):h.update(chunk)
+            row['sha256']=h.hexdigest()
+            assert snap(Path(p))==s,'File changed during hashing: '+p
+        f.write(json.dumps(row,sort_keys=True)+'\\n')
+        if i and i%10000==0:print('Manifest hashed',i,'files',flush=True)
+    f.flush();os.fsync(f.fileno())
+report=OUT/'REPORT.md'
+with report.open('x') as f:
+    f.write('C1: PARTIAL; files deleted 0; bytes freed 0; kept-by-reference '+str(len(kept))+'\\n\\n')
+    f.write('Manifest complete; deletion pending.\\n\\n')
+    f.write('Before cleanup (df -g):\\n\\n"'```text'"\\n'+before+'"'```'"\\n\\n')
+    f.write('Reference scan: '+meta['reference_policy']+'\\n\\n')
+    f.write('README.md:25 rebuild command: "'`python3 -m sphinx -W --keep-going -b html docs docs/_build/html`.'"\\n\\n')
+    f.write('Kept by reference (absolute file path → first matching source, line, literal reference):\\n\\n')
+    for p,r in sorted(kept.items()):
+        f.write('- "'`'"'+p+'"'` → `'"'+r['source']+':'+str(r['line'])+'"'`: `'"'+r['reference']+'"'`'"\\n')
+    f.write('\\nSymlinks preserved and not followed: '+str(len(skipped))+'.\\n')
+    for p in skipped:f.write('- "'`'"'+p+'"'`'"\\n')
+    f.flush();os.fsync(f.fileno())
+print(json.dumps({k:meta[k] for k in ['planned_files','planned_bytes','kept_by_reference','reference_source_files']},indent=2),flush=True)
+print('Manifest:',manifest,'bytes',manifest.stat().st_size,flush=True)
+
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+codex
+The inventory is complete: 25,959 matching FITS files and 2,555 generated documentation files. The reference scan is still running. No files have been deleted, and scratch symlinks are being left in place without following them.
+codex
+The scan found 165,800 text files containing one of the candidate basenames. I’m checking them conservatively, including audit records that may document a path reference, so the retained set may be larger than the published products alone require.
+codex
+No deletion has started. Resolving references is taking longer than the inventory pass; the live directories and daemon remain untouched.
+codex
+My read-only reference scanner has stopped reporting progress, likely on embedded notebook data. May I cancel only the scanner I launched and replace it with a bounded text scan? Your brief says “Never touch any process,” so I need this narrow exception; the daemon and all pre-existing processes would remain untouched.
+- Cancel only your scanner
+- Leave the scanner running
+codex
+I’ve prepared a bounded scan that avoids processing embedded notebook images as paths. I’ll run it while leaving the first scanner untouched; exclusive file creation will prevent either scan from overwriting the manifest.
+exec
+/bin/zsh -lc "python3 -u - <<'PY'
+import os, re, json, stat, hashlib, subprocess, collections, html, urllib.parse, datetime
+from pathlib import Path
+W=Path('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline')
+BASE=W/'RubinLAT_data/test_tmp_phase3'
+OUT=BASE/'cleanup_c1'
+GROUPS='parallel_p1 parallel_p2 tsmaps_p3 xrtpages_p4 xrtpages_p4_verify p4b p4b_verify docs_d1_verify round13_replay ebl_study ebl_verify'.split()
+NAMES=set('srcmaps.fits ft2.fits sc.fits sc_0000.fits sc0.fits sc1.fits bexpmap.fits expmap.fits ltcube.fits ph.fits ph_0000.fits gtmktime.fits selected.fits joined.fits joined_ft2.fits corrected_ft2.fits bad.fits diffrsp.fits'.split())
+LIVE='state r5_runs r5_data r5_products products site runs fetch product_work logs catalogs'.split()
+BUILD=W/'docs/_build'
+def safe(p):
+    assert p.is_absolute() and p.is_relative_to(W)
+    for q in [p,*p.parents]:
+        if q==W.parent: break
+        assert not q.is_symlink(), str(q)
+def snap(p):
+    s=p.lstat()
+    assert stat.S_ISREG(s.st_mode),str(p)
+    return dict(size=s.st_size,dev=s.st_dev,ino=s.st_ino,mtime_ns=s.st_mtime_ns,blocks=s.st_blocks,nlink=s.st_nlink)
+candidates={}; build={}; skipped=[]; dirs=[]
+for root in [*(BASE/g for g in GROUPS),BUILD]:
+    safe(root)
+    assert root.is_dir(),str(root)
+    for d,ds,fs in os.walk(root,followlinks=False):
+        ds[:]=sorted(ds)
+        for dn in ds[:]:
+            p=Path(d)/dn
+            if p.is_symlink():
+                skipped.append(str(p));ds.remove(dn)
+        if root==BUILD: dirs.append(str(Path(d)))
+        for fn in sorted(fs):
+            p=Path(d)/fn
+            if p.is_symlink():
+                skipped.append(str(p));continue
+            if root==BUILD: build[str(p)]=snap(p)
+            elif fn in NAMES: candidates[str(p)]=snap(p)
+print('Inventory:',len(candidates),'FITS;',len(build),'build files',flush=True)
+# Ripgrep searches every supported record/page text, including ignored fixtures,
+# excluding all live root areas and never following symlinks.
+cmd=['rg','-l','-0','--no-ignore','--hidden','-F']
+for n in sorted(NAMES): cmd += ['-e',n]
+for ext in ['json','jsonl','html','htm','md','rst','xml','ipynb','csv','yaml','yml','txt']:
+    cmd += ['-g','*.'+ext]
+cmd += ['-g','"'!.git/**'"','-g','"'!RubinLAT_data/test_tmp_phase3/cleanup_c1/**'"']
+for n in LIVE:cmd += ['-g','"'!RubinLAT_data/'"'+n+'/**']
+cmd+=['.']
+res=subprocess.run(cmd,cwd=W,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+assert res.returncode in (0,1),res.stderr.decode()
+assert not res.stderr,res.stderr.decode()
+sources=[W/os.fsdecode(p) for p in res.stdout.split(b'\\0') if p]
+print('Reference-bearing text files:',len(sources),flush=True)
+suffix=collections.defaultdict(set)
+for p in candidates:
+    parts=Path(p).relative_to(W).parts
+    for i in range(len(parts)-1):
+        suffix['/'.join(parts[i:])].add(p)
+pattern=re.compile(r'[A-Za-z0-9_./%+~@=:-]+')
+kept={}
+for count,source in enumerate(sources):
+    content=html.unescape(urllib.parse.unquote(source.read_text(errors='replace'))).replace('\\\\/','/')
+    # JSON escaped newlines delimit tokens; slash paths otherwise remain literal.
+    ancestors=[source.parent,*source.parent.parents]
+    ancestors=[a for a in ancestors if a==W or a.is_relative_to(W)]
+    for lineno,line in enumerate(content.splitlines(),1):
+        for match in pattern.finditer(line):
+            token=[REDACTED_SECRET]'file://').strip()
+            if token.rsplit('/',1)[-1] not in NAMES: continue
+            matches=set()
+            if token.startswith('/'):
+                if token in candidates: matches.add(token)
+                # A copied page may retain the old workspace prefix.
+                marker='RubinLAT_data/test_tmp_phase3/'
+                if marker in token:
+                    [REDACTED_SECRET]
+            else:
+                normalized=os.path.normpath(token)
+                if '/' in normalized and not normalized.startswith('../'):
+                    matches.update(suffix.get(normalized,()))
+                for parent in ancestors:
+                    q=os.path.normpath(str(parent/token))
+                    if q in candidates:matches.add(q)
+            for q in matches:
+                if q not in kept:
+                    kept[q]={'source':str(source),'line':lineno,'reference':token}
+    if count and count%1000==0:print('Scanned',count,'text files; kept',len(kept),flush=True)
+delete={p:s for p,s in candidates.items() if p not in kept}
+delete.update(build)
+before=subprocess.check_output(['df','-g',str(W)],text=True)
+free_before=os.statvfs(W).f_bavail*os.statvfs(W).f_frsize
+meta={'type':'metadata','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'workspace':str(W),'hash_threshold_bytes':50000000,'df_before':before,'available_bytes_before':free_before,'fits_candidates':len(candidates),'build_files':len(build),'reference_source_files':len(sources),'kept_by_reference':len(kept),'skipped_symlinks':skipped,'build_directories':sorted(dirs,key=lambda s:(s.count('/'),s),reverse=True),'planned_files':len(delete),'planned_bytes':sum(s['size'] for s in delete.values()),'reference_policy':'All non-live JSON/JSONL/HTML/HTM/MD/RST/XML/IPYNB/CSV/YAML/YML/TXT, rg literal basename prefilter; absolute paths, workspace suffixes, relative-path suffixes, ancestor-relative paths; symlinks never traversed.'}
+safe(OUT)
+assert not OUT.exists(),'cleanup_c1 already exists; do not overwrite'
+OUT.mkdir()
+manifest=OUT/'MANIFEST.txt'
+with manifest.open('x') as f:
+    f.write('# C1 deletion manifest; JSON Lines; only type=file entries authorize unlink.\\n')
+    f.write(json.dumps(meta,sort_keys=True)+'\\n')
+    for i,(p,s) in enumerate(sorted(delete.items())):
+        safe(Path(p))
+        assert snap(Path(p))==s,'File changed during planning: '+p
+        row={'type':'file','path':p,**s}
+        if s['size']<50000000:
+            h=hashlib.sha256()
+            with open(p,'rb') as source:
+                for chunk in iter(lambda:source.read(1024*1024),b''):h.update(chunk)
+            row['sha256']=h.hexdigest()
+            assert snap(Path(p))==s,'File changed during hashing: '+p
+        f.write(json.dumps(row,sort_keys=True)+'\\n')
+        if i and i%10000==0:print('Manifest hashed',i,'files',flush=True)
+    f.flush();os.fsync(f.fileno())
+report=OUT/'REPORT.md'
+with report.open('x') as f:
+    f.write('C1: PARTIAL; files deleted 0; bytes freed 0; kept-by-reference '+str(len(kept))+'\\n\\n')
+    f.write('Manifest complete; deletion pending.\\n\\n')
+    f.write('Before cleanup (df -g):\\n\\n"'```text'"\\n'+before+'"'```'"\\n\\n')
+    f.write('Reference scan: '+meta['reference_policy']+'\\n\\n')
+    f.write('README.md:25 rebuild command: "'`python3 -m sphinx -W --keep-going -b html docs docs/_build/html`.'"\\n\\n')
+    f.write('Kept by reference (absolute file path → first matching source, line, literal reference):\\n\\n')
+    for p,r in sorted(kept.items()):
+        f.write('- "'`'"'+p+'"'` → `'"'+r['source']+':'+str(r['line'])+'"'`: `'"'+r['reference']+'"'`'"\\n')
+    f.write('\\nSymlinks preserved and not followed: '+str(len(skipped))+'.\\n')
+    for p in skipped:f.write('- "'`'"'+p+'"'`'"\\n')
+    f.flush();os.fsync(f.fileno())
+print(json.dumps({k:meta[k] for k in ['planned_files','planned_bytes','kept_by_reference','reference_source_files']},indent=2),flush=True)
+print('Manifest:',manifest,'bytes',manifest.stat().st_size,flush=True)
+
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+codex
+The bounded scan is progressing normally. It has checked 18,000 text files and identified more than 3,500 FITS files to retain because of path references. The manifest will include only the remaining eligible files.
+codex
+The scan has passed 75,000 files. About 8,000 FITS files are now marked for retention. I’ll list each retained path with a source reference in the report and verify that deletion removes only manifest entries.
+codex
+The bounded scan has passed 124,000 files. The first scanner has also resumed reporting progress, so I have not taken any process-control action. Cleanup will use the completed bounded scan and its manifest.
+ succeeded in 296070ms:
+Inventory: 25959 FITS; 2555 build files
+Reference-bearing text files: 165800
+Scanned 1000 text files; kept 151
+Scanned 2000 text files; kept 2941
+Scanned 3000 text files; kept 2965
+Scanned 4000 text files; kept 3022
+Scanned 5000 text files; kept 3079
+Scanned 6000 text files; kept 3131
+Scanned 7000 text files; kept 3192
+Scanned 8000 text files; kept 3243
+Scanned 9000 text files; kept 3280
+Scanned 10000 text files; kept 3307
+Scanned 11000 text files; kept 3328
+Scanned 12000 text files; kept 3374
+Scanned 13000 text files; kept 3413
+Scanned 14000 text files; kept 3452
+Scanned 15000 text files; kept 3486
+Scanned 16000 text files; kept 3497
+Scanned 17000 text files; kept 3510
+Scanned 18000 text files; kept 3525
+Scanned 19000 text files; kept 3550
+Scanned 20000 text files; kept 3586
+Scanned 21000 text files; kept 3605
+Scanned 22000 text files; kept 3677
+Scanned 23000 text files; kept 3722
+Scanned 24000 text files; kept 3776
+Scanned 25000 text files; kept 3830
+Scanned 26000 text files; kept 3863
+Scanned 27000 text files; kept 3898
+Scanned 28000 text files; kept 3917
+Scanned 29000 text files; kept 3975
+Scanned 30000 text files; kept 4037
+Scanned 31000 text files; kept 4137
+Scanned 32000 text files; kept 4260
+Scanned 33000 text files; kept 4383
+Scanned 34000 text files; kept 4428
+Scanned 35000 text files; kept 4583
+Scanned 36000 text files; kept 4662
+Scanned 37000 text files; kept 4722
+Scanned 38000 text files; kept 4779
+Scanned 39000 text files; kept 4831
+Scanned 40000 text files; kept 4920
+Scanned 41000 text files; kept 5006
+Scanned 42000 text files; kept 5096
+Scanned 43000 text files; kept 5161
+Scanned 44000 text files; kept 5265
+Scanned 45000 text files; kept 5345
+Scanned 46000 text files; kept 5400
+Scanned 47000 text files; kept 5469
+Scanned 48000 text files; kept 5558
+Scanned 49000 text files; kept 5639
+Scanned 50000 text files; kept 5727
+Scanned 51000 text files; kept 5806
+Scanned 52000 text files; kept 5902
+Scanned 53000 text files; kept 5979
+Scanned 54000 text files; kept 6058
+Scanned 55000 text files; kept 6103
+Scanned 56000 text files; kept 6179
+Scanned 57000 text files; kept 6280
+Scanned 58000 text files; kept 6371
+Scanned 59000 text files; kept 6493
+Scanned 60000 text files; kept 6617
+Scanned 61000 text files; kept 6673
+Scanned 62000 text files; kept 6809
+Scanned 63000 text files; kept 6903
+Scanned 64000 text files; kept 6996
+Scanned 65000 text files; kept 7084
+Scanned 66000 text files; kept 7188
+Scanned 67000 text files; kept 7298
+Scanned 68000 text files; kept 7375
+Scanned 69000 text files; kept 7463
+Scanned 70000 text files; kept 7560
+Scanned 71000 text files; kept 7664
+Scanned 72000 text files; kept 7771
+Scanned 73000 text files; kept 7824
+Scanned 74000 text files; kept 7867
+Scanned 75000 text files; kept 7957
+Scanned 76000 text files; kept 8086
+Scanned 77000 text files; kept 8202
+Scanned 78000 text files; kept 8282
+Scanned 79000 text files; kept 8383
+Scanned 80000 text files; kept 8478
+Scanned 81000 text files; kept 8576
+Scanned 82000 text files; kept 8657
+Scanned 83000 text files; kept 8790
+Scanned 84000 text files; kept 8904
+Scanned 85000 text files; kept 9028
+Scanned 86000 text files; kept 9096
+Scanned 87000 text files; kept 9206
+Scanned 88000 text files; kept 9308
+Scanned 89000 text files; kept 9380
+Scanned 90000 text files; kept 9439
+Scanned 91000 text files; kept 9539
+Scanned 92000 text files; kept 9622
+Scanned 93000 text files; kept 9710
+Scanned 94000 text files; kept 9819
+Scanned 95000 text files; kept 9926
+Scanned 96000 text files; kept 10015
+Scanned 97000 text files; kept 10071
+Scanned 98000 text files; kept 10139
+Scanned 99000 text files; kept 10187
+Scanned 100000 text files; kept 10247
+Scanned 101000 text files; kept 10318
+Scanned 102000 text files; kept 10385
+Scanned 103000 text files; kept 10473
+Scanned 104000 text files; kept 10584
+Scanned 105000 text files; kept 10654
+Scanned 106000 text files; kept 10720
+Scanned 107000 text files; kept 10795
+Scanned 108000 text files; kept 10855
+Scanned 109000 text files; kept 10910
+Scanned 110000 text files; kept 10961
+Scanned 111000 text files; kept 11034
+Scanned 112000 text files; kept 11089
+Scanned 113000 text files; kept 11143
+Scanned 114000 text files; kept 11257
+Scanned 115000 text files; kept 11312
+Scanned 116000 text files; kept 11381
+Scanned 117000 text files; kept 11472
+Scanned 118000 text files; kept 11561
+Scanned 119000 text files; kept 11664
+Scanned 120000 text files; kept 11748
+Scanned 121000 text files; kept 11811
+Scanned 122000 text files; kept 11857
+Scanned 123000 text files; kept 11951
+Scanned 124000 text files; kept 12009
+Scanned 125000 text files; kept 12072
+Scanned 126000 text files; kept 12094
+Scanned 127000 text files; kept 12094
+Scanned 128000 text files; kept 12111
+Scanned 129000 text files; kept 12145
+Scanned 130000 text files; kept 12156
+Scanned 131000 text files; kept 12167
+Scanned 132000 text files; kept 12182
+Scanned 133000 text files; kept 12193
+Scanned 134000 text files; kept 12212
+Scanned 135000 text files; kept 12227
+Scanned 136000 text files; kept 12239
+Scanned 137000 text files; kept 12264
+Scanned 138000 text files; kept 12298
+Scanned 139000 text files; kept 12363
+Scanned 140000 text files; kept 12474
+Scanned 141000 text files; kept 12557
+Scanned 142000 text files; kept 12643
+Scanned 143000 text files; kept 12725
+Scanned 144000 text files; kept 12768
+Scanned 145000 text files; kept 12802
+Scanned 146000 text files; kept 12854
+Scanned 147000 text files; kept 12898
+Scanned 148000 text files; kept 12951
+Scanned 149000 text files; kept 12951
+Scanned 150000 text files; kept 12975
+Scanned 151000 text files; kept 12999
+Scanned 152000 text files; kept 13076
+Scanned 153000 text files; kept 13239
+Scanned 154000 text files; kept 13478
+Scanned 155000 text files; kept 13598
+Scanned 156000 text files; kept 13682
+Scanned 157000 text files; kept 13795
+Scanned 158000 text files; kept 13908
+Scanned 159000 text files; kept 13960
+Scanned 160000 text files; kept 14036
+Scanned 161000 text files; kept 14063
+Scanned 162000 text files; kept 14175
+Scanned 163000 text files; kept 14294
+Scanned 164000 text files; kept 14437
+Scanned 165000 text files; kept 14532
+Manifest hashed 10000 files
+{
+  "planned_files": 13943,
+  "planned_bytes": 1632596859,
+  "kept_by_reference": 14571,
+  "reference_source_files": 165800
+}
+Manifest: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/cleanup_c1/MANIFEST.txt bytes 9626262
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+import json,collections
+from pathlib import Path
+w=Path.cwd();p=w/'RubinLAT_data/test_tmp_phase3/cleanup_c1/MANIFEST.txt'
+rows=[json.loads(s) for s in p.read_text().splitlines() if not s.startswith('#')];meta=rows[0];files=rows[1:]
+groups=collections.defaultdict(lambda:[0,0])
+for r in files:
+ parts=Path(r['path']).relative_to(w).parts
+ key='docs/_build' if parts[0]=='docs' else parts[2]
+ groups[key][0]+=1;groups[key][1]+=r['size']
+ assert ('sha256' in r)==(r['size']<50000000)
+print('Manifest totals by folder (files, bytes):')
+for k,v in sorted(groups.items()):print(k,*v)
+print('Largest FITS selected:')
+for r in sorted((r for r in files if '/docs/_build/' not in r['path']),key=lambda r:r['size'],reverse=True)[:6]: print(r['size'],r['path'])
+print('Report first line:',(p.parent/'REPORT.md').read_text().splitlines()[0])
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 170ms:
+Manifest totals by folder (files, bytes):
+docs/_build 2555 1253676254
+p4b 1124 28913384
+p4b_verify 251 5973305
+parallel_p1 2232 63217810
+parallel_p2 1417 36487330
+round13_replay 2680 68516420
+tsmaps_p3 1431 117798370
+xrtpages_p4 1972 50785640
+xrtpages_p4_verify 281 7228346
+Largest FITS selected:
+16548480 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real/data/r5_runs/1/663325714399432da2a4209ce9e34887/bin/ltcube.fits
+16548480 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real_checks/nice10_orchestrator/data/r5_runs/1/3256043e8f164382ba5fb5c3ae81a344/bin/ltcube.fits
+16548480 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real_checks/nice10_orchestrator/data/r5_runs/1/3256043e8f164382ba5fb5c3ae81a344/cum/ltcube.fits
+16548480 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real_checks/nice10_orchestrator/data/r5_runs/10/389fc58f596f4d90901bf1a2c30315ae/cum/ltcube.fits
+2842560 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real/data/r5_runs/1/663325714399432da2a4209ce9e34887/bin/ft2.fits
+2842560 /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/tsmaps_p3/real_checks/nice10_orchestrator/data/r5_runs/1/3256043e8f164382ba5fb5c3ae81a344/bin/ft2.fits
+Report first line: C1: PARTIAL; files deleted 0; bytes freed 0; kept-by-reference 14571
+
+codex
+The manifest is written and checked: 13,943 files totaling 1,632,596,859 bytes are selected for deletion, and 14,571 FITS files are retained by reference. I’ll now delete the manifest entries, remove the empty `docs/_build` directories, and verify preservation and free space.
+exec
+/bin/zsh -lc "python3 -u - <<'PY'
+import os,json,stat,hashlib,subprocess,datetime,collections
+from pathlib import Path
+W=Path('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline')
+BASE=W/'RubinLAT_data/test_tmp_phase3'
+OUT=BASE/'cleanup_c1'
+GROUPS='parallel_p1 parallel_p2 tsmaps_p3 xrtpages_p4 xrtpages_p4_verify p4b p4b_verify docs_d1_verify round13_replay ebl_study ebl_verify'.split()
+NAMES=set('srcmaps.fits ft2.fits sc.fits sc_0000.fits sc0.fits sc1.fits bexpmap.fits expmap.fits ltcube.fits ph.fits ph_0000.fits gtmktime.fits selected.fits joined.fits joined_ft2.fits corrected_ft2.fits bad.fits diffrsp.fits'.split())
+BUILD=W/'docs/_build'
+manifest=OUT/'MANIFEST.txt';report=OUT/'REPORT.md'
+rows=[json.loads(line) for line in manifest.read_text().splitlines() if line and not line.startswith('#')]
+meta=rows[0];entries=rows[1:]
+assert meta['type']=='metadata' and all(e['type']=='file' for e in entries)
+assert len(entries)==meta['planned_files']
+assert len(set(e['path'] for e in entries))==len(entries)
+assert sum(e['size'] for e in entries)==meta['planned_bytes']
+receipt=report.read_text()
+assert receipt.startswith('C1: PARTIAL; files deleted 0;')
+def safe(p):
+    assert p.is_absolute() and p==Path(os.path.normpath(str(p))) and p.is_relative_to(W)
+    for q in [p,*p.parents]:
+        if q==W.parent:break
+        assert not q.is_symlink(),'Symlink: '+str(q)
+def allowed(p):
+    return p.is_relative_to(BUILD) or (p.name in NAMES and any(p.is_relative_to(BASE/g) for g in GROUPS))
+def unchanged(e):
+    p=Path(e['path']);safe(p);assert allowed(p),str(p)
+    s=p.lstat()
+    assert stat.S_ISREG(s.st_mode),str(p)
+    for key,val in [('size',s.st_size),('dev',s.st_dev),('ino',s.st_ino),('mtime_ns',s.st_mtime_ns),('blocks',s.st_blocks),('nlink',s.st_nlink)]:
+        assert val==e[key],'Changed '+key+': '+str(p)
+def inventory():
+    found=set()
+    for root in [*(BASE/g for g in GROUPS),BUILD]:
+        if not root.exists():continue
+        safe(root)
+        for d,ds,fs in os.walk(root,followlinks=False):
+            for dn in ds[:]:
+                p=Path(d)/dn
+                if p.is_symlink():found.add(str(p));ds.remove(dn)
+            for fn in fs:found.add(str(Path(d)/fn))
+    return found
+print('Validating every manifest path and file identity.',flush=True)
+for e in entries:unchanged(e)
+before_paths=inventory()
+expected=set(e['path'] for e in entries)
+assert expected<=before_paths
+df_before=subprocess.check_output(['df','-g',str(W)],text=True)
+v=os.statvfs(W);available_before=v.f_bavail*v.f_frsize
+deleted=[];errors=[];removed_dirs=[]
+try:
+    for i,e in enumerate(entries):
+        unchanged(e)
+        # Direct absolute literal path from the written manifest; no shell,
+        # no wildcard expansion, no recursive-delete operation.
+        os.unlink(e['path'])
+        deleted.append(e)
+        if i and i%5000==0:print('Deleted',len(deleted),'manifest files',flush=True)
+    for d in meta['build_directories']:
+        p=Path(d)
+        assert p==BUILD or p.is_relative_to(BUILD)
+        safe(p)
+        os.rmdir(d) # Explicit recorded directory, empty-only; never recursive.
+        removed_dirs.append(d)
+except Exception as exc:
+    errors.append(type(exc).__name__+': '+str(exc))
+after_paths=inventory()
+actual_removed=before_paths-after_paths
+deleted_paths=set(e['path'] for e in deleted)
+if actual_removed"'!=deleted_paths:errors.append('"'Inventory mismatch: observed removals differ from successful manifest unlinks.')
+if deleted_paths"'!=expected:errors.append('"'Not every manifest entry was deleted.')
+if BUILD.exists():errors.append('docs/_build still exists.')
+if expected & after_paths:errors.append('Manifest entries remain.')
+added_paths=after_paths-before_paths
+df_after=subprocess.check_output(['df','-g',str(W)],text=True)
+v=os.statvfs(W);available_after=v.f_bavail*v.f_frsize
+freed=sum(e['size'] for e in deleted)
+allocated=sum(e['blocks']*512 for e in deleted)
+status='PARTIAL' if errors else 'DONE'
+first=f\"C1: {status}; files deleted {len(deleted)}; bytes freed {freed}; kept-by-reference {meta['kept_by_reference']}\"
+# Preserve the full kept-reference list from the planning report.
+kept_section=receipt[receipt.index('Kept by reference ('):]
+body=first+'\\n\\n'
+body+=f\"Completed UTC: {datetime.datetime.now(datetime.timezone.utc).isoformat()}.\\n\\n\"
+body+=f\"Deleted exactly {len(deleted)} regular files using absolute paths read from MANIFEST.txt; removed {len(removed_dirs)} empty generated-build directories. All non-manifest file paths in the approved folders remained present ({len(before_paths-expected)} preserved entries; {len(added_paths)} additions observed).\\n\\n\"
+body+=f\""'`bytes freed` is the sum of removed file lengths: {freed} bytes ({freed/10**9:.3f} GB; {freed/2**30:.3f} GiB). Their reported allocated blocks totaled {allocated} bytes. Actual available-space change was {available_after-available_before} bytes; APFS sharing/snapshots and concurrent live activity can make this differ from file lengths.'"\\n\\n\"
+body+='Before deletion (df -g):\\n\\n"'```text'"\\n'+df_before+'"'```'"\\n\\nAfter deletion (df -g):\\n\\n"'```text'"\\n'+df_after+'"'```'"\\n\\n'
+body+='Initial planning measurement (df -g):\\n\\n"'```text'"\\n'+meta['df_before']+'"'```'"\\n\\n'
+body+=f\"Reference scan examined {meta['reference_source_files']} text files containing candidate basenames. \"+meta['reference_policy']+' All live root directories were excluded from traversal, reference scans, and deletion. No network, git, or pre-existing process control was used.\\n\\n'
+body+='Files smaller than 50,000,000 bytes have SHA-256 values in the pre-deletion manifest; larger files have size and identity metadata only. File identity, size, modification time, link count, allocation and symlink-free ancestry were checked before deletion.\\n\\n'
+body+='README.md:25 rebuild command: "'`python3 -m sphinx -W --keep-going -b html docs docs/_build/html`.'"\\n\\n'
+body+='Manifest SHA-256: "'`'"'+hashlib.sha256(manifest.read_bytes()).hexdigest()+'"'`.'"\\n\\n'
+if errors:body+='Errors:\\n\\n'+''.join('- '+e+'\\n' for e in errors)+'\\n'
+body+=kept_section
+with report.open('w') as f:f.write(body);f.flush();os.fsync(f.fileno())
+print(first,flush=True);print(df_before,df_after,sep='\\n',flush=True)
+print('Preservation inventory:',len(before_paths-expected),'retained entries; errors:',errors,flush=True)
+
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 64803ms:
+Deleted 5001 manifest files
+Deleted 10001 manifest files
+C1: DONE; files deleted 13943; bytes freed 1632596859; kept-by-reference 14571
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1792        18    99% 7666030 190377120    4%   /System/Volumes/Data
+
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1789        19    99% 7651011 206443520    4%   /System/Volumes/Data
+
+Preservation inventory: 694458 retained entries; errors: []
+
+codex
+Deletion and preservation checks passed: 13,943 files were removed, and all 694,458 non-manifest entries remained present. `df -g` rose from 18 GB immediately before deletion to 19 GB afterward, so free space is still below the daemon’s 20 GB floor. All requested cleanup is complete.
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('RubinLAT_data/test_tmp_phase3/cleanup_c1/REPORT.md')
+s=p.read_text();print(s[:s.index('Kept by reference (')])
+print('docs/_build exists:',Path('docs/_build').exists())
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 0ms:
+C1: DONE; files deleted 13943; bytes freed 1632596859; kept-by-reference 14571
+
+Completed UTC: 2026-11-05T14:59:30.454653+00:00.
+
+Deleted exactly 13943 regular files using absolute paths read from MANIFEST.txt; removed 821 empty generated-build directories. All non-manifest file paths in the approved folders remained present (694458 preserved entries; 0 additions observed).
+
+`bytes freed` is the sum of removed file lengths: 1632596859 bytes (1.633 GB; 1.520 GiB). Their reported allocated blocks totaled 1664528384 bytes. Actual available-space change was 1679360000 bytes; APFS sharing/snapshots and concurrent live activity can make this differ from file lengths.
+
+Before deletion (df -g):
+
+```text
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1792        18    99% 7666030 190377120    4%   /System/Volumes/Data
+```
+
+After deletion (df -g):
+
+```text
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1789        19    99% 7651011 206443520    4%   /System/Volumes/Data
+```
+
+Initial planning measurement (df -g):
+
+```text
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1792        18    99% 7666026 190705040    4%   /System/Volumes/Data
+```
+
+Reference scan examined 165800 text files containing candidate basenames. All non-live JSON/JSONL/HTML/HTM/MD/RST/XML/IPYNB/CSV/YAML/YML/TXT, rg literal basename prefilter; absolute paths, workspace suffixes, relative-path suffixes, ancestor-relative paths; symlinks never traversed. All live root directories were excluded from traversal, reference scans, and deletion. No network, git, or pre-existing process control was used.
+
+Files smaller than 50,000,000 bytes have SHA-256 values in the pre-deletion manifest; larger files have size and identity metadata only. File identity, size, modification time, link count, allocation and symlink-free ancestry were checked before deletion.
+
+README.md:25 rebuild command: `python3 -m sphinx -W --keep-going -b html docs docs/_build/html`.
+
+Manifest SHA-256: `4b5e218a800c51bb54e37fbcb5f5ee96a40e9ecb247a95e9ea01035476a2df95`.
+
+
+docs/_build exists: False
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+p=Path('/Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/cleanup_c1/REPORT.md')
+s=p.read_text().replace('Initial planning measurement (df -g):','Manifest-planning measurement (df -g):',1)
+addition='''Initial preflight measurement (df -g), before the reference scans:
+
+"'```text
+Filesystem   1G-blocks Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5      1858 1792        19    99% 7663485 203413840    4%   /System/Volumes/Data
+```
+
+The post-cleanup 19 GB available remains below the stated 20 GB daemon floor. No additional deletion outside the approved manifest was attempted.
+
+Operational note at report finalization: an earlier read-only reference scanner (tool execution session 31213) remains active. A bounded replacement completed the reference scan used for this manifest. No process-control action was taken; permission to cancel only the earlier scanner was requested because the brief prohibits touching any process, and no answer had arrived. Its output creation uses an existing-directory refusal and exclusive file creation, so it cannot overwrite the completed manifest or report. It contains no deletion code.
+
+'"'''
+s=s.replace('Kept by reference (',addition+'Kept by reference (',1)
+p.write_text(s)
+print(s.splitlines()[0])
+print('Report finalized:',p)
+PY" in /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline
+ succeeded in 0ms:
+C1: DONE; files deleted 13943; bytes freed 1632596859; kept-by-reference 14571
+Report finalized: /Users/salim/Desktop/Projects/RubinLAT/RubinLAT_data/worktrees/orcus-pipeline/RubinLAT_data/test_tmp_phase3/cleanup_c1/REPORT.md
+
+codex
+C1: DONE. Deleted **13,943 files** totaling **1,632,596,859 bytes**; retained **14,571** by reference. Preservation checks passed.
+
+`df -g`: **18 → 19 GB free**, still below the 20 GB floor.
+
+[Report](RubinLAT_data/test_tmp_phase3/cleanup_c1/REPORT.md) · [Manifest](RubinLAT_data/test_tmp_phase3/cleanup_c1/MANIFEST.txt)
+
+An earlier read-only scanner remains running. Cancellation approval is pending because your brief prohibits touching any process.
+2026-11-05T15:00:50.729320Z ERROR codex_core::session: failed to record rollout items: thread 01a1ac26-bec3-7ce3-b53d-a2180736c21f not found
+tokens used
+49,709
+C1: DONE. Deleted **13,943 files** totaling **1,632,596,859 bytes**; retained **14,571** by reference. Preservation checks passed.
+
+`df -g`: **18 → 19 GB free**, still below the 20 GB floor.
+
+[Report](RubinLAT_data/test_tmp_phase3/cleanup_c1/REPORT.md) · [Manifest](RubinLAT_data/test_tmp_phase3/cleanup_c1/MANIFEST.txt)
+
+An earlier read-only scanner remains running. Cancellation approval is pending because your brief prohibits touching any process.
