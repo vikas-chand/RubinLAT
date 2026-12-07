@@ -1,7 +1,15 @@
-# EBL labelling
+# Observed spectra and EBL
 
-The current product likelihood uses the target power-law model. It does not correct the displayed spectrum for extragalactic background light (EBL). Interpret the displayed fluxes as observed fluxes.
+RubinLAT's displayed fluxes are **observed, not EBL-corrected**. The current product likelihood uses a target power-law model and does not apply an extragalactic background light (EBL) attenuation correction. Do not interpret a Spectrum page as an intrinsic, de-absorbed spectrum.
 
-The PI requested the explicit wording “observed, not EBL-corrected” and finer energy bins in round 14. These page changes are **not yet built**. The stored Spectrum examples retain six logarithmic bands from 0.1 to 100 GeV. An EBL study figure in the status-report directory is not a released Spectrum product; this guide does not substitute it for one.
+## Energy bands in the released examples
 
-No numerical attenuation or source redshift is inferred here. Use the actual stored band limits and QC flags. See [Spectrum](../products/spectrum.md).
+The stored Spectrum examples contain **six logarithmic bands from 0.1 to 100 GeV**. Always use the band boundaries and quality flags in the selected record; no attenuation value or source redshift is inferred by this guide. See [Spectrum](../products/spectrum.md) for the individual band measurements and limits.
+
+The [spectrum implementation](../_static/source/engine/product_science.py) defines the bands and fixed-index fits; the [likelihood implementation](../_static/source/engine/product_likelihood.py) calculates their measurements.
+
+## Current limits
+
+The current product pages may omit an explicit EBL label. Finer energy bins and consistent product-page labelling are not implemented in the reviewed source. The interpretation above applies to the existing products.
+
+Separate EBL study figures are not released Spectrum products and must not be substituted for a stored Spectrum result.

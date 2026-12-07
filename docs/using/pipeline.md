@@ -1,42 +1,100 @@
 # Running the pipeline
 
-## Schedule from Orcus
+The checkpoint workflow polls Orcus, stores snapshots, creates plans and processes them into revisioned products. Use `schedule` to update the plan and `daemon` to poll and run it continuously. The older `poll` command populates the original registry; it is not the checkpoint scheduler.
 
-`poll` is the legacy registry ingestion command. The R5 `schedule` command handles admission and checkpoint plans. `schedule --dry-run` previews stored snapshots without polling. A normal schedule can query Orcus, write state and create plans; it is not a dry run.
+## Before you start
 
-Select an independent prepared data root with `RUBINLAT_DATA` before any operational command. On the configured live root, schedule and daemon refuse without `--live`. D1 never uses that override.
+Complete the [science installation](../installation.md#prepare-a-science-environment) and select an explicit, writable `RUBINLAT_DATA` directory. Normal scheduling needs Orcus credentials. Analysis also needs Fermitools, its diffuse files and the selected catalog. A daemon requires `RUBINLAT_AUTOFIX_COMMAND`, a JSON argument list for an installed repair worker; see [Repair and incident decisions](#repair-and-incident-decisions) before enabling it.
+
+The commands below run from the repository root with the science environment active. Set `RUBINLAT_DATA` once in that shell, for example:
+
+```bash
+export RUBINLAT_DATA="$PWD/../RubinLAT_data_work"
+```
+
+The scheduler refuses the checkout's default `RubinLAT_data/` root unless you supply `--live`. This also applies to `schedule --dry-run`; a different root avoids that guard. `--live` authorizes use of the protected root and enables early catalog verification. It is not a switch between network and offline operation.
+
+## Preview a plan
+
+Use an existing prepared ledger copy for a meaningful preview:
 
 ```bash
 python -m engine.rubinlat_orcus schedule --dry-run
 python -m engine.rubinlat_orcus status
 ```
 
-## Start a daemon
+The preview reads stored snapshots without polling Orcus, changing the ledger or running science. It reports classes, holds, proposed checkpoint counts and estimated lane-hours. Missing snapshots, unresolved trigger clocks and missing timing evidence remain pending. Hold-scenario costs are conditional estimates, not invented trigger times or optical brackets. An empty data root contains nothing useful to preview.
 
-Once a writable scratch root, catalog, credentials and approved repair command are configured, the CLI accepts:
+## Poll and schedule
+
+Once the operational data root and credentials are ready:
+
+```bash
+python -m engine.rubinlat_orcus schedule
+```
+
+This command performs Orcus GET requests, writes fresh snapshots and reconciles checkpoint plans in the ledger. It does not process the planned fits. Credential loading precedes schema initialization. In `--live` mode, catalog verification also precedes polling and schema changes. Unknown classes or unresolved brackets and clocks can hold an event; a held event is not an upper limit.
+
+## Run one daemon cycle
+
+After configuring the repair worker, a bounded example is:
 
 ```bash
 python -m engine.rubinlat_orcus daemon --workers 2 --max-per-cycle 2 --once
 ```
 
-This command can download and fit data; it is not an offline tutorial command. The default worker count is 1. The `--workers` value overrides `RUBINLAT_R5_WORKERS`. FSSC query concurrency is a separate setting, default 2. This machine is memory-tight; account for the coordinator and child processes, not just worker slots. D1 runs no daemon.
+This polls Orcus and can download LAT data, run fits, write products and perform cleanup. `--once` stops after one cycle and drains work already in flight. `--max-per-cycle 2` limits checkpoint claims in that cycle; it does not promise two completed results or impose a two-fit limit, because each checkpoint can include bin and cumulative work. Remove `--once` for repeated cycles.
 
-The coordinator owns scheduling and claims. Workers run checkpoint jobs in separate processes. The heartbeat is `state/daemon_heartbeat.json`; parallel logs are `logs/r5_parallel.jsonl`. `status` reports legacy/R5 states and backlog estimates. An estimate is not measured throughput.
+| Control | Default | Meaning |
+|---|---|---|
+| `--workers` | `RUBINLAT_R5_WORKERS`, otherwise **1** | One worker uses the serial loop; higher values spawn checkpoint workers. Valid range: **1–256**. |
+| `--fssc-concurrency` | `RUBINLAT_FSSC_CONCURRENCY`, otherwise **2** | Separate limit on concurrent FSSC queries, shared within the data root. Valid range: **1–16**. |
+| `--interval` | **600 s** | Cycle interval. Must be finite and positive. |
+| `--max-cycle-seconds` | **1800 s** | Each polling or claim phase has a budget of `min(interval, max_cycle_seconds)`. This is not a hard timeout for a running fit. Must be finite and positive. |
+| `--max-per-cycle` | No count limit | Maximum claims per cycle; a supplied value must be nonnegative. |
+| `RUBINLAT_R5_MIN_FREE_GB` | **50 GiB** | Free-space floor for new claims; the code multiplies the configured value by 1024³. |
+
+Explicit worker and FSSC-concurrency flags take precedence over their environment variables. More checkpoint workers do not raise the FSSC-query limit. The development Mac was memory constrained; choose concurrency for the actual host rather than treating this two-worker example as a measured capacity recommendation.
+
+## Monitor progress
+
+The coordinator owns scheduling and claims. In parallel mode, child processes run checkpoint workers. Inspect these files beneath the selected data root:
+
+| Output | What it tells you |
+|---|---|
+| `state/daemon_heartbeat.json` | Cycle progress, queue state, errors, disk admission and restart status. |
+| `logs/r5_parallel.jsonl` | Parallel-worker lifecycle and coordination events. |
+| `logs/daemon_refusals.jsonl` | Daemon configuration or ownership refusals. |
+| `logs/r5_cleanup.jsonl` | Cleanup activity and disk-related events. |
+
+`python -m engine.rubinlat_orcus status` reports original-registry counts, checkpoint counts, event states and a backlog lane-hour estimate. For data containing only the original registry, the CLI retains its earlier status format. Backlog costs are estimates, not measured throughput.
 
 ## Stop, restart and recover
 
-The daemon handles SIGINT and SIGTERM. In parallel mode, the first signal stops new work and drains active items. A second stop signal aborts workers and requeues their items. Start the same command against the same independent root to resume. The worker lock prevents blanket recovery while workers remain alive; crashed claims return to the queue after their worker is gone.
+Use SIGINT or SIGTERM to request a stop. In parallel mode, the first signal stops new claims and lets in-flight work drain. A second signal kills workers and requeues their claims. Restart the same command against the same data root to resume.
 
-`requeue ITEM_ID --r5` is the explicit R5 recovery interface. Inspect the item and incident before using it. Remove neither lock files nor the ledger to force recovery.
+Live workers hold a shared worker lock, preventing a second coordinator from performing blanket recovery while those workers exist. Crashed claims are recovered only after the relevant worker is gone. Do not remove lock files or edit ledger rows as a recovery shortcut.
 
-## Refusals
+After inspecting and resolving an item's incident or configuration problem, requeue it with:
 
-The pipeline refuses the live root without its explicit flag, invalid worker counts, missing/unreadable catalog input, missing repair-command configuration, unsafe storage layouts and conflicting coordinator ownership. Low disk pauses new claims. Unknown classes, missing brackets and unresolved trigger clocks can hold individual events. Inspect the reason instead of turning a hold into an upper limit.
+```bash
+python -m engine.rubinlat_orcus requeue ITEM_ID --r5
+```
 
-## Autofix and ask-PI
+Replace `ITEM_ID` with the integer checkpoint item ID. Only `held_config`, `held`, `failed_infra` and `waiting_data` items can be requeued by this command.
 
-`RUBINLAT_AUTOFIX_COMMAND` is JSON argv, not a shell string. The configured worker may repair permitted plumbing in an isolated worktree. Science files and thresholds are protected. The supervisor verifies the candidate before integration. The current policy is automatic approval for allowed repairs, with one repair agent, two attempts per signature and ten launches per day.
+## Understand refusals and holds
 
-Configuration and science-policy questions go through the local ask-PI receipt. `incidents`, `approve ID` and `reject ID` expose incident handling in the CLI. Keyword receipts point to evidence; they do not decide a scientific ruling. The D1 build neither launches a repair agent nor changes incident state.
+Startup can refuse a protected root without `--live`, invalid worker or FSSC limits, a missing or malformed repair command, invalid intervals or policies, unsafe data layouts, or conflicting coordinator ownership. Live-mode startup also refuses an unreadable catalog. Missing science assets can fail later preflight or analysis on a separate root; choosing that root does not establish that its configuration is valid.
 
-See the [generated CLI](../reference/cli.md) for the full option set and defaults.
+Low disk space pauses new claims. Class, clock and bracket decisions can leave individual events on hold. Inspect the reported reason before retrying; neither a refusal nor a hold is a science measurement.
+
+## Repair and incident decisions
+
+`RUBINLAT_AUTOFIX_COMMAND` is a JSON argument list, not a shell command. The supervisor supports `{worktree}`, `{brief}`, `{bundle}`, `{id}` and `{base_sha}` substitutions for the configured worker. `{brief}` expands to the brief's text, not a filename. Select the actual worker executable and arguments for your deployment; a placeholder command does not provide a repair service.
+
+The worker proposes permitted plumbing edits in an isolated worktree. Science thresholds, protected checkpoint integration and existing tests are protected. The supervisor checks paths and verifies the candidate before integration. The current `AUTO_APPROVE = True` configuration permits automatic integration of allowed repairs after verification; it does not require a fresh approval for every repair. Limits are **one active agent**, **two attempts per signature** and **ten launches per UTC day**.
+
+Configuration and science questions can produce local decision receipts. Inspect `incidents`, then use `approve ID` or `reject ID` for a held incident when appropriate. Approval does not bypass verification or create a science ruling. Scientific changes require the relevant scientific decision and evidence.
+
+See the [CLI reference](../reference/cli.md) for parser defaults and the [configuration reference](../reference/configuration.md) for environment settings.

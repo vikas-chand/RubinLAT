@@ -1,33 +1,39 @@
-Generated from [SN2017egm SPECTRUM r5](../_static/gallery/data/live/products/SN2017egm/SPECTRUM/SPECTRUM.json). Record status: `built`; maturity: `PROVISIONAL`. This is a frozen demonstration record.
+<!-- availability -->
+```{note}
+The complete product record requires the separate data export. The field inventory below is retained with the documentation.
+```
+<!-- /availability -->
 
-<details><summary>Inspect the generated field and file inventory</summary>
+Example record: [SN2017egm SPECTRUM r5](../_static/gallery/data/live/products/SN2017egm/SPECTRUM/SPECTRUM.json). Record status: `built`; maturity: `PROVISIONAL`. This is a previously computed example, not a live follow-up result.
 
-| Number field | Type | Stored example |
+<details><summary>Inspect fields and associated files</summary>
+
+| Number field | Type | Example value (rounded) |
 |---|---|---|
 | `status` | str | `"built"` |
 | `failed_bands` | int | `0` |
 | `rows` | array | `6 entries` |
-| `rows[0].TS_raw` | float | `1.1219971808532136` |
-| `rows[0].TS_g2` | float | `1.1219971808532136` |
+| `rows[0].TS_raw` | float | `1.122` |
+| `rows[0].TS_g2` | float | `1.122` |
 | `rows[0].ts_dof` | int | `1` |
 | `rows[0].TS_free` | NoneType | `null` |
-| `rows[0].photon_flux` | float | `6.625510760922049e-09` |
-| `rows[0].photon_flux_err` | float | `6.439242652702661e-09` |
-| `rows[0].energy_flux` | float | `1.7873067464032696e-12` |
-| `rows[0].energy_flux_err` | float | `1.7370781936966932e-12` |
-| `rows[0].npred` | float | `38.32092057858448` |
-| `rows[0].gamma` | float | `2.0` |
-| `rows[0].gamma_err` | float | `0.0` |
+| `rows[0].photon_flux` | float | `6.6255e-09` |
+| `rows[0].photon_flux_err` | float | `6.4392e-09` |
+| `rows[0].energy_flux` | float | `1.7873e-12` |
+| `rows[0].energy_flux_err` | float | `1.7371e-12` |
+| `rows[0].npred` | float | `38.321` |
+| `rows[0].gamma` | float | `2` |
+| `rows[0].gamma_err` | float | `0` |
 | `rows[0].gamma_fixed` | bool | `true` |
 | `rows[0].fit_status` | int | `0` |
 | `rows[0].fit_qc.ret_code` | int | `0` |
 | `rows[0].fit_qc.free_params` | array | `4 entries` |
 | `rows[0].fit_qc.free_params[0].source` | str | `"4FGL J1008.1+4706"` |
 | `rows[0].fit_qc.free_params[0].param` | str | `"Prefactor"` |
-| `rows[0].fit_qc.free_params[0].value` | float | `30.130897574353` |
-| `rows[0].fit_qc.free_params[0].error` | float | `74.57887126454841` |
+| `rows[0].fit_qc.free_params[0].value` | float | `30.131` |
+| `rows[0].fit_qc.free_params[0].error` | float | `74.579` |
 | `rows[0].fit_qc.free_params[0].min` | float | `0.0001` |
-| `rows[0].fit_qc.free_params[0].max` | float | `10000.0` |
+| `rows[0].fit_qc.free_params[0].max` | float | `10000` |
 | `rows[0].fit_qc.free_params[0].at_bound` | bool | `false` |
 | `rows[0].fit_qc.free_params[0].error_ok` | bool | `true` |
 | `rows[0].fit_qc.nuisance_at_bound` | array | `1 entries` |
@@ -39,64 +45,64 @@ Generated from [SN2017egm SPECTRUM r5](../_static/gallery/data/live/products/SN2
 | `rows[0].fit_qc.minuit.covariance_status` | int | `3` |
 | `rows[0].fit_qc.minuit.minimum_valid` | bool | `true` |
 | `rows[0].fit_qc.minuit.covariance_accurate` | bool | `true` |
-| `rows[0].fit_qc.minuit.edm` | float | `1.0232464718052432e-05` |
+| `rows[0].fit_qc.minuit.edm` | float | `1.0232e-05` |
 | `rows[0].fit_qc.status` | str | `"FAIL"` |
 | `rows[0].fit_qc_status` | str | `"FAIL"` |
 | `rows[0].normalization_fit_starts` | array | `1 entries` |
-| `rows[0].normalization_fit_starts[0].target_norm_start` | float | `1.0` |
-| `rows[0].normalization_fit_starts[0].nuisance_factor` | float | `1.0` |
+| `rows[0].normalization_fit_starts[0].target_norm_start` | float | `1` |
+| `rows[0].normalization_fit_starts[0].nuisance_factor` | float | `1` |
 | `rows[0].normalization_fit_starts[0].status` | int | `0` |
-| `rows[0].emin_mev` | float | `100.0` |
-| `rows[0].emax_mev` | float | `316.22776601683796` |
-| `rows[0].ul95_profile` | float | `1.7583104245729277e-08` |
-| `rows[0].ul95_bayesian` | float | `1.8378828312639437e-08` |
-| `rows[0].ul_reference_gamma` | float | `2.0` |
+| `rows[0].emin_mev` | float | `100` |
+| `rows[0].emax_mev` | float | `316.23` |
+| `rows[0].ul95_profile` | float | `1.7583e-08` |
+| `rows[0].ul95_bayesian` | float | `1.8379e-08` |
+| `rows[0].ul_reference_gamma` | float | `2` |
 | `rows[0].ul_cl` | float | `0.95` |
 | `rows[0].profile_status` | str | `"ok"` |
 | `rows[0].profile_flux` | array | `80 entries` |
 | `rows[0].profile_loglike` | array | `80 entries` |
 | `rows[0].profile_fit_status` | array | `80 entries` |
-| `rows[0].TS_raw_after_scan` | float | `1.1219971808532136` |
-| `rows[0].profile_peak_delta` | float | `-0.0006536051951115951` |
-| `rows[0].profile_peak_loglike` | float | `-16479.165865153238` |
+| `rows[0].TS_raw_after_scan` | float | `1.122` |
+| `rows[0].profile_peak_delta` | float | `-0.00065361` |
+| `rows[0].profile_peak_loglike` | float | `-16479` |
 | `rows[0].profile_retry_attempts` | array | `0 entries` |
 | `rows[0].profile_grid_status` | str | `"COMPLETE"` |
 | `rows[0].profile_failed_indices` | array | `0 entries` |
 | `rows[0].bayesian_status` | str | `"ok"` |
 | `rows[0].bayesian_diagnostics.all_frozen` | bool | `false` |
 | `rows[0].bayesian_diagnostics.ul_frac` | float | `0.95` |
-| `rows[0].bayesian_diagnostics.ul_flux` | float | `1.8378828312639437e-08` |
-| `rows[0].bayesian_diagnostics.ul_value` | float | `2.687827945421455` |
-| `rows[0].bayesian_diagnostics.ul_trapz` | float | `2.729382194148131` |
-| `rows[0].bayesian_diagnostics.ul_spl` | float | `2.687827945421455` |
+| `rows[0].bayesian_diagnostics.ul_flux` | float | `1.8379e-08` |
+| `rows[0].bayesian_diagnostics.ul_value` | float | `2.6878` |
+| `rows[0].bayesian_diagnostics.ul_trapz` | float | `2.7294` |
+| `rows[0].bayesian_diagnostics.ul_spl` | float | `2.6878` |
 | `rows[0].bayesian_diagnostics.peak_fitstatus` | int | `0` |
-| `rows[0].bayesian_diagnostics.peak_value` | float | `0.9688790054696028` |
-| `rows[0].bayesian_diagnostics.peak_dvalue` | float | `0.9408682051551654` |
-| `rows[0].bayesian_diagnostics.peak_loglike` | float | `-16479.1658598719` |
+| `rows[0].bayesian_diagnostics.peak_value` | float | `0.96888` |
+| `rows[0].bayesian_diagnostics.peak_dvalue` | float | `0.94087` |
+| `rows[0].bayesian_diagnostics.peak_loglike` | float | `-16479` |
 | `rows[0].bayesian_diagnostics.prof_ul_frac1` | float | `0.95` |
-| `rows[0].bayesian_diagnostics.prof_ul_dlogL1` | float | `-1.920729410347062` |
-| `rows[0].bayesian_diagnostics.prof_ul_value1` | float | `2.8973571632803905` |
-| `rows[0].bayesian_diagnostics.prof_ul_frac2` | float | `0.8999999999999999` |
-| `rows[0].bayesian_diagnostics.prof_ul_dlogL2` | float | `-1.3527717270477064` |
-| `rows[0].bayesian_diagnostics.prof_ul_value2` | float | `2.5787508222270414` |
-| `rows[0].bayesian_diagnostics.flux_emin` | float | `100.0` |
-| `rows[0].bayesian_diagnostics.flux_emax` | float | `316.22776601683796` |
-| `rows[0].energy_ul95_profile` | float | `4.743295444904345e-12` |
-| `rows[0].energy_ul95_bayesian` | float | `4.957953464855087e-12` |
+| `rows[0].bayesian_diagnostics.prof_ul_dlogL1` | float | `-1.9207` |
+| `rows[0].bayesian_diagnostics.prof_ul_value1` | float | `2.8974` |
+| `rows[0].bayesian_diagnostics.prof_ul_frac2` | float | `0.9` |
+| `rows[0].bayesian_diagnostics.prof_ul_dlogL2` | float | `-1.3528` |
+| `rows[0].bayesian_diagnostics.prof_ul_value2` | float | `2.5788` |
+| `rows[0].bayesian_diagnostics.flux_emin` | float | `100` |
+| `rows[0].bayesian_diagnostics.flux_emax` | float | `316.23` |
+| `rows[0].energy_ul95_profile` | float | `4.7433e-12` |
+| `rows[0].energy_ul95_bayesian` | float | `4.958e-12` |
 | `rows[0].display` | str | `"QC_FAIL"` |
 | `rows[0].status` | str | `"built"` |
 | `rows[0].bin` | int | `0` |
-| `rows[0].energy_mev` | float | `177.82794100389228` |
-| `rows[0].e2dnde` | float | `1.5524524105970448e-12` |
-| `rows[0].e2dnde_err` | float | `1.5088071153047773e-12` |
-| `rows[0].e2dnde_ul95` | float | `4.119974075517573e-12` |
+| `rows[0].energy_mev` | float | `177.83` |
+| `rows[0].e2dnde` | float | `1.5525e-12` |
+| `rows[0].e2dnde_err` | float | `1.5088e-12` |
+| `rows[0].e2dnde_ul95` | float | `4.12e-12` |
 | `edges_mev` | array | `7 entries` |
-| `gamma` | float | `2.997900622841887` |
-| `gamma_err` | float | `0.38079315099406386` |
+| `gamma` | float | `2.9979` |
+| `gamma_err` | float | `0.38079` |
 | `gamma_fixed` | bool | `false` |
-| `TS_free` | float | `32.19321776509605` |
+| `TS_free` | float | `32.193` |
 
-Arrays of objects show their first element below the array count. The linked JSON retains all elements.
+Arrays show their length and the fields of the first object. The complete product record retains all elements and full numerical precision.
 
 | Retained file role | Filename | SHA256 |
 |---|---|---|
@@ -117,6 +123,6 @@ Arrays of objects show their first element below the array count. The linked JSO
 | figure png | `spectrum.png` | `63d777dafb0f0fbe1cccd2945f098fbef48a2a195ed6cb0f8b2a49a9d9902f06` |
 | figure pdf | `spectrum.pdf` | `5071a0acf833bebb5d1370f7a17183bf1c36913d6ef6963952d7eb9d0162f05a` |
 
-The full record stores each original path, byte count and checksum. The gallery resolves downloads inside its frozen copy; original absolute paths are provenance.
+The product record retains file locations, byte counts and SHA256 checksums. Original-input checksums and publication-copy checksums have different roles; see [provenance](../guides/provenance.md).
 
 </details>

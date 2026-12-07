@@ -1,19 +1,30 @@
-# PI rulings
+# Analysis and operating policies
 
-This table separates implemented policy from briefed work. The source comments and audit reports retain the scope of each ruling.
+This page collects the behavior that affects how an automatic follow-up is interpreted and operated. The linked guides explain the scientific consequences; the source links provide exact implementation details.
 
-| Date | Ruling and current disposition | Evidence |
+## Analysis policy
+
+| Area | Current behavior | Details |
 |---|---|---|
-| 2026-10-23 | Auto-approve permitted plumbing repairs; science remains protected. Implemented. | `engine/pipeline_config.py`; phase-1 report |
-| 2026-10-25 | Include a GenAI disclosure line. D1 identifies AI-assisted drafting and pending independent statement checking. | D1 brief, PI rule date |
-| 2026-10-26 | Freeze nuisances for windows >100000 s through 30 d. Implemented as MEDIUM. | `engine/r5_policy.py::recipe`; round 4 |
-| 2026-10-26 | “Cut now, template later”; apply the Sun cut to LONG, keep SHORT flag-only. Implemented. | rounds 6 and 8; `engine/r5_recipes.py` |
-| 2026-10-27 | Use a 15° Moon flag with no Moon cut; revisit with an ecliptic field. Implemented. | round 10; `engine/r5_policy.py` |
-| 2026-10-27 | Apply the one-error at-bound rule and neighbour warning. Implemented. | round 10; `engine/r5_qc.py`, `engine/r5_neighbours.py` |
-| 2026-10-27 / 2026-11-02 | EBL labels and fine energy bins. Round 14 briefed, not built. | round-14 brief |
-| 2026-11-03 | Run follow-up checkpoints in parallel. P1/P2 implemented; this machine now has a tighter process budget. | `engine/pipeline_config.py`; P1/P2 reports |
-| 2026-11-04 | Build maps for every flux bin and cumulative decade/final checkpoints, plus first trigger. P3 implemented. | `engine/r5_policy.py::position_due` |
-| 2026-11-04 | Use per-event product pages and an About-products guide. P4/P4b built; two presentation findings remain. | P4/P4b reports and verifier |
-| 2026-11-04 | BSD-3-Clause; copyright Vikas Chand and RubinLAT contributors. Applied in D1. | D1 addendum 1 |
+| Recipe selection | SHORT for windows ≤100000 s; MEDIUM above 100000 s through 30 d; LONG above 30 d. MEDIUM fixes nuisance parameters; LONG retains free diffuse and nearby catalog normalizations. | [Recipes](../guides/recipes.md) |
+| Primary measurement | Fixed Γ=2. A flux point requires `TS_g2 ≥ 4` and passing fit quality. The display rule is not a calibrated discovery threshold. | [Light curve](../products/lightcurve.md) |
+| Compute trigger | `TS_g2 ≥ 9` with passing fit quality in a measurement, or a recorded coincidence. This schedules extra analysis; it is not a trials-calibrated detection claim. | [Scheduling policy](../_static/source/engine/r5_policy.py) |
+| Sun | Warn when minimum separation is <25° by default. MEDIUM/LONG remove times with separation ≤25°; SHORT remains flag-only. | [Quality flags](../guides/quality.md) |
+| Moon | Warn when minimum separation is <15° by default; apply no time cut. An ecliptic-field assessment remains needed. | [Quality flags](../guides/quality.md) |
+| Fit bounds | Apply the 0.001 relative-distance and one-parameter-error checks; the target's lower normalization bound alone is exempt. | [Quality checks](../_static/source/engine/r5_qc.py) |
+| Neighbours | Evaluate the catalog-source aperture residual without changing the fitted likelihood or recipe. The warning is not corrected for multiple trials. | [Neighbour checks](../guides/quality.md#sun-moon-and-neighbouring-sources) |
+| Position maps | Make bin maps for flux points and cumulative maps at the selected decade/end checkpoints and first trigger. Map scheduling is separate from the spectrum trigger. | [Position](../products/position.md) |
+| Spectrum | Report observed fluxes without EBL correction. Finer energy bins and consistent EBL labelling on product pages are not implemented. | [Observed spectra and EBL](../guides/ebl.md) |
 
-The current TS_g2≥9 compute trigger remains in force. Trigger changes and PS maps are under consideration. A discussion or brief does not count as implementation.
+The current implementation uses TS maps. A changed compute threshold or a switch to PS maps is not implemented. MEDIUM/LONG reference validation, trials calibration and localization-systematic calibration remain incomplete; see [Validation](../validation.md).
+
+## Operation and publication
+
+| Area | Current behavior | Details |
+|---|---|---|
+| Parallel execution | Checkpoints can run in parallel worker processes. The default is one worker; a cluster backend is a separate deployment task. | [Configuration](configuration.md) |
+| Repairs | Eligible operational repairs may be auto-approved by the supplied configuration after checks. Science code remains protected; failed checks or restricted changes are held. | [Repair controller](../_static/source/engine/autofix.py) |
+| Product pages | Each event has product pages and an About-products guide. Two known presentation limits concern available data horizons and a missing demonstration index entry. | [Provenance](../guides/provenance.md#known-presentation-gaps) |
+| Distribution | BSD-3-Clause; copyright 2026 Vikas Chand and RubinLAT contributors. | [Citation and acknowledgements](../citation.md) |
+
+AI-assisted implementation and documentation are disclosed on the [citation page](../citation.md). Operational defaults and scientific validity are separate: a successful build or an automatically repaired run does not establish a scientific reference check.

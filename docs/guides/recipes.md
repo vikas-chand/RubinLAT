@@ -1,21 +1,33 @@
-# Recipe choice and long windows
+# Analysis recipes and validation limits
 
-The current R5 policy selects SHORT for durations ≤100000 s, MEDIUM for longer windows through 30 d, and LONG above 30 d. The [settings table](../reference/recipes.md) is generated from the code on each documentation build.
+RubinLAT chooses an analysis recipe from the **duration of each measurement window**. A checkpoint has a bin window and a cumulative window, so the two can use different recipes. The event class sets the follow-up horizon; it does not directly select the likelihood recipe. See [Checkpoints](../products/checkpoints.md) for the schedule and [Recipe settings](../reference/recipes.md) for the complete generated values.
 
-SHORT uses an unbinned target-plus-diffuse model. Its reference domain is 1300 s; longer SHORT intervals carry a validation warning. MEDIUM uses a binned model and freezes catalog sources at their catalog values and Galactic/isotropic normalizations at 1. LONG retains the SN-r3 model freedoms: Galactic and isotropic normalizations are free, and catalog normalizations within 3° can vary. LONG is **not a frozen-nuisance recipe** at `2026263`.
+## Which recipe is used?
 
-The main D1 brief described LONG as frozen. The implementation and the round-10 report disagree with that description: “LONG retains its existing likelihood freedoms”. This guide follows the source. The frozen-nuisance recipe applies to MEDIUM.
+| Recipe | Window duration | Model and free parameters | Validation scope |
+|---|---|---|---|
+| SHORT | ≤100000 s | Unbinned target plus diffuse emission; no 4FGL field sources. | The GRB reference domain is 1300 s. Longer SHORT windows carry a validation warning. |
+| MEDIUM | >100000 s through 30 d (2592000 s) | Binned model; catalog sources fixed at catalog values; Galactic and isotropic normalizations fixed at 1. | `NOT_VALIDATED`: no reference reproduction of this recipe with fixed nuisance parameters. |
+| LONG | >30 d (2592000 s) | Binned model; Galactic and isotropic normalizations free; catalog normalizations within 3° can vary. | `NOT_VALIDATED`: the LONG reproduction failed. |
 
-MEDIUM and LONG use the 25° Sun cut by default. SHORT remains flag-only. All three use Γ=2 for the primary measurement. MEDIUM/LONG request a separate free-index refinement at TS_g2≥10. That refinement does not overwrite the Γ=2 model or its flux and UL.
+MEDIUM and LONG apply a **25° Sun cut** by default. SHORT only flags Sun proximity. All three use **Γ=2** for the primary measurement. At **`TS_g2 ≥ 10`**, MEDIUM/LONG request a separate free-index refinement. It does not overwrite the Γ=2 model, flux or upper limit. A failed refinement does not by itself invalidate a separately passing fixed-index result.
 
-## SN 2017egm regression
+The generated settings include values inherited from the underlying analysis profiles. In particular, `ul_method=bayesian_calc_int_95` and SHORT's `target_index_free=true` do not describe the primary checkpoint measurement: the measurement explicitly fixes Γ=2 and displays `ul95_profile`. The Bayesian upper limit is retained as a separate diagnostic. See [the measurement implementation](../_static/source/engine/r5_recipes.py) and [quality flags](quality.md).
 
-The phase-0 isotropic energy-dispersion correction leaves the GRB and empty-field gates passing. It does not restore the SN reference gate: the corrected SN run has TS=32.1915763111 and Γ=2.9887986802, outside the frozen Γ interval [1.7,2.6]. A stored product marked built is not evidence that this reference reproduction passed.
+## Class horizons and held events
 
-The gallery SN light curve belongs to a legacy on-demand product. It is useful for reading fluxes and limits, but it does not validate the current R5 LONG recipe. MEDIUM has no reference reproduction; LONG remains labelled NOT_VALIDATED in the policy.
+The [class-horizon table](../reference/recipes.md#class-horizons) retains the policy values for every recognized family. A listed horizon is not a promise that the family is active. TDE, LFBOT and nova entries remain held for unresolved policy or clock information. Multiple recognized optical families produce a classification-conflict hold; the current scheduler does not combine broker probabilities into a mixed cadence. Missing trigger times, conflicting clocks and missing optical brackets also require the applicable admission policy to be satisfied.
+
+Source: [scheduling and recipe policy](../_static/source/engine/r5_policy.py), particularly `class_row`, `anchor_for`, `checkpoint_plan` and `recipe`.
+
+## SN 2017egm reference check
+
+After correcting the isotropic energy-dispersion treatment, the GRB and empty-field reference checks pass. The SN reference check still fails: the corrected result has **TS≈32.19** and **Γ≈2.99**, outside the required Γ interval **[1.7,2.6]**. A product marked `built` does not establish that the reference reproduction passed. The [validation page](../validation.md) links the result records with their full numerical precision.
+
+The example SN light curve was produced on demand. It illustrates how to read fluxes and limits, but does not validate the current LONG checkpoint recipe. MEDIUM still has no reference reproduction, and LONG retains its `NOT_VALIDATED` label.
 
 ```{figure} ../_static/examples/sn2017egm_lightcurve.png
 :alt: SN 2017egm stored light curve, archival replay
 
-SN 2017egm stored light curve, archival replay. The current page suppresses invalid bins; it does not establish LONG reference validation. Source: `RubinLAT_data/test_tmp_phase3/p4b/site/SN2017egm/lightcurve.png`. Frozen P4b export; no live result.
+SN 2017egm light curve from stored data. Invalid bins are suppressed. This example does not establish LONG reference validation and is not a live result.
 ```

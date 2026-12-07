@@ -1,10 +1,12 @@
-# CLI reference
+# Command-line reference
 
-Generated on every Sphinx build from the actual argparse construction statements. The extractor stops before argument parsing and command dispatch. No engine module is imported. Defaults below are parser defaults; environment-dependent resolution is described in [Configuration](configuration.md).
+Use these commands from the repository root in a prepared [science environment](../installation.md#prepare-a-science-environment). Start with [Running the pipeline](../using/pipeline.md) for scheduling and recovery.
+
+Help and defaults are extracted from the argument parsers without importing the engine or running a command. [Configuration](configuration.md) explains how environment values are resolved. Commands that acquire data or build products can write files and run Fermitools; `--help` only displays usage.
 
 ## rubinlat_orcus
 
-Source: [engine/rubinlat_orcus.py](../_static/source/engine/rubinlat_orcus.py).
+Source: [rubinlat_orcus.py](../_static/source/engine/rubinlat_orcus.py).
 
 ### rubinlat_orcus
 
@@ -24,8 +26,6 @@ options:
   -h, --help            show this help message and exit
 ```
 
-| Argument | Default | Required |
-|---|---|---|
 
 ### rubinlat_orcus poll
 
@@ -41,8 +41,8 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--groups` | `'13'` | False |
-| `--since` | `None` | False |
+| `--groups` | `'13'` | No |
+| `--since` | `None` | No |
 
 ### rubinlat_orcus run
 
@@ -57,8 +57,8 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--max` | `None` | False |
-| `--dry-run` | `False` | False |
+| `--max` | `None` | No |
+| `--dry-run` | `False` | No |
 
 ### rubinlat_orcus status
 
@@ -69,8 +69,6 @@ options:
   -h, --help  show this help message and exit
 ```
 
-| Argument | Default | Required |
-|---|---|---|
 
 ### rubinlat_orcus fssc-probe
 
@@ -84,7 +82,7 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--timeout` | `10.0` | False |
+| `--timeout` | `10.0` | No |
 
 ### rubinlat_orcus schedule
 
@@ -103,10 +101,10 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--dry-run` | `False` | False |
-| `--live` | `False` | False |
-| `--sun-flag-deg` | `None` | False |
-| `--sun-cut-deg` | `None` | False |
+| `--dry-run` | `False` | No |
+| `--live` | `False` | No |
+| `--sun-flag-deg` | `None` | No |
+| `--sun-cut-deg` | `None` | No |
 
 ### rubinlat_orcus daemon
 
@@ -138,15 +136,15 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--interval` | `600` | False |
-| `--once` | `False` | False |
-| `--max-per-cycle` | `None` | False |
-| `--max-cycle-seconds` | `1800` | False |
-| `--live` | `False` | False |
-| `--workers` | `None` | False |
-| `--fssc-concurrency` | `None` | False |
-| `--sun-flag-deg` | `None` | False |
-| `--sun-cut-deg` | `None` | False |
+| `--interval` | `600` | No |
+| `--once` | `False` | No |
+| `--max-per-cycle` | `None` | No |
+| `--max-cycle-seconds` | `1800` | No |
+| `--live` | `False` | No |
+| `--workers` | `None` | No |
+| `--fssc-concurrency` | `None` | No |
+| `--sun-flag-deg` | `None` | No |
+| `--sun-cut-deg` | `None` | No |
 
 ### rubinlat_orcus incidents
 
@@ -157,8 +155,6 @@ options:
   -h, --help  show this help message and exit
 ```
 
-| Argument | Default | Required |
-|---|---|---|
 
 ### rubinlat_orcus approve
 
@@ -174,7 +170,7 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `id` | `None` | True |
+| `id` | `None` | Yes |
 
 ### rubinlat_orcus reject
 
@@ -190,7 +186,7 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `id` | `None` | True |
+| `id` | `None` | Yes |
 
 ### rubinlat_orcus site
 
@@ -201,8 +197,6 @@ options:
   -h, --help  show this help message and exit
 ```
 
-| Argument | Default | Required |
-|---|---|---|
 
 ### rubinlat_orcus requeue
 
@@ -219,8 +213,8 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `item_id` | `None` | True |
-| `--r5` | `False` | False |
+| `item_id` | `None` | Yes |
+| `--r5` | `False` | No |
 
 ### rubinlat_orcus products
 
@@ -249,14 +243,14 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `id` | `None` | True |
-| `--products` | `'auto'` | False |
-| `--lc-bins` | `None` | False |
-| `--emin` | `100.0` | False |
-| `--emax` | `100000.0` | False |
-| `--flash-cap` | `100.0` | False |
-| `--live-coincidences` | `False` | False |
-| `--keep-srcmaps` | `False` | False |
+| `id` | `None` | Yes |
+| `--products` | `'auto'` | No |
+| `--lc-bins` | `None` | No |
+| `--emin` | `100.0` | No |
+| `--emax` | `100000.0` | No |
+| `--flash-cap` | `100.0` | No |
+| `--live-coincidences` | `False` | No |
+| `--keep-srcmaps` | `False` | No |
 
 ### rubinlat_orcus build
 
@@ -295,25 +289,25 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--name` | `None` | True |
-| `--t0` | `None` | True |
-| `--ra` | `None` | True |
-| `--dec` | `None` | True |
-| `--run-dir` | `None` | False |
-| `--classification` | `''` | False |
-| `--tstart` | `None` | False |
-| `--tstop` | `None` | False |
-| `--products` | `'auto'` | False |
-| `--lc-bins` | `None` | False |
-| `--emin` | `100.0` | False |
-| `--emax` | `100000.0` | False |
-| `--flash-cap` | `100.0` | False |
-| `--live-coincidences` | `False` | False |
-| `--keep-srcmaps` | `False` | False |
+| `--name` | `None` | Yes |
+| `--t0` | `None` | Yes |
+| `--ra` | `None` | Yes |
+| `--dec` | `None` | Yes |
+| `--run-dir` | `None` | No |
+| `--classification` | `''` | No |
+| `--tstart` | `None` | No |
+| `--tstop` | `None` | No |
+| `--products` | `'auto'` | No |
+| `--lc-bins` | `None` | No |
+| `--emin` | `100.0` | No |
+| `--emax` | `100000.0` | No |
+| `--flash-cap` | `100.0` | No |
+| `--live-coincidences` | `False` | No |
+| `--keep-srcmaps` | `False` | No |
 
 ## rubinlat_search
 
-Source: [engine/rubinlat_search.py](../_static/source/engine/rubinlat_search.py).
+Source: [rubinlat_search.py](../_static/source/engine/rubinlat_search.py).
 
 ### rubinlat_search
 
@@ -344,20 +338,20 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `wd` | `None` | True |
-| `ra` | `None` | True |
-| `dec` | `None` | True |
-| `t0_met` | `None` | True |
-| `--name` | `'TARGET'` | False |
-| `--channel` | `'grb'` | False |
-| `--theta` | `None` | False |
-| `--emax-gev` | `None` | False |
-| `--r90-stat` | `None` | False |
-| `--out` | `None` | False |
+| `wd` | `None` | Yes |
+| `ra` | `None` | Yes |
+| `dec` | `None` | Yes |
+| `t0_met` | `None` | Yes |
+| `--name` | `'TARGET'` | No |
+| `--channel` | `'grb'` | No |
+| `--theta` | `None` | No |
+| `--emax-gev` | `None` | No |
+| `--r90-stat` | `None` | No |
+| `--out` | `None` | No |
 
 ## rubinlat_run
 
-Source: [engine/rubinlat_run.py](../_static/source/engine/rubinlat_run.py).
+Source: [rubinlat_run.py](../_static/source/engine/rubinlat_run.py).
 
 ### rubinlat_run
 
@@ -386,19 +380,19 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `--alert` | `None` | False |
-| `--broker` | `None` | False |
-| `--name` | `None` | False |
-| `--ra` | `None` | False |
-| `--dec` | `None` | False |
-| `--t0-mjd` | `None` | False |
-| `--t0-met` | `None` | False |
-| `--channel` | `None` | False |
-| `--sn-days` | `None` | False |
+| `--alert` | `None` | No |
+| `--broker` | `None` | No |
+| `--name` | `None` | No |
+| `--ra` | `None` | No |
+| `--dec` | `None` | No |
+| `--t0-mjd` | `None` | No |
+| `--t0-met` | `None` | No |
+| `--channel` | `None` | No |
+| `--sn-days` | `None` | No |
 
 ## fetch
 
-Source: [engine/fetch.py](../_static/source/engine/fetch.py).
+Source: [fetch.py](../_static/source/engine/fetch.py).
 
 ### fetch
 
@@ -424,18 +418,18 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `name` | `None` | True |
-| `ra` | `None` | True |
-| `dec` | `None` | True |
-| `met_start` | `None` | True |
-| `met_stop` | `None` | True |
-| `--radius` | `15.0` | False |
-| `--dest` | `None` | False |
-| `--url` | `None` | False |
+| `name` | `None` | Yes |
+| `ra` | `None` | Yes |
+| `dec` | `None` | Yes |
+| `met_start` | `None` | Yes |
+| `met_stop` | `None` | Yes |
+| `--radius` | `15.0` | No |
+| `--dest` | `None` | No |
+| `--url` | `None` | No |
 
 ## connector
 
-Source: [engine/connector.py](../_static/source/engine/connector.py).
+Source: [connector.py](../_static/source/engine/connector.py).
 
 ### connector
 
@@ -456,6 +450,6 @@ options:
 
 | Argument | Default | Required |
 |---|---|---|
-| `object_id` | `None` | True |
-| `--broker` | `None` | False |
+| `object_id` | `None` | Yes |
+| `--broker` | `None` | No |
 

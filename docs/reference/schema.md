@@ -1,8 +1,21 @@
-# Product record schema
+# Product record formats
 
-## Legacy product records (1.0)
+Saved JSON records are the machine-readable source for measurements, provenance and retained files. Check `schema_version` before reading a record: the on-demand product format and checkpoint format have different field names and structures.
 
-Generated from [the JSON schema](../_static/source/engine/product.schema.json). The schema disallows additional top-level fields. Nested `numbers` is product-specific.
+| Format | Used for | Main interpretation fields |
+|---|---|---|
+| `1.0` | On-demand products | `status`, `finality`, `parameters`, `numbers`, `limitations`, `files`. |
+| `r5.1` | Checkpoint products | `role`, `interval`, `plan`, `finality`, `outcome`, `coverage_status`, `qc`, `numbers`, `files`. |
+
+A `built` status or a `FINAL` maturity label does not establish fit quality. Read the product-specific values and [quality flags](../guides/quality.md), then check the file identities before combining records. JSON `null` represents an unavailable value; do not convert it to zero.
+
+## On-demand product records (`1.0`)
+
+The [JSON schema](../_static/source/engine/product.schema.json) defines required fields, allowed values and types. It disallows additional top-level fields. The contents of `numbers` are product-specific; individual [product pages](../products/index.md) explain them.
+
+The table below reproduces the formal schema. The lightweight runtime `validate_record` helper checks a subset of these constraints; it is not a replacement for validation against the full JSON schema.
+
+<details><summary>Show the complete top-level JSON schema</summary>
 
 | Field | Required | Definition |
 |---|---|---|
@@ -21,9 +34,28 @@ Generated from [the JSON schema](../_static/source/engine/product.schema.json). 
 | `provenance` | True | `{"type": "string"}` |
 | `limitations` | True | `{"type": "array", "items": {"type": "string"}}` |
 
-## R5 records (r5.1)
+</details>
 
-R5 has a separate record shape, constructed by [engine/r5_products.py](../_static/source/engine/r5_products.py). The legacy JSON schema does not validate it. This table is an inventory of an actual P3 POSITION record, not an invented schema.
+## Checkpoint records (`r5.1`)
+
+Checkpoint records are constructed by the [checkpoint record writer](../_static/source/engine/r5_products.py). The `1.0` JSON schema does not validate this format. Read the named fields according to their role:
+
+| Field group | Purpose |
+|---|---|
+| `event`, `t_k`, `role`, `interval`, `plan` | Identify the event, checkpoint and bin or cumulative time window, including the chosen recipe. |
+| `finality`, `evidence` | Describe data maturity and the acquisition evidence supporting it. |
+| `outcome`, `coverage_status`, `qc`, `numbers` | Distinguish usable measurements, failed fits, missing exposure and unavailable results. |
+| `inputs`, `science_digest`, `code`, `fingerprint` | Bind results to their data, analysis settings and execution identity. |
+| `revision`, `supersedes`, `record_path`, `fit_reference` | Identify a revision, its predecessor and any reused fit. |
+| `files` | List retained files with their checksums and byte counts. |
+
+See [Provenance and revisions](../guides/provenance.md) for record selection and the complete maturity contract.
+
+### Stored example inventory
+
+This checked-in inventory describes a stored POSITION example. It is an observed field list, **not a formal schema**. Types are shown as Python names: `dict` is a JSON object, `list` an array and `NoneType` a JSON `null`. An observed `NoneType` does not require that field to be null in every record. In particular, later records can identify predecessors and reused fits, while an unavailable measurement can have no run directory.
+
+The example JSON is distributed with the complete gallery export, which is absent from the public source checkout. A build without that export retains this inventory without checking it against the unavailable example.
 
 | Field | Observed type |
 |---|---|
@@ -54,4 +86,4 @@ R5 has a separate record shape, constructed by [engine/r5_products.py](../_stati
 | `record_path` | str |
 | `window` | dict |
 
-Source: [P3 bin POSITION record](../_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/record.json).
+Example: [bin POSITION record](../_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/record.json), available with the complete gallery export.

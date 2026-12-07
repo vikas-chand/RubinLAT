@@ -1,8 +1,14 @@
-Generated from [AT2026nlu DATA r4](../_static/gallery/data/live/products/AT2026nlu/DATA/DATA.json). Record status: `built`; maturity: `PROVISIONAL`. This is a frozen demonstration record.
+<!-- availability -->
+```{note}
+The complete product record requires the separate data export. The field inventory below is retained with the documentation.
+```
+<!-- /availability -->
 
-<details><summary>Inspect the generated field and file inventory</summary>
+Example record: [AT2026nlu DATA r4](../_static/gallery/data/live/products/AT2026nlu/DATA/DATA.json). Record status: `built`; maturity: `PROVISIONAL`. This is a previously computed example, not a live follow-up result.
 
-| Number field | Type | Stored example |
+<details><summary>Inspect fields and associated files</summary>
+
+| Number field | Type | Example value (rounded) |
 |---|---|---|
 | `files` | array | `6 entries` |
 | `files[0].role` | str | `"selected.fits"` |
@@ -11,7 +17,7 @@ Generated from [AT2026nlu DATA r4](../_static/gallery/data/live/products/AT2026n
 | `files[0].bytes` | int | `6626880` |
 | `files[0].copy` | bool | `false` |
 
-Arrays of objects show their first element below the array count. The linked JSON retains all elements.
+Arrays show their length and the fields of the first object. The complete product record retains all elements and full numerical precision.
 
 | Retained file role | Filename | SHA256 |
 |---|---|---|
@@ -25,6 +31,6 @@ Arrays of objects show their first element below the array count. The linked JSO
 | figure png | `data.png` | `924e4107edc6eea4003573ece4b08fb4906c539bee7a49a10c642f472fac5dde` |
 | figure pdf | `data.pdf` | `191d70de9e4b0de6cc7d33ad3507d0a2cae2e35d64d6c9ea061d0bc7dad5ff3c` |
 
-The full record stores each original path, byte count and checksum. The gallery resolves downloads inside its frozen copy; original absolute paths are provenance.
+The product record retains file locations, byte counts and SHA256 checksums. Original-input checksums and publication-copy checksums have different roles; see [provenance](../guides/provenance.md).
 
 </details>

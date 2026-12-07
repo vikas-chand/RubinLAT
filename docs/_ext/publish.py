@@ -17,7 +17,7 @@ import shutil
 import tarfile
 
 W = Path(__file__).resolve().parents[2]
-LABEL = 'local audit file, not published'
+LABEL = 'supporting file not included in this publication'
 # Known host filesystem roots, including encoded forms after URL/HTML decoding.
 LOCAL = re.compile(r'(?<![\w:/])/(?:Users|home|tmp|private|var|opt|etc|Volumes|Applications|Library|usr|bin|sbin|dev)(?=/|\b)|file://|(?<![\w/\\:])[A-Za-z]:[\\/](?![A-Za-z]:)')
 TEXT = {'.md', '.rst', '.txt', '.html', '.json', '.ipynb', '.xml', '.csv',
@@ -163,6 +163,34 @@ def writable_directories(root):
             path.chmod(path.stat().st_mode | 0o700)
 
 
+def unavailable_gallery_links(text, page, unavailable):
+    """Label omitted downloads without inventing pages or changing source files.
+
+    This is used only when the entire optional gallery is absent. An installed
+    but incomplete gallery remains an error, rather than being silently hidden.
+    """
+    def remember(label, target):
+        unavailable.append(dict(page=page, target=target, label=label))
+        return label + ' (requires the separate data export)'
+
+    def markdown_link(match):
+        if '_static/gallery/' not in match[3]:
+            return match[0]
+        return remember(match[2], match[3])
+
+    text = INLINE_LINK.sub(markdown_link, text)
+    def html_link(match):
+        if '_static/gallery/' not in match[2]:
+            return match[0]
+        return '<span class="unavailable-download">' + remember(match[3], match[2]) + '</span>'
+    text = re.sub(r'<a\b[^>]*\bhref=([\"\'])(.*?)\1[^>]*>(.*?)</a>',
+                  html_link, text, flags=re.S | re.I)
+    def download_role(match):
+        return remember(match[1], match[2])
+    return re.sub(r'\{download\}`([^`<>]+)\s*<([^>]*_static/gallery/[^>]+)>`',
+                  download_role, text)
+
+
 def stage_sources(app, config):
     """Give Sphinx a disposable source tree located strictly under outdir."""
     import build_reference
@@ -186,12 +214,29 @@ def stage_sources(app, config):
         origin = W / name if name == 'TESTING.md' else source / name
         shutil.copyfile(origin, stage / '_static' / name)
     build_reference.generate(stage)
+    gallery_available = (stage / '_static/gallery').exists()
+    unavailable = []
     # Normalize the authored/generated pages before parsing, so search indexes
     # and rendered field inventories also contain portable paths.
     for path in stage.rglob('*'):
         if path.is_file() and '_static' not in path.relative_to(stage).parts and path.suffix in TEXT:
             raw = path.read_text()
             clean = portable(raw)
+            if not gallery_available and path.suffix == '.md':
+                clean = unavailable_gallery_links(clean, path.relative_to(stage).as_posix(), unavailable)
+            elif not gallery_available and path.suffix == '.ipynb':
+                notebook = json.loads(clean)
+                changed = False
+                for cell in notebook['cells']:
+                    if cell['cell_type'] != 'markdown':
+                        continue
+                    original = ''.join(cell['source'])
+                    updated = unavailable_gallery_links(original, path.relative_to(stage).as_posix(), unavailable)
+                    if original != updated:
+                        cell['source'] = updated.splitlines(keepends=True)
+                        changed = True
+                if changed:
+                    clean = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
             if raw != clean:
                 path.write_text(clean)
     # Disable stale _sources exports from previous D1 builds as well.
@@ -199,6 +244,7 @@ def stage_sources(app, config):
         if (output / name).exists():
             shutil.rmtree(output / name)
     app._publication_stage = stage
+    app._gallery_availability = dict(available=gallery_available, unavailable_links=unavailable)
     app.srcdir = stage
     app.confdir = stage
 
@@ -286,8 +332,8 @@ def finish_publication(app, exception):
             source_rel = downloads.get(rel.as_posix(), rel)
             if path.suffix == '.md':
                 text = evidence_links(raw.decode(), evidence_origin(source_rel), rel, output)
-                note = ('> Publication copy: repository-relative provenance. Unbundled references are labelled '
-                        f'"{LABEL}". Original checksums identify the frozen audit inputs.\n\n')
+                note = ('> Publication copy: portable provenance paths. Unbundled references are labelled '
+                        f'"{LABEL}". Original checksums identify the original inputs.\n\n')
                 new = (note + text).encode()
             else:
                 new = publication_bytes(raw, path.name)
@@ -298,7 +344,7 @@ def finish_publication(app, exception):
             note='Publication path/link rewrites only. Scientific numbers and figure bytes are preserved. '
                  'Source checksums in retained records identify original files, not rewritten publication copies. '
                  'External provenance under local-audit/ denotes a ' + LABEL + '.',
-            files=records), indent=2) + '\n')
+            gallery=getattr(app, '_gallery_availability', {}), files=records), indent=2) + '\n')
     finally:
         shutil.rmtree(stage)
         # Pickles contain host paths and are internal caches, not site artifacts.

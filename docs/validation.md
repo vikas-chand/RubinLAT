@@ -1,23 +1,40 @@
-# Validation
+# Validation and known limits
 
-## Tests at the P4b baseline
+RubinLAT has software tests, stored-product checks and scientific reference comparisons. These answer different questions. Passing software tests establishes neither a counterpart detection nor the validity of every analysis recipe.
 
-The P4b builder reported **825 passed, 0 failed, 0 errors, 0 skipped**, dated **2026-11-05 UTC**, in each of four sequential full runs. The independent verifier ran the 825-test selection under stricter restrictions: **585 passed, 240 skipped, 0 failed, 0 errors**. Its skips cover disposable Git fixtures, loopback HTTPS cases and a high-process test. These are different evidence scopes.
+## Scientific reference comparisons
 
-D1 does not rerun the full engine suite on the memory-tight machine. It builds Sphinx with warnings as errors, executes the stored-data notebook, checks gallery files and links, and runs the narrow data-free CI selection. Exact D1 results are in the {download}`build report <_static/BUILD_REPORT.md>`. See {download}`testing instructions <_static/TESTING.md>`.
+The corrected reference results are shown below. Values are rounded for readability; the linked result records retain full precision.
 
-## Scientific regression targets
-
-| Target | Corrected phase-0 evidence | Interpretation |
+| Target | Result | Interpretation |
 |---|---|---|
-| GRB 090902B | PASS; TS=3279.7852821019; flux=6.1749322682×10⁻⁵ ph cm⁻² s⁻¹ | Legacy short-window regression; not a calibration of all SHORT durations. |
-| SN 2017egm | FAIL; TS=32.1915763111; Γ=2.9887986802 | The fixed reference Γ gate [1.7,2.6] fails after the isotropic energy-dispersion correction. |
-| Empty field | PASS; UL95=9.0593687401×10⁻⁷ ph cm⁻² s⁻¹ | Legacy Bayesian UL and injection check; not the R5 zero-count estimator. |
+| GRB 090902B | **PASS**; TS≈3279.79; photon flux≈6.1749×10⁻⁵ ph cm⁻² s⁻¹. | A short-window reference check, not a calibration of all SHORT durations. |
+| SN 2017egm | **FAIL**; TS≈32.19; Γ≈2.99. | The required Γ interval **[1.7,2.6]** fails after correcting isotropic energy dispersion. |
+| Empty field | **PASS**; 95% upper limit≈9.0594×10⁻⁷ ph cm⁻² s⁻¹. | A Bayesian upper-limit and injection check; it does not validate the checkpoint analysis's zero-count estimator. |
 
-The older r3 SN gate passed. The phase-0 corrected result supersedes that numerical conclusion. The {download}`phase-0 report <_static/evidence/REPORT_phase0.md>` records the discrepancy; [recipe limits](guides/recipes.md) explain its current scope.
+Result records: {download}`GRB 090902B <_static/evidence/GRB090902B_r6_isoedisp/rubinlat_report/report.json>`, {download}`SN 2017egm <_static/evidence/SN2017egm_W2_r6_isoedisp/rubinlat_report/report.json>` and {download}`empty field <_static/evidence/EMPTYFIELD2_r6_isoedisp/rubinlat_report/report.json>`.
 
-## Stored-product checks
+An earlier SN result passed before the isotropic energy-dispersion correction. The corrected failure supersedes that conclusion; the reference interval has not been relaxed. The {download}`energy-dispersion comparison <_static/evidence/REPORT_phase0.md>` explains the discrepancy.
 
-The independent P4b verification found consistent revisions on 56 event/product/map pages and no changes to 15,663 checked scientific numeric occurrences per site. It confirmed V-P4-01 fixed. It retained V-P4b-01 (available R5 horizon omitted from headers) and V-P4b-02 (scratch fixture missing from the index).
+MEDIUM has no reference reproduction with its fixed nuisance parameters. LONG's reference reproduction failed. Both retain **`NOT_VALIDATED`** labels. A stored product marked `built` describes product construction, not reference validation. See [Analysis recipes and validation limits](guides/recipes.md).
 
-The P3 real check supplies one eligible flux-bin map and one quiet cumulative map. SN 2017egm's older map retains its seed mismatch. MEDIUM/LONG reference validation, trial calibration and an adopted localization systematic remain incomplete. A passing software suite does not close these scientific limits.
+## Software test results
+
+The recorded full-suite results from **5 November 2026 UTC** are:
+
+| Test scope | Passed | Skipped | Failed | Errors |
+|---|---:|---:|---:|---:|
+| Complete selection, in each of four sequential runs | 825 | 0 | 0 | 0 |
+| Same 825-test selection under stricter execution restrictions | 585 | 240 | 0 | 0 |
+
+The restricted run skipped disposable Git fixtures, loopback HTTPS cases and a high-process test. Its 585 passing tests do not establish that the skipped cases passed. The {download}`testing instructions <_static/TESTING.md>` describe how to run the tests; the {download}`recorded suite counts <_static/source/RubinLAT_data/test_tmp_phase3/p4b/suite_summary.json>` retain the complete-run results.
+
+The recorded documentation build used warnings-as-errors, checked local files and links, executed the stored-data notebook and ran a narrow data-free test selection. It did not rerun the complete engine suite. See the retained {download}`build report <_static/BUILD_REPORT.md>` for its scope. A build made from the public source checkout cannot reproduce checks that require the omitted gallery data.
+
+## Product consistency and remaining limits
+
+Two presentation limitations remain: page headers omit the full available checkpoint-data horizon, and an exported demonstration is missing from the index. [Provenance and revisions](guides/provenance.md) explains how to read the corresponding records.
+
+The real-data position examples cover **one eligible flux-bin map** and **one quiet cumulative map**. The older SN 2017egm position map retains its seed mismatch. These examples do not establish broader map calibration.
+
+**Trials calibration and localization systematics remain unresolved.** Fit quality, TS values and contour levels must be interpreted within those limits. See [Quality flags](guides/quality.md) and [Position](products/position.md) before using a result scientifically.

@@ -171,78 +171,199 @@ def scan_publication(root):
                 errors=errors), documents
 
 
-def check(html=HTML, report_path=None):
+def check(html=HTML, report_path=None, *, allow_missing_gallery=False):
+    """Check retained assets without executing a notebook or science analysis.
+
+    Source-only mode permits a wholly absent gallery and missing original
+    figure/notebook inputs. Partial galleries, available-file mismatches, and
+    publication link/anchor failures remain errors.
+    """
     html = Path(html).resolve()
     report_path = Path(report_path) if report_path else html.parent / 'checks.json'
-    report, pages = scan_publication(html)
+    try:
+        report, pages = scan_publication(html)
+    except (OSError, ValueError, KeyError, tarfile.TarError) as exc:
+        report, pages = dict(errors=['Cannot inspect publication: ' + str(exc)]), {}
     errors = report['errors']
-    numeric_fields = 0
-    gallery = json.loads((DOCS / 'gallery_manifest.json').read_text())
-    for f in gallery['files']:
-        p = DOCS / '_static/gallery' / f['path']
-        if sha(p) != f['sha256']: errors.append('Gallery hash mismatch: ' + f['path'])
+    if not html.is_dir(): errors.append('Publication directory missing: ' + str(html))
+    unavailable, counts, numeric_fields = [], Counter(), 0
+
+    def display(path):
+        path = Path(path)
+        if path.is_relative_to(html): return 'build/' + path.relative_to(html).as_posix()
+        if path.is_relative_to(W): return path.relative_to(W).as_posix()
+        return str(path)
+
+    def unavailable_check(kind, path, reason, *, allowed=False, **details):
+        entry = dict(check=kind, path=display(path), reason=reason, **details)
+        unavailable.append(entry)
+        if not allowed: errors.append('Unavailable ' + kind + ': ' + entry['path'] + ' (' + reason + ')')
+
+    def read_json(path, label, fallback):
+        try:
+            return json.loads(path.read_text())
+        except (OSError, ValueError) as exc:
+            unavailable_check(label, path, str(exc))
+            return fallback
+
+    def verify_hash(path, expected, label, *, allow_absent=False):
+        if not path.is_file():
+            unavailable_check(label, path, 'file missing', allowed=allow_absent)
+            return False
+        try:
+            actual = sha(path)
+        except OSError as exc:
+            errors.append('Cannot read ' + label + ': ' + display(path) + ' (' + str(exc) + ')')
+            return False
+        if actual != expected:
+            errors.append(label + ' hash mismatch: ' + display(path))
+            return False
+        return True
+
+    def verify_figure(entry, label):
+        """Check the tracked export and all displayed/downloaded build copies."""
+        relative, expected = Path(entry['path']), entry['sha256']
+        if verify_hash(DOCS / relative, expected, label):
+            counts['bundled_figures_verified'] += 1
+        copies = {html / relative}
+        image = html / '_images' / relative.name
+        if image.is_file(): copies.add(image)
+        downloads = html / '_downloads'
+        if downloads.is_dir(): copies.update(downloads.rglob(relative.name))
+        for built in sorted(copies):
+            if verify_hash(built, expected, 'Built ' + label):
+                counts['built_figure_files_verified'] += 1
+
+    gallery = read_json(DOCS / 'gallery_manifest.json', 'gallery manifest', {})
+    gallery_files, gallery_events = gallery.get('files', []), gallery.get('events', [])
+    source_gallery, built_gallery = DOCS / '_static/gallery', html / '_static/gallery'
+    gallery_absent = not source_gallery.exists() and not built_gallery.exists()
+    if gallery_absent and not allow_missing_gallery:
+        errors.append('Gallery export missing: docs/_static/gallery (' + str(len(gallery_files)) +
+                      ' expected files). Full validation requires the export; '
+                      '--allow-missing-gallery opts into source-only documentation checks.')
+    elif not gallery_absent:
+        if not source_gallery.is_dir() or not built_gallery.is_dir():
+            errors.append('Partial gallery installation: both source and built gallery directories are required')
+    for f in gallery_files:
+        p, built = source_gallery / f['path'], built_gallery / f['path']
         if not f['presentation_modified'] and f['sha256'] != f['source_sha256']:
             errors.append('Scientific copy changed: ' + f['path'])
-        built = html / '_static/gallery' / f['path']
-        if p.name.endswith('.tar.gz') and built.is_file():
-            # Compare archive members, without doing a second expensive gzip
-            # compression merely to reproduce the publication container hash.
-            with tarfile.open(p) as original, tarfile.open(built) as published:
-                source_members = {m.name: m for m in original if m.isfile()}
-                result_members = {m.name: m for m in published if m.isfile()}
-                receipt = json.load(published.extractfile('PUBLICATION_MANIFEST.json'))
-                added = {row['path'] for row in receipt['files'] if row['source_sha256'] is None}
-                if set(result_members) != set(source_members) | added | {'PUBLICATION_MANIFEST.json'}:
-                    errors.append('Archive member mismatch: ' + f['path'])
-                for name, member in source_members.items():
-                    if name not in result_members: continue
-                    raw = original.extractfile(member).read()
-                    result = published.extractfile(name).read()
-                    if name.endswith('.json'):
-                        signature, count = numbers(raw)
-                        numeric_fields += count
-                        if numbers(result)[0] != signature:
-                            errors.append('Archive numeric value changed: ' + f['path'] + '!' + name)
-                    expected = publication_bytes(raw, name)
-                    if result != expected:
-                        errors.append('Archive content mismatch: ' + f['path'] + '!' + name)
+        if gallery_absent:
+            unavailable_check('gallery file preservation', p, 'complete gallery export is absent',
+                              allowed=True, built_path=display(built))
             continue
-        if p.suffix == '.json' and built.is_file():
-            signature, count = numbers(p.read_bytes())
-            numeric_fields += count
-            if numbers(built.read_bytes())[0] != signature:
-                errors.append('Numeric value changed: ' + f['path'])
-        expected = hashlib.sha256(publication_bytes(p.read_bytes(), p.name)).hexdigest()
-        if not built.is_file() or sha(built) != expected:
-            errors.append('Built gallery mismatch: ' + f['path'])
-    for f in json.loads((DOCS / 'figures_manifest.json').read_text()):
-        if sha(DOCS / f['path']) != f['sha256'] or sha(W / f['source']) != f['sha256']:
-            errors.append('Example figure mismatch: ' + f['path'])
-    nb = json.loads((DOCS / 'examples/grb261010a_followup.ipynb').read_text())
-    code = [c for c in nb['cells'] if c['cell_type'] == 'code']
+        before = len(errors)
+        source_available, built_available = p.is_file(), built.is_file()
+        if source_available:
+            counts['gallery_source_files_checked'] += 1
+            verify_hash(p, f['sha256'], 'Gallery')
+        else:
+            unavailable_check('gallery source file', p, 'partial gallery; file missing')
+        if built_available:
+            counts['gallery_built_files_checked'] += 1
+        else:
+            unavailable_check('built gallery file', built, 'partial gallery; file missing')
+        if not source_available or not built_available: continue
+        try:
+            if p.name.endswith('.tar.gz'):
+                # Compare members without recompressing a potentially large
+                # archive merely to reproduce its publication container hash.
+                with tarfile.open(p) as original, tarfile.open(built) as published:
+                    source_members = {m.name: m for m in original if m.isfile()}
+                    result_members = {m.name: m for m in published if m.isfile()}
+                    receipt = json.load(published.extractfile('PUBLICATION_MANIFEST.json'))
+                    added = {row['path'] for row in receipt['files'] if row['source_sha256'] is None}
+                    if set(result_members) != set(source_members) | added | {'PUBLICATION_MANIFEST.json'}:
+                        errors.append('Archive member mismatch: ' + f['path'])
+                    for name, member in source_members.items():
+                        if name not in result_members: continue
+                        raw = original.extractfile(member).read()
+                        result = published.extractfile(name).read()
+                        if name.endswith('.json'):
+                            signature, count = numbers(raw)
+                            if numbers(result)[0] != signature:
+                                errors.append('Archive numeric value changed: ' + f['path'] + '!' + name)
+                            else:
+                                numeric_fields += count
+                        if result != publication_bytes(raw, name):
+                            errors.append('Archive content mismatch: ' + f['path'] + '!' + name)
+            else:
+                raw, result = p.read_bytes(), built.read_bytes()
+                if p.suffix == '.json':
+                    signature, count = numbers(raw)
+                    if numbers(result)[0] != signature:
+                        errors.append('Numeric value changed: ' + f['path'])
+                    else:
+                        numeric_fields += count
+                if result != publication_bytes(raw, p.name):
+                    errors.append('Built gallery mismatch: ' + f['path'])
+        except (OSError, ValueError, KeyError, tarfile.TarError) as exc:
+            errors.append('Cannot validate gallery file: ' + f['path'] + ' (' + str(exc) + ')')
+        if len(errors) == before: counts['gallery_files_verified'] += 1
+
+    figures = read_json(DOCS / 'figures_manifest.json', 'figure manifest', [])
+    for f in figures:
+        verify_figure(f, 'Example figure')
+        if verify_hash(W / f['source'], f['sha256'], 'Original figure',
+                       allow_absent=allow_missing_gallery):
+            counts['original_figures_verified'] += 1
+
+    nb = read_json(DOCS / 'examples/grb261010a_followup.ipynb', 'notebook', {})
+    code = [c for c in nb.get('cells', []) if c['cell_type'] == 'code']
     if not code or any(not c.get('execution_count') for c in code): errors.append('Notebook has unexecuted cells')
     if any(o['output_type'] == 'error' for c in code for o in c.get('outputs', [])):
         errors.append('Notebook has error outputs')
     if not any('image/png' in o.get('data', {}) for c in code for o in c.get('outputs', [])):
         errors.append('Notebook figure missing')
-    receipt = json.loads((DOCS / 'notebook_receipt.json').read_text())
-    for f in receipt['inputs']:
-        if sha(W / f['path']) != f['sha256']: errors.append('Notebook input changed: ' + f['path'])
+    receipt = read_json(DOCS / 'notebook_receipt.json', 'notebook receipt', {})
+    for f in receipt.get('inputs', []):
+        if verify_hash(W / f['path'], f['sha256'], 'Notebook input',
+                       allow_absent=allow_missing_gallery):
+            counts['notebook_inputs_verified'] += 1
+    for f in receipt.get('figures', []):
+        verify_figure(f, 'Notebook figure')
+    if receipt and not receipt.get('figures'):
+        unavailable_check('notebook figure hashes', DOCS / 'notebook_receipt.json',
+                          'receipt contains no exported-figure hashes', allowed=True)
+
     anchors = pages.get('products/index.html')
     required = {'products', 'not-in-lat-view', 'upper-limits', 'ts-map-estimator', 'quality-flags',
                 'ebl-labelling', 'systematics', 'revisions'}
-    if anchors is None or required - anchors.ids: errors.append('Required P4 About anchors missing')
-    publication = json.loads((html / 'publication_manifest.json').read_text())
-    for entry in publication['files']:
-        if sha(html / entry['path']) != entry['published_sha256']:
-            errors.append('Publication hash mismatch: ' + entry['path'])
-    report.update(status='pass' if not errors else 'fail', gallery_files=len(gallery['files']),
-                  gallery_event_count=len(gallery['events']), notebook_code_cells=len(code),
-                  preserved_numeric_fields=numeric_fields,
-                  required_about_anchors=sorted(required), errors=sorted(set(errors)))
+    if anchors is None or required - anchors.ids: errors.append('Required product About anchors missing')
+    publication = read_json(html / 'publication_manifest.json', 'publication manifest', {})
+    for entry in publication.get('files', []):
+        verify_hash(html / entry['path'], entry['published_sha256'], 'Publication')
+    gallery_complete = (not gallery_absent and bool(gallery_files) and
+                        counts['gallery_files_verified'] == len(gallery_files))
+    scope = ('source-only' if gallery_absent else
+             'available-assets' if unavailable else 'complete-documentation-assets')
+    report.update(
+        status='pass' if not errors else 'fail', validation_scope=scope,
+        validation_note='Checks documentation assets and retained records; no science analysis was run. '
+                        'Notebook outputs were inspected as stored and were not reexecuted.',
+        allow_missing_gallery=allow_missing_gallery,
+        gallery_validation='unavailable' if gallery_absent else 'complete' if gallery_complete else 'incomplete',
+        gallery_files=counts['gallery_files_verified'], gallery_files_expected=len(gallery_files),
+        gallery_source_files_checked=counts['gallery_source_files_checked'],
+        gallery_built_files_checked=counts['gallery_built_files_checked'],
+        gallery_event_count=sum((source_gallery / e['path']).is_dir() for e in gallery_events),
+        gallery_events_expected=len(gallery_events),
+        notebook_code_cells=len(code), notebook_reexecuted=False,
+        notebook_outputs='stored outputs inspected',
+        notebook_inputs_verified=counts['notebook_inputs_verified'],
+        notebook_inputs_expected=len(receipt.get('inputs', [])),
+        bundled_figures_verified=counts['bundled_figures_verified'],
+        bundled_figures_expected=len(figures) + len(receipt.get('figures', [])),
+        built_figure_files_verified=counts['built_figure_files_verified'],
+        original_figures_verified=counts['original_figures_verified'],
+        original_figures_expected=len(figures), preserved_numeric_fields=numeric_fields,
+        gallery_numeric_fields_verified=numeric_fields,
+        unavailable_check_count=len(unavailable), unavailable_checks=unavailable,
+        required_about_anchors=sorted(required), errors=sorted(set(errors)))
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + '\n')
-    print(json.dumps({k:v for k,v in report.items() if k != 'errors'}, indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ('errors', 'unavailable_checks')}, indent=2))
     for error in report['errors'][:25]: print(error)
     if errors: print(f'{len(set(errors))} distinct errors'); return 1
     return 0
@@ -251,5 +372,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('html', nargs='?', type=Path, default=HTML)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--allow-missing-gallery', action='store_true',
+                        help='Check source-only documentation when the complete gallery and original inputs are absent; '
+                             'partial galleries and available-file mismatches still fail.')
     args = parser.parse_args()
-    sys.exit(check(args.html, args.report))
+    sys.exit(check(args.html, args.report, allow_missing_gallery=args.allow_missing_gallery))

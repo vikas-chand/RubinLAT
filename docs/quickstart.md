@@ -1,30 +1,40 @@
 # Quick start
 
-## Read a stored follow-up
+Start with the stored examples to learn what RubinLAT reports. This walkthrough does not require a live data root, Orcus credentials or a new LAT fit.
 
-Open the <a href="_static/gallery/data/grb_replay/r5_products/73405e619ed2692feb0b2d11/index.html">GRB 261010A replay</a> from the gallery. Read its light curve, the table's no-view intervals and its FINAL label as an archival replay. Then inspect the <a href="_static/gallery/data/real_p3/r5_products/bc5b6d27cce71644cae163de/1000_bin/POSITION/r1/index.html">P3 first-bin map</a>. The [notebook](examples/grb261010a_followup.ipynb) joins these stored examples without running Fermitools.
+## 1. Read a stored follow-up
 
-## Inspect the CLI
+Open the [GRB 261010A notebook](examples/grb261010a_followup.ipynb). Its pre-executed outputs join an archival light-curve replay and a first-bin test-statistic map. Read the light curve, the no-view intervals in the checkpoint table and the replay's FINAL label together. FINAL describes the stored acquisition evidence; this is an archival replay.
 
-From the repository root:
+The public checkout includes the notebook's rendered outputs and the [light-curve](products/lightcurve.md) and [position](products/position.md) guide figures. The [gallery](gallery.md) describes the separate export needed to open full per-event pages, inspect all records or download the original map files. Re-executing the notebook requires those stored inputs; simply reading it runs no Fermitools.
+
+## 2. Inspect a cached regression
+
+The [seeded GRB 090902B example](examples/seeded-search.md) reads a corrected cached regression report included in the checkout. It shows the actual TS, flux and null upper-limit field, alongside the empty-field upper-limit regression. Its Python snippet reads stored JSON only.
+
+That example also documents the prepared-input CLI syntax for a later science rerun. Such a rerun requires the original prepared LAT inputs and a science environment; the cached report alone is not a prepared analysis directory.
+
+## 3. Inspect the command interface
+
+Use the [CLI reference](reference/cli.md) to read the available commands without installing science software. If you have prepared the [science environment](installation.md#prepare-a-science-environment), you can also inspect help from the repository root:
 
 ```bash
-python3 -m engine.rubinlat_orcus --help
-python3 -m engine.rubinlat_orcus schedule --help
+python -m engine.rubinlat_orcus --help
+python -m engine.rubinlat_orcus schedule --help
 ```
 
-## Preview a prepared scratch ledger
+Help does not poll Orcus or run fits. It still imports the CLI's Python dependencies; the documentation-only environment is not a substitute for the pipeline environment.
 
-Set an existing disposable data root that contains the snapshots you want to inspect. The path below is the frozen P4b source's copied legacy state, not the live root. These examples are not run by D1.
+## 4. Preview an existing ledger, if available
+
+This optional step requires an independent prepared copy of the ledger and snapshots you want to inspect. Replace the example directory below with that copy. A fresh public clone does not supply a populated ledger.
 
 ```bash
-export RUBINLAT_DATA="$PWD/RubinLAT_data/test_tmp_phase3/p4b/site/data/live"
-python3 -m engine.rubinlat_orcus schedule --dry-run
-python3 -m engine.rubinlat_orcus status
+export RUBINLAT_DATA="$PWD/../RubinLAT_preview"
+python -m engine.rubinlat_orcus schedule --dry-run
+python -m engine.rubinlat_orcus status
 ```
 
-The preview reads stored snapshots; it does not poll Orcus or run a fit. Do not use a documentation export for subsequent scheduling or a daemon. For actual operation, choose a separate writable root and follow [Running the pipeline](using/pipeline.md).
+The dry run reads stored snapshots, reports class and hold counts, and estimates checkpoint workload. It does not poll Orcus, schedule work or run a fit. Missing snapshots or unresolved clocks remain pending. `status` reports stored states; an absent ledger produces empty status rather than demonstrating a working deployment.
 
-## Read a seeded regression
-
-The [GRB 090902B example](examples/seeded-search.md) reads its corrected cached regression report. It shows the actual TS, flux and null upper-limit field, alongside the empty-field UL regression. It also gives the prepared-input CLI syntax for later authorized science runs.
+Do not use a documentation export for subsequent scheduling or a daemon. For operation on a writable data root, continue to [Running the pipeline](using/pipeline.md).

@@ -1,28 +1,34 @@
-Generated from [SN2017egm POSITION r3](../_static/gallery/data/live/products/SN2017egm/POSITION/POSITION.json). Record status: `built`; maturity: `PROVISIONAL`. This is a frozen demonstration record.
+<!-- availability -->
+```{note}
+The complete product record requires the separate data export. The field inventory below is retained with the documentation.
+```
+<!-- /availability -->
 
-<details><summary>Inspect the generated field and file inventory</summary>
+Example record: [SN2017egm POSITION r3](../_static/gallery/data/live/products/SN2017egm/POSITION/POSITION.json). Record status: `built`; maturity: `PROVISIONAL`. This is a previously computed example, not a live follow-up result.
 
-| Number field | Type | Stored example |
+<details><summary>Inspect fields and associated files</summary>
+
+| Number field | Type | Example value (rounded) |
 |---|---|---|
-| `peak_TS` | float | `31.19205093383789` |
+| `peak_TS` | float | `31.192` |
 | `localized` | bool | `true` |
-| `seed_map_TS` | float | `30.939016342163086` |
-| `seed_direct_TS` | float | `32.193832203040074` |
-| `seed_delta` | float | `-1.2548158608769882` |
+| `seed_map_TS` | float | `30.939` |
+| `seed_direct_TS` | float | `32.194` |
+| `seed_delta` | float | `-1.2548` |
 | `dropout_pixels` | int | `484` |
 | `refitted_pixels` | int | `499` |
 | `remaining_dropouts` | int | `0` |
 | `estimator` | str | `"free index, Gamma in [1,3.5]; descriptive 2-dof TS"` |
 | `radius_method` | str | `"maximum angular extent of Delta-TS contours; not gtfindsrc"` |
 | `gtfindsrc_status` | str | `"not available for binned likelihood; contour extents only"` |
-| `best_ra` | float | `154.91788242844643` |
-| `best_dec` | float | `46.35290846109656` |
-| `R68_contour_deg` | float | `0.141421284438374` |
-| `R90_contour_deg` | float | `0.22360668422584534` |
+| `best_ra` | float | `154.92` |
+| `best_dec` | float | `46.353` |
+| `R68_contour_deg` | float | `0.14142` |
+| `R90_contour_deg` | float | `0.22361` |
 | `edge` | bool | `false` |
 | `seed_validation` | str | `"MISMATCH: map and multistart seed differ"` |
 
-Arrays of objects show their first element below the array count. The linked JSON retains all elements.
+Arrays show their length and the fields of the first object. The complete product record retains all elements and full numerical precision.
 
 | Retained file role | Filename | SHA256 |
 |---|---|---|
@@ -35,6 +41,6 @@ Arrays of objects show their first element below the array count. The linked JSO
 | figure png | `position.png` | `31ea487a8bfbadd533f29c077ada93dfc35eb421833c8312abfe48e906cf3aef` |
 | figure pdf | `position.pdf` | `fdcdd83be2dcfe25e3c37a8705222501dd0a3f2dff33c802a52e60c44fc37029` |
 
-The full record stores each original path, byte count and checksum. The gallery resolves downloads inside its frozen copy; original absolute paths are provenance.
+The product record retains file locations, byte counts and SHA256 checksums. Original-input checksums and publication-copy checksums have different roles; see [provenance](../guides/provenance.md).
 
 </details>

@@ -15,3 +15,24 @@ td code, p code {overflow-wrap:anywhere}
 .home-banner {max-width:640px;width:100%;margin:.5rem 0 1.2rem}
 .wy-side-nav-search > a img.logo {max-width:120px}
 .workflow-figure {width:100%;margin:1rem 0}
+
+/* Reading layout: keep prose compact and make technical tables scroll locally. */
+.wy-nav-content {max-width:960px}
+.rst-content p, .rst-content li {line-height:1.65}
+.rst-content h2 {margin-top:1.8rem}
+.rst-content h3 {margin-top:1.35rem}
+.rst-content .wy-table-responsive {margin-bottom:1.3rem}
+.rst-content .wy-table-responsive table td,
+.rst-content .wy-table-responsive table th {white-space:normal;vertical-align:top}
+.rst-content table code {white-space:normal;overflow-wrap:anywhere}
+.rst-content details {border:1px solid #8a9ba366;border-radius:6px;margin:1.2rem 0;padding:.75rem 1rem}
+.rst-content details summary {cursor:pointer;font-weight:600;line-height:1.5}
+.rst-content details[open] summary {margin-bottom:1rem}
+.rst-content .admonition p:last-child {margin-bottom:0}
+.product-card:focus-visible {outline:3px solid #87d3cc;outline-offset:3px}
+.unavailable-download {font-size:.95em}
+@media(max-width:767px){
+  .wy-nav-content {padding:1.4rem}
+  .rst-content table {font-size:.82rem}
+  .rst-content details {padding:.6rem}
+}

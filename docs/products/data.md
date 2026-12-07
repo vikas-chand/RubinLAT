@@ -1,32 +1,41 @@
 # Data
 
-## What it answers
+The Data page gives the retained files and settings behind an event's products. Use it to download results, inspect the file inventory and verify checksums.
 
-Which files and settings produced the visible result?
+## Read the page
 
-## How it is computed
+The status panel summarizes the file inventory. The event's Data page provides individual downloads and SHA256 checksums. CSV and JSON plot data accompany PNG, PDF and SVG plots when those formats are available.
 
-The legacy DATA record inventories retained inputs and products with SHA256 hashes and sizes. P4 event pages also offer `products.zip`, `products.tar.gz`, `downloads.json` and `bundle_manifest.json`. The renderer collects stored files; it does not rerun likelihood fits.
+| Download | Contents |
+|---|---|
+| `products.zip` | Retained products and exports in ZIP format. |
+| `products.tar.gz` | The corresponding compressed TAR bundle. |
+| `downloads.json` | Download names, byte counts and SHA256 checksums. |
+| `bundle_manifest.json` | Bundled file inventory and revision information. |
 
-The P4b copy preserves these bundle bytes. Documentation-only provenance banners change HTML, so the build report separately hashes the source HTML and its documentation copy.
-
-## How to read it
-
-The status panel summarizes the file inventory. Use the event Data page for individual downloads and checksums. CSV and JSON plot data accompany PNG, PDF and SVG plots when available. Original absolute paths in records name the original run; links in the copied gallery point inside the snapshot.
-
-DATA is an inventory, not a new measurement. Its revision on an event page uses the event-site counter. An individual legacy DATA record has its own revision.
+The Data page is an inventory, not an additional measurement. Its displayed revision uses the event-site counter; an individual on-demand DATA record has its own revision. Original absolute paths inside records identify the originating run. In a complete gallery export, download links resolve within the supplied copy.
 
 For Sun, Moon, neighbour, at-bound, no-view, maturity and revision labels, use the [quality guide](../guides/quality.md) and [revision guide](../guides/provenance.md). A missing flag in an older record is not evidence that the check passed.
+
+## How it is assembled
+
+An on-demand DATA record inventories retained inputs and products with SHA256 hashes and file sizes. The event-page renderer collects stored files and creates the bundles; it does not rerun likelihood fits.
+
+The documentation publication step can normalize provenance paths in records and FITS headers and rebuild TAR bundles. It preserves scientific numbers, FITS data arrays and figure bytes. Publication manifests record the original and published hashes, so use the hash associated with the file you downloaded. See [provenance and revisions](../guides/provenance.md) for the distinction.
+
+```{note}
+The example figure and field inventory are included in the public repository. Complete example event pages and their downloadable records and bundles require a separately supplied gallery export. The figure alone does not provide those downloads.
+```
+
+## Example
+
+```{figure} ../_static/examples/data.png
+:alt: AT 2026nlu Data inventory, revision 4
+
+AT 2026nlu Data, revision 4, from a stored test analysis. In the complete gallery export, the event's Data page supplies the downloadable files. No live result is shown.
+```
 
 ## Files and record fields
 
 ```{include} ../_generated/data_record.md
-```
-
-## Stored example
-
-```{figure} ../_static/examples/data.png
-:alt: AT 2026nlu Data r4 from the test package
-
-AT 2026nlu Data r4 from the test package. The gallery Data page supplies the downloadable files. Source: `RubinLAT_data/test_tmp_phase3/p4b/site/data/live/products/AT2026nlu/DATA/revisions/r4/data.png`. Frozen P4b export; no live result.
 ```

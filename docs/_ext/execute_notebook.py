@@ -23,13 +23,18 @@ import matplotlib.pyplot as plt
 def create():
     cells = [nbformat.v4.new_markdown_cell('''# GRB 261010A: stored follow-up records
 
-This notebook reads the P4b frozen copies of the round-5 C5 replay and the
-P3 real check from `tsmaps_p3/real_checks/nice10_orchestrator/`.
-They are separate archival/test runs, not live results. FINAL is the stored
-data-maturity state. No Fermitools, network query or ledger access is used.
+This example combines a light-curve replay and a sky-map analysis of the same
+transient. It reads stored checkpoint records, checks that the first-bin TS and
+flux agree between the two analyses, and plots the light curve beside the map.
+The inputs come from separate archival and test runs; they are not live results.
+FINAL describes the stored data-maturity state, not a detection claim.
 
-Run from the repository root or from this notebook's directory. Sphinx displays
-the pre-executed outputs and does not execute cells during its build.'''),
+The public checkout includes these pre-executed outputs. Sphinx displays them
+without executing notebook cells. Re-running the notebook requires the complete
+gallery export, which is supplied separately, and Python with NumPy, Matplotlib
+and Astropy. Run from the repository root or this notebook's directory. The cells
+read local files and save the example figures; they use no Fermitools, network
+queries or ledger access.'''),
     nbformat.v4.new_code_cell('''from pathlib import Path
 import hashlib
 import json
@@ -58,17 +63,18 @@ print("TS_g2:", measurement["numbers"]["TS_g2"])
 print("Photon flux:", measurement["numbers"]["photon_flux"], "ph cm^-2 s^-1")
 print("Map estimator:", position["numbers"]["estimator"])
 print("Map SHA256:", hashlib.sha256(map_path.read_bytes()).hexdigest())'''),
-    nbformat.v4.new_markdown_cell('''## Light curve and matching bin map
+    nbformat.v4.new_markdown_cell('''## Read the light curve and first-bin sky map
 
-Left: current C5 bins with QC PASS. Circles show fluxes at TS_g2 ≥ 4; arrows
-show valid 95% profile limits below that threshold. Horizontal bars show bin
-widths; the first left edge is clipped to 1 s on the logarithmic axis. The grey
-bands mark no-view intervals. Missing or waiting windows contribute no point.
+**Left:** current light-curve bins with QC PASS. Circles show fluxes at
+TS_g2 ≥ 4; arrows show valid 95% profile upper limits below that threshold.
+Horizontal bars show bin widths. The first left edge is clipped to 1 s on the
+logarithmic time axis. Grey bands mark intervals with no LAT exposure.
+Missing, waiting or fit-failed windows contribute no flux or upper-limit point.
 
-Right: the stored P3 0–1000 s map. Its free-index TS differs from TS_g2.
-The white plus marks the input position. The peak is below 25, so this example
-has no localization contour. A shared first-bin measurement does not make C5
-and P3 the same run.'''),
+**Right:** the stored 0–1000 s test-statistic map. Its TS uses a free spectral
+index and differs from TS_g2. The white plus marks the input position. The
+peak is below 25, so this example has no localization contour. Agreement in
+the first-bin measurement does not make the light curve and map the same run.'''),
     nbformat.v4.new_code_cell('''plt.rcParams.update({
     "font.family": "serif", "font.size": 16, "axes.labelsize": 18,
     "xtick.labelsize": 14, "ytick.labelsize": 14, "mathtext.fontset": "stix",
@@ -126,13 +132,18 @@ output = repo / "docs/_static/examples/grb261010a_notebook"
 fig.savefig(output.with_suffix(".png"), dpi=300)
 fig.savefig(output.with_suffix(".pdf"))
 plt.show()'''),
-    nbformat.v4.new_markdown_cell('''## Checkpoint table
+    nbformat.v4.new_markdown_cell('''## Read the checkpoint table
 
-The table includes current bin and cumulative rows, including future waiting
-intervals retained in the replay. “not in LAT view” denotes `no_exposure`.
-`rN` is the stored record revision; `—` means there is no current record.
-The later available FT1/FT2 horizon belongs in `evidence`; P4b's header still
-prints only the checkpoint lower bound (V-P4b-01).'''),
+The table lists current bin and cumulative rows, including future waiting
+intervals retained in the replay. A bin covers its checkpoint interval; a
+cumulative row covers the time from the event to that checkpoint.
+“not in LAT view” denotes `no_exposure`. `rN` is the stored record revision;
+`—` means there is no current record.
+
+The event-page header in this stored export reports only the checkpoint lower
+bound for available data. Consult the record's `evidence` field for the later
+FT1/FT2 coverage horizon; the header alone does not describe all available
+photon and spacecraft data.'''),
     nbformat.v4.new_code_cell('''print(f"{'stop [s]':>9} {'role':>4} {'recipe':>6} {'state':>12} {'TS_g2':>10} {'QC':>7} {'rev':>4}  outcome")
 for row in history["rows"]:
     if not row["current"]:
@@ -142,12 +153,13 @@ for row in history["rows"]:
     outcome = "not in LAT view" if row["outcome"] == "no_exposure" else row["outcome"]
     print(f"{row['t_k']:9g} {row['role']:>4} {row['recipe']:>6} {row['finality']:>12} "
           f"{ts:>10} {str(row.get('qc') or '—'):>7} {rev:>4}  {outcome}")'''),
-    nbformat.v4.new_markdown_cell('''## Input provenance
+    nbformat.v4.new_markdown_cell('''## Identify the input files
 
-The paths and hashes below identify the files actually loaded. The original
-P4b export is `RubinLAT_data/test_tmp_phase3/p4b/site/`. Its `grb_replay`
-files retain round-5 records; its `real_p3` files retain the P3 real check.
-The documentation copy never opens the live ledger.'''),
+The repository-relative paths and SHA-256 hashes below identify the exact files
+loaded by this notebook: the checkpoint history, the first-bin measurements,
+the position record and the sky-map FITS file. These identify the separate
+light-curve replay and map analysis within the stored gallery export. The
+notebook does not open the live ledger.'''),
     nbformat.v4.new_code_cell('''inputs = [c5 / "history.json", c5 / "1000_bin/SUMMARY/r2/record.json",
           p3 / "1000_bin/SUMMARY/r1/record.json",
           p3 / "1000_bin/POSITION/r1/record.json", map_path]

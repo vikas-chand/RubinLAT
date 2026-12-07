@@ -13,23 +13,23 @@
 <text x="295.0" y="114.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">alert hub</text>
 <rect x="385" y="45" width="190" height="110" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
 <text x="480.0" y="69.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Poll and register</text>
-<text x="480.0" y="87.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">every 600 s, read-only</text>
+<text x="480.0" y="87.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">600 s by default; Orcus GET</text>
 <text x="480.0" y="105.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">class, T₀, optical bracket</text>
 <text x="480.0" y="123.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">held if T₀ is missing</text>
 <text x="480.0" y="141.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">or in conflict</text>
-<path d="M415 184 A65.0 9 0 0 1 545 184 V228 A65.0 9 0 0 1 415 228 Z" fill="#1d4a5c" stroke="#87d3cc" stroke-width="1.6"/>
-<path d="M415 184 A65.0 9 0 0 0 545 184" fill="none" stroke="#87d3cc" stroke-width="1.6"/>
+<path d="M390 184 A90.0 9 0 0 1 570 184 V228 A90.0 9 0 0 1 390 228 Z" fill="#1d4a5c" stroke="#87d3cc" stroke-width="1.6"/>
+<path d="M390 184 A90.0 9 0 0 0 570 184" fill="none" stroke="#87d3cc" stroke-width="1.6"/>
 <text x="480.0" y="205.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Event ledger</text>
-<text x="480.0" y="223.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">one record per checkpoint</text>
+<text x="480.0" y="223.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">events, inputs, checkpoints</text>
 <path d="M668 56 L730 100 L668 144 L606 100 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
-<text x="668" y="96" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Class</text>
-<text x="668" y="114" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">known?</text>
+<text x="668" y="96" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Event</text>
+<text x="668" y="114" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">admitted?</text>
 <rect x="780" y="48" width="200" height="52" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
 <text x="880.0" y="70.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Class window</text>
 <text x="880.0" y="88.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">GRB, FXT 10 d … SLSN, IIn 1 yr</text>
-<rect x="780" y="112" width="200" height="52" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
-<text x="880.0" y="134.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Generic window</text>
-<text x="880.0" y="152.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">1 yr (a setting)</text>
+<rect x="780" y="112" width="200" height="52" rx="8" fill="#173f50" stroke="#e39a8f" stroke-width="1.6"/>
+<text x="880.0" y="134.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Held by default</text>
+<text x="880.0" y="152.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">unmapped or unresolved input</text>
 <polyline points="205,100 233,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="355,100 383,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="575,100 604,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
@@ -39,7 +39,6 @@
 <polyline points="752,100 752,138 778,138" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <text x="765" y="156" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
 <polyline points="980,74 1010,74 1010,252" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
-<polyline points="980,138 1010,138" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <text x="22" y="268" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">SCHEDULE AND DATA  ·  PER CHECKPOINT</text>
 <rect x="885" y="254" width="215" height="128" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
 <text x="992.5" y="278.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Checkpoint ladder</text>
@@ -50,7 +49,7 @@
 <text x="992.5" y="368.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">each: new bin + cumulative window</text>
 <rect x="675" y="280" width="190" height="76" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
 <text x="770.0" y="305.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Fetch LAT data (FSSC)</text>
-<text x="770.0" y="323.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">12 h after the window ends</text>
+<text x="770.0" y="323.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">eligible ≥12 h after window end</text>
 <text x="770.0" y="341.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">photon and spacecraft files</text>
 <path d="M565 272 L637 318 L565 364 L493 318 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
 <text x="565" y="314" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Data cover</text>
@@ -82,17 +81,19 @@
 <text x="607.0" y="500.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Sun and Moon</text>
 <text x="607.0" y="518.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">neighbouring flares</text>
 <path d="M812 434 L904 486 L812 538 L720 486 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
-<text x="812" y="482" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">TS ≥ 9 and QC pass,</text>
-<text x="812" y="500" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">or a coincidence?</text>
+<text x="812" y="482" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Additional</text>
+<text x="812" y="500" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">product due?</text>
 <rect x="950" y="456" width="150" height="60" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
-<text x="1025.0" y="482.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Deep products</text>
-<text x="1025.0" y="500.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">TS map and spectrum</text>
+<text x="1025.0" y="482.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Maps and spectra</text>
+<text x="1025.0" y="500.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">separate schedules</text>
 <polyline points="392,362 392,428" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <text x="410" y="398" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
 <polyline points="492,486 520,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="692,486 718,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="904,486 948,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <text x="926" y="478" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
+<text x="500" y="559" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#b9d3dc">Maps: flux-bearing bins and selected cumulative checkpoints.</text>
+<text x="500" y="577" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="normal" fill="#b9d3dc">Spectra: trigger and follow-up schedule.</text>
 <text x="22" y="588" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">PRODUCTS</text>
 <path d="M735 609 A80.0 9 0 0 1 895 609 V661 A80.0 9 0 0 1 735 661 Z" fill="#1d4a5c" stroke="#87d3cc" stroke-width="1.6"/>
 <path d="M735 609 A80.0 9 0 0 0 895 609" fill="none" stroke="#87d3cc" stroke-width="1.6"/>
@@ -104,15 +105,16 @@
 <text x="550.0" y="658.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Spectrum · Flash · Coincidences · Data</text>
 <rect x="180" y="606" width="190" height="58" rx="8" fill="#20444f" stroke="#5f8f99" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="275.0" y="631.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Orcus annotation</text>
-<text x="275.0" y="649.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">planned; needs write access</text>
+<text x="275.0" y="649.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">not implemented</text>
 <polyline points="812,538 812,598" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
-<text x="828" y="570" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
+<text x="828" y="587" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
 <polyline points="1025,516 1025,635 897,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="735,635 702,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
 <polyline points="400,635 372,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="5 4"/>
-<text x="550" y="692" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">PROVISIONAL until the data are complete; FINAL after a fresh query 72 h after the window ends</text>
+<text x="550" y="692" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">FINAL requires the +72 h coverage and full-refetch checks to pass; it does not mean scientifically validated.</text>
 <rect x="20" y="712" width="1080" height="70" rx="8" fill="#2c2a1c" stroke="#e8bd70" stroke-width="1.4"/>
 <text x="40" y="738" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Supervisor</text>
-<text x="140" y="738" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Infrastructure errors are retried with a growing delay; configuration problems are held for a person; code errors go to a repair</text>
-<text x="140" y="756" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">agent whose tested patch is merged or held for approval (a setting); analysis code is protected. Workers run in parallel and pause at a disk floor.</text>
+<text x="140" y="733" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">Infrastructure errors retry with backoff; configuration problems are held. Code errors go to a repair worker.</text>
+<text x="140" y="751" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">Eligible verified patches merge automatically by default; protected analysis files cannot be patched.</text>
+<text x="140" y="769" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">Worker count is configurable. Low disk pauses new claims.</text>
 </svg>

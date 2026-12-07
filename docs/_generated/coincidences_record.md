@@ -1,8 +1,14 @@
-Generated from [AT2026nlu COINCIDENCES r4](../_static/gallery/data/live/products/AT2026nlu/COINCIDENCES/COINCIDENCES.json). Record status: `built`; maturity: `PROVISIONAL`. This is a frozen demonstration record.
+<!-- availability -->
+```{note}
+The complete product record requires the separate data export. The field inventory below is retained with the documentation.
+```
+<!-- /availability -->
 
-<details><summary>Inspect the generated field and file inventory</summary>
+Example record: [AT2026nlu COINCIDENCES r4](../_static/gallery/data/live/products/AT2026nlu/COINCIDENCES/COINCIDENCES.json). Record status: `built`; maturity: `PROVISIONAL`. This is a previously computed example, not a live follow-up result.
 
-| Number field | Type | Stored example |
+<details><summary>Inspect fields and associated files</summary>
+
+| Number field | Type | Example value (rounded) |
 |---|---|---|
 | `status` | str | `"complete"` |
 | `matches` | array | `0 entries` |
@@ -13,7 +19,7 @@ Generated from [AT2026nlu COINCIDENCES r4](../_static/gallery/data/live/products
 | `queries[0].params.numPerPage` | int | `100` |
 | `queries[0].params.pageNumber` | int | `1` |
 
-Arrays of objects show their first element below the array count. The linked JSON retains all elements.
+Arrays show their length and the fields of the first object. The complete product record retains all elements and full numerical precision.
 
 | Retained file role | Filename | SHA256 |
 |---|---|---|
@@ -24,6 +30,6 @@ Arrays of objects show their first element below the array count. The linked JSO
 | figure pdf | `coincidences.pdf` | `169457cfd3fe8ba3454ce6b424b894be432a2262129db94cea1324a5e7bd30ec` |
 | data JSON | `values.json` | `bc0283a37f2b67ce241738ebe404b670dbd7b08e2bff9f4a95262faad2263361` |
 
-The full record stores each original path, byte count and checksum. The gallery resolves downloads inside its frozen copy; original absolute paths are provenance.
+The product record retains file locations, byte counts and SHA256 checksums. Original-input checksums and publication-copy checksums have different roles; see [provenance](../guides/provenance.md).
 
 </details>
