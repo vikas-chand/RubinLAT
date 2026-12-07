@@ -344,7 +344,9 @@ def setup(app):
     # After Sphinx validates the original config, before it constructs Project/Env.
     app.connect('config-inited', stage_sources, priority=900)
     app.connect('build-finished', finish_publication, priority=900)
-    return {'version': '2', 'parallel_read_safe': False, 'parallel_write_safe': False}
+    # Both hooks run in the main process before reading starts and after writing ends,
+    # so parallel read/write workers never touch this extension (Read the Docs builds with -j auto).
+    return {'version': '2', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 if __name__ == '__main__':
     raise SystemExit('Reference generation is part of the Sphinx output staging step.')

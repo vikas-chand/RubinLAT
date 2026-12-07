@@ -201,8 +201,17 @@ def stage_sources(app, config):
         shutil.rmtree(stage)
     # References regenerate on every invocation; stale pickles must not bypass
     # source-read or retain the previous staging directory.
-    if not Path(app.doctreedir).is_relative_to(output) or Path(app.doctreedir) == output:
-        raise ValueError('Use a separate doctree directory under the output directory')
+    # Accept a doctree directory under the output directory, or a conventional
+    # `doctrees`/`.doctrees` directory elsewhere (Read the Docs uses docs/_build/doctrees).
+    # It is deleted here and again after the build, so it must never be the output,
+    # the source tree or a parent of either.
+    doctrees = Path(app.doctreedir).resolve()
+    under_output = doctrees.is_relative_to(output.resolve()) and doctrees != output.resolve()
+    conventional = doctrees.name in ('doctrees', '.doctrees')
+    unsafe = doctrees in (output.resolve(), source.resolve()) or source.resolve().is_relative_to(doctrees) \
+        or output.resolve().is_relative_to(doctrees)
+    if unsafe or not (under_output or conventional):
+        raise ValueError('Use a separate doctree directory under the output directory, or one named doctrees')
     if Path(app.doctreedir).exists():
         shutil.rmtree(app.doctreedir)
     def ignored(directory, names):
