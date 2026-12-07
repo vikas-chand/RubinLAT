@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="148" viewBox="0 0 620 148" role="img" aria-labelledby="title desc">
-<title id="title">RubinLAT</title><desc id="desc">Original orbital arcs and a light-curve line beside the RubinLAT wordmark. No observatory marks.</desc>
-<rect width="620" height="148" rx="18" fill="#102b38"/>
-<g fill="none" stroke="#87d3cc" stroke-width="3"><circle cx="76" cy="74" r="40"/><ellipse cx="76" cy="74" rx="57" ry="23" transform="rotate(-35 76 74)"/><path d="M27 93h20l10-33 12 50 15-69 10 52h32" stroke="#e8bd70"/></g>
-<text x="154" y="84" font-family="Georgia,serif" font-size="56" fill="#fff">RubinLAT</text><text x="157" y="115" font-family="sans-serif" font-size="17" letter-spacing="2" fill="#a9c7d1">FOLLOW-UP PRODUCTS</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="148" viewBox="0 0 640 148" role="img" aria-labelledby="title desc">
+<title id="title">RubinLAT</title><desc id="desc">Original artwork: an observatory dome at the centre of the Earth and a gamma-ray satellite on an orbit around it, both looking toward a new transient. No observatory or mission marks.</desc>
+<defs>
+ <radialGradient id="globe" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2f8aa8"/><stop offset="1" stop-color="#0f3a4c"/></radialGradient>
+ <clipPath id="earth"><circle cx="78" cy="76" r="38"/></clipPath>
+</defs>
+<rect width="640" height="148" rx="18" fill="#102b38"/>
+<g transform="rotate(-22 78 76)" fill="none" stroke="#87d3cc" stroke-width="2.5"><ellipse cx="78" cy="76" rx="66" ry="19" opacity=".5"/></g>
+<circle cx="78" cy="76" r="38" fill="url(#globe)" stroke="#87d3cc" stroke-width="2.5"/>
+<g clip-path="url(#earth)">
+ <g fill="none" stroke="#87d3cc" stroke-width="1" opacity=".35"><ellipse cx="78" cy="76" rx="38" ry="12"/><ellipse cx="78" cy="76" rx="15" ry="38"/><path d="M38 58h80M38 94h80"/></g>
+ <path d="M38 118 L58 98 Q63 90 70 90 L86 90 Q93 90 98 98 L118 118 Z" fill="#0b2531"/>
+</g>
+<g stroke="#e8bd70" stroke-width="1.4" stroke-dasharray="3 3" fill="none" opacity=".85"><path d="M78 67 L30 28"/><path d="M134 41 L33 26"/></g>
+<path d="M27 14 L29.6 23.4 L39 26 L29.6 28.6 L27 38 L24.4 28.6 L15 26 L24.4 23.4 Z" fill="#e8bd70"/>
+<g fill="#e9f0f3"><rect x="67" y="79" width="22" height="11"/><path d="M67 79 A11 11 0 0 1 89 79 Z"/></g>
+<path d="M76.2 68.2 L79.8 68.2 L81 79 L75 79 Z" fill="#102b38" transform="rotate(-28 78 79)"/>
+<g transform="rotate(-22 78 76)" fill="none" stroke="#87d3cc" stroke-width="2.5"><path d="M12 76 A66 19 0 0 0 144 76"/></g>
+<g transform="translate(139 51)">
+ <line x1="-8" y1="0" x2="8" y2="0" stroke="#cfe3ea" stroke-width="1.2"/>
+ <g fill="#2d6f91" stroke="#cfe3ea" stroke-width=".8"><rect x="-21" y="-3.5" width="13" height="7"/><rect x="8" y="-3.5" width="13" height="7"/></g>
+ <g stroke="#cfe3ea" stroke-width=".6"><path d="M-16.7 -3.5v7M-12.3 -3.5v7M12.3 -3.5v7M16.7 -3.5v7"/></g>
+ <rect x="-4.5" y="-4.5" width="9" height="9" fill="#dfe7ea"/>
+ <rect x="-5.5" y="-10" width="11" height="5.5" fill="#e8bd70"/>
+</g>
+<text x="170" y="84" font-family="Georgia,serif" font-size="56" fill="#fff">RubinLAT</text><text x="173" y="115" font-family="sans-serif" font-size="17" letter-spacing="2" fill="#a9c7d1">FOLLOW-UP PRODUCTS</text>
+</svg>

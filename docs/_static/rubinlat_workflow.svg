@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="0 0 1120 800" role="img" aria-labelledby="t d">
+<title id="t">RubinLAT workflow</title><desc id="d">From alert streams through Orcus, classification, the checkpoint ladder, LAT data, likelihood fits and quality checks to event pages, with the supervisor underneath.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#87d3cc"/></marker></defs>
+<rect width="1120" height="800" rx="18" fill="#102b38"/>
+<text x="22" y="30" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">INTAKE  ·  EVERY CYCLE</text>
+<rect x="20" y="50" width="185" height="100" rx="8" fill="#20444f" stroke="#5f8f99" stroke-width="1.6"/>
+<text x="112.5" y="78.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Alert streams</text>
+<text x="112.5" y="96.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Rubin/LSST and ZTF</text>
+<text x="112.5" y="114.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">GCN: GRBs, X-ray transients</text>
+<text x="112.5" y="132.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">CHIME FRBs, AMON neutrinos</text>
+<rect x="235" y="65" width="120" height="70" rx="8" fill="#20444f" stroke="#5f8f99" stroke-width="1.6"/>
+<text x="295.0" y="96.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Orcus</text>
+<text x="295.0" y="114.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">alert hub</text>
+<rect x="385" y="45" width="190" height="110" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="480.0" y="69.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Poll and register</text>
+<text x="480.0" y="87.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">every 600 s, read-only</text>
+<text x="480.0" y="105.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">class, T₀, optical bracket</text>
+<text x="480.0" y="123.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">held if T₀ is missing</text>
+<text x="480.0" y="141.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">or in conflict</text>
+<path d="M415 184 A65.0 9 0 0 1 545 184 V228 A65.0 9 0 0 1 415 228 Z" fill="#1d4a5c" stroke="#87d3cc" stroke-width="1.6"/>
+<path d="M415 184 A65.0 9 0 0 0 545 184" fill="none" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="480.0" y="205.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Event ledger</text>
+<text x="480.0" y="223.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">one record per checkpoint</text>
+<path d="M668 56 L730 100 L668 144 L606 100 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
+<text x="668" y="96" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Class</text>
+<text x="668" y="114" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">known?</text>
+<rect x="780" y="48" width="200" height="52" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="880.0" y="70.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Class window</text>
+<text x="880.0" y="88.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">GRB, FXT 10 d … SLSN, IIn 1 yr</text>
+<rect x="780" y="112" width="200" height="52" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="880.0" y="134.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Generic window</text>
+<text x="880.0" y="152.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">1 yr (a setting)</text>
+<polyline points="205,100 233,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="355,100 383,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="575,100 604,100" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="480,155 480,173" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="730,100 752,100 752,74 778,74" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="765" y="66" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
+<polyline points="752,100 752,138 778,138" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="765" y="156" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
+<polyline points="980,74 1010,74 1010,252" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="980,138 1010,138" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="22" y="268" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">SCHEDULE AND DATA  ·  PER CHECKPOINT</text>
+<rect x="885" y="254" width="215" height="128" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="992.5" y="278.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Checkpoint ladder</text>
+<text x="992.5" y="296.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">10³-s steps to 10⁴ s,</text>
+<text x="992.5" y="314.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">10⁴-s steps to 10⁵ s,</text>
+<text x="992.5" y="332.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">10⁵-s steps to 10 d, then</text>
+<text x="992.5" y="350.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">10⁶-s and 10⁷-s steps to the stop</text>
+<text x="992.5" y="368.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">each: new bin + cumulative window</text>
+<rect x="675" y="280" width="190" height="76" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="770.0" y="305.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Fetch LAT data (FSSC)</text>
+<text x="770.0" y="323.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">12 h after the window ends</text>
+<text x="770.0" y="341.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">photon and spacecraft files</text>
+<path d="M565 272 L637 318 L565 364 L493 318 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
+<text x="565" y="314" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">Data cover</text>
+<text x="565" y="332" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">the window?</text>
+<path d="M392 274 L456 318 L392 362 L328 318 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
+<text x="392" y="314" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">In LAT</text>
+<text x="392" y="332" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">view?</text>
+<rect x="40" y="292" width="210" height="52" rx="8" fill="#173f50" stroke="#e39a8f" stroke-width="1.6"/>
+<text x="145.0" y="314.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Recorded: not in LAT view</text>
+<text x="145.0" y="332.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">no fit and no limit; stored</text>
+<polyline points="885,318 867,318" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="675,318 639,318" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="565,272 565,246 770,246 770,278" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="668" y="240" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no: wait and retry</text>
+<polyline points="493,318 458,318" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="476" y="310" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
+<polyline points="328,318 252,318" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="290" y="310" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
+<text x="22" y="420" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">ANALYSIS</text>
+<rect x="292" y="430" width="200" height="112" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="392.0" y="455.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Likelihood fit (Fermitools)</text>
+<text x="392.0" y="473.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">recipe set by window length:</text>
+<text x="392.0" y="491.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">SHORT ≤ 10⁵ s, MEDIUM ≤ 30 d,</text>
+<text x="392.0" y="509.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">LONG beyond</text>
+<text x="392.0" y="527.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">TS at Γ = 2; flux or 95% UL</text>
+<rect x="522" y="444" width="170" height="84" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="607.0" y="464.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Quality checks</text>
+<text x="607.0" y="482.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">parameter at a limit</text>
+<text x="607.0" y="500.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Sun and Moon</text>
+<text x="607.0" y="518.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">neighbouring flares</text>
+<path d="M812 434 L904 486 L812 538 L720 486 Z" fill="#3a3320" stroke="#e8bd70" stroke-width="1.6"/>
+<text x="812" y="482" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">TS ≥ 9 and QC pass,</text>
+<text x="812" y="500" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2f6f8">or a coincidence?</text>
+<rect x="950" y="456" width="150" height="60" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="1025.0" y="482.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Deep products</text>
+<text x="1025.0" y="500.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">TS map and spectrum</text>
+<polyline points="392,362 392,428" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="410" y="398" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
+<polyline points="492,486 520,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="692,486 718,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="904,486 948,486" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="926" y="478" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">yes</text>
+<text x="22" y="588" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="1.5" fill="#b9d3dc" opacity=".8">PRODUCTS</text>
+<path d="M735 609 A80.0 9 0 0 1 895 609 V661 A80.0 9 0 0 1 735 661 Z" fill="#1d4a5c" stroke="#87d3cc" stroke-width="1.6"/>
+<path d="M735 609 A80.0 9 0 0 0 895 609" fill="none" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="815.0" y="634.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Product records</text>
+<text x="815.0" y="652.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">versioned, with provenance</text>
+<rect x="400" y="596" width="300" height="78" rx="8" fill="#173f50" stroke="#87d3cc" stroke-width="1.6"/>
+<text x="550.0" y="622.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Event pages</text>
+<text x="550.0" y="640.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Summary · Image · Position · Light curve</text>
+<text x="550.0" y="658.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Spectrum · Flash · Coincidences · Data</text>
+<rect x="180" y="606" width="190" height="58" rx="8" fill="#20444f" stroke="#5f8f99" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="275.0" y="631.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Orcus annotation</text>
+<text x="275.0" y="649.0" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">planned; needs write access</text>
+<polyline points="812,538 812,598" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="828" y="570" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-style="italic" fill="#e8bd70">no</text>
+<polyline points="1025,516 1025,635 897,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="735,635 702,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,635 372,635" fill="none" stroke="#87d3cc" stroke-width="1.8" marker-end="url(#ah)" stroke-dasharray="5 4"/>
+<text x="550" y="692" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="normal" fill="#b9d3dc">PROVISIONAL until the data are complete; FINAL after a fresh query 72 h after the window ends</text>
+<rect x="20" y="712" width="1080" height="70" rx="8" fill="#2c2a1c" stroke="#e8bd70" stroke-width="1.4"/>
+<text x="40" y="738" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="bold" fill="#f2f6f8">Supervisor</text>
+<text x="140" y="738" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">Infrastructure errors are retried with a growing delay; configuration problems are held for a person; code errors go to a repair</text>
+<text x="140" y="756" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="normal" fill="#b9d3dc">agent whose tested patch is merged or held for approval (a setting); analysis code is protected. Workers run in parallel and pause at a disk floor.</text>
+</svg>

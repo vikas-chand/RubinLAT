@@ -8,17 +8,22 @@ sys.path.insert(0, str(HERE.parent))
 project = 'RubinLAT'
 author = 'Vikas Chand and RubinLAT contributors'
 copyright = '2026, Vikas Chand and RubinLAT contributors'
-release = 'D1 · P4b (2026263)'
-extensions = ['myst_parser', 'nbsphinx', 'sphinx.ext.mathjax', 'build_reference']
+version = release = 'development'
+extensions = ['myst_parser', 'nbsphinx', 'sphinx.ext.mathjax', 'build_reference',
+              'sphinx_rtd_dark_mode', 'sphinx_copybutton', 'sphinx_gallery.load_style']
 source_suffix = {'.md': 'markdown', '.rst': 'restructuredtext', '.ipynb': 'jupyter_notebook'}
 exclude_patterns = ['_build', '_static', '_generated', 'BUILD_REPORT.md', '**/.ipynb_checkpoints']
-html_theme = 'furo'
+# Read the Docs theme in dark mode, as used by threeML (threeml.readthedocs.io).
+html_theme = 'sphinx_rtd_theme'
+default_dark_mode = True
 html_title = 'RubinLAT follow-up products'
 html_static_path = ['_static']
 html_css_files = ['rubinlat.css']
-html_logo = '_static/logo.svg'
-html_theme_options = {'light_css_variables': {'color-brand-primary': '#14656c', 'color-brand-content': '#14656c'},
-                      'dark_css_variables': {'color-brand-primary': '#86d2cc', 'color-brand-content': '#86d2cc'}}
+html_logo = '_static/logo_emblem.svg'
+html_theme_options = {'logo_only': False, 'collapse_navigation': True, 'navigation_depth': 4,
+                      'prev_next_buttons_location': 'bottom', 'style_nav_header_background': '#102b38'}
+nbsphinx_thumbnails = {'examples/seeded-search': '_static/examples/position.png',
+                       'examples/package': '_static/examples/data.png'}
 myst_enable_extensions = ['colon_fence', 'dollarmath']
 myst_heading_anchors = 3
 nbsphinx_execute = 'never'

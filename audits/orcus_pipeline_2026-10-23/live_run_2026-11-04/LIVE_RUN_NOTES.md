@@ -37,3 +37,15 @@
 - Held events: 110 GCN as "unmapped stream", 151 ZTF as "unmapped class", 3 as t0_conflict.
 - Before a restart: fix the worker memory growth (e.g. recycle workers per task) and get a PI decision on
   unclassified Rubin objects.
+
+## 2026-12-07: PI ruling — analyze every object that arrives through Orcus, classified or not
+- PI: "even if no classification is there but if they are coming through Orcus then analyze them"; window 1 yr;
+  CHIME FRB and AMON neutrino alerts too ("yes 1 yr too").
+- Applied as configuration only (no code change): `RubinLAT_data/state/r5_policies.json` (live root), was `{}`
+  (backup `r5_policies.json.before_2026-12-07`), now `unmapped class` and `unmapped stream` = "365 d generic ladder",
+  `no_bracket` = "10 d floor" (keeps a classified object's own window; unclassified objects get 1 yr through
+  `unmapped class`).
+- Read-only scheduler preview (`schedule --dry-run`): admitted events 59 → 319 of 323; still held: 3 t0_conflict,
+  1 missing T0. Fit workload 134 → 1220 single-lane hours (cost model; excludes TS maps, downloads and refits).
+  Beyond 30 d the LONG recipe (reference reproduction failed) applies; products carry NOT_VALIDATED.
+- Takes effect at the next daemon restart, which still needs the worker memory fix and ≥40 GB free disk.

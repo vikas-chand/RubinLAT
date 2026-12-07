@@ -1,3 +1,6 @@
+---
+orphan: true
+---
 # Stored-data examples
 
 The product guide is the main examples section. These pages collect the code-facing entry points.
@@ -12,9 +15,3 @@ The product guide is the main examples section. These pages collect the code-fac
 - [Scheduling, daemon and recovery](../using/pipeline.md).
 - [SN 2017egm and long-window limits](../guides/recipes.md).
 
-```{toctree}
-:hidden:
-
-seeded-search
-package
-```
